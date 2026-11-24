@@ -95,6 +95,9 @@
         //------------------------------------------
         const estimatedForceScale = (IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX ?
             actualForceMax : estimatedForceMax);
+        //y = 1 on the graph stands for this fraction of a plot's scale
+        //(MAF, actualForceMax or estimatedForceScale)
+        const yUnit = sconf.GRAPH_Y_UNIT || 1;
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
             const ga = graphArray[gix];
@@ -118,8 +121,8 @@
             }
 
             ga.y = [
-                actualForce,
-                hasEstimate ? estimatedForce : null,
+                actualForce / yUnit,
+                hasEstimate ? estimatedForce / yUnit : null,
             ];
         }
         //todo The following variables should probably be renamed, as well as
