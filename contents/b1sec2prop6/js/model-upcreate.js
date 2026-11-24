@@ -109,25 +109,11 @@
                 //printAxisYDigits : true,
             }
 
-            let ga = stdMod.graph.graphArray;
-            let len = ga.length;
-            let sumAbs = 0;
-            var yMax = 0;
-            //let leny = ga[0].y.length;
-            for (ix = 0; ix < len; ix++) {
-                let gaix = ga[ix];
-                //if( !solvable ){
-                //    for( let iy=0; iy<leny; iy++ ){
-                //        gaix.y[iy] = ix/len;
-                //    }
-                //}
-                let yy = Math.abs(gaix.y[0]);
-                sumAbs += yy;
-                yMax = Math.max(yMax, yy);
-            }
-            let averageY = sumAbs/len;
-
-            graphArg.yMax = Math.max(yMax, averageY*1.5);
+            //y max stays at 1.5, or rises to fit the estimated force curve
+            //when that's higher; graph y values are forces divided by MAF
+            const Y_MAX_USUAL = 1.5;
+            const yEstimatedPeak = ssD.estimatedForceMaxCurrent / ssD.MAF;
+            graphArg.yMax = Math.max(Y_MAX_USUAL, yEstimatedPeak);
             graphArg.yMin = 0;
 
             stdMod.graph.drawsGraph(graphArg);
