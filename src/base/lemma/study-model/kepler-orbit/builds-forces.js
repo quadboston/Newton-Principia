@@ -18,7 +18,7 @@
     function builds_force_plusQ_minusQ_and_related(ulitmacy) {
         //Calculates:
         //-force for specified ulitmacy
-        //-plusQ, minusQ, and related (eg. valid graph qix values)
+        //-plusQ, minusQ, and related (eg. valid P qix values)
         const CURVE_REVOLVES = sconf.CURVE_REVOLVES;
         const Q_STEPS = sconf.Q_STEPS;
         const Q_MINUS_EXISTS = rg.rrminus != null;
@@ -27,32 +27,34 @@
         const timeRange = ssD.timeRange;
         const qrange = sconf.curveQRange;
         ulitmacy = !ulitmacy ? 0 : ulitmacy;
-        var MAKE_RANGE = null;
+        let MAKE_P_RANGE = false;
         switch (ulitmacy) {
             case sData.ULTIM_MAX:
-                ////here we set graph range when Dq or Dt
-                ////take their maximums,
-                ////this makes abscissa range constant
-                ////whan Dq and Dt do change,
+                //Largest estimated force (max QP distance)
                 var Dt = sconf.DT_SLIDER_MAX;
                 var Dq = sconf.DQ_SLIDER_MAX;
-                //we are going to rebuid diagram abscissa range:
-                MAKE_RANGE = true;
-                ssD.qix_graph_start = 0;
-                ssD.qix_graph_end = Q_STEPS;
+                var FORCE_KEY = 'estimatedForceLargest';
                 break;
             case sData.ULTIM_ESTIMATED:
                 var Dt = ssD.Dt;
                 var Dq = ssD.Dq;
+                var FORCE_KEY = 'estimatedForce';
+                //P's range is set for the current Dq or Dt, so P can go
+                //further along the orbit when they are small
+                MAKE_P_RANGE = true;
+                ssD.qix_P_start = 0;
+                ssD.qix_P_end = Q_STEPS;
                 break;
             case sData.ULTIM_ACTUAL:
                 var Dt = 0;
                 var Dq = 0;
+                var FORCE_KEY = 'actualForce';
                 break;
         }
         for (let qix = 0; qix <= Q_STEPS; qix++) {
             const bP = qIndexToOrbit[qix]; //body point data
-            MAKE_RANGE && (bP.invalid = false);
+            //null where Q is off the orbit for this Dq or Dt
+            bP[FORCE_KEY] = null;
             //**********************************************
             // //\\ q is free variable
             //**********************************************
@@ -60,30 +62,17 @@
                 var plusQ = bP.q + Dq;
                 //"<" not "<=" to ensure point Q can reach the end of the orbit
                 if (sconf.orbit_q_end < plusQ) {
-                    if (MAKE_RANGE && !CURVE_REVOLVES) {
-                        ssD.qix_graph_end = Math.min(ssD.qix_graph_end, qix-1);
-                        bP.invalid = true
+                    if (MAKE_P_RANGE && !CURVE_REVOLVES) {
+                        ssD.qix_P_end = Math.min(ssD.qix_P_end, qix-1);
                     }
                 } else {
                     bP.plusQ = plusQ;
-                    const force = stdMod.calculateForce({
+                    bP[FORCE_KEY] = stdMod.calculateForce({
                         parq: plusQ,
                         bP,
                         Dq,
                         ulitmacy,
                     });
-                    switch (ulitmacy) {
-                        case sData.ULTIM_MAX:
-                            //Largest estimated force (max QP distance)
-                            bP.estimatedForceLargest = force;
-                            break;
-                        case sData.ULTIM_ESTIMATED:
-                            bP.estimatedForce = force;
-                            break;
-                        case sData.ULTIM_ACTUAL:
-                            bP.actualForce = force;
-                            break;
-                    }
                 }
                 continue;
             }
@@ -101,12 +90,8 @@
                 var plusQ = convertTimeTo_q(plusT);
 
                 if (plusQ === null) {
-                    if (MAKE_RANGE && !CURVE_REVOLVES) {
-                        if (plusT > timeRange) {
-                            bP.invalid = true;
-                            ssD.qix_graph_end =
-                                Math.min(ssD.qix_graph_end, qix-1);
-                        }
+                    if (MAKE_P_RANGE && !CURVE_REVOLVES && plusT > timeRange) {
+                        ssD.qix_P_end = Math.min(ssD.qix_P_end, qix-1);
                     }
                 } else {
                     //saves data for model-upcreate;
@@ -117,24 +102,12 @@
             }
 
             if (plusQ !== null) {
-                const force = stdMod.calculateForce({
+                bP[FORCE_KEY] = stdMod.calculateForce({
                     parq: plusQ,
                     bP,
                     Dt,
                     ulitmacy,
                 });
-                switch (ulitmacy) {
-                    case sData.ULTIM_MAX:
-                        //Largest estimated force (max QP distance)
-                        bP.estimatedForceLargest = force;
-                        break;
-                    case sData.ULTIM_ESTIMATED:
-                        bP.estimatedForce = force;
-                        break;
-                    case sData.ULTIM_ACTUAL:
-                        bP.actualForce = force;
-                        break;
-                }
             }
 
             if (plusQ !== null) {
@@ -143,12 +116,9 @@
                 var minusQ = convertTimeTo_q(minusT);
 
                 if (minusQ === null) {
-                    if (MAKE_RANGE && !CURVE_REVOLVES && Q_MINUS_EXISTS) {
-                        if (minusT < 0) {
-                            ssD.qix_graph_start =
-                                Math.max(ssD.qix_graph_start, qix+1);
-                            bP.invalid = true;
-                        }
+                    if (MAKE_P_RANGE && !CURVE_REVOLVES && Q_MINUS_EXISTS &&
+                        minusT < 0) {
+                        ssD.qix_P_start = Math.max(ssD.qix_P_start, qix+1);
                     }
                     continue;
                 }

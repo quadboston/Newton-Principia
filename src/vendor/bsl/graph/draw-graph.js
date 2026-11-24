@@ -154,6 +154,8 @@
                     if (find_y) {
                         points.y.forEach((pointY, yix) => {
                             if (graphArrayMask && !graphArrayMask[yix]) return;
+                            //null: this plot has no value at this x
+                            if (pointY === null) return;
                             if (find_yMin && yMin > pointY) {
                                 yMin = pointY;
                             }
@@ -228,6 +230,8 @@
                     if (graphArrayMask && !graphArrayMask[yix]) return;
 
                     if (plotCurvesCount <= yix) return;
+                    //null: this plot has no value at this x
+                    if (pointY === null) return;
                     var mediaY = marginY + dimY_withMarg -
                                  (pointY - yMin) / rangeY * dimY_withMarg;
                     //makes holes in array:
