@@ -138,5 +138,4 @@
 
         return captured;
     }
-
 })();

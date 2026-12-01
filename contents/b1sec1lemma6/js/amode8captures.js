@@ -136,10 +136,8 @@
                     }`,
                     'table-patch',
                 );
-
             }
         }
         return captured;
     }
-
 })();

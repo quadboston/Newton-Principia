@@ -177,7 +177,6 @@
                 <!--END inscribed-->
 
         `);
-
     }
 
 
@@ -193,5 +192,4 @@
     function normalizedStr(dr, amt) {
         return (100*amt/Math.abs(dr.figureArea)).toFixed(1);
     }
-
 })();
