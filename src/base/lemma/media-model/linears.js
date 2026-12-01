@@ -376,8 +376,7 @@
         var pNames = poly.pNames;
         if (poly.UPDATE_MPOS_BEFORE_POLY) {
             let mod2inn = ssF.mod2inn;
-            pNames.forEach(pname =>
-                { rg[pname].medpos = mod2inn(rg[pname].pos) });
+            pNames.forEach(pname => { rg[pname].medpos = mod2inn(rg[pname].pos) });
         }
         var pivots = pNames.map(pname => rg[pname].medpos);
         if (CLOSED_POLYLINE) {

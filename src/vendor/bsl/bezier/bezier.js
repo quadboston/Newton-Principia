@@ -192,15 +192,14 @@
     ///Sugar subroutine.
     ///Calculates array of points on besier curve,
     ///Input:   points - array of t-parameters on besier curve
-    function points2bezier(points, pivots)
-    {
+    function points2bezier(points, pivots) {
         var plen = pivots.length;
         return points.map(function (paramT) {
                     return [weightify(paramT, pivots, 0, 0, plen),
                              weightify(paramT, pivots, 1, 0, plen)
                     ];
         });
-     }
+    }
 
     ///=============================================================
     ///Calculates point on bezier curve by given point's t-parameter

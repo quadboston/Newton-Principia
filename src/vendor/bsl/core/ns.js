@@ -883,8 +883,7 @@
         ///Now both wall and paper are objects of the same type. Pasting their properties.
         var hasOwn	= Object.prototype.hasOwnProperty;
         for (var p in paper) {
-            if (hasOwn.call(paper, p)) //when works on arrays, then not fails on 'length'? bs "length" is notOwnProperty
-            {
+            if (hasOwn.call(paper, p)) { //when works on arrays, then not fails on 'length'? bs "length" is notOwnProperty
                 if (p !== 'length') {
                     //paper[ p ];
                         var theValue = paste_non_arrays(wall[p], paper[p], level+1, skip_undefined, refdepth, recdepth);

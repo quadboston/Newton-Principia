@@ -1,6 +1,6 @@
 (function () {
-    var { sn, fapp, sconf, stdMod, } = window.b$l.apptree({ stdModExportList:
-        { model_upcreate, },
+    var { sn, fapp, sconf, stdMod, } = window.b$l.apptree({ stdModExportList: {
+        model_upcreate, },
     });
 
     var stdL2       = sn('stdL2', fapp);

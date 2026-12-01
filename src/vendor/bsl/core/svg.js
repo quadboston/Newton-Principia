@@ -378,8 +378,7 @@
     }
     ///Similar to printText, but with innerHTML
     ///instead of plain text.
-    nssvg.printTextInnerHTML = function (arg)
-    {
+    nssvg.printTextInnerHTML = function (arg) {
         arg.type = 'text';
         var svgEl = nssvg.u(arg);
         if (has(arg, 'innerHTML')) {
@@ -389,4 +388,5 @@
             svgEl.innerHTML = arg.innerHTML;
         }
         return svgEl;
-}})();
+    }
+})();

@@ -169,8 +169,7 @@
         })();
 
         let pop = pointsOnPicture;
-        var originalPoints =
-        {
+        var originalPoints = {
             C: {
                   pos: [0, 0], //fake pos
                   pcolor: pt.static,
@@ -274,7 +273,7 @@
             //============================================
             // \\// sliders
             //============================================
-      };
+        };
 
         var linesArray = [
             //-------------------------
@@ -452,8 +451,7 @@
             //-------------------------------------------------
             //'AAABangleA',
             {
-                'AC': //line AC
-                {
+                'AC': { //line AC
                     pcolor: pt["static"],
                     cssClass: 'tp-angle-alpha',
                 },

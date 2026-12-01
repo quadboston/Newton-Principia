@@ -32,8 +32,7 @@
             '-slider';
         //**rgX must have dragDecorColor' ) || pcolor:
         pointWrap.dragDecorColor    = haz(rgX, 'dragDecorColor') || rgX.pcolor;
-        var argc = //= see: **api-pointWrap_2_dragWrap
-        {
+        var argc = { //= see: **api-pointWrap_2_dragWrap
             pointWrap: rgX,
 
 

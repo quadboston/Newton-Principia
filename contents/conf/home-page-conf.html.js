@@ -47,8 +47,7 @@
         //==================================================
         // //\\ table of contents
         //==================================================
-         function buildTableOfContents()
-         {
+        function buildTableOfContents() {
             var coreText = '<h2 id="model-list">Table of contents</h2>' + buildListOfLemmas(true);
             $$.c('div').addClass('landing-table-of-contents hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);

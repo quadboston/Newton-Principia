@@ -186,8 +186,7 @@
     ///does project vector(pos-P) on Pt:
     ///secures from perpendicular deviation of pos
     ///from the line Pt
-    function pos2Tpar(pos)
-    {
+    function pos2Tpar(pos) {
         var P = rg.P.pos;
         var t = rg.t.pos;
         var PT = mat.p1_to_p2(P, pos);
@@ -198,7 +197,7 @@
         //does project (pos-P) on Pt:
         var PTalgebraic = PT.abs * (ut[0]*uT[0]+ut[1]*uT[1]);
         return PTalgebraic;
-     }
+    }
 
 
     ///input parameters are in model namespace,

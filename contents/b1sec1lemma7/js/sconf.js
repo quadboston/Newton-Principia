@@ -275,16 +275,15 @@
         var ww_MONITOR_Y_FLIP = -1;
         var ww_inn2mod_scale = 1/mod2inn_scale;
         var ww_factor = ww_MONITOR_Y_FLIP * ww_inn2mod_scale;
-        var givenCurve_pivots_inModel = givenCurve_pivots.map(opoint =>
-            [(opoint[0] - modorInPicX) * ww_inn2mod_scale,
-              (opoint[1] - modorInPicY +
+        var givenCurve_pivots_inModel = givenCurve_pivots.map(opoint => [
+            (opoint[0] - modorInPicX) * ww_inn2mod_scale,
+            (opoint[1] - modorInPicY +
 
                 //additional tune-up: shifting curve exactly into origin A
                 modorInPicY - 61.08569
 
-              ) * ww_factor,
-            ]
-        );
+            ) * ww_factor,
+        ]);
         //----------------------------------
         // \\// curve pars
         //----------------------------------

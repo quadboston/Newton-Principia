@@ -86,8 +86,7 @@
 
     ///converts dom-pos to media pos
     ///for lemma1, drag_surface = sDomN.medRoot
-    function outparent2inn(outparent) //css2media_converter (with offset)
-    {
+    function outparent2inn(outparent) { //css2media_converter (with offset)
         var moffset = sconf.mediaOffset;
         var c2m     = sDomF.out2inn();
         return [
@@ -101,8 +100,7 @@
     // \\// inn2outparent and inverse
     //===============================
 
-    function out2inn() //css2media_scale
-    {
+    function out2inn() { //css2media_scale
         //returns fake scale for landing mode for draggers creation,
         //see "todm: patch: generates pars needed possibly for"
         return sconf.innerMediaWidth / stdMod.bgImgW;

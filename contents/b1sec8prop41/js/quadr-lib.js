@@ -125,8 +125,8 @@
             orbit[iq] = [-ro * Math.sin(Fi), ro * Math.cos(Fi)];
         }
 
-        sData.quadSolved =
-            { kernel: {
+        sData.quadSolved = {
+            kernel: {
                 //from start point
                 Tkernel,
                 Fkernel, //area, same factor as for F

@@ -32,8 +32,7 @@
     //=========================================================
     // //\\ updates and creates media
     //=========================================================
-    function media_upcreate___part_of_medupcr_basic() //media_upcreate()
-    {
+    function media_upcreate___part_of_medupcr_basic() { //media_upcreate()
         branches2svg();
         createMedia0updateMediaAUX();
         if (ssF.mediaModelInitialized) {

@@ -141,9 +141,8 @@
         inscribedFeatures.forEach(function (item) {
             rg[item].undisplay = !showInscribed;
         });
-        const circumscribedFeatures =
-            ['f', 'l', 'm', 'n', 'o', 'la', 'mb', 'nc', 'od',
-                'Aa', 'aK', 'lb', 'mc', 'nd', 'oE'];
+        const circumscribedFeatures = ['f', 'l', 'm', 'n', 'o', 'la', 'mb', 'nc', 'od',
+            'Aa', 'aK', 'lb', 'mc', 'nd', 'oE'];
         circumscribedFeatures.forEach(function (item) {
             rg[item].undisplay = !showCircumscribed;
         });
