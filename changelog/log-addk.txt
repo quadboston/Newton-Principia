@@ -1,30 +1,48 @@
 
 
-November 4, 2026.
+April 8, 2025 - November 28, 2026.
 
-Project restructured. Multiple books are allowed. Each book called a site.
-Subproject of single site can be extracted from an entire project.
-Principia now stands on "equal foot" with other books.
+Books.
+    Project restructured. Multiple books are allowed.
+    Each book called a site.
+    Single site can be extracted as stand alone project
+    from an entire suit.
+    Principia now stands on "equal foot" with other books.
 
-Sites can be made running offline and without web server. For example: book (bshelf/mechanics) mechanics.
+    Sites can be made running offline and without web server.
+    For example: book (bshelf/mechanics) mechanics.
 
-Configuration scenario in sconf.js is rewritten: points, lines, curves, etc unified as gshapes.
+Graphical shapes.
+    Configuration scenario in sconf.js is rewritten:
+    points, lines, curves, etc unified as gshapes.
 
-Sliders and drag and drop scenario is more unified.
-Sliders can be animated.
+Drag8drop.
+    Sliders and drag and drop scenario is more unified.
+    Sliders can be animated.
 
 Graph.
-    Plotter filters out "skipPoint" flagged points. No longer need to split curves to
+    Plotter filters out "skipPoint" flagged points.
+    No longer need to split curves to
     branches when preparing graphArray.
-    Instead of changing x-coordinate range, skipPoints allow constant range with nice impression.
+    Instead of changing x-coordinate range, skipPoints allow
+    constant range with nice impression.
+    No need in variable qix_start and qix_end,
+    they are aways 0, and sconf.qPONTS.
 
-Major objects: rg, stdMod, all that created in apptree, are deprototyped which
-amends using has( , haz( checkers.
-Some function calls are also deprototyped using stripp(args).
-see: https://stackoverflow.com/questions/79930412/how-to-check-properties-in-destructured-argument-object?noredirect=1#comment141045587_79930412
+Main Legend.
+    Lemmas are more unified via common script legend.js
+    towards gshapes scenatio.
+
+Deprototyping.
+    Major objects: rg, stdMod, all that created in apptree,
+    are deprototyped which
+    amends using has( , haz( checkers.
+    Some function calls are also deprototyped using stripp(args).
     
 Multiple minor changes and renamings happened.
-These changes are not yet implemented in full, some non-mainstream lemmas became visually unfinished or lost features.
+    These changes are not yet implemented in full,
+    some non-mainstream lemmas became visually unfinished
+    or lost features.
 
 
 
