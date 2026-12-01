@@ -16,8 +16,7 @@
     // //\\ IE10+
     //      good for debug
     //var documentStart = performance.now(); //not for IE9?
-    var timeoutAnimationFrame = function (callback)
-    {
+    var timeoutAnimationFrame = function (callback) {
         var ANIMATION_INTERVAL = 200;
         //window.setTimeout( function() { callback( performance.now() - documentStart ); }, ANIMATION_INTERVAL );
         window.setTimeout(callback, ANIMATION_INTERVAL);
@@ -51,8 +50,7 @@
     var hash = 1;
     var aframes_start = null;
 
-    aframes.start = function ()
-    {
+    aframes.start = function () {
         if (!aframes_start) { aframes_start = [ Date.now() ]; }
         var timeOrigin  = aframes_start[0];
         unixTime        = Date.now();
@@ -64,8 +62,7 @@
     };
 
 
-    function doRun(hashStr)
-    {
+    function doRun(hashStr) {
         var rr          = runners[ hashStr ];
         var fun         = rr.fun;
         var funComplete = rr.funComplete;

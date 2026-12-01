@@ -19,8 +19,7 @@
     return;
 
 
-    function init_conf()
-    {
+    function init_conf() {
         //----------------------------------
         // //\\ original material parameters
         //----------------------------------
@@ -80,8 +79,7 @@
         } = topicColors_repo;
 
 
-        const predT =
-        {
+        const predT = {
             given,
             difference,
             figureColor,
@@ -112,8 +110,7 @@
         }
 
 
-        var originalPoints =
-        {
+        var originalPoints = {
             A : {
                 pcolor      : predT.figureColor,
                 letterAngle : -90,
@@ -200,8 +197,7 @@
             },
         };
 
-        var linesArray =
-        [
+        var linesArray = [
             { AB : {
                         pcolor : predT.figureColor,
                    },
