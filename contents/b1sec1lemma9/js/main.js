@@ -1,4 +1,4 @@
-( function () {
+(function () {
     var {
         eachprop,
         sconf, sapp, ssF,
@@ -24,4 +24,4 @@
     }
 
 
-}) ();
+})();
