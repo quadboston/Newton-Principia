@@ -240,5 +240,3 @@
         globalCssCreated_flag = true;
     };
 })();
-
-

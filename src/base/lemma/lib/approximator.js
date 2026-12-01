@@ -27,11 +27,6 @@
     return;
 
 
-
-
-
-
-
     ///*********************************************************
     ///Does:   all at once: approximates and paints and
     ///        ready for calculation at any poit,
@@ -194,4 +189,3 @@
     }
 
 }) ();
-

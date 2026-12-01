@@ -117,7 +117,6 @@
     }
 
 
-
     function calculateAngleIncrement(posPoint, qix) {
         //Calculate the angle of this point relative to the origin
         //-To avoid error where this is used, imagine splitting the orbit into
@@ -155,7 +154,6 @@
         //between 0 vs the maximum increment.
         return Math.round(angle * incrementsPerRadian);
     }
-
 
 
     function calculate_ds_dt(bP) {
@@ -210,4 +208,3 @@
         return Math.abs(speed);
     }
 }) ();
-

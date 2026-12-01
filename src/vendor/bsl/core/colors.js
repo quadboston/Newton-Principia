@@ -106,7 +106,6 @@
     };
 
 
-
     //https://stackoverflow.com/questions/39118528/rgb-to-hsl-conversion
     //this needs license and proofreading
     /**

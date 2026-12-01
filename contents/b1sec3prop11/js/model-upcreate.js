@@ -154,7 +154,6 @@
             // graphArg.yMax = Math.min(Math.max(yMaxFixed, yMaxVariable), yMaxCap);
 
 
-
             // //TEMP
             // const ratio = ssD.estimatedForceMaxStoredTemp / ssD.xMaxFixedGraphAxis;
             // // const ratio = 5;//ssD.MEF / ssD.xMaxFixedGraphAxis;
@@ -173,7 +172,6 @@
             // //     xMaxFromY), xMaxFromYCap);
 
 
-
             // //TEMP No gap on right or top
             // graphArg.xMin = 0;
 
@@ -184,7 +182,6 @@
             // const xMaxFromYCap = ssD.MAF / ratio * 20;//* 10;//* 50;
             // graphArg.xMax = Math.min(Math.max(xMaxLowest, xMaxCurrentX,
             //     xMaxFromY), xMaxFromYCap);
-
 
 
             // //TEMP
@@ -243,7 +240,6 @@
             // graphArg.xMax = Math.max(graphArg.xMax, xMaxCurrentX, xMaxFromYAF);
 
 
-
             graphArg.yMin = 0;
             graphArg.yMax = graphArg.xMax * ratio2Temp / ssD.MAF;
 
@@ -258,7 +254,6 @@
             // graphArg.yMax = Math.min(50, Math.max(
             //     ssD.estimatedForceMaxCurrent / ssD.MAF,
             //     ssD.estimatedForceMaxStoredTemp / ssD.MAF));
-
 
 
             // //TEMP

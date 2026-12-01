@@ -19,7 +19,6 @@
     })();
 
 
-
     ///Returns:  [] if no solutions
     ///          [ number ] if one solution
     ///          [ number, number ] if real solutions
@@ -136,4 +135,3 @@
         return angle * 180 / Math.PI;
     }
 }) ();
-

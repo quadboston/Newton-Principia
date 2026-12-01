@@ -27,13 +27,6 @@
     return;
 
 
-
-
-
-
-
-
-
     ///for not more than 2^61 base points
     ///2^26 is a memory crash?
     function curveLength({
@@ -143,5 +136,3 @@
     }
 
 }) ();
-
-

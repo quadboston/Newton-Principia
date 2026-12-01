@@ -55,7 +55,6 @@
     }
 
 
-
     ///rather redigitizes model for curves and more
     function paints_curve8axes(dr)
     {
@@ -148,7 +147,6 @@
         add( 'active-higlight-do' );
         // \\// resets app modes
     }
-
 
 
     //========================================

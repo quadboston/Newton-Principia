@@ -4,7 +4,6 @@
     var bezier  = sn('bezier');
 
 
-
     bezier.weightify        = weightify;
     bezier.weightify        = weightify;
     bezier.points2bezier    = points2bezier;
@@ -17,6 +16,7 @@
 
     bezier.preparesOptimizedBezier = preparesOptimizedBezier;
     return;
+
 
     ///performance-optimized
     ///standalone framework for multidimensional Beizier pivots
@@ -232,9 +232,6 @@
     }
 
 
-
-
-
     /*
         ///=============================================================
         /// Calculates: crossing of line and bezier curve.
@@ -363,9 +360,6 @@
     }
 
 
-
-
-
     //***********************************************************
     // //\\ zeroBezier2upperSubbezier
     //***********************************************************
@@ -406,7 +400,6 @@
     //***********************************************************
 
 
-
     ///The same as zeroBezier2upperSubbezier( B, C, T ), but
     ///with 3 input pivots with A in an orbitrary position
     function bezier2upper( pivots, T )
@@ -432,7 +425,6 @@
         var Cs = C;
         return [As,Bs,Cs];
     }
-
 
 
     ///The same as zeroBezier2zeroSubbezier( B, C, T ), but
@@ -461,5 +453,3 @@
     // //\\// helpers
 
 }) ();
-
-

@@ -193,7 +193,6 @@
     }
 
 
-
     function calculateAndStoreTransformedFigureAreaRatios() {
         const drL = dataregs.drL;
         const drR = dataregs.drR;
@@ -227,7 +226,6 @@
     }
 
 
-
     function adjustRectWidthsToMatchAreaRatiosIfNeeded(dr) {
         //Automatically adjust rectangle widths in the input datareg to match
         //the ratio of areas in the other specified datareg if needed.
@@ -251,7 +249,6 @@
         if (widths)
             dr.partitionWidths = widths;
     }
-
 
 
     function calculateRatioInscribedAreasAndWidthLast(dr) {
@@ -284,7 +281,6 @@
             widthLastRect: pwidths[sconf.basesN-1],
         };
     }
-
 
 
     function calculateRectWidthsToMatchAreaRatios(dr, ratios, widthLastRect) {
@@ -346,7 +342,6 @@
         const scaleWidth = chosenWidth / sumWidth;
 
         return widths.map(width => width * scaleWidth);
-
 
 
         function calculateWidthData(scale) {
@@ -418,7 +413,6 @@
 
             return {widthsReversed, sumWidth};
         }
-
 
 
         function solveUsingNewtonRaphson() {

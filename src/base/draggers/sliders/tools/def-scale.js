@@ -14,15 +14,6 @@
     return;
 
 
-
-
-
-
-
-
-
-
-
     function setModule()
     {
         pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
@@ -72,4 +63,3 @@
 
 
 }) ();
-

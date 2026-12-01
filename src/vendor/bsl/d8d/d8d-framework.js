@@ -105,8 +105,6 @@
         };
 
 
-
-
         function movesAndFindsHandle( rootEvent )
         {
             //----------------------------------------------------------
@@ -161,8 +159,6 @@
         }
 
 
-
-
         //==========================================
         // //\\ converts pos-in-parent to dom-pos
         //==========================================
@@ -185,7 +181,6 @@
         //==========================================
         // \\// converts pos-in-parent to dom-pos
         //==========================================
-
 
 
         function updateAllDecPoints()
@@ -329,7 +324,6 @@
                     //to pointWrap
 
 
-
             //=====================================================
             // //\\ tiny wrap around doProcess
             //=====================================================
@@ -415,8 +409,6 @@
                 }
             }
         }
-
-
 
 
         ///d8d handler shared between all draggee-points.
@@ -573,9 +565,6 @@
     ///============================================================
 
 
-
-
-
     ///Note:     1. this is a throttler not bouncer,
     ///          2. the "return" value of throttle is lost, this is
     ///          a "cons" of this throttler,
@@ -596,7 +585,6 @@
         var arg_closured;
         var dragType_closured;
         return throttledFunction;
-
 
 
         function throttledFunction( arg, dragType )

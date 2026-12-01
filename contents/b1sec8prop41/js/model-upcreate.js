@@ -14,14 +14,6 @@
     return;
 
 
-
-
-
-
-
-
-
-
     ///****************************************************
     /// model scenario
     /// is required; to skip define as ()=>{};
@@ -162,8 +154,6 @@
         //----------------------------------------
 
 
-
-
         pivots2graph( 'IK', sData.quadSolved.orbit, iqE, iqD, 'stroke' );
 
         pivots2graph( 'D𝑐𝑥E', kernel.Fkernel, iqE, iqD );
@@ -184,8 +174,6 @@
         // \\// v and momentum
         //---------------------------
     }
-
-
 
 
     function pivots2graph( pname, graph, lastIq, firstIq, fill0stroke )
@@ -231,4 +219,3 @@
     }
 
 }) ();
-

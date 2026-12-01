@@ -40,7 +40,6 @@
     }
 
 
-
     ///second point in changes contains first turning point
     ///if function is monotonic, then there is only
     ///"one turning point" - a last one
@@ -138,7 +137,6 @@
     }
 
 
-
     function isMonotonic(dr) {
         return dr?.yVariations?.changes?.length === 1;
     }
@@ -151,7 +149,3 @@
         return (isMonotonic(drL) && isMonotonic(drR));
     }
 }) ();
-
-
-
-

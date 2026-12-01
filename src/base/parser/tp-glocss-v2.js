@@ -127,5 +127,3 @@ ${Rix} .tohidden.tp-${low_tpID} {
         });
     }
 })();
-
-

@@ -7,6 +7,7 @@
     sapp.topos = topos; // legacy specific case of property "pos"
     return;
 
+
     //test
     /*
     var myumbr = toreg('my')
@@ -34,12 +35,6 @@
         });
     console.log( 'myfun=', myfun('k5','v5')() );
     */
-
-
-
-
-
-
 
 
     ///================================================
@@ -102,4 +97,3 @@
 
 
 }) ();
-

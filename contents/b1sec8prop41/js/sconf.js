@@ -1,4 +1,3 @@
-
 ( function() {
     var { sn, eachprop, nspaste, topicColors_repo, fconf, sconf, }
         = window.b$l.apptree({ ssFExportList : { init_conf } });
@@ -93,7 +92,6 @@
         // \\// does override engine defaults,
         // \\// decorational parameters
         //***************************************************************
-
 
 
         //=============================================

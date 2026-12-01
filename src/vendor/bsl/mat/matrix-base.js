@@ -29,7 +29,6 @@
     return;
 
 
-
     /*
         Purpose:    to get aA+bB,  combination of vectors A and B,
         Action:     returns vectors linear combination aA+bB
@@ -71,7 +70,6 @@
         }
         return ret;
     }
-
 
 
     ///Output: lin. comb. of two 3d vect.
@@ -118,7 +116,6 @@
     }
 
 
-
     ///gets scalar product of two vectors,
     ///mostly for shortening names of variables
     function scalarProduct(
@@ -141,7 +138,6 @@
             v[0] * sn + v[1] * cs,
         ];
     }
-
 
 
     ///Given 2d-vector in input, returns unit normal to it.
@@ -205,7 +201,6 @@
     }
 
 
-
     ///gets vector's abs value and it's direction for vector p2-p1
     function p1_to_p2(
         p1,
@@ -216,7 +211,6 @@
         res.vector = vector;
         return res;
     }
-
 
 
     //intersection of two lines to be found:
@@ -260,7 +254,6 @@
     }
 
 
-
     ///drops perpendicular which starts at point S and is
     ///a perpendicular to line segment AB,
     ///input:   point S and two points A,B
@@ -279,7 +272,6 @@
 
         return linesCross( u,v,us,vs );
     }
-
 
 
     function dropPerpendicularDetails( S, A, B )

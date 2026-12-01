@@ -91,7 +91,6 @@
         }
 
 
-
         //====================================================
         // //\\ on content Files Load Success
         //====================================================
@@ -305,8 +304,6 @@
             //=========================================================
 
 
-
-
             //===========================================================
             /// collect BgImg, set Menu, dec Point_parentClasses
             ///     continues to spawn exegs after all exegs placeholders
@@ -386,10 +383,6 @@
             //extra specifity and removing this set will change this specifity and
             //damage the application
             return;
-
-
-
-
 
 
             //=======================================
@@ -475,7 +468,6 @@
             //=======================================
             // \\// parses and sets menu
             //=======================================
-
 
 
             // //\\ bg images

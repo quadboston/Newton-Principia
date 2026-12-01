@@ -228,4 +228,3 @@
         stdMod.formula2branches(brsObj);
     };
 })();
-

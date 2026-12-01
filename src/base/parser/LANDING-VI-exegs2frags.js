@@ -20,6 +20,7 @@ const { ns, eachprop, exegs, topics, fconf, references} = window.b$l.apptree({
     //var ACTION_SPLITTER = /[\u00BF-\u00BF]/g;
     return;
 
+
     ///===================================================================
     ///Splits bodyscript-of-exegesis into array of "active"-fragments.
     ///Attaches this array to exegesis.

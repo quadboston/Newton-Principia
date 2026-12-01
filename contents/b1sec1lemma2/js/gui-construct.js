@@ -103,8 +103,6 @@
     //======================================================
 
 
-
-
     //======================================================
     // //\\ figure, base, and transform contol points
     //======================================================
@@ -124,7 +122,6 @@
 
         reset_hollowPoints({ dr, onCurve:true, onBase:false });
     }
-
 
 
     function reset_hollowPoints({ dr, onCurve, onBase })
@@ -192,7 +189,6 @@
     }
 
 
-
     function constructTransformPoints(dr) {
         //Creates and adds the transform points to the input datareg for any
         //that are enabled.
@@ -230,8 +226,6 @@
     //======================================================
     // \\// figure, base, and transform contol points
     //======================================================
-
-
 
 
     //==================================================

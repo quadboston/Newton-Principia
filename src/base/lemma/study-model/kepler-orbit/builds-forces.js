@@ -168,7 +168,6 @@
     }
 
 
-
     function convertTimeTo_q(time) {
         //Use the bisection method to find the qix interval containing the
         //input time, then interpolate and output the q value using that
@@ -377,4 +376,3 @@
         }
     }
 }) ();
-

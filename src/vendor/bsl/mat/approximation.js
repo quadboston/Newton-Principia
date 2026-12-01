@@ -6,9 +6,6 @@
     return;
 
 
-
-
-
     ///constructs Newton's polynomial
     function calculate_divided_differences(
         pointsXY, //array function y(x) points in format: [ [x1,y1], [x2,y2], ... ]
@@ -35,7 +32,6 @@
         }
         // **api-outputs---divided-diff
         return { coefficients:F, calculate_polynomial, derivativeAtZero };
-
 
 
         function Flow_2_Ftop( Flow )
@@ -117,5 +113,3 @@
     }
 
 }) ();
-
-

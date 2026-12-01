@@ -84,10 +84,6 @@
         return;
 
 
-
-
-
-
         ///====================
         /// creates GUI table
         ///====================
@@ -308,7 +304,6 @@
         }
 
 
-
         ///================================================
         /// hides/shows whole table; uses display so a hidden
         /// table takes no space; the resize pass calls this
@@ -383,4 +378,3 @@
         }
     }
 }) ();
-

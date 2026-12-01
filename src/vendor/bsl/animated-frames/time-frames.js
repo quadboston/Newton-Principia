@@ -55,19 +55,6 @@
     return;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     function runsMainCycle()
     {
         var fisrtStart = false;

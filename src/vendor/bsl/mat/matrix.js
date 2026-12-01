@@ -3,7 +3,6 @@
 //        Origin taken from: /var/www/html/bids/done/SMALL/ww/calibrator/now/vendor/btb/matrix.js. Nov. 2014.
 
 
-
 ( function ( window ) {
     var ns      = window.b$l;
     var mat     = ns.mat         = ns.mat         || {};
@@ -40,7 +39,6 @@
     };
 
 
-
     ///	calculates: c = a x v;
     ///	input:		aa is a matrix m x n, vv has lenght n;
     mat.MxV = function( aa, vv )
@@ -61,7 +59,6 @@
         }
         return res;
     };
-
 
 
     ///	calculates c = Aa + Bb;
@@ -134,7 +131,6 @@
     };
 
 
-
     ///	calculates inverse for 2x2 matrix
     ///	input:		aa is a matrix
     mat.inverse2x2 = function(aa) {
@@ -160,7 +156,6 @@
         //ccc( 'checks im=',A*a + B*c, A*b + B*d, C*a + D*c, C*b+D*d );
         return [[A, B], [C, D]];
     }
-
 
 
     mat.zero4 = [ 0, 0, 0, 0 ];
@@ -209,4 +204,3 @@
     mat.getClonedUnitMatrix4x4 = function() { return cloneM( mat.unit4x4 ); };
 
 }) ( window );
-

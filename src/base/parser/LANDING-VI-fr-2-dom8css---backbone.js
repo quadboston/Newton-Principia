@@ -14,13 +14,6 @@
     return;
 
 
-
-
-
-
-
-
-
     ///this function needs application-model-view already created;
     ///as of this version, it is executed only once
     ///
@@ -116,5 +109,3 @@
         newlyDigestedStyleId++;
     }
 }) ();
-
-

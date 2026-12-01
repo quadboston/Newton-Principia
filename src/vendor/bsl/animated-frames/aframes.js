@@ -2,12 +2,9 @@
 //css vs js: https://developer.mozilla.org/en-US/Apps/Fundamentals/Performance/CSS_JavaScript_animation_performance
 
 
-
 ( function() {
     var ns      = window.b$l;
     var aframes = ns.sn('aframes');
-
-
 
 
     //**************************************
@@ -38,8 +35,6 @@
     //**************************************
     // \\// prepares native animation frames
     //**************************************
-
-
 
 
     //**************************************

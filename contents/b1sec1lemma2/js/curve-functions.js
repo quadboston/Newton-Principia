@@ -60,7 +60,6 @@
     }
 
 
-
     function calculates_microPoints(dr) {
         //Calculate and store point data (line segments) that approximate the
         //curve for the input datareg.  This code ensures the output is always
@@ -114,7 +113,6 @@
         fP.minX = mp[0].x;
         fP.maxX = mp[mp.length - 1].x;
     }
-
 
 
     function copySortAdjustHandlePositions(ptsUntransformed,
@@ -175,7 +173,6 @@
             return array.sort((a, b) => a.x - b.x);
         }
     }
-
 
 
     function curveSectionsForInterpolation(sorted) {
@@ -267,7 +264,6 @@
     }
 
 
-
     function catmullRom(t, p0, p1, p2, p3) {
         //Catmull-Rom spline interpolation for smooth curves
         const t2 = t * t;
@@ -280,7 +276,6 @@
             (-p0 + 3 * p1 - 3 * p2 + p3) * t3
         );
     }
-
 
 
     function finalLineSegmentDataForSection(section, addFirstHandlePos,
@@ -345,7 +340,6 @@
 
         return points;
     }
-
 
 
     function interpolateY(x, section, indexLine) {

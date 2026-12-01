@@ -9,13 +9,6 @@
     return;
 
 
-
-
-
-
-
-
-
     //----------------------------------------
     // //\\ makes up time slider
     //      creates slider only once per
@@ -187,16 +180,6 @@
         return;
 
 
-
-
-
-
-
-
-
-
-
-
         ///this function does "minor" update: it does not
         ///recalculate the evolution, but
         ///  sets slider position and
@@ -277,4 +260,3 @@
     }
 
 }) ();
-

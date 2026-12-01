@@ -13,12 +13,6 @@
     return;
 
 
-
-
-
-
-
-
     function setModule()
     {
         ssF.modPos_2_GUI = modPos_2_GUI;
@@ -113,7 +107,6 @@
         //----------------------------------------------------------------------------
 
 
-
         //----------------------------------------------------------------------------
         // //\\ slider api
         //----------------------------------------------------------------------------
@@ -182,11 +175,6 @@
         return;
 
 
-
-
-
-
-
         function stdMod_model8media_upcreate() {
             stdMod.model8media_upcreate();
         }
@@ -227,8 +215,6 @@
             magnit_api.pos2value__8__m8m_upcreate( new_modelPos );
         }
     }
-
-
 
 
     ///updates media position of svg-shape from
@@ -272,4 +258,3 @@
 
 
 }) ();
-

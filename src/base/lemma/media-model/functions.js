@@ -11,12 +11,6 @@
     return;
 
 
-
-
-
-
-
-
     ///converts model-function to media-function
     ///returns not a primitive value but
     ///"function: model-var-x |-> media-inner-point [x,y]"
@@ -59,4 +53,3 @@
 
 
 }) ();
-

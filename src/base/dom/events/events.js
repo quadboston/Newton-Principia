@@ -26,8 +26,6 @@
     return;
 
 
-
-
     ///===================================================
     /// sets click event for each capture reference
     ///  "captured reference" can be found in essay text
@@ -282,4 +280,3 @@
 
 
 }) ();
-

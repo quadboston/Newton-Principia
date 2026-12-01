@@ -33,12 +33,6 @@
     return;
 
 
-
-
-
-
-
-
     ///calculates integral from 0 to x of dx^3+ax^2+bx+c
     function polynomial( d, a, b, c, x )
     {
@@ -167,7 +161,6 @@
         });
 
 
-
         var originG = simpleIntegration({
             fun         : funG,
             baseArray   : [ startGX, endGX ],
@@ -240,7 +233,6 @@
         return { originF : origin, originG, };
 
 
-
         function findsMinOnIntervals( f0g )
         {
             //finding fmin
@@ -276,5 +268,3 @@
 
 
 }) ();
-
-

@@ -117,7 +117,6 @@
                         //------------------------------------------------
 
 
-
                         fapp.captureWind.openWindow();
                         sDomN.captureButton$.html( 'close' );
                     } else {

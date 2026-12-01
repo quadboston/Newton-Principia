@@ -61,10 +61,6 @@
     return;
 
 
-
-
-
-
     ///*************************************************************
     ///Used: in landing parser and in user-console-messages.
     ///Inputs: text string, rawActFrValue

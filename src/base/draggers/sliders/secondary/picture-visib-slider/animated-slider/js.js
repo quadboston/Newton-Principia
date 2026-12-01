@@ -11,12 +11,6 @@
     return;
 
 
-
-
-
-
-
-
     ///... appar. this function is derived from vbls/... animated-slider.js
     ///... which had prototype: n s .simpleSlider =
     ///    function( parent, cssp, sliderClassId, captionScale )
@@ -40,7 +34,6 @@
         return_slider = {};
 
 
-
         //===============================
         // //\\ creates dom placeholders
         //===============================
@@ -58,7 +51,6 @@
         //-------------------------------
 
 
-
         //:appends slider root
         return_slider.slider$ = $$
             .c( 'div' )
@@ -72,7 +64,6 @@
         //===============================
         // \\// creates dom placeholders
         //===============================
-
 
 
         //======================
@@ -97,7 +88,6 @@
         //======================
 
 
-
         //===============================
         // //\\ starts landing animation
         //===============================
@@ -108,11 +98,6 @@
         //1111111111111111111111111111111
         return return_slider;
         //1111111111111111111111111111111
-
-
-
-
-
 
 
         ///defines landing animation
@@ -148,4 +133,3 @@
     };
 
 })();
-

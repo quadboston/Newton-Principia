@@ -6,16 +6,11 @@
     });
 
 
-
-
-
-
     ///Purpose: constructor of an object which encapsulates slider functionality.
     ///Input:   arg: see MicroAPI section below.
     ns.sliderControl = function( arg )
     {
         thisSlider = {}; //created object which is returned from constructor
-
 
 
         //****************************************************************
@@ -59,10 +54,6 @@
         //****************************************************************
 
 
-
-
-
-
         //--------------------------------------
         // //\\ creates locals
         //--------------------------------------
@@ -101,8 +92,6 @@
         //--------------------------------------
         // \\// processes module
         //--------------------------------------
-
-
 
 
         ///Sets absFraction, draggee position, and, optionally, sets accomulated
@@ -155,7 +144,6 @@
         }
 
 
-
         // //\\// helpers
         function validateAbsFraction( absFrac )
         {
@@ -189,4 +177,3 @@
 
     };
 })();
-

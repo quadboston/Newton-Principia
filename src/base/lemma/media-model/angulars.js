@@ -97,8 +97,6 @@
     }
 
 
-
-
     //angles are in mod xy-system
     //sizes are in medpos xy-sytem
     function drawAngle({
@@ -206,4 +204,3 @@
 
 
 }) ();
-

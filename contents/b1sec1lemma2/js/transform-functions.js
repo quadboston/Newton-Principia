@@ -67,7 +67,6 @@
     }
 
 
-
     function xy_2_Txy(dr, pos) {
         return transformPos(dr, pos, dr.transforms.matrix);
     }
@@ -89,7 +88,6 @@
         const posRelativeT = mat.MxV(matrix, posRelative);
         return mat.addV(posRelativeT, origin);
     }
-
 
 
     function calculateFactorAreaTransformed(dr) {

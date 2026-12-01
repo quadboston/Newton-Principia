@@ -116,7 +116,6 @@
             //----------------------------------------------
 
 
-
             //----------------------------------------
             // //\\ autosets x and y ranges preventing
             //      x and y to go outside dimX, dimY
@@ -181,8 +180,6 @@
             //----------------------------------------
             // \\// autosets x and y ranges preventing
             //----------------------------------------
-
-
 
 
             if( doSideAxes ) {
@@ -360,7 +357,6 @@
         }
 
 
-
         ///clip region for plots: the plot area, widened by half the
         ///plot stroke so curves along an edge are not thinned
         function setsPlotAreaClip( gMedia, marginX, marginY, width, height )
@@ -406,8 +402,6 @@
         //==================================================
         // \\// builds svg-graph-container
         //==================================================
-
-
 
 
         ///==========================================

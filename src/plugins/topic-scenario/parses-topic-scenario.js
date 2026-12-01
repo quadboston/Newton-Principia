@@ -4,8 +4,6 @@
 */
 
 
-
-
 ( function() {
     var {
         ns, sn,
@@ -19,14 +17,6 @@
     });
     var actionsList_shells = '';
     return;
-
-
-
-
-
-
-
-
 
 
     function parsesTopicScenarios()
@@ -211,4 +201,3 @@
 
 
 }) ();
-

@@ -25,8 +25,6 @@
     return;
 
 
-
-
     function setAppNamespace()
     {
         var uniqueEarthWide = 'iamniquelks8e00w-e9jalknfnaegha;s[snfs=sieuhba;fkleub92784bna';
@@ -111,7 +109,6 @@
                      obj[ property ] :
                      undef;
         };
-
 
 
         ///If property exists, returns function which takes callback to be executed
@@ -231,11 +228,6 @@
         }
 
     }
-
-
-
-
-
 
 
     //***************************************************************************
@@ -614,17 +606,12 @@
 }) ();
 
 
-
-
-
 //===========================================
 // //\\ creates debugger once per application
 //        non-dispensable for mobiles
 //===========================================
 ( function () {
     var ns = window.b$l;
-
-
 
 
     ///invocation:
@@ -684,8 +671,6 @@
     var ns = window.b$l;
 
 
-
-
     //=========================================================
     // //\\ ecapes html specials
     //=========================================================
@@ -705,7 +690,6 @@
     //=========================================================
     // \\// ecapes html specials
     //=========================================================
-
 
 
     //=========================================================
@@ -796,7 +780,6 @@
     };
 
 
-
     ///updates properties of object obj from single key-value
     ///pair "name, value"
     ns.dots2object = function( name, value, obj )
@@ -844,7 +827,6 @@
         }
         return map;
     };
-
 
 
     ///	Purpose:		Cloning object trees by value till refdepth.
@@ -975,8 +957,6 @@
 }) ();
 
 
-
-
 ///global css manager;
 ///gradually adds and updates global css
 ///as page loads at landing
@@ -1007,9 +987,6 @@
     return;
 
 
-
-
-
     ///rack is a fully decorated style-tag-unit,
     ///generates rack or returns rack if exists,
     ///rack is an apartment in repo,
@@ -1033,7 +1010,6 @@
         }
         return ret;
     }
-
 
 
     ///adds css-text updates to queue after-main-thread;
@@ -1134,7 +1110,6 @@
 })();
 
 
-
 (function () {
     var ns = window.b$l;
     ns.loadScript = function( src, onload, type )
@@ -1152,6 +1127,7 @@
     ns.doScrollToHash = doScrollToHash;
     return;
 
+
     ///enables this scroll for html-created in late-loaded-scripts
     function doScrollToHash()
     {
@@ -1167,15 +1143,12 @@
 }) ();
 
 
-
 (function () {
     var ns = window.b$l;
     ns.conf = ns.url2conf( {} );
     //window.addEventListener( 'load', () => { ns.createDebugger(); } );
     document.addEventListener( "DOMContentLoaded", () => { ns.createDebugger(); } );
 }) ();
-
-
 
 
 (function () {
@@ -1205,5 +1178,3 @@
     }
 
 }) ();
-
-

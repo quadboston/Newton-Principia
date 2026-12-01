@@ -8,8 +8,6 @@
     return;
 
 
-
-
     function setModule()
     {
         createsModelFunctions();
@@ -86,4 +84,3 @@
 
 
 }) ();
-

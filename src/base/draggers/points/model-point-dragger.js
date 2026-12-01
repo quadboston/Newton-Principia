@@ -21,7 +21,6 @@
     }
 
 
-
     ///===================================================
     /// point X dragger interface
     ///     this.achieved.achieved will be created by
