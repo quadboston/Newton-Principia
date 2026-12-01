@@ -1,6 +1,6 @@
 {
 const { nspaste, haff, fconf, sf, tpelect, apush,
-        tprepo, gshapes, stripp, stdMod, CONST,
+        tprepo, gshapes, stripp, stdMod, CONST, rg, ssF,
       } = window.b$l.atree({ ssFList: { init_conf } });
 const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;
 const el = tpelect;
@@ -55,8 +55,8 @@ function init_conf (){
     sf.curve = stripp({
         ellipseA: 1.03,
         ellipseB: 0.86,
-        ORBIT_Q_START: 0,
-        ORBIT_Q_END: 2.0 * Math.PI,
+        qSTART: 0,
+        qEND: 2.0 * Math.PI,
         diagramOrigin: sf.diagramOrigin,
     });
     //----------------------------
@@ -126,12 +126,12 @@ function init_conf (){
         {
             kind: CONST.CURVE,
             rgn: 'borbit',
-            initShapes: (gshape)=>{
+            initShape: (gshape)=>{
                 const {
-                    ellipseA, ellipseB, diagramOrigin, ORBIT_Q_START
+                    ellipseA, ellipseB, diagramOrigin, qSTART
                 } = sf.curve;
                 gshape.rgShape.bodyq2xy = function ( q ){
-                    q += ORBIT_Q_START;
+                    q += qSTART;
                     return [
                         ellipseA * Math.cos( q ) + diagramOrigin[0],
                         ellipseB * Math.sin( q ) + diagramOrigin[1],
@@ -155,94 +155,94 @@ function init_conf (){
         kind: LINE,
         rgn: 'A,AA',
         pcolor: el.proof,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'B,BB',
         pcolor: el.proof,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'P,Zminus',  pcolor: el.body,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'PZ',  pcolor: el.body,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'ZR',
         pcolor: el.body,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'AO',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     { rgn: 'BO',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     { rgn: 'PO',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
 
     // //\\ proof
     { rgn: 'P,VV',  pcolor: el.proof,
-                    cssClass: 'logic_phase--proof',
+                    cssClass: 'studystep--proof',
     },
 
     { rgn: 'PC',  pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'SP',
         pcolor: el.result,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'PR',  pcolor: el.body,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'QR',  pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'SQ',  pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'QT',  pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'PT',  pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
 
     { rgn: 'DK',  pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'GP', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'Qv', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'Pv', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'Tv', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
 
     { rgn: 'vG', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'PF', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'DO', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
 
     { rgn: 'GO', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'FO', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     // \\// proof
 
@@ -277,14 +277,14 @@ function init_conf (){
         rgn: 'AA',
         undisplayAlways : true,
         doPaintPname : false,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     {
         rgn: 'BB',
         letterAngle : 90,
         undisplayAlways : true,
         doPaintPname : false,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     { rgn: 'O',
             pcolor: el.result,
@@ -292,14 +292,13 @@ function init_conf (){
             pos: C,
             letterAngle : 120,
             letterRotRadius : 35,
-        },
-
+    },
     { rgn: 'Z',
             pcolor: el.body,
             letterAngle : 45,
             undisplayAlways : true,
             doPaintPname : false,
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
 
         { rgn: 'Zminus',
@@ -308,49 +307,49 @@ function init_conf (){
             //undisplay : true,
             undisplayAlways : true,
             doPaintPname : false,
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
         // \\// no visibility cssClass
         { rgn: 'A',
             pcolor: el.proof,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
         { rgn: 'B',
             pcolor: el.proof,
             letterAngle : 90,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
         // //\\ proof
         { rgn: 'D',
             pcolor: el.proof,
             letterAngle : 70,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'K',
             pcolor: el.proof,
             letterAngle : 70,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'G',
             pcolor: el.proof,
             letterAngle : 90,
             letterRotRadius : 25,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'T',
             pcolor: el.proof,
             letterAngle : 180,
             letterRotRadius : 15,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'R',
             pcolor: el.proof,
             letterAngle : 45,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'v',
@@ -358,20 +357,20 @@ function init_conf (){
             pcolor: el.proof,
             letterAngle : -45,
             letterRotRadius : 15,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'F',
             pcolor: el.proof,
             letterAngle : -135,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'VV',
             caption : 'V',
             pcolor: el.proof,
             letterAngle : -45,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         { rgn: 'Q',
@@ -380,10 +379,14 @@ function init_conf (){
             letterRotRadius : 25,
             draggableX  : true,
             draggableY  : true,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
             conditionalDrag:
-                'logic_phase--proof' +
+                'studystep--proof' +
                 ' aspect--addendum subessay--corollary2',
+            initShape: (gshape, rgn)=>{
+                rg[rgn].acceptPos =
+                    ssF.creates_kepler_Q_acceptPos(rg.borbit);
+            }
         },
         // \\// proof
         //Book's "another solution"
@@ -409,7 +412,7 @@ function init_conf (){
             pcolor: el.result,
             letterAngle : -45,
             undisplayAlways : true,
-            cssClass: 'logic_phase--addendum',
+            cssClass: 'studystep--addendum',
             doPaintPname : false,
         },
         { rgn: 'S',
@@ -432,6 +435,10 @@ function init_conf (){
             letterAngle : 70,
             draggableX  : true,
             draggableY  : true,
+            initShape: (gshape, rgn)=>{
+                rg[rgn].acceptPos =
+                    ssF.creates_kepler_P_acceptPos(rg.borbit);
+            }
         },
     ]);
     //*************************************

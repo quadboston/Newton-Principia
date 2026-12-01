@@ -1,5 +1,5 @@
 (function(){
-const {sn, has, haz, eachprop, d8dp, globalCss, sapp, sconf,
+const {sn, has, haz, eachprop, d8dp, gloCss, sapp, sconf,
       fconf, fmethods, ssF, sDomF,stdMod, amode,} =
       window.b$l.atree({
          sDomFExportList: {init_dragList},
@@ -50,7 +50,7 @@ function init_dragList(){
     /// see other lemmas for search-token dragList
     stdMod.dragList.forEach( dcreator => { dcreator( stdMod.lemmaD8D ); });
     ///***********************************************************************
-    globalCss.update(); //for decorator
+    gloCss.update(); //for decorator
 }
 })();
 

@@ -15,8 +15,7 @@ return;
 ///****************************************************
 function model_upcreate (){
     const M_v0 = ssD.M_v0;
-    //todo remove true
-    const solvable_orbit = sn( 'solvable_orbit', fldo, true );
+    const solvable_orbit = fldo.solvable_orbit;
     const Porb = ssD.qix2orb[ rg.P.qix ];
     var {
         RC,
@@ -99,7 +98,7 @@ function model_upcreate (){
         flcs['flcs--solvable_orbit'];
     //sagitta
     mask[3] = (amode.subessay === 'corollary3' ||
-        amode.logic_phase === 'proof') &&
+        amode.studystep === 'proof') &&
         flcs['flcs--solvable_orbit'];
     rg.borbit.graphFW_lemma.draw_graph({
         mask,

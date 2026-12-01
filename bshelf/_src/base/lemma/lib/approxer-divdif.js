@@ -1,6 +1,6 @@
 (function(){
 const {
-    sn, $$, mat, nssvg, haz, stripp,
+    sn, $$, nsmethods, mat, nssvg, haz, stripp,
     stdMod, sconf, rg, ssF, ssD, sDomF,
 } = window.b$l.atree({ stdModList : {
         pivotsDivDif_2_curve8svg,
@@ -53,7 +53,7 @@ function pivotsDivDif_2_curve8svg(goptions){ let {
     const rgX = rg[rgn];
     const cpivots = rgX.cpivots;
     const cssClass ='tostroke thickable tp-'+
-                    sDomF.rgid2low( rgn );
+        nsmethods.rgn2snake( rgn );
     const fw = stripp({
         ////constructed "framework"
         curvePoints : [], //they are x/y-swapped for case

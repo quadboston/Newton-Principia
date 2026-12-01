@@ -2,7 +2,7 @@
 (function(){
 
 var {
-    sn, dpdec, d8dp, fmethods, globalCss, stripp, fapp,
+    sn, dpdec, d8dp, fmethods, gloCss, stripp, fapp,
     sconf, sDomF, ssF, fconf, amode, stdMod, } =
     window.b$l.atree({ setModule,
 });
@@ -47,7 +47,7 @@ function setModule (){
         datareg.basePts.list.forEach( setPoint );
         datareg.rgCtrlPts.forEach( setPoint );
         //for decorator ... todm very easy to forget and be in pain ...
-        globalCss.update();
+        gloCss.update();
     }
 
     function setPoint( pointWrap, pwix ) {
@@ -163,7 +163,7 @@ function setModule (){
             dr.partitionWidths[index]   = itemR.x - itemM.x;
             // \\// applies newX to js-model
 
-            //todo: plays only in
+            //todom: plays only in
             //function updatePts(i, x) ... what for?
             appstate.basePointsAreMoving = true;
         }

@@ -9,9 +9,9 @@ return;
 
 
 function amode2rgstate( captured ){
-    const { logic_phase, aspect } = amode;
+    const { studystep, aspect } = amode;
     if(
-        logic_phase === 'claim'
+        studystep === 'claim'
     ) {
         [
             //points

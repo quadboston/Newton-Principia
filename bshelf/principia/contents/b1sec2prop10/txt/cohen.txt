@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Problem 5"
+  "studystepCaption" : "Problem 5"
 }
 *..*
 Let a ¦body P¦body¦¦ revolve in an ellipse; it is required to find the law
@@ -19,7 +19,7 @@ of the centripetal
   "menuCaption" : "Text",
   "subessayCaption" : "[<i>First solution</i>]",
   "subessay" : "solution",
-  "logic_phaseCaption" : "Solutions"
+  "studystepCaption" : "Solutions"
 }
 *..*
 Let ¦AO¦CA¦¦ and ¦BO¦CB¦¦ be the semiaxes of the ¦borbit¦ellipse¦¦, ¦GP¦¦ and ¦DK¦¦ other conjugate diameters,
@@ -42,7 +42,7 @@ Write
 and ¦Q¦¦ coming together) 2¦PO¦PC¦¦ for ¦vG¦𝑣G¦¦, and, multiplying the extremes and
 means together, ¦QT¦¦² x ¦PO¦PC¦¦²&nbsp;/&nbsp;¦QR¦¦ will become equal to 2¦BO¦BC¦¦² x ¦AO¦CA¦¦² /&nbsp;¦PO¦PC¦¦. Therefore
 
-(<a target="_blank" href="?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=english,subessayId=corollary5">by prop. 6, corol. 5</a>), the centripetal ¦force¦¦ is as 2¦BO¦BC¦¦² x ¦AO¦CA¦¦² / ¦PO¦PC¦¦ inversely, that
+(<a target="_blank" href="?conf=sappId=b1sec2prop6,studystepId=corollary,aspectId=english,subessayId=corollary5">by prop. 6, corol. 5</a>), the centripetal ¦force¦¦ is as 2¦BO¦BC¦¦² x ¦AO¦CA¦¦² / ¦PO¦PC¦¦ inversely, that
 
 is (because 2¦BO¦BC¦¦² x ¦AO¦CA¦¦² is given), as 1/¦PO¦PC¦¦ inversely, that is, as the distance ¦PO¦PC¦¦
 directly. Q.E.I.
@@ -57,7 +57,7 @@ directly. Q.E.I.
   "menuCaption" : "Text",
   "subessayCaption" : "<i>Another solution</i>",
   "subessay" : "another-solution",
-  "logic_phaseCaption" : "Solutions"
+  "studystepCaption" : "Solutions"
 }
 *..*
 On the straight line ¦GP¦PG¦¦ take a point ¦u¦𝑢¦¦ on the other side of point ¦T¦¦,
@@ -76,7 +76,7 @@ and the ratio of ¦u,VV¦𝑢V¦¦ to ¦vG¦𝑣G¦¦, which is the same as the 
 will become the ratio of ¦P,VV¦PV¦¦ to ¦GP¦PG¦¦ or ¦P,VV¦PV¦¦ to 2¦PO¦PC¦¦;
 and therefore ¦P,VV¦PV¦¦ will
 be equal to 2¦DO¦DC¦¦²/¦PO¦PC¦¦. Accordingly, the ¦force¦¦ under the action of which body ¦P¦¦
-revolves in the ellipse will (<a target="_blank" href="?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=english,subessayId=corollary3">by prop. 6, corol. 3</a>) be as 2¦DO¦DC¦¦² / ¦PO¦PC¦¦ x ¦PF¦¦² inversely,
+revolves in the ellipse will (<a target="_blank" href="?conf=sappId=b1sec2prop6,studystepId=corollary,aspectId=english,subessayId=corollary3">by prop. 6, corol. 3</a>) be as 2¦DO¦DC¦¦² / ¦PO¦PC¦¦ x ¦PF¦¦² inversely,
 that is (because 2¦DO¦DC¦¦² x ¦PF¦¦² is given), as ¦PO¦PC¦¦ directly. Q.E.I.
 <br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 459.</div>
@@ -88,7 +88,7 @@ that is (because 2¦DO¦DC¦¦² x ¦PF¦¦² is given), as ¦PO¦PC¦¦ directl
 {
   "subessayCaption" : "Corollary 1",
   "subessay" : "corollary1",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 Therefore, the ¦force¦¦ is as ¦SP¦the distance¦¦ of ¦P¦the body¦¦ from
@@ -124,7 +124,7 @@ the equality of the direct and inverse ratios) in the ratio of equality.
 *::*scholium|english
 {
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Scholium"
+  "studystepCaption" : "Scholium"
 }
 *..*
 If the center of the ellipse goes off to infinity, so that the ellipse turns into

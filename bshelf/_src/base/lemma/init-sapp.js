@@ -9,7 +9,7 @@
 (function(){
 const {
         ns, nsmethods, sn, nspaste, has, haz, haff, hafa, eachprop,
-        globalCss, fmethods, sapp, fapp, sconf, fconf, arios, ssF,
+        gloCss, fmethods, sapp, fapp, sconf, fconf, arios, ssF,
         sDomF, sDomN, ssD, CONST, exegs, stdMod, amode, rg, gshapes,
       } = window.b$l.atree({ ssFList: {
         finish_sapp_UI,
@@ -83,8 +83,8 @@ function init_sapp (){
             };
             fw.parent$.addClass( gs.cssClass );
         }
-        //todo speed up only for existing initShapes
-        gs.initShapes(gs, gs.rgn);
+        //todom speed up only for existing initShape
+        gs.initShape(gs, gs.rgn);
     });
     haff( stdMod, 'init_lemma' );
     if( fconf.sappId === 'b3lemma5' ){
@@ -112,6 +112,12 @@ function init_sapp (){
     //generates delayed framwork: stdMod.lemmaD8D,
     sDomF.init_dragList();
 
+    ///todom running this code for special lemmas
+    ///is not clear
+    ///todom even after disablint this,
+    ///legend update runs many times, bug indication,
+    //if( fconf.sappId === 'b1sec1lemma9' ||
+
     if( fconf.sappId === 'b1sec1lemma9' ||
         fconf.sappId === 'b1sec1lemma10'
     ){
@@ -125,7 +131,7 @@ function init_sapp (){
     // //\\ executes "lesson-guide-scenario" from start-event
     //=======================================================
     eachprop(
-        exegs[ amode.logic_phase ][ amode.aspect ].subessay2subexeg,
+        exegs[ amode.studystep ][ amode.aspect ].subessay2subexeg,
         (subessayRack, sname) => {
             if( haz( subessayRack, 'stateId2state' ) ) {
                 subessayRack.scenario_stateId = 'start';

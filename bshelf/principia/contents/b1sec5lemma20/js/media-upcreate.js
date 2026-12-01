@@ -31,7 +31,6 @@
         if( ssF.mediaModelInitialized ) {
             stdMod.lemmaD8D && stdMod.lemmaD8D.updateAllDecPoints();
         }
-        ssF.upcreate_mainLegend(); //placed into "slider"
         ssF.mediaModelInitialized = true;
     }
 

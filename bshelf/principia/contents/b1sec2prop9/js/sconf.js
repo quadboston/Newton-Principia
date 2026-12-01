@@ -1,7 +1,7 @@
 {
 const {
         nspaste, fconf, sf, haff, tprepo, tpelect,
-        apush, gshapes, rg, stripp, stdMod, ssD, CONST,
+        apush, gshapes, rg, stripp, stdMod, ssD, CONST, ssF,
       } = window.b$l.atree({ ssFList: {
         init_conf
       }});
@@ -55,8 +55,8 @@ function init_conf (){
     // //\\ sconf.curve
     //----------------------------
     sf.curve = stripp({
-        ORBIT_Q_START: -0.05 * Math.PI,
-        ORBIT_Q_END: 1.3 * Math.PI,
+        qSTART: -0.05 * Math.PI,
+        qEND: 1.3 * Math.PI,
         ro0: 1.17,
         curveParA: -0.64,
         diagramOrigin: sf.diagramOrigin,
@@ -65,7 +65,7 @@ function init_conf (){
     // \\// sconf.curve
     //----------------------------
     //pos of P?
-    sf.parQ = -sf.curve.ORBIT_Q_START*2;
+    sf.parQ = -sf.curve.qSTART*2;
     //the law to be studied in given lemma:
     //  fe: for 1/r^2, the assigment is
     //    sf.force_law = bP => 1/(bP.r2);
@@ -129,14 +129,14 @@ function init_conf (){
     {
         kind: CURVE,
         rgn: 'borbit',
-        initShapes: (gshape)=>{
+        initShape: (gshape)=>{
             const { diagramOrigin,
                     ro0,
                     curveParA,
-                    ORBIT_Q_START
+                    qSTART
             } = sf.curve;
             gshape.rgShape.bodyq2xy = function ( q ){
-                q += ORBIT_Q_START;
+                q += qSTART;
                 var ro = ro0*Math.exp( curveParA*q );
                 return [
                     ro * Math.cos( q ) + diagramOrigin[0],
@@ -159,47 +159,47 @@ function init_conf (){
     },
     { rgn: 'SQ', pcolor: el.borbit },
     { rgn: 'PV', pcolor: el.borbit,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'PR', pcolor: el.borbit,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'SY', pcolor: el.proof,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
 
     { rgn: 'QR', pcolor: el.proof,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'QP', pcolor: el.sagitta,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'QT', pcolor: el.proof,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'PT', pcolor: el.proof,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
 
     { rgn: 'PC', pcolor: el.curvature,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'PY', pcolor: el.body,
-                cssClass : 'logic_phase--proof '+
-                            'logic_phase--claim',
+                cssClass : 'studystep--proof '+
+                            'studystep--claim',
     },
     { rgn: 'P,Zminus', pcolor: el.body,
-                        cssClass : 'logic_phase--proof',
+                        cssClass : 'studystep--proof',
     },
     { rgn: 'PZ', pcolor: el.body,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     { rgn: 'ZR', pcolor: el.body,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
 
     { rgn: 'CV', pcolor: el.curvature,
-                cssClass : 'logic_phase--proof',
+                cssClass : 'studystep--proof',
     },
     ]);
     //*************************************
@@ -221,6 +221,10 @@ function init_conf (){
         pcolor: el.body,
         letterAngle : 70,
         draggableX  : true,
+        initShape: (gshape, rgn)=>{
+            rg[rgn].acceptPos =
+                ssF.creates_kepler_P_acceptPos(rg.borbit);
+        }
     },
     {
         rgn: 'Q',
@@ -229,18 +233,22 @@ function init_conf (){
         letterRotRadius : 40,
         draggableX  : true,
         draggableY  : fconf.sappId === 'b1sec2prop7',
+        initShape: (gshape, rgn)=>{
+            rg[rgn].acceptPos =
+                ssF.creates_kepler_Q_acceptPos(rg.borbit);
+        }
     },
     {
         rgn: 'R',
         pcolor: el.proof,
         letterAngle : 45,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     {
         rgn: 'T',
         pcolor: el.proof,
         letterAngle : 180,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     {
         rgn: 'Z',
@@ -262,7 +270,7 @@ function init_conf (){
         pos: V,
         pcolor: el.curvature,
         letterAngle : -45,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     //center of instant curvature circle
     {
@@ -271,13 +279,13 @@ function init_conf (){
         doPaintPname: false,
         pcolor: el.curvature,
         letterAngle : -45,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     {
         rgn: 'Y',
         pcolor: el.proof,
         letterAngle : -90,
-        cssClass : 'logic_phase--proof',
+        cssClass : 'studystep--proof',
     },
     {
         rgn: 'Or',

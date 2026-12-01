@@ -1,5 +1,4 @@
-{
-const { ns, nspaste, fconf, sconf, sf, tprepo, apush, gshapes,
+{const{ ns, nspaste, fconf, sconf, sf, tprepo, apush, gshapes,
         CONST, tpelect,
       } = window.b$l.atree({ ssFList: { init_conf }});
 const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;

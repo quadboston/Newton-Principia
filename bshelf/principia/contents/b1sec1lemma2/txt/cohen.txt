@@ -3,7 +3,7 @@
   "default" : "1",
   "menuCaption" : "Text",
   "mediaBgImage" : "lemma-23-3rd-ed.png",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
         If in any figure ¦figure Aa¦AacE¦¦,
@@ -28,7 +28,7 @@
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
             For the ¦difference¦¦ of the ¦inscribed-rectangles insc-txt¦inscribed¦¦ and ¦circumscribed-rectangles circ-txt¦circumscribed¦¦ figures

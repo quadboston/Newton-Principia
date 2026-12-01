@@ -13,7 +13,7 @@
         const op        = sconf.orbitParameters;
         const cosAxis   = Math.cos( op.mainAxisAngle );
         const sinAxis   = Math.sin( op.mainAxisAngle );
-        const fun       = rg.borbit.dyn_q2xy;
+        const fun       = rg.borbit.bodyq2xy;
         const q         = rg.P.q;
         const rr0       = fun( q );
         const rrc       = rg.S.pos;
@@ -143,7 +143,7 @@
         //------------------------------------------------
         if( fconf.effId !== "prop_from_14_to_17" ) {
             stdMod.makesGraphArray_8_drawsPlots(
-                rg.borbit.dyn_q2xy);
+                rg.borbit.bodyq2xy);
         }
         //------------------------------------------------
         // \\// graph
@@ -272,7 +272,7 @@
 
         op          = sconf.orbitParameters;
         const rrc   = rg.S.pos;
-        const fun   = rg.borbit.dyn_q2xy;
+        const fun   = rg.borbit.bodyq2xy;
         var q       = rg.P.q;
         var {
                 Mu,

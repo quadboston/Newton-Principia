@@ -65,7 +65,7 @@ function constructsControlPoints (){
         var rgn = 'ctrl'+i;
         var pt = rg[rgn];
         const svgel = pt.svgel;
-        //todo need?
+        //todom need?
         svgel.setAttributeNS( null, "id", rgn );
         svgel.setAttributeNS( null, "draggable", "false" );
         pt.dom = svgel;
@@ -116,7 +116,7 @@ function reset_hollowPoints({ onCurve, onBase }){
             len=sconf.DRAGGABLE_BASE_POINTS;
             i <= len; i++) {
             //not yet draggable, just a template
-            //todo-patch-disable-base-drag 1 of 2
+            //todom-patch-disable-base-drag 1 of 2
             //if( i>0 ) {
             //    guiup.figurePnt_2_cls8style( pt );
             //}
@@ -154,7 +154,7 @@ function constructBasePts_domParless( basePts ){
         //not yet draggable, just a template
         pt = dragP_2_svgel8pntRack( "base", i );
         if( l3 && i < DRAGGABLE_BASE_POINTS ) {
-            //todo-patch-disable-base-drag 1 of 2
+            //todom-patch-disable-base-drag 1 of 2
             if( i>0 ) {
                 guiup.figurePnt_2_cls8style( pt );
             }
@@ -193,7 +193,7 @@ function dragP_2_svgel8pntRack( type, i ){
     svgel.setAttributeNS( null, "id", key );
 
     svgel.setAttributeNS( null, "draggable", "false" );
-    //todo ... redundant? ...
+    //todom ... redundant? ...
 
     //aka rgX and rgX.dom === svgel
     var draggable = { dom:svgel, type:type, index:i, id:key };

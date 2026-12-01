@@ -28,7 +28,7 @@ function media_upcreate___part_of_medupcr_basic (){
         });
         rgX.svgel$.addClass(
             'tostroke tp-' +
-            nsmethods.camelName2cssName( cCircleName ) +
+            nsmethods.rgn2snake( cCircleName ) +
             (rgX.cssClass ? ' '+rgX.cssClass : ''));
     } else {
         nssvg.u({

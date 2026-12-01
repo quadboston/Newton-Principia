@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 If the straight line ¦AE¦¦ and
@@ -24,7 +24,7 @@ as the ¦AD2PerAE2¦squares of the sides¦¦.
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 For while points ¦B¦¦ and ¦C¦¦ approach point ¦A¦¦,

@@ -1,6 +1,6 @@
 ( function() {
     var {
-        sn, mat, globalCss,
+        sn, mat, gloCss,
         sconf, ssD, ssF, sapp,
         amode, stdMod, rg, toreg,
     } = window.b$l.atree({

@@ -39,13 +39,13 @@ Addendum, in Programming Guide, may also include anything interesting like progr
 ⦁  References to original text lemma are in parenthesises. For example,
 <br><br>
 
-<a target="_blank" href="?conf=sappId=addd-prel-curveXX,logic_phaseId=proof,aspectId=curve,subessayId=areas#theorem-2">"Lemma (Theorem II)"</a>
+<a target="_blank" href="?conf=sappId=addd-prel-curveXX,studystepId=proof,aspectId=curve,subessayId=areas#theorem-2">"Lemma (Theorem II)"</a>
 <br><br>
 
 refers to
 <br><br>
 
-<a target="_blank" href="?conf=sappId=b1sec2prop2,logic_phaseId=proof,aspectId=english">"Book 1. Section II. Proposition II. Theorem II".</a>
+<a target="_blank" href="?conf=sappId=b1sec2prop2,studystepId=proof,aspectId=english">"Book 1. Section II. Proposition II. Theorem II".</a>
 <br><br>
 
 <div book-reference-id="kvk"></div>

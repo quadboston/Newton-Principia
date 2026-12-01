@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 <img src="contents/b3lemma5/img/english.jpg" style="width:100%">
@@ -14,7 +14,7 @@
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 

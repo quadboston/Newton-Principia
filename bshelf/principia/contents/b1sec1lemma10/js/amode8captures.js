@@ -9,7 +9,7 @@ return;
 
 
 function amode2rgstate( captured ){
-    const { logic_phase, aspect, subessay } = amode;
+    const { studystep, aspect, subessay } = amode;
     //hides all proof material, proof is already done in lemma 9
     [
         'b',
@@ -42,7 +42,7 @@ function amode2rgstate( captured ){
     rg.Ag.pcolor = sDomF.rgn0arrc_2_rgba( 'given' )
 
     if(
-        logic_phase === 'proof'
+        studystep === 'proof'
     ) {
         //Sets and constrains the tiltAngle as follows.
         //rg.tiltAngle.value = Math.min(Math.max(-10, sconf.tiltAngle_min), sconf.tiltAngle_max);
@@ -50,7 +50,7 @@ function amode2rgstate( captured ){
             'Ae',
             'e',
         ].forEach( gname => { rg[ gname ].undisplay = false; });
-    } else if( logic_phase === 'claim' ) {
+    } else if( studystep === 'claim' ) {
         //Sets and constrains the tiltAngle as follows.
         rg.tiltAngle.value = 0;
     }

@@ -1,6 +1,6 @@
 (function(){
 const {
-        sn, $$, globalCss, eachprop, d8dp,
+        sn, $$, gloCss, eachprop, d8dp,
         fconf, sconf, sDomF, rg, ssD, stdMod,
       } = window.b$l.atree({ stdModList: {
         initDragModel,
@@ -35,7 +35,7 @@ function initDragModel(){
     //: sets drag points
     //==========================================
     rgx2dragwraps();
-    globalCss.update(); //for decorator
+    gloCss.update(); //for decorator
     return;
 
     function doProcessE_III( arg ){

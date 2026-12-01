@@ -1,6 +1,6 @@
 ( function() {
     var {
-        globalCss,
+        gloCss,
         sDomF,
         amode,
     } = window.b$l.atree({
@@ -45,10 +45,10 @@
     function model_upcreate()
     {
         //this patch amends this css
-        //.bsl-approot.logic_phase--corollary.aspect--english .bsl--svgscene.s ubmodel-common
+        //.bsl-approot.studystep--corollary.aspect--english .bsl--svgscene.s ubmodel-common
 
-        //img competes with: .bsl-approot.logic_phase--scholium.aspect--english .bg0,
-        //todm: inconsistent: .main-legend.proof should not need this CSS, it
+        //img competes with: .bsl-approot.studystep--scholium.aspect--english .bg0,
+        //todm: inconsistent: .mlegend.proof should not need this CSS, it
         //      is designed to remove itself by class ".proof",
         var wwCss =
             amode.subessay !== 'areas'
@@ -59,7 +59,7 @@
             .bsl-simscene
             .bsl-sim-superscene .bsl-simscene img.bsl-bg-image.bg0,
 
-            .main-legend.proof
+            .mlegend.proof
             {
                 display : none;
             }
@@ -68,7 +68,7 @@
         `
             .dummy--none { width : auto; }
         `;
-        globalCss.replace( wwCss, 'toggles-media-visibility' );
+        gloCss.replace( wwCss, 'toggles-media-visibility' );
 
         //this approach simply neglects user interaction flag for each media update,
         //so uses not a right thing to set visible-state,

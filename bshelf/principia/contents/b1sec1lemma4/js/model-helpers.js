@@ -1,6 +1,6 @@
 (function(){
     const {
-        ns, sn, haz, mat, nspaste, globalCss,
+        ns, sn, haz, mat, nspaste, gloCss,
         sconf, ssF, ssD, stdMod, rg,
     } = window.b$l.atree({stdModList: {
         establishes_right_and_left_curve_pivots,
@@ -300,7 +300,7 @@
 
         //bar sides stoke is redundant and proliferates bar area ...
         //except for breadth segment
-        globalCss.update(`
+        gloCss.update(`
                     .bsl-approot svg .tp-right-bars,
                     .bsl-approot svg .tp-left-bars {
                         stroke : transparent;

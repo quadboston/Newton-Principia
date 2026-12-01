@@ -18,7 +18,7 @@
     ///****************************************************
     function model_upcreate()
     {
-        const fun = rg.borbit.dyn_q2xy;
+        const fun = rg.borbit.bodyq2xy;
         var rr0 = rg.P.pos;
         var rrc = rg.S.pos;
         var parP = stdMod.pos2t( rr0 );
@@ -99,6 +99,6 @@
         //------------------------------------------------
         // \\// ellipse static params
         //------------------------------------------------
-        stdMod.makesGraphArray_8_drawsPlots( rg.borbit.dyn_q2xy );
+        stdMod.makesGraphArray_8_drawsPlots( rg.borbit.bodyq2xy );
     }
 })();

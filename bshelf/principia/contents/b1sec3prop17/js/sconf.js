@@ -60,7 +60,7 @@ ssF.init_conf=function(){
     //--------------------------------
     op.rgn = 'borbit'
     op.dqName = 'borbitdq';
-    op.body = 'P'; //for rg.P
+    op.bodyName = 'P'; //for rg.P
     //--------------------------------
     // \\// inner defaults
     //--------------------------------
@@ -75,7 +75,7 @@ ssF.init_conf=function(){
     sop.rgn = 'borbit-sample';
     sop.areaName = 'borbitarea-sample';
     sop.dqName = 'borbitdq-sample';
-    sop.body = 'p'; //for rg.p
+    sop.bodyName = 'p'; //for rg.p
 
     sop.Kepler_g = Kepler_g;
     sop.Kepler_gInitial = Kepler_g;
@@ -232,6 +232,7 @@ ssF.init_conf=function(){
     //************************************************
     // \\// elected colors,
     //************************************************
+    //ssF.init__kepler_config(op);
     ssF.init_conf_shapes();
     ssF.init_conf_lines();
     ssF.init_conf_points();

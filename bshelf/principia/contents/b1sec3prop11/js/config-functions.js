@@ -30,14 +30,14 @@ function recreates__posCorrector(){
             inner_angle = pos2t( newPos );
         }
         if( inner_angle < Math.PI*0.01 ||
-            inner_angle > sconf.curve.ORBIT_Q_END
+            inner_angle > sconf.curve.qEND
         ){
             inner_angle = ( inner_angle +
-            sconf.curve.ORBIT_Q_END ) % sconf.curve.ORBIT_Q_END;
+            sconf.curve.qEND ) % sconf.curve.qEND;
         }
-        let qix = Math.floor( inner_angle/sconf.qSTEP );
+        let qix = Math.floor( inner_angle/ssD.qSTEP );
         rgX.qix = qix;
-        rgX.parQ = qix * sconf.qSTEP;
+        rgX.parQ = qix * ssD.qSTEP;
         var newP = ssD.qix2orb[ qix ].rr;
         let pos = rgX.pos;
         pos[0] = newP[0];

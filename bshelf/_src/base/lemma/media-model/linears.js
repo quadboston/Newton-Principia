@@ -55,7 +55,7 @@ function pivots_2_svgLineInRg( rgShape ){
             ccc( err, rgShape );
             throw err;
         } else {
-            ////todo patch for 'b1sec1lemma4'
+            ////todom patch for 'b1sec1lemma4'
             if( !pivots ){
                 if( !rgn ){
                     ccc( 'missed rgn' );
@@ -66,12 +66,14 @@ function pivots_2_svgLineInRg( rgShape ){
                 } else if( rgn.length === 2 ){
                     var splitToken = '';
                 } else {
-                    throw new Error( 'Ambiguous line pivots name = ' + rgn );
+                    throw new Error(
+                        'Ambiguous line pivots name = ' + rgn );
                 }
                 var pns = rgn.split( splitToken );
                 ///todom overkill test: rid:
                 if( !haz( rg, pns[0] ) || !haz( rg, pns[1] ) ){
-                    throw Error( 'Missed pivot in rg with rgn = ' + pns[0] );
+                    throw Error( 'Missed pivot in rg with rgn = '
+                        + pns[0] );
                 }
                 pivots = [ rg[ pns[0] ], rg[ pns[1] ] ];
             }
@@ -107,7 +109,7 @@ function pivots_2_svgLineInRg( rgShape ){
     var dressed = haz( line, 'pointIsAlreadyDressed' );
     if( !dressed ) {
         ////longer part of optimization: creates svg
-        var tpclass = sDomF.rgid2low(
+        var tpclass = nsmethods.rgn2snake(
             ( haz( rgShape, 'tpclass' ) ) || rgn
         );
         var stroke = haz( line, 'pcolor' ) ||
@@ -146,7 +148,7 @@ function pivots_2_svgLineInRg( rgShape ){
         }
         ///shapes without topic-prescribed rgn do
         ///paint colors in own atributes
-        var low_tpID = nsmethods.rgid2low( rgn );
+        var low_tpID = nsmethods.rgn2snake( rgn );
         var tpactive = haz( lowrgid_2_glocss8anchorRack, low_tpID );
         if( !tpactive ) {
             argsvg.stroke = line.stroke;
@@ -298,58 +300,13 @@ function paintsVectorTips({ vectorTipIx, pivots, line, }){
         .cls( line.arrowCssClass + ' tofill' )
         ;
 }
-
-/*
-//do rid of this function, when other function stabylizes
-//
-///makes short line name: AB from A and B
-///returns: rg element
-function str2line( rgn, rgShape ){ //rgn2lineSVG
-    //all this fuss with pivotNames is for Prop1,2 non-standard
-    //line names without comma,
-    //there is no pivotNames param. in "normal lemma",
-    var pns = haz( rg[rgn], 'pivotNames' );
-    if( !pns ){
-        if( rgn.indexOf( ',' ) > -1 ){
-            ////legally built line name
-            var splitToken = ',';
-        } else if( rgn.length === 2 ){
-            var splitToken = '';
-        } else {
-            throw new Error( 'ambiguous line pivots name = ' + rgn );
-        }
-        var pns = rgn.split( splitToken );
-    } else if( !haz( rg, pns[0] )) {
-        throw Error( 'Missed pivot name = ' + pns[0] );
-    }
-    const pivots = [ rg[ pns[0] ], rg[ pns[1] ] ];
-    rgShape.pivots = rgShape.pivots || pivots;
-    rgShape.rgn = rgShape.rgn || rgn;
-
-    // //\\ overrides 'stroke-width'
-    //      todo patch
-    let strokeWidth = 2;
-    if(sconf.sappId === "b1sec1lemma2" ||
-        sconf.sappId === "b1sec1lemma3") {
-        strokeWidth = 1;
-    }
-    let cssClass = haz( rgShape, 'cssClass' );
-    rgShape[ 'stroke-width' ] =
-        sn( 'stroke-width', rgShape, strokeWidth ),
-    // \\// overrides 'stroke-width'
-
-
-    rgShape.stroke = sn( 'stroke', rgShape, 'black' );
-    return pivots_2_svgLineInRg( rgShape );
-}
-*/
 //==============================================
 // \\// creates svg-line or updates it if exists
 //==============================================
 
 
 ///master function for polygons
-//todo do streamline this rubbish: only
+//todom do streamline this forgotten stuff: only
 //for lemma4 and prop1
 function namesArr_2_svgpoly(
     pNames,
@@ -376,7 +333,7 @@ function namesArr_2_svgpoly(
                             ( cssClass ? ' ' + cssClass : '' ),
         'stroke-width'  : 2,
     };
-    var tpclass = sDomF.rgid2low(
+    var tpclass = nsmethods.rgn2snake(
                     ( haz( attr, 'tpclass' ) ) || rgn
     );
     var cssClass    = has( attr, 'cssClass' ) ? attr['cssClass'] + ' ' :  '';
@@ -444,7 +401,7 @@ function poly_2_updatedPolyPos8undisplay( poly, ) {
 //==========================================
 ///Input:   triang = rg[ triangleId ]
 ///         triang.vertices
-///         cssCls can be for 'logic_phase--proof'
+///         cssCls can be for 'studystep--proof'
 function paintTriangle( triangleId, cssCls, tpclass, defaultFill ){
     var triang = rg[ triangleId ];
     var modpos2medpos = ssF.modpos2medpos;
@@ -453,7 +410,7 @@ function paintTriangle( triangleId, cssCls, tpclass, defaultFill ){
     });
     var dressed = ownProp.call( triang, 'shapeIsAlreadyDressed' );
     if( !dressed ) {
-        triang.mscene = stdMod.medScene; //todo rid of this prop?
+        triang.mscene = stdMod.medScene; //todom rid of this prop?
         var svgarg = {
             pivots  : vertices,
             svgel   : triang.svgel,
@@ -468,7 +425,7 @@ function paintTriangle( triangleId, cssCls, tpclass, defaultFill ){
         triang.svgel = nssvg.polyline( svgarg );
         triang.svgel$ = $$.$( triang.svgel );
 
-        var tpclass = sDomF.rgid2low( tpclass || triangleId );
+        var tpclass = nsmethods.rgn2snake( tpclass || triangleId );
         cssCls = cssCls ? ' ' + cssCls: '';
         $$.$( triang.svgel ).cls( 'tp-' + tpclass +' tofill' + cssCls );
     } else {

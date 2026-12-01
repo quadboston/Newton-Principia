@@ -147,7 +147,7 @@ function init_conf(){
         {
             kind: CURVE,
             rgn : 'borbit',
-            initShapes: ()=>{
+            initShape: ()=>{
                 stdMod.init__borbitTripleShapes(op);
                 //was in init_app
                 rg.P.q = op.PparQ_initial;
@@ -332,7 +332,7 @@ function init_conf(){
         rgn: 'E',
         pcolor: el.proof,
         letterRotRadius : 20,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {   rgn: 'H',
         pcolor: el.proof,
@@ -594,7 +594,7 @@ function init_conf(){
         letterRotRadius : 20,
         doPaintPname : true,
         unscalable  : true,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {   rgn: 'ZetaStart',
         pos : [ sf.medWidth * 0.1, sf.medHeight * 0.92 ],
@@ -602,7 +602,7 @@ function init_conf(){
         undisplayAlways : true,
         doPaintPname : false,
         unscalable  : true,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {   rgn: 'ZetaEnd',
         pos : [ sf.medWidth * 0.9, sf.medHeight * 0.92 ],
@@ -610,7 +610,7 @@ function init_conf(){
         undisplayAlways : true,
         doPaintPname : false,
         unscalable  : true,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     //---------------------------------------
     // \\// eccentricity slider

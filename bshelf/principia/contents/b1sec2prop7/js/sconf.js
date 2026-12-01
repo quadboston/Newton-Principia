@@ -158,7 +158,7 @@ function init_conf (){
         {
           kind: CURVE,
           rgn : 'borbit',
-          initShapes: ()=>{
+          initShape: ()=>{
             stdMod.init__Shapes();
             var rgCurve = rg.borbit;
             rgCurve.q2ix = 1/(rgCurve.tEnd-rgCurve.tStart)*sf.curveSTEPS;
@@ -191,20 +191,20 @@ function init_conf (){
         kind: LINE,
         rgn: 'AV',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof subessay--corollary2 ' +
+        cssClass: 'studystep--proof subessay--corollary2 ' +
                   'aspect--addendum',
     },
     {   rgn: 'AP',
         pcolor : el.proof,
-        cssClass: 'logic_phase--proof aspect--addendum',
+        cssClass: 'studystep--proof aspect--addendum',
     },
     {   rgn: 'SP',
         pcolor : el.body,
-        cssClass: 'logic_phase--proof logic_phase--corollary' +
+        cssClass: 'studystep--proof studystep--corollary' +
                     ' aspect--addendum',
     },
     {   rgn: 'PV',pcolor : el.proof,
-                cssClass: 'logic_phase--proof subessay--corollary2' +
+                cssClass: 'studystep--proof subessay--corollary2' +
                             ' aspect--addendum',
     },
     {   rgn: 'PR',
@@ -224,7 +224,7 @@ function init_conf (){
                 cssClass: 'subessay--solution',
     },
     {   rgn: 'PC', pcolor : el.curvature,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     {   rgn: 'PY', pcolor : el.body,
                 cssClass: "subessay--another-solution",
@@ -298,7 +298,7 @@ function init_conf (){
         rgn: 'A',
         pos: A,
         pcolor : el.borbit,
-        cssClass: 'logic_phase--proof subessay--corollary2 ' +
+        cssClass: 'studystep--proof subessay--corollary2 ' +
                   'aspect--addendum',
     },
     {
@@ -373,7 +373,7 @@ function init_conf (){
         pos: V,
         pcolor : el.curvature,
         letterAngle : -45,
-        cssClass: 'logic_phase--proof subessay--corollary1' +
+        cssClass: 'studystep--proof subessay--corollary1' +
                     ' subessay--corollary2 aspect--addendum',
     },
     //?center of instant curvature circle
@@ -383,7 +383,7 @@ function init_conf (){
         caption : '',
         pcolor : el.curvature,
         letterAngle : -45,
-        cssClass: 'logic_phase--proof subessay--corollary2',
+        cssClass: 'studystep--proof subessay--corollary2',
     },
     {
         rgn: 'Y',

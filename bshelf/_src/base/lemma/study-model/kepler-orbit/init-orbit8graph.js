@@ -6,38 +6,38 @@
 //take special care about stdMod.dyn_d2xy,
 //it is rebildable,
 (function(){
-const {
-        sn, $$, nspaste, hafa, haff, has, haz, nssvg, stripp,
-        rg, stdMod, sconf, ssD, ssF, sData,
-      }= window.b$l.atree({stdModList: {
-        init__orbit8graph,
-        init__kepler_config,
-}});
+const { sn, $$, nspaste, hafa, haff, has, haz, nssvg, stripp,
+        rg, stdMod, sf, ssD, ssF, sData,
+      } = window.b$l.atree({stdModList: { init__orbit8graph }});
 return;
 
 
 function init__kepler_config (rgOrb) {
-    sconf.CURVE_RANGE =
-        sconf.curve.ORBIT_Q_END - sconf.curve.ORBIT_Q_START;
-    sconf.qSTEP = sconf.CURVE_RANGE / (sconf.qPOINTS-1);
+    ssD.qRANGE = sf.curve.qEND - sf.curve.qSTART;
+    ssD.qSTEP = ssD.qRANGE / (sf.qPOINTS-1);
     sn( 'orbModpos', rgOrb, [] );
     //this length is for orbit painting on svg,
     //we don't want to pant all of qPOINTS points,
     //1000 points is enough,
-    rgOrb.orbModpos.length = Math.min( 1000, sconf.qPOINTS );
+    rgOrb.orbModpos.length = Math.min( 1000, sf.qPOINTS );
 
-    sconf.qSTEPinv = 1 / sconf.qSTEP;
-
-    sconf.ro02 = sconf.ro0*sconf.ro0 / 2;
+    sf.qSTEPinv = 1 / ssD.qSTEP;
 
     //3 and 5 make float noize on graph:
     //when DELTA_qix is about 1 - notable fluctuations on plot,
     //let make it 5 empirically,
-    sn( 'Q_SLIDER_DELTA_qix_MIN_GAP', sconf, 5 );
+    sn( 'Q_SLIDER_DELTA_qix_MIN_GAP', sf, 5 );
 
-    sData.PATH_IS_GRAPH_ABSCISS = haz(sconf,'PATH_IS_GRAPH_ABSCISS');
+    sData.PATH_IS_GRAPH_ABSCISS = haz(sf,'PATH_IS_GRAPH_ABSCISS');
     //sets parameters of P
-    rg.P.qix = Math.floor( sconf.parQ * sconf.qSTEPinv );
+    rg.P.qix = Math.floor( sf.parQ * sf.qSTEPinv );
+
+    // //\\ scenario: coincided P and Q: Q splits first
+    rg.P.dragPriority = 10;
+    rg.Q.dragPriority = 100;
+    rg.P.DRAGGEE_HALF_SIZE = 40; //lets to catch P before Q,
+    rg.Q.DRAGGEE_HALF_SIZE = 15; //usual default in fconf,
+    // \\// scenario: coincided P and Q: Q splits first
 }
 
 ///executes once per landing
@@ -52,37 +52,24 @@ function init__orbit8graph( rgn ){
     rgOrb.graphFW_lemma = stdMod.creates_lemma_graph_fw
         ({ digramParentDom$:stdMod.legendRoot$ });
     rebuilds_orbit();
-
     ssF.creates__two_rounds_closest_search();
-
-    // //\\ scenario: coincided P and Q: Q splits first
-    rg.P.dragPriority = 10;
-    rg.Q.dragPriority = 100;
-    rg.P.DRAGGEE_HALF_SIZE = 40; //lets to catch P before Q,
-    rg.Q.DRAGGEE_HALF_SIZE = 15; //usual default in fconf,
-    // \\// scenario: coincided P and Q: Q splits first
-
-    ssF.creates_Q8P_sliders( rgOrb );
-    if( rg.S.draggableX || rg.S.draggableY ) {
-        haff( stdMod, 'creates_S_slider' );
-    }
     return;
 
     function gshape2svg(){
         const svgSTEPS = rgOrb.orbModpos.length;
         const qix2o = ssD.qix2orb; //local for speed
         // //\\ one or many shapes
-        if( !has( sconf, 'RESHAPABLE_ORBIT' ) ){
-            sconf.RESHAPABLE_ORBIT = 1;
+        if( !has( sf, 'RESHAPABLE_ORBIT' ) ){
+            sf.RESHAPABLE_ORBIT = 1;
         }
-        if( sconf.RESHAPABLE_ORBIT ){
-            if( sconf.RESHAPABLE_ORBIT === 1 ){
+        if( sf.RESHAPABLE_ORBIT ){
+            if( sf.RESHAPABLE_ORBIT === 1 ){
                 ////blocks redraw forever
-                sconf.RESHAPABLE_ORBIT = 0;
+                sf.RESHAPABLE_ORBIT = 0;
             }
             ///for static orbit shapes shoult build once per launch,
             ///decoration: builds pivots for scalable decorational orbit
-            const ORBIT_STEP = sconf.qPOINTS/svgSTEPS;
+            const ORBIT_STEP = sf.qPOINTS/svgSTEPS;
             const orbModpos = rgOrb.orbModpos;
             for( let oix=0; oix<svgSTEPS; oix++ ){
                 let qix = Math.floor( oix * ORBIT_STEP );
@@ -106,16 +93,16 @@ function init__orbit8graph( rgn ){
     //todm: there is a confusion in ver version:
     // in ver
     //    keepThisDt is missed,
-    //    ssD.Dq = prevDq !== undefined ? prevDq : sconf.Dq0;
-    //    ssD.Dt = prevDt || sn( ssD, 'Dt', sconf.Dt0 );
+    //    ssD.Dq = prevDq !== undefined ? prevDq : sf.Dq0;
+    //    ssD.Dt = prevDt || sn( ssD, 'Dt', sf.Dt0 );
     function rebuilds_orbit( keepThisDt ) {
-        hafa( rgOrb, 'recreates__bodyq2xy' )( sconf.curve );
+        hafa( rgOrb, 'recreates__bodyq2xy' )( sf.curve );
         ssF.buildsOrbit( rgOrb );
         gshape2svg();
-        sconf.FORCE_CALCULATION_IS_BASED_ON_TIME &&
+        sf.FORCE_CALCULATION_IS_BASED_ON_TIME &&
             ssF.builds_orbit_time_grid();
-        ssD.Dq = sconf.Dq0;
-        ssD.Dt = keepThisDt || sn( 'Dt', ssD, sconf.Dt0 );
+        ssD.Dq = sf.Dq0;
+        ssD.Dt = keepThisDt || sn( 'Dt', ssD, sf.Dt0 );
         ssF.builds_sagitta8fQR( rgOrb );
         ssF.builds_orbGraphData( rgOrb );
     }

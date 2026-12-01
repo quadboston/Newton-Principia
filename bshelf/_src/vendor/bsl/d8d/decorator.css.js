@@ -2,6 +2,7 @@
 //  /var/www/html/bwork/vbsl/vendor/bsl/slider/slider-handler.css.js
 (function() {
     var ns     = window.b$l;
+    var gloCss = ns.gloCss;
     var dpdec  = ns.sn('drag-point-decorator');
     var nspaste = ns.paste;
     //these two lines merge vendor's module to
@@ -146,7 +147,7 @@
         //    c cc( spinnerClsId+ '=', ret);
         //}
 
-        ns.globalCss.update( ret, spinnerClsId );
+        gloCss.update( ret, spinnerClsId );
     }
 
 
@@ -323,7 +324,7 @@
 
         `;
         // \\// css /////////////////////////////////////////
-        ns.globalCss.update( ret, 'spinner-core-css');
+        gloCss.update( ret, 'spinner-core-css');
         globalCssCreated_flag = true;
     };
 })();

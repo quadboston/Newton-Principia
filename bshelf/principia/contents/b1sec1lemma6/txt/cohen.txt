@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 If any arc ¦arc-AB¦ACB¦¦, given in position, 
@@ -27,7 +27,7 @@ vanish.
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
     For if that ¦angleBAD AB AD *anch-color*given¦angle¦¦ does not vanish, 

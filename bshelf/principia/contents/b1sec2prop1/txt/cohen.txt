@@ -3,7 +3,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Theorem 1"
+  "studystepCaption" : "Theorem 1"
 }
 *..*
 
@@ -23,7 +23,7 @@ The ¦kepler-triangle-odd kepler-triangle-even¦areas¦¦ which bodies made to m
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 
@@ -93,12 +93,12 @@ will be proportional to those times in this case.
 {
   "subessayCaption" : "Corollary 1",
   "subessay" : "cor-1",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 ¦borbit¦orbit¦¦¦
 
-In nonresisting spaces, the velocity of a body attracted
+In nonresisting spaces, the ¦speed-at-P¦velocity¦¦ of a body attracted
 to an immobile ¦S¦center¦¦ is inversely as the ¦SP¦perpendicular¦¦ dropped from that
 center to the straight line which is ¦TP¦tangent¦¦ to the orbit. For the velocities
 in those places ¦A¦¦, ¦B¦¦, ¦C¦¦, ¦D¦¦, and ¦E¦¦ are respectively as the bases of the equal

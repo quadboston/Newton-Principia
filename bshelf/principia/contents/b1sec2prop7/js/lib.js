@@ -1,6 +1,6 @@
 (function(){
 const {
-        sn, $$, nssvg, haz, mat, mcurve, userOptions, ssD,
+        sn, $$, nsmethods, nssvg, haz, mat, mcurve, userOptions, ssD,
         ssF, fldo, sconf, sf, amode, stdMod, rg, sDomF,
       } = window.b$l.atree({ stdModList: {
         init__Shapes,
@@ -31,7 +31,7 @@ function curveIsSolvable(){
 
     var rrc      = rg.S.pos;
     var solvable_orbit = true;
-    var fun = rgCurve.dyn_q2xy;
+    var fun = rgCurve.bodyq2xy;
     {   ////sets initial secrtorial speed as [𝗿𝘃]/2 where v===1
         let { Mu, } =
             mcurve.planeCurveDerivatives(
@@ -186,7 +186,7 @@ function curveIsSolvable(){
 function findsFiniteSagitta(DD){
     const DDD = DD || 1e-5;
     const ADDENDUM = amode.aspect === 'addendum';
-    const fun = rg.borbit.dyn_q2xy;
+    const fun = rg.borbit.bodyq2xy;
     const c = ssD.curve;
     const garr = stdMod.graphFW_lemma.fw.content.pix2values;
     const len = garr.length;
@@ -267,7 +267,7 @@ function findsFiniteSagitta(DD){
 
 ///executes one-time at app launch at init-sapp.js
 ///creates
-///         dyn_q2xy,
+///         bodyq2xy,
 ///         trange2points,
 ///         gshape2svg
 ///as properties of rg.borbit
@@ -275,21 +275,21 @@ function init__Shapes(){
     var rgX = rg.borbit;
     var self_result = {};
     var rgn = 'borbit';
-    var lowname = sDomF.rgid2low( rgn );
+    var lowname = nsmethods.rgn2snake( rgn );
     Object.assign( rgX, {
             tStart : 0,
             tEnd : 2*Math.PI,
             stepsCount : sf.curveSTEPS,
-            dyn_q2xy, // f : x |-> rr, rr is in |R^2
+            bodyq2xy, // f : x |-> rr, rr is in |R^2
             trange2points,
             ownrange2points,
-            gshape2svg: poly2svg,
+            gshape2svg,
     });
-    poly2svg();
+    gshape2svg();
     return;
 
     ///param t to [x,y]
-    function dyn_q2xy( q ){
+    function bodyq2xy( q ){
         var R = sconf.prop7R;
         var center = sconf.prop7Center;
         return [
@@ -307,7 +307,7 @@ function init__Shapes(){
         var tstep = ( tEnd - tStart ) / stepsCount;
         for( var tix = 0; tix<=stepsCount; tix++ ) {
             var t = tStart + tstep * tix;
-            var xy = dyn_q2xy( t );
+            var xy = bodyq2xy( t );
             newpoints.push( [
                 xy[0], xy[1],
             ]);
@@ -323,7 +323,7 @@ function init__Shapes(){
         return points;
     }
 
-    function poly2svg (){
+    function gshape2svg (){
         var curvePoints = ownrange2points();
         var medpoints = curvePoints.map(
             cp => ssF.modpos2medpos(cp) );

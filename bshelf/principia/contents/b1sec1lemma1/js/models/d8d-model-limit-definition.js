@@ -1,6 +1,6 @@
 ( function() {
     var {
-        sn, globalCss, has, d8dp,
+        sn, gloCss, has, d8dp,
         fconf, sconf, ssD, sDomF, rg,
         amode, stdMod,
     } = window.b$l.atree({
@@ -42,7 +42,7 @@
         //==========================================
         rgx2dragwraps();
         createDraggerDelta();
-        globalCss.update(); //for decorator
+        gloCss.update(); //for decorator
         return;
 
 

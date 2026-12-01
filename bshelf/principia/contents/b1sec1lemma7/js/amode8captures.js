@@ -160,7 +160,7 @@ function setCapture(){
 
 
 function amode2rgstate( captured ){
-    var { logic_phase, aspect, subessay } = amode;
+    var { studystep, aspect, subessay } = amode;
     //----------------------------------
     // //\\ common values
     //----------------------------------
@@ -333,7 +333,7 @@ function amode2rgstate( captured ){
     }
 
 
-    if( logic_phase === 'corollary' ) {
+    if( studystep === 'corollary' ) {
         [
             'curve-AB',
             'left-curve-AB',
@@ -363,7 +363,7 @@ function amode2rgstate( captured ){
             'curve-AB',
         ].forEach( gname => { rg[ gname ].undisplay = false; });
 
-        if( logic_phase === 'proof' ) {
+        if( studystep === 'proof' ) {
             [
                 'c',
                 'd',

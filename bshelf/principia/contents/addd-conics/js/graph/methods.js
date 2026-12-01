@@ -1,6 +1,6 @@
 ( function() {
     const {
-        $$, nspaste, nsmethods, globalCss, userOptions,
+        $$, nspaste, nsmethods, gloCss, userOptions,
         ssF, sDomF,
         amode, stdMod, sconf, rg
     } = window.b$l.atree({
@@ -135,7 +135,7 @@
         // //\\ containers
         //=========================================
         function creates_global_css (){
-            globalCss.update( `
+            gloCss.update( `
                 .blesson-graph-svg-parent {
                     position: relative;
                     width   : 95%;

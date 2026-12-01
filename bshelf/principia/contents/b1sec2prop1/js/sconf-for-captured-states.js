@@ -319,7 +319,7 @@ function makesProfessorsCaptureFootnotes (){
                 }
             ],
             [
-                "( logic_phase === 'proof' )",
+                "( studystep === 'proof' )",
                 {
                     "captured" : "1-0",
                     "rg" :
@@ -333,7 +333,7 @@ function makesProfessorsCaptureFootnotes (){
             ],
 
             [
-                "( logic_phase === 'claim' && aspect !== 'model' )",
+                "( studystep === 'claim' && aspect !== 'model' )",
                 {
                     "captured" : "initial-state",
                     "rg" :
@@ -343,7 +343,7 @@ function makesProfessorsCaptureFootnotes (){
             ],
 
             [
-                "( logic_phase === 'corollary' )",
+                "( studystep === 'corollary' )",
                 {
                     "captured" : "initial-state",
                     "rg" :
@@ -456,7 +456,7 @@ function makesProfessorsCaptureFootnotes (){
 
             [
                 //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
-                "( logic_phase === 'corollary' && aspect === 'model' )",
+                "( studystep === 'corollary' && aspect === 'model' )",
                 {
                     //we set here condisions of cor4, but saggita will depend on time
                     //which is good for cor2

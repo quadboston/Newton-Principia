@@ -10,8 +10,12 @@ const {
         expandsShapes,
         expandsLines,
         expands_gs,
+        makesCssClass,
     }});
-const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;
+const {
+    POINT, LINE, ANGLE, CURVE, SHAPE,
+    LEGEND_TABLE, LEGEND_ROW, LEGEND_CLUSTER
+} = CONST;
 const stripsExtraSpace = nsmethods.stripsExtraSpace;
 const LETTER_ROTATION_RADIUS_PER_1000 = 30;
 const LETTER_CENTER_X_PER_FONT_SIZE = 0.2;
@@ -171,12 +175,12 @@ function expandsShapes(){
         //establishing rgShape
         const rgShape = gs.rgShape = sn( rgn, rg );
 
-        //todo lemma4 patch
+        //todm lemma4 patch
         gs.rgX = rgShape;
 
         rgShape.rgn = rgn;
         rgShape.gconf = gs.gconf;
-        sn( 'initShapes', gs, _=>{} );
+        sn( 'initShape', gs, _=>{} );
         makesCssClass (gs);
 
         //=======================================
@@ -232,9 +236,13 @@ function expandsShapes(){
         //=======================================
 
         if( gs.gshape2svg ){
-            //todo merge with gs, why two functions?, slow,
-            //todo:
+            //todom merge with gs, why two functions?, slow,
+            //do:
             //rgShape.gshape2svg = ()=>{ gs.gshape2svg(rgShape); };
+            //problem is that gs may needed for:
+            //sliders:
+            //  gs.rgShape;
+            //  if( typeof gs.gconf.caption
             rgShape.gshape2svg = ()=>{ gs.gshape2svg(gs); };
         }
         //----------------------------------
@@ -284,7 +292,7 @@ function adds_rgShapes_and_new_gshapes(
         //purifies pivots
         let gs = gp[ pix ] = stripp( gp[ pix ] );
 
-        //todo need?
+        //todom need?
         gs.draggableX = gs.draggableX || draggableX;
         gs.draggableY = gs.draggableY || draggableY;
         gs.doPaintPname = has( gs, 'doPaintPname' ) ?
@@ -351,8 +359,20 @@ function expandsLines(){
 }
 
 function makesCssClass (gs){
-    const flgNo= sn( 'flgNo', ssD );
-    const flgYes= sn( 'flgYes', ssD );
+    var flgNo = sn( 'flgNo', ssD );
+    switch( gs.kind ){
+        case LEGEND_TABLE:
+            var flgYes = sn( 'flgYes_tb', ssD );
+            break;
+        case LEGEND_ROW:
+            var flgYes = sn( 'flgYes_tr', ssD );
+            break;
+        case LEGEND_CLUSTER:
+            var flgYes = sn( 'flgYes_td', ssD );
+            break;
+        default:
+            var flgYes = sn( 'flgYes', ssD );
+    }
     //const flgLessonYes= sn( 'flgLessonYes', ssD );
     //const flgLessonNo= sn( 'flgLessonNo', ssD );
     var cssClass = gs.cssClass || '';
@@ -368,12 +388,16 @@ function makesCssClass (gs){
     cssClass += doAddHidee ? ' hideefw' : '';
     //todm possibly becomes redundant:
     cssClass += gs.isCurve ? ' tostroke thickable' : '';
-    cssClass += gs.rgn ? ' tp-'+nsmethods.rgid2low( gs.rgn ) : '';
+
+    if( !gs.dont_create_tp_from_rgn ){
+        cssClass += gs.rgn ?
+            ' tp-'+nsmethods.rgn2snake( gs.rgn ) : '';
+    }
     cssClass = stripsExtraSpace( cssClass );
-    gs.cssClass = cssClass; //todo redundant
+    gs.cssClass = cssClass; //todom redundant
     gs.rgShape.cssClass = cssClass;
     gs.rgX && (gs.rgX.cssClass = cssClass);
-    //todo overrides rgVertex own cls:
+    //todom overrides rgVertex own cls:
     gs.rgVertex && (gs.rgVertex.cssClass = cssClass);
 }
 
@@ -399,8 +423,8 @@ function expands_gs( gs, kindWrap ){
         case LINE:
             gsLines.push(gs);
             break;
-        case ANGLE: gs.isAngle = true; //todo rid
-        case CURVE: //todo rid
+        case ANGLE: gs.isAngle = true; //todom rid
+        case CURVE: //todom rid
             gs.isCurve = true;
         default:
             gsShapes.push(gs);

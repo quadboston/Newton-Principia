@@ -16,22 +16,24 @@
     function media_upcreate___part_of_medupcr_basic()
     {
         rg.DLeft.pos[0] = -0.3; //extends tangent to the left
+        /*
         //=================================================
         // //\\ manages legend CSS-visibility
         //      by essay-state
         //=================================================
-        var rgMainLegend = haz( rg, 'main-legend' );
+        var rgMainLegend = haz( rg, 'mainlegend' );
         if( rgMainLegend ) {
-            var rgTeoTab = rgMainLegend[ amode.logic_phase ];
-            if( amode.logic_phase === 'corollary' && amode.aspect === 'model' ) {
-                $$.$( rgTeoTab.tableDom ).addClass( 'hidden' );
+            var stdstepLeg = rgMainLegend[ amode.studystep ];
+            if( amode.studystep === 'corollary' && amode.aspect === 'model' ) {
+                $$.$( stdstepLeg.tableDom ).addClass( 'hidden' );
             } else {
-                $$.$( rgTeoTab.tableDom ).removeClass( 'hidden' );
+                $$.$( stdstepLeg.tableDom ).removeClass( 'hidden' );
             }
         }
         //=================================================
         // \\// manages legend CSS-visibility
         //=================================================
+        */
 
         //=================================================
         // //\\ analytical derivative dy/dx
@@ -115,7 +117,7 @@
         //-------------------------------------------------
         // \\// paints magnified curve
         //-------------------------------------------------
-        ////todo patch ...
+        ////todom patch ...
         //ssF.str2line( 'x0,x', 'tp-debug', sconf.lines[ 'x0,x' ], ' ' );
         ssF.pivots_2_svgLineInRg(rg['x0,x']);
     }

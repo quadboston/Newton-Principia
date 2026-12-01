@@ -1,109 +1,131 @@
-( function() {
-    var {
-        ns, sn, $$,
-        eachprop,
-        fconf,
-        sconf,
-        sDomF,
-        rg,
-        ssF,
-        stdMod,
-        toreg,
-        amode,
-    } = window.b$l.atree({
-        stdModList : {
-            create_digital_legend,
-        },
-    });
+//legend config. file, see README-sconf-legend.js
+(function(){
+    const {
+        eachprop, sconf, ssF, stdMod, mlegend,
+    } = window.b$l.atree({ stdModList: {
+        creates_mlegend,
+    }});
 
-    ////**********************************************************************************
-    //// legendScript-format:
-    ////
-    //// 3D array encompassing all data to be displayed and regularly updated in each tab
-    ////    tableData = [
-    ////        [[cluster 1], [cluster 2], ...] //defines one whole row
-    ////    ]
-    ////
-    ////    each cluster array has 3 elements: [class-attribute-of-td, caption, value]
-    ////    - each element must be a string; eval() will be used to parse value as rg is not yet defined here
-    ////
-    ////    * class-attribute-of-td will be converted to class attribute of table's cell,
-    ////    the "td-" will be prepend, <_> will be replaced with space
-    ////
-    //// Caution: '_' is replaced with ' ' in caption,
-    ////**********************************************************************************
-
-    var lemma8Data =  {
-        claim : [
-            [[ 'RAB', '△RAB : ', 'rg.RAB.area' ]],
-            [[ 'RACB', '△RACB : ', 'rg.RACB.area' ]],
-            [[ 'RAD', '△RAD : ', 'rg.RAD.area' ]],
-            [[ '', '', '' ]],
-            [[ 'RACB-RAB', '△RACB / △RAB : ', getRatio('rg.RACB_RAB.ratio') ]],
-            [[ 'RAD-RAB', '△RAD / △RAB : ', getRatio('rg.RAD_RAB.ratio') ]],
-        ]
+    var lemma8Data=  {
+        claim: {
+            rows: [
+                {
+                    clusters: [
+                        [ 'RAB', '△RAB : ', 'rg.RAB.area' ]
+                    ]
+                },
+                {
+                    clusters: [
+                        [ 'RACB', '△RACB : ', 'rg.RACB.area' ],
+                    ]
+                },
+                {
+                    clusters: [
+                        [ 'RAD', '△RAD : ', 'rg.RAD.area' ],
+                    ]
+                },
+                {
+                    clusters: [
+                        [ '', '', '' ],
+                    ]
+                },
+                {
+                    clusters: [
+                        [ 'RACB-RAB', '△RACB / △RAB : ',
+                            getRatio('rg.RACB_RAB.ratio') ],
+                    ]
+                },
+                {
+                    clusters: [
+                        [ 'RAD-RAB', '△RAD / △RAB : ',
+                            getRatio('rg.RAD_RAB.ratio')
+                        ],
+                    ]
+                },
+            ]
+        }
     };
 
-    lemma8Data.proof = [
-        [lemma8Data.claim[0][0], [ 'rAb', '△rAb : ', 'rg.rAb.area' ]],
-        [lemma8Data.claim[1][0], [ 'rAcb', '△rAcb : ', 'rg.rAcb.area' ]],
-        [lemma8Data.claim[2][0], [ 'rAd', '△rAd : ', 'rg.rAd.area' ]],
-        [lemma8Data.claim[3][0], [ '', '', '' ]],
-        [lemma8Data.claim[4][0], [ 'rAcb-rAb', '△rAcb / △rAb : ', 'rg.RACB_RAB.ratio' ]],
-        [lemma8Data.claim[5][0], [ 'rAd-rAb', '△rAd / △rAb : ', 'rg.RAD_RAB.ratio' ]],
-    ];
+    const crows = lemma8Data.claim.rows;
+    lemma8Data.proof = {
+        table: {
+            cssClass: 'studystep--proof studystep--corollary',
+        },
+        rows: [
+            {
+                clusters: [
+                    crows[0].clusters[0],
+                    [ 'rAb', '△rAb : ', 'rg.rAb.area' ],
+                ]
+            },
+            {
+                clusters: [
+                    crows[1].clusters[0],
+                    [ 'rAcb', '△rAcb : ', 'rg.rAcb.area' ],
+                ]
+            },
+            {
+                clusters: [
+                    crows[2].clusters[0],
+                    [ 'rAd', '△rAd : ', 'rg.rAd.area' ],
+                ]
+            },
+            {
+                clusters: [
+                    crows[3].clusters[0],
+                    [ '', '', '' ],
+                ]
+            },
+            {
+                clusters: [
+                    crows[4].clusters[0],
+                    [ 'rAcb-rAb', '△rAcb / △rAb : ',
+                        'rg.RACB_RAB.ratio' ],
+                ]
+            },
+            {
+                clusters: [
+                        crows[5].clusters[0],
+                        [ 'rAd-rAb', '△rAd / △rAb : ',
+                        'rg.RAD_RAB.ratio' ],
+                ]
+            },
+        ]
+    };
+    return;
 
-    lemma8Data.corollary = lemma8Data.proof;
 
     function getRatio(r) {
         return `
-            rg.RAB.area < 0.001 ? "<span class='limit'>at limit<span>" : ${r};
+            rg.RAB.area < 0.001 ?
+            "<span class='limit'>at limit<span>" : ${r};
         `;
     }
 
     // called once per page load
-    function create_digital_legend() {
-        eachprop( lemma8Data, (tableData, key) => {
-            createTable( key, tableData ); // key = "claim", "proof", etc
+    function creates_mlegend() {
+        eachprop( lemma8Data, (legendConf, key) => {
+            createTable( key, legendConf );
         });
     }
 
-    function createTable( key, tableData ) {
-        var legendScriptParsed = tableData;
-        var rowsCount = legendScriptParsed.length;
-        var clustersCount = legendScriptParsed[0].length;
-
-        // function defined in /src/base/lemma/media-model/main-legend.js
-        ssF.createLogic_phaseLegend({
-            tableCaption    : '',
-            noTableTitle    : false,
-            stdMod_given    : stdMod,
-            logic_phase     : key,
-            rowsCount,
-            clustersCount,
-            makesBodyCluster,
-            updatesDataInCell,
+    function createTable( studystep, legendConf ){
+        mlegend.conf2table({
+            noTableTitle: false,
+            studystep,
+            legendConf,
+            updatesDataForCell,
+            createsIdleFirstRow_forFormat: _=>{},
         });
-
-        // called once per clustersCount from /media-model/main-legend.js
-        function makesBodyCluster({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__makesBodyCluster({
-                rowIx,
-                clusterIx,
-                legendScriptParsed,
-            })
-        }
 
         // called whenever data changes (user moves point B)
-        function updatesDataInCell({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__updatesDataInCell({
+        function updatesDataForCell({ rowIx, clusterIx, }) {
+            return mlegend.updatesCluster_tpl({
                 rowIx,
                 clusterIx,
-                legendScriptParsed,
-                noEqualSignInNumber : true,
+                legendConf,
+                noEqualSignInNumber: true,
             })
         }
     }
-
-}) ();
-
+})();

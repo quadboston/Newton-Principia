@@ -152,7 +152,7 @@
         // //\\ paints free path points
         //-------------------------------------------------
         var theor1proof = fconf.sappId === 'b1sec2prop1' ?
-            'logic_phase--proof' : 'logic_phase--none';
+            'studystep--proof' : 'studystep--none';
         freePath.forEach( (pt, pix) => {
             var pkey = 'freepath-' + pix;
             toreg( pkey )({ undisplay : true })();

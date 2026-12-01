@@ -24,7 +24,6 @@ function rgx2draglist(argo){ var {
         nospinner,
         pos,
     } = stripp(argo);
-
     var rgX = ssF.upd__pos_medpos_rgn2rgx({ rgn, pos });
     //rgn can be missed in tp-elected, trying pcolor first
     rgX.pcolor = rgX.pcolor || sDomF.rgn0arrc_2_rgba( rgX.rgn );
@@ -41,11 +40,12 @@ function rgx2draglist(argo){ var {
                 haz( rgX, 'draggableX' ) ? 'axis-x' : ''
             )
         );
+
     stdMod.dragList.push(
         ( function( lemmaD8D ) {
             //only for debug purposes
             //rgX.spinnerClsId = 'shape-' +
-            //    sDomF.rgid2low( rgX.rgn ) + '-slider';
+            //    nsmethods.rgn2snake( rgX.rgn ) + '-slider';
             rgX.dragDecorColor = haz( rgX, 'dragDecorColor' ) ||
                 rgX.pcolor || 'black';
             lemmaD8D.pointWrap_2_dragWraps({
@@ -145,6 +145,6 @@ function processUpEvent_IV( arg ){
         stdMod.medParent.style.cursor = 'grab';
     }
     haff( this, 'processOwnUpEvent' );
-    stdMod.model8media_upcreate(); //capital update, todo: check
+    stdMod.model8media_upcreate(); //capital update, todm: check
 }
 }

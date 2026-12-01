@@ -46,7 +46,7 @@ function completesSlidersCreation (){
 
         // **api-input---plane-curve-derivatives
         var { angleRV, rr } = mcurve.planeCurveDerivatives(
-            rg.borbit.dyn_q2xy,
+            rg.borbit.bodyq2xy,
             rg.P.q,
             rg.S.pos,
         );
@@ -77,7 +77,7 @@ function completesSlidersCreation (){
         // \\// corrects approximate mouse point to exact point on the circle
         //-------------------------------------------------------------------
         var { angleRV, rr } = mcurve.planeCurveDerivatives(
-            rg.borbit.dyn_q2xy,
+            rg.borbit.bodyq2xy,
             rg.P.q,
             rg.S.pos,
         );
@@ -131,7 +131,7 @@ function completesSlidersCreation (){
     };
 
     rg.L.acceptPos = ( newPos, dragMove ) => {
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
 
         var newPos0 = dragMove[0] + sData.Lpos0;
         var newPos1 = -dragMove[1] + sData.Lpos1;
@@ -140,7 +140,7 @@ function completesSlidersCreation (){
         var dS     = Math.abs( dShift[0]*dShift[0] + dShift[1]*dShift[1] );
         if( dS < 0.00000001 ) return;
         var incr   = dS / sData.dShift;
-        if( logic_phase === 'claim' || logic_phase === 'proof' ||
+        if( studystep === 'claim' || studystep === 'proof' ||
             fconf.sappId === 'b1sec3prop15'
         ){
             //speed on latus, omega = const
@@ -201,7 +201,7 @@ function completesSlidersCreation (){
     };
 
     rg.vb.acceptPos = ( newPos, dragMove ) => {
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
         var newPos0  = dragMove[0] + sData.vbpos[0];
         var newPos1  = -dragMove[1] + sData.vbpos[1];
         //-------------------------------------------------------------------
@@ -304,7 +304,7 @@ function completesSlidersCreation (){
         sData.stashedLatus4slider = op.latus;
     };
     rg.omegaHandle.acceptPos = ( newPos, dragMove ) => {
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
         //-------------------------------------------------------------------
         // //\\ corrects approximate mouse point to exact point on the circle
         //-------------------------------------------------------------------
@@ -428,7 +428,7 @@ function completesSlidersCreation (){
         newPos[0] = rg.Zeta.pos[0];         //corrects
         newPos[1] = rg.ZetaStart.pos[1];    //corrects
         var { angleRV, rr } = mcurve.planeCurveDerivatives(
-            rg.borbit.dyn_q2xy,
+            rg.borbit.bodyq2xy,
             rg.P.q,
             rg.S.pos,
         );

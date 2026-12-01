@@ -1,30 +1,45 @@
 (function(){
-    const { ns, sn, $$, sconf, rg, ssF, stdMod, toreg,
-    } = window.b$l.atree({ stdModList : {
-        create_digital_legend,
+    const { ns, sn, $$, gloCss, sconf, rg, ssF, stdMod, toreg, mlegend, }
+        = window.b$l.atree({ stdModList : {
+            creates_mlegend,
     }});
     return;
 
-///overrides core's function
-function create_digital_legend(){
-    var logic_phase        = 'proof';
+///but update does not run in generic loop,
+///instead in own media_upcreate::tlegend.updates_mainLegend
+function creates_mlegend(){
+    var studystep       = 'proof';
     var columnPars      = sconf.basePairs;
     var rowsCount       = columnPars.length-1;
     var clustersCount   = columnPars.length-1;
     var tableCaption    = 'Divided Differences';
-    ssF.createLogic_phaseLegend({
-        stdMod_given : stdMod,
-        logic_phase,
+    mlegend.conf2table({
+        studystep,
         rowsCount,
         clustersCount,
         tableCaption,
         cellsVisibilityCondition,
         makesCaptionCluster,
-        makesBodyCluster,
+        spawnsClusterConf,
         updatesCaptionCluster,
         updatesTableTitle,
-        updatesDataInCell,
+        updatesDataForCell,
     })
+    //todm patch, perhaps bs 3l5 skips standard conf expansion
+    gloCss.add8update( `
+        table.mlegend {
+            display: none;
+        }
+        .bsl-approot.studystep--proof table.mlegend {
+            display: table;
+        }
+        `,
+        'lemma-legend'
+    );
+    //todm patch
+    //more work required
+    //$$.$(rg.mainlegend.proof.tableDom)
+    //.addClass('studystep--proof hideefw');
     return;
 
     ///================================================
@@ -50,14 +65,13 @@ function create_digital_legend(){
             //clusterCaption: '', //will be filled dynamically
             tpCssName: 'experimental ' + id,
             noEqualSign : true,
-            //fillerAfterValue : '&nbsp;',
         };
     }
 
     ///================================================
     /// creates body
     ///================================================
-    function makesBodyCluster({
+    function spawnsClusterConf({
         rowIx,
         clusterIx,
     }){
@@ -84,7 +98,6 @@ function create_digital_legend(){
             clusterKey          : id,
             clusterCaption      : 'y<sub>' + indices + '</sub>' + P,
             noEqualSign         : true,
-            //fillerAfterValue    : ' ',
         };
     }
 
@@ -117,8 +130,7 @@ function create_digital_legend(){
     ///================================================
     /// updates body
     ///================================================
-    function updatesDataInCell({ rowIx, clusterIx, tdata, })
-    {
+    function updatesDataForCell({ rowIx, clusterIx, tdata, }){
         var indexFrom   = 1;
         var clusterCellIx     = 1;
         var tdata       = rg.approximator_curve.dividedDifferences.coefficients;
@@ -131,8 +143,7 @@ function create_digital_legend(){
     ///================================================
     /// makes upper-left-corner triangular table
     ///================================================
-    function cellsVisibilityCondition( rowIx, clusterIx )
-    {
+    function cellsVisibilityCondition( rowIx, clusterIx ){
         var m = ns.haz( rg, 'm' );
         if( !m ) return false;
         var m = rg.m.value;
@@ -140,6 +151,6 @@ function create_digital_legend(){
     }
 }
 //=========================================
-// \\// creates logic_phase table
+// \\// creates studystep table
 //=========================================
 })();

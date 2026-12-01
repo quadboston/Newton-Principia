@@ -110,7 +110,7 @@ function setCapture(){
 }
 
 function amode2rgstate( captured ){
-    const { logic_phase, aspect, subessay } = amode;
+    const { studystep, aspect, subessay } = amode;
     //----------------------------------
     // //\\ common values
     //----------------------------------
@@ -166,7 +166,7 @@ function amode2rgstate( captured ){
         'fi',
     ].forEach( gname => { rg[ gname ].undisplay = false; });
 
-    if( logic_phase === 'claim' ) {
+    if( studystep === 'claim' ) {
         [
             'c',
             //'rd',
@@ -179,7 +179,7 @@ function amode2rgstate( captured ){
             'imageOfR,imageOfD',
             'fi'
         ].forEach( gname => { rg[ gname ].undisplay = true; });
-    } else if( logic_phase === 'proof' ) {
+    } else if( studystep === 'proof' ) {
         [
             'c',
             //'d',

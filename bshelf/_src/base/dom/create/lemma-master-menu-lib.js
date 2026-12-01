@@ -2,12 +2,12 @@
 ( function() {
     var {
         sn, $$, haff,
-        globalCss,
+        gloCss,
         eachprop, haz,
         sDomF, sDomN,
     } = window.b$l.atree({
     });
-    sDomF.makes_logic_phaseTab_nonClickable = makes_logic_phaseTab_nonClickable;
+    sDomF.makes_studystepTab_nonClickable = makes_studystepTab_nonClickable;
     return;
 
 
@@ -22,16 +22,16 @@
     ///tabIsInactive flag; this site is such a site;
     ///this function does this job for this site;
     ///todm: non-elegant solution: too much coding:
-    function makes_logic_phaseTab_nonClickable()
+    function makes_studystepTab_nonClickable()
     {
-        sDomN.teafs$.logic_phase.addClass( 'non-clickable' )
+        sDomN.teafs$.studystep.addClass( 'non-clickable' )
             .e( 'click', function( event ) {
                 event.stopPropagation = true;
             })
             ;
 
-        sDomN.teafs$.logic_phase.tabIsInactive = true;
-        globalCss.update( `
+        sDomN.teafs$.studystep.tabIsInactive = true;
+        gloCss.update( `
                 .leftside-menuholder .menu-teaf.non-clickable
                 .litem:hover {
                         border          :1px solid transparent;

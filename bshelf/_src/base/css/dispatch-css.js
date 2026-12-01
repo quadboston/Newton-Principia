@@ -1,6 +1,6 @@
 ( function() {
     var {
-        ns, sn, cssp, engCssMs,
+        ns, sn, cssp, gloCss, engCssMs,
         sconf, fconf, sDomN
     } = window.b$l.atree({
     });
@@ -30,7 +30,7 @@
                 var cssGenerator = engCssMs[ modname ];
                 var cssTxt = cssGenerator( cssp, fconf );
                 //update( moreText, htmlkey )
-                ns.globalCss.update( //addText(
+                gloCss.update( //addText(
                     decorateText( cssTxt, modname ),
                     'lemma-style'
                 );
@@ -53,12 +53,12 @@
 
     /* text area horizontal and vertical tab buttons */
     function createsMenuCss( cssp, fconf ) {
-        var logic_phaseChildWidth = (100 / sDomN.logic_phaseMenuMembersCount).toFixed();
+        var studystepChildWidth = (100 / sDomN.studystepMenuMembersCount).toFixed();
         var aspectionChildWidth = (100 / sDomN.aspectionMenuMembersCount).toFixed();
         var leftTopLeafLength =
             ( sDomN.aspectionMenuMembersCount * fconf.LEFT_SIDE_MENU_ITEM_LENGTH ).toFixed();
 
-        root.style.setProperty('--logic_phaseChildWidth', logic_phaseChildWidth);
+        root.style.setProperty('--studystepChildWidth', studystepChildWidth);
         root.style.setProperty('--aspectionChildWidth', aspectionChildWidth);
         root.style.setProperty('--leftTopLeafLength', leftTopLeafLength);
 
@@ -67,14 +67,14 @@
         //===========================
         // //\\ setting up shuttle CSS for all possible menu leaf choices
         var ret;
-        for( var ix=0; ix<sDomN.logic_phaseMenuMembersCount; ix++ ) {
+        for( var ix=0; ix<sDomN.studystepMenuMembersCount; ix++ ) {
             ret += `
-                .menu-teaf.logic_phase .decorated.litem-${ix},
-                .menu-teaf.logic_phase .litem-${ix},
-                .menu-teaf.logic_phase .shuttle-${ix} {
-                    left       :${logic_phaseChildWidth*ix}%;
+                .menu-teaf.studystep .decorated.litem-${ix},
+                .menu-teaf.studystep .litem-${ix},
+                .menu-teaf.studystep .shuttle-${ix} {
+                    left       :${studystepChildWidth*ix}%;
                 }
-                .menu-teaf.logic_phase .shuttle-${ix} {
+                .menu-teaf.studystep .shuttle-${ix} {
                     transition :top 0.3s ease-in-out, left 0.5s ease-in-out;
                 }
             `;

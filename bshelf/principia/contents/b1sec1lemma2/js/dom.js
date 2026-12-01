@@ -1,10 +1,10 @@
 (function(){
-const {sn, $$, globalCss, fapp, fconf, sf, tpelect,
-       sDomN, ssF, sDomF, stdMod, amode,} =
-      window.b$l.atree({
-        stdModList: { constructsCurve8Area, },
-        ssFList: { create_digital_legend, },
-});
+const { sn, $$, gloCss, fapp, fconf, sf, tpelect,
+        sDomN, ssF, sDomF, stdMod, amode,} =
+      window.b$l.atree({ stdModList: {
+        constructsCurve8Area,
+        creates_mlegend,
+    }});
 var stdL2   = sn('stdL2', fapp );
 var dr      = sn('datareg', stdL2 );
 var gui     = sn('gui', stdL2 );
@@ -15,7 +15,7 @@ return;
 function constructsCurve8Area (){
     var svg = stdMod.medScene;
     //todm rid of:
-    globalCss.update( `
+    gloCss.update( `
     /* the same as bsl-media
         was #illus
     */
@@ -47,8 +47,8 @@ function constructsCurve8Area (){
 }
 
 ///====================================================================
-/// create_digital_legend
-/// Don't mix this with stdMod.create_digital_legend.
+/// creates_mlegend
+/// Don't mix this with stdMod.creates_mlegend.
 /// Current function has specific to lemma construction,
 /// events, and updater.
 ///
@@ -58,10 +58,10 @@ function constructsCurve8Area (){
 /// Object.keys( study.eventHandlers ).
 ///         forEach( function( methodName ) ....
 ///====================================================================
-function create_digital_legend (){
+function creates_mlegend (){
     sDomN.digitalLegend$ = $$.dict(
         "areadesk",
-        "areas dull desc default-content main-legend",
+        "areas dull desc default-content mlegend", //css cls
         stdMod.legendRoot$ )
         .html(`
 

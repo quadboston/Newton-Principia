@@ -84,8 +84,8 @@ function model_upcreate (){
     });
     $$.$( rgCurvatureCircle.svgel ).addClass(
         //tostroke thickable ... what is thickable
-        'logic_phase--proof hideefw ' +
-        'tostroke tp-' + nsmethods.camelName2cssName( curvatureCircleName )
+        'studystep--proof hideefw ' +
+        'tostroke tp-' + nsmethods.rgn2snake( curvatureCircleName )
     );
     //================================================
     // \\// curvature circle
@@ -97,8 +97,8 @@ function model_upcreate (){
     //------------------------------------------------
     {
         const mask = [];
-        mask[1] = amode.logic_phase === 'proof';
-        mask[3] = amode.logic_phase === 'proof';
+        mask[1] = amode.studystep === 'proof';
+        mask[3] = amode.studystep === 'proof';
         let graphArg = {
             mask
         }

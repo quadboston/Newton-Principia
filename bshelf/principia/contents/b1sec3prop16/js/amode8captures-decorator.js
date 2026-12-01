@@ -13,7 +13,7 @@ return;
 function amode2rgstate_decorator (){
     //todo restore
     const sappId = fconf.sappId;
-    const { logic_phase, subessay } = amode;
+    const { studystep, subessay } = amode;
     //==================================================
     // //\\ decorations alternating
     //==================================================
@@ -131,7 +131,7 @@ function amode2rgstate_decorator (){
 
         stdMod.imgRk.dom$.css( 'visibility', 'visible' );
         stdMod.medScene$.css( 'visibility', 'visible' );
-        if( logic_phase === 'corollary' ) {
+        if( studystep === 'corollary' ) {
             if( subessay === "corollary1" ) {
                 ////latus on others: swaps latus and speed
                 rg.vb.hideD8Dpoint = false;

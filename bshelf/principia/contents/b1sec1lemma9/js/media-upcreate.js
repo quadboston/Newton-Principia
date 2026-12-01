@@ -140,10 +140,10 @@
         //api:calculateCurvedArea( rgn, pivots, tend, startPoint, endPoint )
         wCCA( 'area-Ace', medRemoteCurPivots,  tC, pointA.medpos, pointOe.medpos );
         wCCA( 'area-Abd', medRemoteCurPivots,  tB, pointA.medpos, pointOd.medpos );
-        paintCurvArea( 'area-Ace', 'logic_phase--proof', '_ace' );
+        paintCurvArea( 'area-Ace', 'studystep--proof', '_ace' );
         //.apparently makes this shape-element exclusively present in
-        //.'logic_phase--proof' mode
-        paintCurvArea( 'area-Abd', 'logic_phase--proof', '_abd' );
+        //.'studystep--proof' mode
+        paintCurvArea( 'area-Abd', 'studystep--proof', '_abd' );
         //------------------------------------------
         //  \\// proof curved areas
         //------------------------------------------
@@ -163,22 +163,11 @@
         //------------------------------------------
         //  //\\ proof linear areas
         //------------------------------------------
-        paintLikeAGE( 'Age', 'logic_phase--proof', '_age', 'tostroke' );
-        paintLikeAGE( 'Afd', 'logic_phase--proof', '_afd', 'tostroke' );
+        paintLikeAGE( 'Age', 'studystep--proof', '_age', 'tostroke' );
+        paintLikeAGE( 'Afd', 'studystep--proof', '_afd', 'tostroke' );
         //------------------------------------------
         //  \\// proof linear areas
         //------------------------------------------
-
-
-
-        //==========================
-        // //\\ prints areas values
-        //==========================
-        ssF.upcreate_mainLegend();
-        //==========================
-        // \\// prints areas values
-        //==========================
-
 
         //==========================================
         // \\// does paint view
@@ -294,10 +283,10 @@
                 cy : pt.medpos[1],
                 //.defines visible size of a dot on screen
                 //r : 4 * sconf.thickness
-                r : ( customSWidth || 0.7 ) * sconf.thickness * 8 //todo
+                r : ( customSWidth || 0.7 ) * sconf.thickness * 8 //todom
             });
             var cssClass = attrs && attrs['cssClass'] && ( attrs['cssClass'] + ' ' );
-            $$.$(pt.svgel).cls( cssClass + 'tp-' +  sDomF.rgid2low( rgn ) );
+            $$.$(pt.svgel).cls( cssClass + 'tp-' +  nsmethods.rgn2snake( rgn ) );
             return pt;
             */
         }

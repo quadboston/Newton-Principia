@@ -18,7 +18,7 @@
     ///****************************************************
     function model_upcreate()
     {
-        const fun = rg.borbit.dyn_q2xy;
+        const fun = rg.borbit.bodyq2xy;
         var rr0 = rg.P.pos;
         var rrc = rg.S.pos;
         var parP = stdMod.pos2t( rr0 );
@@ -97,7 +97,7 @@
 
         var RCmedpos = ssF.modpos2medpos( RC, stdMod );
         var RRmedpos = sconf.mod2med * Rc;
-        stdMod.makesGraphArray_8_drawsPlots( rg.borbit.dyn_q2xy );
+        stdMod.makesGraphArray_8_drawsPlots( rg.borbit.bodyq2xy );
 
         //------------------------------------------------
         // //\\ PZminus
@@ -197,7 +197,7 @@
         const STEP_NGRAL = ( intervalS === null ? intervalT : intervalS )
                            / INTEGRATION_STEPS;
         const rrc = rg.S.pos;
-        const fun = rg.borbit.dyn_q2xy;
+        const fun = rg.borbit.bodyq2xy;
 
         //: integration starting values
         var s = stdMod.pos2t( rr0 );

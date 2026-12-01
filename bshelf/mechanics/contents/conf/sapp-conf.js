@@ -34,8 +34,6 @@ function doesConfigLemma (){
     sf.enableStudylab = false;
     sf.enableTools = false;
     sf.enableZoom = true;
-    //todo true makes a bug
-    //in amode8captures in prop 41
     sf.mediaMover_isDisabled = false;
     //toggles different functions in lemma5 f.e.
     sf.enableDataFunctionsRepository = false;
@@ -205,7 +203,7 @@ function doesConfigLemma (){
 
         //for points and lines only,
         //0.6-makes opacity points do look "non-solid",
-        //todo implement this for curve and orbit strokes,
+        //todom implement this for curve and orbit strokes,
         TP_OPACITY_LOW_POINT : 1,
 
         TP_OPACITY_HIGH : 0.8,

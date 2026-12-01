@@ -1,17 +1,41 @@
 
 *::*claim|addendum
 
-Minor precaution: word "bisects" in English in "which bisects the chord" or in Latin
+<b>Computational scenario in Vector Calculus</b>
 <br><br>
 
-"S arcum quemvis jamjam nascentem tempore quam minimo describat, S sagitta arcus duci intelligatur, quae chordam bisecet,"
+For w = t, q, or s, we consider class of functions
 <br><br>
 
-does not mean that the cord is based on two equal subchord legs on both sides of the point.
-Length of subchords is based on equal times. (See excentric circular motion f.e.)
+𝗿(w) which are continuos.
+<br><br>
+Thefore for fixed Δt, Δq, Δs, functions
+𝗿(w+Δw)-𝗿(w), 𝗿(q+Δw)-𝗿(w), 𝗿(w+Δw)-𝗿(w), are continuous too.
 <br><br>
 
-In simple words, "one cannot construct the chord" simply from curve's shape without "taking time into account".
+Therefore, the artifacts
+<br><br>
+
+fₑₛₜ(w,Δw) = QR/(QT*SP)² = |𝗿(w+Δw) - 𝘃Δw| / (|𝗿(w+Δw)-𝗿|sin(𝗿^𝘂)r)²
+are continuous too via w and Δw except of point Δw=0
+where fₑₛₜ is not defined.
+Were 𝘃 = 𝘃(w), 𝘂 = 𝘃/|𝘃|, 𝗿 = 𝗿(w).
+<br><br>
+
+Defining fₑₛₜ(w) = lim fₑₛₜ(w,Δw) at Δw-&gt;0 we make fₑₛₜ continuous on domain [(0,0), (tₘₐₓ,W)].
+Therefore fₑₛₜ(w,Δw) converges to fₑₛₜ(w) uniformely via w.
+<br><br>
+
+I.e. informally speaking, ∀w, ∀Dw<Δwₘₐₓ fₑₛₜ(w,Δw) -&gt;&gt; fₑₛₜ(w) when Δwₘₐₓ -&gt; 0.
+Which formally means
+∀eps ∃Dwₘₐₓ ∀w, ∀Dw &lt; Δwₘₐₓ |fₑₛₜ(w,Δw) - fₑₛₜ(w)| &lt; eps.
+<br><br>
+
+In code of computer program, depending on which computational context time, path, or q is a curve parameter w, in convergence steps, we will decrease Δw and for decorational purposes estimate Δwₘₐₓ = Δwₒᵣᵦ = max(Δw), where max is taken over entire orbit.
+
+
+
+
 
 
 
@@ -36,7 +60,7 @@ Force
 
 where ¦P,sagitta sagitta¦sagitta 𝕻 ¦¦
 
-<a target="_blank" href="?conf=sappId=b1sec2prop1,logic_phaseId=corollary,aspectId=model,subessayId=0#sagitta">
+<a target="_blank" href="?conf=sappId=b1sec2prop1,studystepId=corollary,aspectId=model,subessayId=0#sagitta">
 is defined here</a>,
 <br><br>
 
@@ -65,13 +89,13 @@ Force
 
 where ¦P,sagitta sagitta¦sagitta 𝕻 ¦¦
 
-<a target="_blank" href="?conf=sappId=b1sec2prop1,logic_phaseId=corollary,aspectId=model,subessayId=0#sagitta">
+<a target="_blank" href="?conf=sappId=b1sec2prop1,studystepId=corollary,aspectId=model,subessayId=0#sagitta">
 is defined here</a>,
 
 M/2 is "Kepler constant" for constant sectorial speed:
     <div style="text-align:center;">
         S˙ = 1/2[<b>rₒvₒ</b>]<sub>𝗸</sub> = M/2, <br>
-        where 𝗸 = <a target="_blank" href="?conf=sappId=addd-prel-curveXX,logic_phaseId=proof,aspectId=curve,subessayId=calculus-xx">[𝗶𝗷].</a>
+        where 𝗸 = <a target="_blank" href="?conf=sappId=addd-prel-curveXX,studystepId=proof,aspectId=curve,subessayId=calculus-xx">[𝗶𝗷].</a>
     </div>
 <br><br><br>
 
@@ -117,11 +141,11 @@ Proportionality coefficient is 2M².
 
 
 <!--
-http://localhost/np/prj-a/adk/index.html?conf=sappId=b1sec2prop1,logic_phaseId=corollary,aspectId=model,subessayId=0#sagitta
+http://localhost/np/prj-a/adk/index.html?conf=sappId=b1sec2prop1,studystepId=corollary,aspectId=model,subessayId=0#sagitta
 
 https://landkey.net/z/bs/nl9/demo/addk/index.html?conf=sappId=b1sec2prop6
 
-https://landkey.net/z/bs/nl9/demo/addk/index.html?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=addendum,subessayId=corollary1
+https://landkey.net/z/bs/nl9/demo/addk/index.html?conf=sappId=b1sec2prop6,studystepId=corollary,aspectId=addendum,subessayId=corollary1
 -->
 
 

@@ -12,15 +12,15 @@ return;
 
 function makesGraphArray_8_drawsPlots( bodyq2xy ){
     var op      = sconf.orbitParameters;
-    var qStart  = op.qStart;
-    var qEnd    = op.qEnd;
+    var qSTART  = op.qSTART;
+    var qEND    = op.qEND;
     var rrc     = rg.S.pos;
     var forceGraphArray = [];
     var qPOINTS = 400;
     let calcs_fQR = stdMod.calcs_fQR;
     for (var forceArrayIx = 0; forceArrayIx<=qPOINTS; forceArrayIx++ )
     {
-        var q = qStart + forceArrayIx * ( qEnd - qStart ) / qPOINTS;
+        var q = qSTART + forceArrayIx * ( qEND - qSTART ) / qPOINTS;
         let bP = mcurve.planeCurveDerivatives(
             bodyq2xy,
             q,
@@ -80,7 +80,7 @@ function makesGraphArray_8_drawsPlots( bodyq2xy ){
     //mask and draw
     const mask = [];
     mask[0] = 'force';
-    mask[1] = amode.logic_phase === 'proof';
+    mask[1] = amode.studystep === 'proof';
     stdMod.graphFW_lemma.draw_graph({
         mask,
         printAxisXDigits : true,
@@ -91,7 +91,7 @@ function makesGraphArray_8_drawsPlots( bodyq2xy ){
 function P2gix( pos ){
     const q = rg.P.q;
     const qixMax = stdMod.graphArray.length-1;
-    const qix = Math.floor(   qixMax * (q-sconf.orbitParameters.qStart)
+    const qix = Math.floor(   qixMax * (q-sconf.orbitParameters.qSTART)
                 / (2*Math.PI) ); //=angle Ix,
     return Math.max( 0, Math.min( qixMax, qix ) );
 }

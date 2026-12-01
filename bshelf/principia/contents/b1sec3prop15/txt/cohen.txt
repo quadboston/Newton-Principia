@@ -3,7 +3,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Theorem 7"
+  "studystepCaption" : "Theorem 7"
 }
 *..*
 
@@ -21,7 +21,7 @@ Page 114.
 *::*proof|english
 {
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 
@@ -45,7 +45,7 @@ Page 114.
 
 *::*corollary|english
 {
-  "logic_phaseCaption" : "Corollary"
+  "studystepCaption" : "Corollary"
 }
 *..*
 Therefore the periodic times in ¦borbit¦ellipses¦¦ are the same as in

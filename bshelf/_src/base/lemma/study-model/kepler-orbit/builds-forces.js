@@ -13,8 +13,7 @@
         bP,    //orbit point P rack
         bodyq2xy,
     }){
-       const dyn_q2xy = bodyq2xy;
-       const Q = dyn_q2xy( qplus );
+       const Q = bodyq2xy( qplus );
        const P = bP.rr;
        const S = bP.rrc;
        const R = mat.linesCross(

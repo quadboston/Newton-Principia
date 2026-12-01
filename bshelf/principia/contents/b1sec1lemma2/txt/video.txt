@@ -4,7 +4,7 @@
 }
 *..*
         <div style="padding:56.25% 0 0 0;position:relative;">
-          <!-- todo here we should add a placeholder, and, when site loads,
+          <!-- todom here we should add a placeholder, and, when site loads,
                do a standard inet connection check and enable the source -->
           <iframe src="https://player.vimeo.com/video/810737558"
             allow="fullscreen; picture-in-picture"

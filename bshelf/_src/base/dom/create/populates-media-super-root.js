@@ -1,6 +1,6 @@
 ( function() {
     var {
-        ns, $$, cssp, eachprop, has,
+        ns, $$, cssp, eachprop, has, gloCss,
         sn, haff,
         fapp, fconf, sconf,
         fmethods,
@@ -258,7 +258,7 @@
         // //\\ study image and s ubmodel
         //..............................
         var images = {};
-        //top mode CSS: bsl-approot logic_phase--claim aspect--video
+        //top mode CSS: bsl-approot studystep--claim aspect--video
         var imgCss = 'bsl-bg-image';
 
         // //\\ hides all media before visualizing in relevant egreg-GUI
@@ -267,7 +267,7 @@
         `;
         // \\// hides all media before visualizing in relevant egreg-GUI
 
-        //todo img load scenarios: remove timeout from load/resize ...
+        //todom img load scenarios: remove timeout from load/resize ...
         ns.eachprop( exegs, ( theor, tkey ) => {
             ns.eachprop( theor, ( exAspect, akey ) => {
                 exAspect.subexegs.forEach( ( subexeg, exegId ) => {
@@ -305,7 +305,7 @@
                     //      the second is for svg,
                     //***************************************************
                     var ww =
-                    `.${cssp}-approot.logic_phase--${tkey}.aspect--${akey}`;
+                    `.${cssp}-approot.studystep--${tkey}.aspect--${akey}`;
 
                     css += `
                         ${ww} .${cssId} {
@@ -318,12 +318,9 @@
                 });
             });
         });
-        ns.globalCss.update( css );
+        gloCss.update( css );
         //..............................
         // \\// study image and s ubmodel
         //..............................
-
-        //.disabled ... effect is too strong
-        //std Mod.mscene$.e( 'mouseover', sDomF.shows_book_picture );
     }
 })();

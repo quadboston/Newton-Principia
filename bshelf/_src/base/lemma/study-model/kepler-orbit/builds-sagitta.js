@@ -1,26 +1,30 @@
-{const {   sn, nspaste, has, flcs, stdMod, sconf,
-           rg, ssD, ssF,
+{const {   sn, nspaste, has, flcs, stdMod, sf, rg, ssD, ssF,
        } = window.b$l.atree({ ssFList: {
            builds_sagitta8fQR,
-           updatesPNeighbours,
+           Pqix2PNeighbors,
        }});
 
 function builds_sagitta8fQR( rgOrb ){
+    const CR = sf.CURVE_REVOLVES;
+    const qPOINTS = sf.qPOINTS;
+    const qSTEP = ssD.qSTEP;
     const bodyq2xy = rgOrb.bodyq2xy;
-    const CR = sconf.CURVE_REVOLVES;
-    const tix2qnode = ssD.tix2qnode;
     const qix2o = ssD.qix2orb;
-    const qPOINTS = sconf.qPOINTS;
-    const tPOINTS = sconf.tPOINTS;
-    const qSTEP = sconf.qSTEP;
-    const tSTEP = ssD.tSTEP;
+
+    //moves constants into closure for speed,
+    //perhaps furhter, JIT moves them directly into
+    //interpolates_t2q() context,
+    const tPOINTS = sf.tPOINTS;
+    const tSTEP_inv = 1/ssD.tSTEP;
     const tRANGE = ssD.tRANGE;
+    const tix2qnode = ssD.tix2qnode;
+    let Dsmax = 0;
 
     for( let qix=0; qix<qPOINTS; qix++ ) {
         const bP = qix2o[ qix ]; //bodyPoint
         bP.skipPoint = bP.nonSolvablePoint;
         if( bP.skipPoint ) continue;
-        if( sconf.FORCE_CALCULATION_IS_BASED_ON_TIME ){
+        if( sf.FORCE_CALCULATION_IS_BASED_ON_TIME ){
             if( !buildsSagitta( bP ) ){
                 bP.skipPoint = true;
                 continue;
@@ -28,19 +32,26 @@ function builds_sagitta8fQR( rgOrb ){
         } else {
             bP.qplus = bP.q + ssD.Dq;
             bP.rrplus = bodyq2xy( bP.qplus );
+            //plan
+            //gets fork for qix
+            //gets s by interpolating
+            //gets Ds
+            //adapts dsmax
+            //dsmax = Math.max( Dsmax, Ds );
         }
-        // //\\ fQR
         bP.fQR = stdMod.calcs_fQR({
             qplus: bP.qplus,
             bP,
             bodyq2xy,
         });
-        // \\// fQR
     }
-    updatesPNeighbours();
-    ssF.lemmaState2draggabilityFlags(); //only for flcs
+    Pqix2PNeighbors();
+    //changes only flcs
+    ssF.lemmaState2hideDragPoints();
     return;
 
+    ///todom correct scenario by using bodyq2xy.qstart and
+    ///qend
     function buildsSagitta( bP ){
         const Dt = ssD.Dt;
         const qnode_t = bP.qnode_t;
@@ -48,12 +59,12 @@ function builds_sagitta8fQR( rgOrb ){
         // //\\ interpolates_t2q
         //--------------------------------
         var qplus = interpolates_t2q( qnode_t + Dt );
-        if( !qplus ) return false;
+        if( !qplus || qplus<=0 || qplus>sf.qSTEPS ) return false;
         bP.qplus = qplus;
         const rrplus = bodyq2xy( qplus );
 
         var qminus = interpolates_t2q( qnode_t - Dt );
-        if( !qminus ) return false;
+        if( !qminus || qminus<=0 || qminus>sf.qSTEPS ) return false;
         bP.qminus = qminus;
         const rrminus = bodyq2xy( qminus );
 
@@ -76,14 +87,16 @@ function builds_sagitta8fQR( rgOrb ){
     }
 
     ///tInt - time in which to interpolate
+    ///returned q can be out of range,
+    ///outer function must check for this if needed,
     function interpolates_t2q( tInt ){
         if( CR ) {
             tInt = ( 2*tRANGE + tInt ) % tRANGE;
-            var tix = Math.floor( tInt/tSTEP );
+            var tix = Math.floor( tInt * tSTEP_inv );
             tix = ( tPOINTS + tix ) % tPOINTS;
         } else {
             ////checks overlap for non-CR orbits
-            var tix = Math.floor( tInt/tSTEP );
+            var tix = Math.floor( tInt * tSTEP_inv );
             if( tInt <= 0 || tix >= tPOINTS ) return;
         }
         const bLow = tix2qnode[tix];
@@ -97,23 +110,28 @@ function builds_sagitta8fQR( rgOrb ){
         const qHigh= bHigh.q;
 
         //not sure what is faster
-        const qT = qLow + (tInt - tLow)*
+        const qAtTime = qLow + (tInt - tLow)*
             ( qHigh - qLow ) / (tHigh-tLow);
         //this makes bigger chopping on sagitta graph
-        //const qT = qLow + (tInt - tLow)*bLow.dq_dt;
+        //const qAtTime = qLow + (tInt - tLow)*bLow.dq_dt;
         //but possibly is good when qix gap = 5,
 
-        return qT;
+        return qAtTime;
     }
 }
 
-function updatesPNeighbours(){
+function Pqix2PNeighbors(){
     const rgP = rg.P;
     const Porb = ssD.qix2orb[ rgP.qix ];
-    rgP.qplus = Porb.qplus;
     nspaste( rgP.pos, Porb.rr );
+    if( Porb.skipPoint ) {
+        ssF.fcls_toggle_yes8no( 'sagittable-p', false );
+        return;
+    }
+    ssF.fcls_toggle_yes8no( 'sagittable-p', true );
+    rgP.qplus = Porb.qplus;
     nspaste( rg.Q.pos, Porb.rrplus );
-    if( sconf.FORCE_CALCULATION_IS_BASED_ON_TIME ){
+    if( sf.FORCE_CALCULATION_IS_BASED_ON_TIME ){
         nspaste( rg.rrminus.pos, Porb.rrminus );
         rgP.qminus = Porb.qminus;
     }

@@ -1,6 +1,6 @@
 ( function() {
     var {
-        ns, sn, $$, nsmethods, haz, nssvg, nspaste, globalCss,
+        ns, sn, $$, nsmethods, haz, nssvg, nspaste, gloCss,
     } = window.b$l.nstree();
     nsmethods.createsAutoGraphFW = createsAutoGraphFW;
     return;
@@ -107,7 +107,7 @@
             //===========================================
             // //\\ creates fw global CSS
             //===========================================
-            globalCss.update( `
+            gloCss.update( `
                 .autograph-container {
                     position: relative;
                     width   : 65%;

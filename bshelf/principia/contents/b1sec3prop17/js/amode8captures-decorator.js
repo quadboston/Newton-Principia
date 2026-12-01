@@ -11,10 +11,10 @@ return;
 ///"init model parameters"
 function amode2rgstate_decorator (){
     //todo restore
-    const { logic_phase, aspect, subessay } = amode;
+    const { studystep, aspect, subessay } = amode;
     {
         ////todm make settable in sconf.js
-        if( logic_phase === 'scholium' ||
+        if( studystep === 'scholium' ||
             ( amode.subessay === 'corollary3' ||
               amode.subessay === 'corollary4' )
         ){

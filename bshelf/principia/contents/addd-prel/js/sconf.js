@@ -1,12 +1,12 @@
 {
-    const { ns, tpelect, fconf, sconf, sf } =
+    const { gloCss, tpelect, fconf, sconf, sf } =
         window.b$l.atree({ ssFList : { init_conf } });
 
     function init_conf(){
         //todm: the site css runs before this module,
         //      so some settings are skipped here,
         //      patch:
-        ns.globalCss.update(
+        gloCss.update(
             `
                 .top-media-controls .help-box {
                     opacity : 0;

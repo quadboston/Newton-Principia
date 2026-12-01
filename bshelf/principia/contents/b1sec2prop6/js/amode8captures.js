@@ -8,7 +8,7 @@ return;
 
 
 function amode2rgstate( captured ){
-    var { logic_phase, aspect, subessay } = amode;
+    var { studystep, aspect, subessay } = amode;
     rg.foldPoints.cpivots.forEach( (fp,ppix) => {
         fp.rgShape.undisplay = true;
     });

@@ -15,18 +15,18 @@ function buildsOrbit (rgOrb){
 
     //local shortcuts
     const qPOINTS = sconf.qPOINTS;
-    const qrange = sconf.CURVE_RANGE;
-    const qSTEP = sconf.qSTEP;
-    const ORBIT_Q_START = sconf.curve.ORBIT_Q_START;
-    const dyn_q2xy = rgOrb.bodyq2xy;
+    const qrange = ssD.qRANGE;
+    const qSTEP = ssD.qSTEP;
+    const qSTART = sconf.curve.qSTART;
+    const bodyq2xy = rgOrb.bodyq2xy;
     const qix2o = qix2orb; //local for speed
 
     qix2o.length = 0;
     foldPoints.length = 0;
     for (var qix = 0; qix<qPOINTS; qix++ ){
         var bP = qix2o[ qix ] = mcurve.planeCurveDerivatives(
-            dyn_q2xy,
-            ORBIT_Q_START + qix * qSTEP,
+            bodyq2xy,
+            qSTART + qix * qSTEP,
             rg.S.pos,
         );
         bP.qix = qix;
@@ -53,13 +53,15 @@ function buildsOrbit (rgOrb){
         //----------------------------------------------------------
         //for "kepler force" which shape is defined by curve geomety,
         //direction of force is honored,
-        //ultForce = -bk * 1/(SY^2 * PV), in terms of prop6, cor.3:
+        //ultForce = //in Vect Calc context
+        //-bₖ * 1/(SY² * PV), //in prop6, cor.3: context
         const ultForce = -bk * c / (r2*sinOmega*sinOmega*sinOmega)
             * 2; //2 is for exact numerical equality with cor. 3.
         //proof:
         //  c/sinOmega = 1/(Rc * sinOmega) = 2/PV,
-        //  r2*sinOmega^2 = SY^2
-        //  2f = ultForce = -bk / (SY^2*PV); 𝗳 = f * 𝗲.
+        //  r²*sinOmega² = SY²
+        //  2f = ultForce = -bₖ / (SY²*PV);
+        //  𝗳 = f * 𝗲. //Vect. Calc.
         const absForce = Math.abs(ultForce);
         if( absForce === Infinity || MAX_ACCEPTED_FORCE < absForce ){
             foldPoints.push( [ rr[0], rr[1] ] );

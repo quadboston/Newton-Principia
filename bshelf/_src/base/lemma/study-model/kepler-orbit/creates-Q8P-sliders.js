@@ -5,29 +5,30 @@
 const { sn, nspaste, fldo, ssD,stdMod, sconf, rg, ssF } =
         window.b$l.atree({ ssFList: {
             creates__two_rounds_closest_search,
-            creates_Q8P_sliders,
-}});
-const qix2orb = sn( 'qix2orb', ssD, [] );
+            creates_kepler_P_acceptPos,
+            creates_kepler_Q_acceptPos
+        }});
 const graphArray = sn( 'graphArray', stdMod, [] );
 return;
 
 
-function creates_Q8P_sliders( rgOrb ){
-    /// point P slider
-    rg.P.acceptPos = newPos => {
-        //we do employ a crude search for P, because it has
+function creates_kepler_P_acceptPos( rgOrb ){
+    return ( newPos => { //becomes rg.P_acceptPos =
+        //we do employ a crude search for P, because it is
+        //not a part of calculational model and has
         //only decorational importance
         const qix = stdMod.two_rounds_closest_search(
-            newPos, !!'search from Graph array', 'skip_point' );
-        if( qix !== null ){
-            rg.P.qix = qix;
-            ssF.updatesPNeighbours();
-            stdMod.model8media_upcreate();
-        }
-    }
+        newPos, !!'search from Graph array', !'skip_point' );
+        rg.P.qix = qix;
+        ssF.Pqix2PNeighbors();
+        ssF.lemmaState2hideDragPoints();
+        stdMod.model8media_upcreate();
+    });
+}
 
-    /// point Q slider
-    rg.Q.acceptPos = newPos => {
+function creates_kepler_Q_acceptPos( rgOrb ){
+    const qix2orb = ssD.qix2orb;
+    return ( newPos => { //rg.Q_acceptPos =
         if( rg.P.skipPoint ) return;
         const qix = rg.P.qix;
         //we do employ a precise search for Q, for the sake
@@ -35,11 +36,12 @@ function creates_Q8P_sliders( rgOrb ){
         var Qqix = stdMod.two_rounds_closest_search( newPos );
         if( Qqix === null || Qqix === qix ) return;
 
-
         if( sconf.FORCE_CALCULATION_IS_BASED_ON_TIME ){
             let tt = qix2orb[ Qqix ].qnode_t;
             let Dt = tt - qix2orb[ qix ].qnode_t;
             if( Dt<ssD.tSTEP*(sconf.Q_SLIDER_DELTA_qix_MIN_GAP+1 )||
+                //todom this is pointless sconf.DT_SLIDER_MAX
+                //it must be automatic: tRange*0.2 f.e.
                 sconf.DT_SLIDER_MAX <= Dt ) return;
             //c cc(Dt.toFixed(6),'ssD.tSTEP='+ssD.tSTEP.toFixed(6));
             ssD.Dt = Dt;
@@ -48,19 +50,19 @@ function creates_Q8P_sliders( rgOrb ){
             let Dq = q - qix2orb[ qix ].q;
             if( Dq <=0  || Dq >= sconf.DQ_SLIDER_MAX ) return;
             ssD.Dq = Dq;
-            ssD.Dt = Dq/rg.P.dt_dq;
+            ssD.Dt = Dq/rg.P.dt_dq; //for decoration
         }
         ssF.builds_sagitta8fQR( rgOrb );
         ssF.builds_orbGraphData( rgOrb );
         stdMod.model8media_upcreate();
-    }
+    });
 }
 
 function creates__two_rounds_closest_search() {
     //the more, the better: slider accuracy:
     const SEARCH_POINTS = 50;
     //:alternative orbit arrays to be used:
-    const q2o = qix2orb;
+    const q2o = ssD.qix2orb;
     const ga = graphArray;
 
     stdMod.two_rounds_closest_search = two_rounds_closest_search;
@@ -79,8 +81,7 @@ function creates__two_rounds_closest_search() {
         fromGraph,
         skip_point,
     ){
-        fromGraph = !sn( 'solvable_orbit', fldo, true )
-            ? false : fromGraph;
+        fromGraph = fldo.solvable_orbit ? fromGraph : false;
         const arr = fromGraph ? ga : q2o;
         const len = arr.length;
         const STEP = fromGraph ? 1 :

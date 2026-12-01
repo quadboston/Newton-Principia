@@ -1,4 +1,4 @@
-//todo lemma4, research ver, missed:
+//todom lemma4, research ver, missed:
 //http://localhost/np/prj-a/ad/sites/src/vendor/mathjax/
 //    output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff
 {
@@ -347,7 +347,7 @@ function init_conf (){
                 doPaintPname : false,
             }));
             //merging with original points
-            cp[0].caption = 'a'; //todo fails
+            cp[0].caption = 'a'; //todom fails
             cp[0].draggableX = false;
             cp[0].doPaintPname = true;
             cp[3].caption = 'c';
@@ -355,7 +355,7 @@ function init_conf (){
             cp[ cp.length - 1 ].draggableX = false;
             return cp;
         })(),
-        initShapes: (gshape, rgn)=>{
+        initShape: (gshape, rgn)=>{
             toreg( 'leftFunction' );
             rg[rgn].gshape2svg = ()=>{
                 rg.leftFunction.dividedDifferences
@@ -408,7 +408,7 @@ function init_conf (){
             rplast.doPaintPname = true;
             return rp;
         })(),
-        initShapes: (gshape, rgn)=>{
+        initShape: (gshape, rgn)=>{
             toreg( 'rightFunction' );
             rg[rgn].gshape2svg = ()=>{
                 rg.rightFunction.dividedDifferences
@@ -444,7 +444,7 @@ function init_conf (){
             undisplayAlways : true,
             doPaintPname    : false
         })),
-        initShapes: (gshape, rgn)=>{
+        initShape: (gshape, rgn)=>{
             rg[rgn].gshape2svg = _=>{};
             //-------------------------------------------------
             // //\\ configs model parameters
@@ -491,7 +491,7 @@ function legacyPatch(){
             op.rgn = rgn;
             op.kind = POINT;
             gshapes.push( op );
-            //todo patch for lemma4
+            //todom patch for lemma4
             op.originalPointsParentName = rgn;
         }
     }
@@ -513,7 +513,7 @@ function doExtendPointsArray( parr, rgn ){
         gs.rgn = rgn + '-' + pix;
         gs.kind = POINT;
 
-        //todo patch for lemma4
+        //todom patch for lemma4
         gs.originalPointsParentArrayName = rgn;
         gs.originalPointsParentArrayIndex = pix;
 

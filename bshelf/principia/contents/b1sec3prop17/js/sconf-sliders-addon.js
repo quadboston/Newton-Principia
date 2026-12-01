@@ -47,7 +47,7 @@ function completesSlidersCreation_addon (){
     };
 
     rg.f.acceptPos = ( newPos, dragMove ) => {
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
         var newPos0 = dragMove[0] *
                         0.5 //decreases slider sensetivity
                         + sData.Lpos0_g;
@@ -136,14 +136,14 @@ function completesSlidersCreation_addon (){
 
         stdMod.model8media_upcreate();
     }
-    //=========================================================================
+    //==================================================================
     // \\// gamma slider
-    //=========================================================================
+    //==================================================================
 
-    //=========================================================================
+    //==================================================================
     // //\\ sample slider for point r
     //      for Kepler_v
-    //=========================================================================
+    //==================================================================
     rg.vSample.processOwnDownEvent = function() {
         ////apparently, there is no arg at this version,
         ////            and useless "function.this" === rg.Q
@@ -163,7 +163,7 @@ function completesSlidersCreation_addon (){
     };
 
     rg.vSample.acceptPos = ( newPos, dragMove ) => {
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
         const pp      = rg.p.pos;
         let np        = nspaste( [], [
                             dragMove[0] + sData.pos_r[0],
@@ -230,8 +230,8 @@ function completesSlidersCreation_addon (){
 
         stdMod.model8media_upcreate();
     }
-    //=========================================================================
+    //==================================================================
     // \\// sample slider for point r
-    //=========================================================================
+    //==================================================================
 }
 }

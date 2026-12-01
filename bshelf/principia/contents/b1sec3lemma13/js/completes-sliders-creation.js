@@ -23,7 +23,7 @@ function completesSlidersCreation(){
             t = ( t + sconf.curve.curveParFiMax ) %
                 sconf.curve.curveParFiMax;
         } //  return false;
-        var newP = rg.borbit.dyn_q2xy( t );
+        var newP = rg.borbit.bodyq2xy( t );
         newPos[0] = newP[0];
         newPos[1] = newP[1];
         //--------------------------------------------------

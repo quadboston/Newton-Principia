@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 The ¦ABD ACE¦spaces¦¦ which a body describes when urged by any finite force, whether
@@ -16,7 +16,7 @@ times¦¦.
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 Let the times be represented by lines ¦AD¦¦ and ¦AE¦¦, and the generated
@@ -35,7 +35,7 @@ is, at the very beginning of the motion these spaces will be (by
   "subessayCaption" : "Corollary 1",
   "subessay" : "cor-1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 And hence it is easily concluded that when bodies describe 

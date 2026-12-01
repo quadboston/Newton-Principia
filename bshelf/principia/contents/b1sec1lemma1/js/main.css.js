@@ -1,6 +1,6 @@
 ( function() {
     var {
-        globalCss,
+        gloCss,
         sapp,
     } = window.b$l.atree({
         setModule
@@ -19,7 +19,7 @@
     ///not in effect ... needs more work
     function updatesLemmaCss()
     {
-        globalCss.update( `
+        gloCss.update( `
             .bsl-approot .bsl-simscene svg text {
                 font-family : MJXc-TeX-math-I, MJXc-TeX-math-Ix, MJXc-TeX-math-Iw;
             }

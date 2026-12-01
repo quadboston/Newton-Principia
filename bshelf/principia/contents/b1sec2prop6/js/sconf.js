@@ -1,6 +1,5 @@
 (function(){
-const {
-        nspaste, hafa, haff, fconf, sf, tprepo, tpelect, stripp,
+const { nspaste, hafa, haff, fconf, sf, tprepo, tpelect, stripp,
         bezier, CONST,  ssF, rg, stdMod,  ssD, gshapes, apush,
       } = window.b$l.atree({ ssFList: {
         init_conf
@@ -60,8 +59,8 @@ function init_conf (){
     // //\\ sconf.curve
     //----------------------------
     sf.curve = stripp({
-        ORBIT_Q_START: 0,
-        ORBIT_Q_END: 1,
+        qSTART: 0,
+        qEND: 1,
         //diagramOrigin: sf.diagramOrigin,
     });
     //----------------------------
@@ -91,8 +90,6 @@ function init_conf (){
     sf.rgPq = 0.270;
     const FT = sf.FORCE_CALCULATION_IS_BASED_ON_TIME = true; //t vs q
     sf.DQ_SLIDER_MAX = FT ? null : 0,5; //0.69;
-    //sf.DQ_SLIDER_MIN = FT ? null : 0.0001;
-    //sf.DT_SLIDER_MAX = FT ? 0.18 : null;
     sf.DT_SLIDER_MAX = FT ? 0.15 : null;
     //intervals of dt or dq to construct an arc for
     //fQR or sagitta,
@@ -212,7 +209,7 @@ function init_conf (){
             draggableY  : true,
             doPaintPname : false,
         })),
-        initShapes: (gshape, rgn)=>{
+        initShape: (gshape, rgn)=>{
             let cps = gshape.cpivots;
             let pivots_modelPos = cps.map( (cp,cpix) => {
                 const rgPivot = rg[ rgn + '-' + cpix ];
@@ -293,12 +290,13 @@ function init_conf (){
         rgn: 'P,sagitta',
         pcolor : el.sagitta,
         vectorTipIx : 1,
-        cssClass: 'flcs--off-non-solvable_orbit',
+        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
     },
     {
         rgn: 'Q,rrminus',
         pcolor : el.sagitta,
-        cssClass: 'flcs--off-non-solvable_orbit',
+        cssClass: 'flcs--off-non-solvable_orbit '+
+                  'flcs--off-non-sagittable-p',
     },
     {
         rgn:'SP',
@@ -313,7 +311,7 @@ function init_conf (){
     {
         rgn: 'PR',
         pcolor : el.body,
-        cssClass: 'subessay--corollary1',
+        cssClass: 'subessay--corollary1 subessay--corollary3 flcs--off-non-sagittable-p',
     },
     {
         rgn: 'SY',
@@ -324,8 +322,8 @@ function init_conf (){
         rgn: 'QR',
         pcolor : el.fQR,
         cssClass:
-            'subessay--corollary3 subessay--corollary1 ' +
-            'logic_phase--off-addendum',
+            'subessay--corollary3 subessay--corollary1 subessay--corollary5 ' +
+            'studystep--off-addendum flcs--off-non-sagittable-p',
     },
     {
         rgn: 'QP',
@@ -335,12 +333,13 @@ function init_conf (){
     {
         rgn: 'SQ',
         pcolor: el.proof,
-        cssClass: 'subessay--corollary1',
+        cssClass: 'subessay--corollary1 flcs--off-non-sagittable-p',
     },
     {
         rgn: 'QT',
         pcolor : el.fQR,
-        cssClass: 'subessay--corollary1 subessay--corollary5',
+        cssClass: 'subessay--corollary1 subessay--corollary5' +
+                  ' flcs--off-non-sagittable-p',
     },
     {
         rgn: 'PC',
@@ -357,7 +356,7 @@ function init_conf (){
         pcolor : el.body,
         cssClass:
             'subessay--corollary1 ' +
-            'subessay--corollary3 subessay--corollary5',
+            'subessay--corollary3 subessay--corollary5 flcs--off-non-sagittable-p',
     },
     {
         rgn: 'P,rrminus',
@@ -386,9 +385,13 @@ function init_conf (){
         letterRotRadius : 40,
         draggableX  : true,
         draggableY  : true,
-        cssClass: 'flcs--off-non-solvable_orbit',
+        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
         conditionalDrag:
-            'flcs--solvable_orbit',
+            'flcs--sagittable-p',
+        initShape: (gshape, rgn)=>{
+            rg[rgn].acceptPos =
+                ssF.creates_kepler_Q_acceptPos(rg.borbit);
+        }
      },
      {
         rgn: 'S',
@@ -398,7 +401,7 @@ function init_conf (){
         draggableX: true,
         draggableY: true,
         initialR: 5,
-        initShapes: (gshape, rgn)=>{
+        initShape: (gshape, rgn)=>{
             rg[rgn].DRAGGEE_HALF_SIZE = 15;
             rg[rgn].acceptPos = newPos => {
                 //does this for decorational purposes
@@ -415,6 +418,10 @@ function init_conf (){
         draggableX  : true,
         draggableY  : true,
         initialR    : 5,
+        initShape: (gshape, rgn)=>{
+            rg[rgn].acceptPos =
+                ssF.creates_kepler_P_acceptPos(rg.borbit);
+        }
      },
      {
         rgn: 'rrminus',
@@ -422,7 +429,7 @@ function init_conf (){
         pcolor: el.sagitta,
         letterAngle: 225,
         letterRotRadius: 40,
-        cssClass: 'flcs--off-non-solvable_orbit',
+        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
         doPaintPname: false,
      },
      {
@@ -433,7 +440,7 @@ function init_conf (){
         letterRotRadius : 25,
         doPaintPname : false,
         undisplayAlways: true,
-        cssClass: 'flcs--off-non-solvable_orbit',
+        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
      },
      {
         rgn: 'sagittaTip',
@@ -445,7 +452,7 @@ function init_conf (){
         doPaintPname: true,
         undisplayAlways: true,
         cssClass: 'tp-sagitta '+
-            'flcs--off-non-solvable_orbit aspect--off-english',
+            'flcs--off-non-solvable_orbit aspect--off-english flcs--off-non-sagittable-p',
      },
      {
         rgn: 'QtimeDecor',
@@ -456,29 +463,30 @@ function init_conf (){
         letterShift : [10,0],
         letterRotRadius : 40,
         cssClass: 'tp-dtime flcs--off-non-solvable_orbit ' +
-            'logic_phase--off-claim',
+            'studystep--off-claim flcs--off-non-sagittable-p',
      },
      {
          rgn: 'R',
          pcolor : el.fQR,
          letterAngle : 45,
          cssClass:
-            'subessay--corollary1 subessay--corollary3 ' +
-            'logic_phase--off-addendum',
+            'subessay--corollary1 subessay--corollary3 subessay--corollary5 ' +
+            'studystep--off-addendum flcs--off-non-sagittable-p',
       },
       {
         rgn: 'T',
         pos: [0,0],
         pcolor : el.proof,
         letterAngle : 180,
-        cssClass: 'subessay--corollary1 subessay--corollary5',
+        cssClass: 'subessay--corollary1 subessay--corollary5' +
+                  ' flcs--off-non-sagittable-p',
       },
       {
          rgn: 'Z',
          pos: [111111,111111],
          pcolor : el.body,
          letterAngle : 45,
-         cssClass: 'subessay--corollary1',
+         cssClass: 'subessay--corollary1 flcs--off-non-sagittable-p',
       },
       {
          rgn: 'V',
@@ -506,7 +514,7 @@ function init_conf (){
          rgn: 'A',
          pos: A,
          pcolor : el.given,
-         cssClass: 'logic_phase--dummy',
+         cssClass: 'studystep--dummy',
       },
       {
          rgn: 'nonSolvableMark' ,

@@ -1,6 +1,6 @@
 ( function() {
     var {
-        sn, eachprop, nspaste, haz, globalCss,
+        sn, eachprop, nspaste, haz, gloCss,
         ssD, sDomF, ssF, exegs, rg,
     } = window.b$l.atree({
         ssFList :
@@ -57,8 +57,8 @@
         ///Frag. step VI. Highlighted global CSS.
         ssF.v2_tplinks_2_highlightCss( nextTplinks, );
         //inserts tp-highlight-machinery css into html-document
-        //globalCss.update( styleStr, 'style8afrag8media8anchors-media' );
-        globalCss.update( styleAnchors, 'style8afrag8media8anchors-anchors' );
+        //gloCss.update( styleStr, 'style8afrag8media8anchors-media' );
+        gloCss.update( styleAnchors, 'style8afrag8media8anchors-anchors' );
         //***********************************************************
     }
 
@@ -114,7 +114,7 @@
 
         //inserts tp-highlight-machinery css into html-document,
         //only for new nextTplinks
-        styleAnchors && globalCss.update( styleAnchors, 'style8afrag8media8anchors-'+
+        styleAnchors && gloCss.update( styleAnchors, 'style8afrag8media8anchors-'+
             newlyDigestedStyleId  );
         //***********************************************************
         newlyDigestedStyleId++;

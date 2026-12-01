@@ -141,7 +141,7 @@ function init_conf(){
         {
             kind: CURVE,
             rgn: 'borbit',
-            initShapes: ()=>{
+            initShape: ()=>{
                 stdMod.init__Shapes()
             },
             //todm apparently needs implementation

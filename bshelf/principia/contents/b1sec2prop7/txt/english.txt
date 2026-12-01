@@ -1,7 +1,7 @@
 
 *::*claim|english
 {
-  "logic_phaseCaption" : "Problem 2",
+  "studystepCaption" : "Problem 2",
   "default" : "1",
   "menuCaption" : "Text"
 }
@@ -21,7 +21,7 @@ of the ¦force¦centripetal force¦¦ tending toward any ¦S¦given point¦¦.
   "menuCaption" : "Text",
   "subessayCaption" : "[<i>First solution</i>]",
   "subessay" : "solution",
-  "logic_phaseCaption" : "Solutions"
+  "studystepCaption" : "Solutions"
 }
 *..*
 Let ¦borbit¦VQPA¦¦ be the ¦borbit¦circumference of the circle¦¦, ¦S¦¦ the given
@@ -60,7 +60,7 @@ distance or altitude ¦SP¦¦ and the cube of the ¦PV¦chord¦¦ jointly. &nbsp
   "menuCaption" : "Text",
   "subessayCaption" : "<i>Another solution</i>",
   "subessay" : "another-solution",
-  "logic_phaseCaption" : "Solutions"
+  "studystepCaption" : "Solutions"
 }
 *..*
 Draw ¦SY¦¦ perpendicular to the tangent ¦PR¦¦ produced; then, because triangles ¦SY PY SP¦SYP¦¦ and ¦PV AP AV¦VPA¦¦
@@ -80,7 +80,7 @@ as ¦SP¦¦² x ¦PV¦¦³ / ¦AV¦¦², that is, because ¦AV¦¦ is given, inv
 {
   "subessayCaption" : "Corollary 1",
   "subessay" : "corollary1",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 Hence, if the given point ¦S¦¦ to which the ¦force¦centripetal force¦¦

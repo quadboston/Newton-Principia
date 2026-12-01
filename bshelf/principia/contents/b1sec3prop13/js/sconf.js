@@ -125,13 +125,13 @@ ssF.init_conf=function(){
         {
           kind: CURVE,
           rgn : 'borbit',
-          initShapes: ()=>{
+          initShape: ()=>{
             stdMod.init__borbitTripleShapes( op );
             let {
                 rr,
                 projectionOfCenterOnTangent,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.dyn_q2xy,
+                rg.borbit.bodyq2xy,
                 op.PparQ_initial,
                 rg.S.pos,
             );
@@ -190,13 +190,13 @@ ssF.init_conf=function(){
     // \\// Book's prop. 11
     //-----------------------------------------
     { rgn: 'PC', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'S,Fi', pcolor: el.shadow,
-                    cssClass: 'logic_phase--none',
+                    cssClass: 'studystep--none',
     },
     { rgn: 'ST', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'SY', pcolor: el. proof,
                 captionShiftNorm : -28,
@@ -217,7 +217,7 @@ ssF.init_conf=function(){
     },
     { rgn: 'P,omegaHandle',
         pcolor: el.context,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     { rgn: 'PZ', pcolor: el.body,
                 cssClass: 'subessay--solution',
@@ -228,7 +228,7 @@ ssF.init_conf=function(){
     { rgn: 'PR',
         pcolor: el.body,
         'stroke-width' : 2,
-        cssClass: 'logic_phase--corollary',
+        cssClass: 'studystep--corollary',
         captionShiftNorm : -18, },
     { rgn: 'P,vb', pcolor: el.body, 'stroke-width' : 2,
                     captionShiftNorm : -18,
@@ -237,14 +237,14 @@ ssF.init_conf=function(){
     },
     { rgn: 'QR',
         pcolor: el.displacement,
-        cssClass: 'logic_phase--proof subessay--corollary2',
+        cssClass: 'studystep--proof subessay--corollary2',
     },
     { rgn: 'QT',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof subessay--corollary2',
+        cssClass: 'studystep--proof subessay--corollary2',
     },
     { rgn: 'PT', pcolor: el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'DK', pcolor: el.proof,
                 cssClass: 'subessay--solution',
@@ -280,7 +280,7 @@ ssF.init_conf=function(){
                 cssClass: 'subessay--solution',
     },
     { rgn: 'Tv', pcolor: el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'xv', pcolor: el.proof,
                 cssClass: 'subessay--solution',
@@ -292,13 +292,13 @@ ssF.init_conf=function(){
                 cssClass: 'subessay--solution',
     },
     { rgn: 'PF', pcolor: el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'A,AA', pcolor: el.proof,
-                    cssClass: 'logic_phase--none'
+                    cssClass: 'studystep--none'
     },
     { rgn: 'B,BB', pcolor: el.proof,
-                    cssClass: 'logic_phase--none'
+                    cssClass: 'studystep--none'
     },
     { rgn: 'AT', pcolor: el.proof,
                 cssClass: 'subessay--none',
@@ -311,12 +311,12 @@ ssF.init_conf=function(){
     },
     { rgn: 'L,LL',
         pcolor: el.borbit,
-        cssClass: 'logic_phase--proof subessay--corollary2',
+        cssClass: 'studystep--proof subessay--corollary2',
         captionShiftNorm : 22,
         lposYSugar : 3
     },
     { rgn: 'SL', pcolor: el.borbit,
-                cssClass: 'logic_phase--none'
+                cssClass: 'studystep--none'
     },
     { rgn: 'CD', pcolor: el.proof,
                 cssClass: 'subessay--solution',
@@ -332,20 +332,20 @@ ssF.init_conf=function(){
                 cssClass: 'subessay--none',
     },
     { rgn: 'u,VV', pcolor: el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'uP', pcolor: el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'PQ', pcolor: el.proof,
                 cssClass: 'subessay--solution',
     },
     { rgn: 'P,VV', pcolor: el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'ZetaStart,ZetaEnd',
             pcolor: el.borbit,
-            cssClass: 'logic_phase--none',
+            cssClass: 'studystep--none',
     },
     ]);
     //*************************************
@@ -452,14 +452,14 @@ ssF.init_conf=function(){
             pcolor: el.proof,
             //letterAngle : 180,
             letterRotRadius : 20,
-            cssClass: 'logic_phase--proof subessay--corollary2',
+            cssClass: 'studystep--proof subessay--corollary2',
         },
         { rgn: 'R',
             pcolor: el.proof,
             letterAngle : -45,
             letterRotRadius : 20,
-            cssClass: 'logic_phase--proof ' +
-                      'logic_phase--corollary',
+            cssClass: 'studystep--proof ' +
+                      'studystep--corollary',
         },
         { rgn: 'Y',
             pcolor: el.proof,
@@ -539,7 +539,7 @@ ssF.init_conf=function(){
         { rgn: 'C',
             pcolor: el.borbit,
             letterAngle : -45,
-            cssClass: 'logic_phase--proof',
+            cssClass: 'studystep--proof',
         },
 
         //----------------------------------------
@@ -599,7 +599,7 @@ ssF.init_conf=function(){
             letterRotRadius : 20,
             draggableX  : true,
             draggableY  : true,
-            cssClass: 'logic_phase--proof subessay--corollary2',
+            cssClass: 'studystep--proof subessay--corollary2',
         },
 
         // //\\ eccentricity slider

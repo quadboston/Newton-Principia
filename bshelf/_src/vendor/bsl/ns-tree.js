@@ -47,10 +47,11 @@ function nstree(){
         hafff       : ns.hafff,
         hafb        : ns.hafb,
         han         : ns.han,
-        stripp  : ns.stripp,
-        globalCss   : ns.globalCss,
+        stripp      : ns.stripp,
+        gloCss      : ns.gloCss,
         url2conf    : ns.url2conf,
         eachprop    : ns.eachprop,
+        eachvalue   : ns.eachvalue,
         mapp        : ns.mapp,
         paste       : ns.paste,           //todm: remove
         nspaste     : ns.paste,

@@ -1,9 +1,8 @@
 (function(){
-
-const {ns, sn, eachprop, exegs, topics, fconf, references, ssD} =
-        window.b$l.atree({ ssFList: {
+const { ns, sn, eachprop, gloCss, exegs, topics, fconf, references,
+        ssD} = window.b$l.atree({ ssFList: {
         exegs_2_frags,
-    },
+      }
 });
 
 
@@ -47,15 +46,15 @@ function exegs_2_frags (){
     //==============================================
     // //\\ sapwns script-embedded-in-text to html
     //==============================================
-    eachprop( exegs, ( logic_phaseAspects, logic_phase_id ) => {
-        //allTkeys[ logic_phase_id ] = true;
-        eachprop( logic_phaseAspects, ( exAspect, aspect_id ) => {
+    eachprop( exegs, ( studystepAspects, studystep_id ) => {
+        //allTkeys[ studystep_id ] = true;
+        eachprop( studystepAspects, ( exAspect, aspect_id ) => {
             //allAkeys[ aspect_id ] = true;
             exAspect.subexegs.forEach( ( subexeg, exegId ) => {
                 //dirt: subexeg.domComponents  = [];
                 const subessay = subexeg.essayHeader.subessay;
                 subexeg.classStr = 'original-text ' +
-                    logic_phase_id + ' ' + aspect_id +
+                    studystep_id + ' ' + aspect_id +
                     ' subessay-' + subessay;
                 //c cc( exegId, subexeg.classStr );
                 //we do assume that exegId are already
@@ -107,36 +106,88 @@ function exegs_2_frags (){
     // //\\ hide mask core scenario
     //==============================================
     //it is made dynamic because states do depend on lemma's text
-    const flgLessonYes= sn( 'flgLessonYes', ssD );
-    const flgLessonNo= sn( 'flgLessonNo', ssD );
+    //const flgLessonYes= sn( 'flgLessonYes', ssD );
+    //const flgLessonNo= sn( 'flgLessonNo', ssD );
+
     const flgNo= sn( 'flgNo', ssD );
     const flgYes= sn( 'flgYes', ssD );
+    const flgYes_tb= sn( 'flgYes_tb', ssD );
+    const flgYes_tr= sn( 'flgYes_tr', ssD );
+    const flgYes_td= sn( 'flgYes_td', ssD );
     let showCss = '';
+    let showCss_tb = '';
+    let showCss_tr = '';
+    let showCss_td = '';
     let hideCss = '';
     eachprop( flgYes, (prop, kname) => {
         showCss += (showCss ? ',\n' : '\n') +
         `div.bsl-simscene.${kname} .${kname}`;
+    });
+    eachprop( flgYes_tb, (prop, kname) => {
+        showCss_tb += (showCss_tb ? ',\n' : '\n') +
+        `div.bsl-simscene.${kname} table.${kname}`;
+    });
+    eachprop( flgYes_tr, (prop, kname) => {
+        showCss_tr += (showCss_tr ? ',\n' : '\n') +
+        `div.bsl-simscene.${kname} tr.${kname}`;
+    });
+    eachprop( flgYes_td, (prop, kname) => {
+        showCss_td += (showCss_td ? ',\n' : '\n') +
+        `div.bsl-simscene.${kname} td.${kname}`;
     });
     eachprop( flgNo, (prop, kname) => {
         const positive = kname.replace('--off-','--');
         hideCss += (hideCss ? ',\n' : '\n') +
         `div.bsl-simscene.${positive} .${kname}`;
     });
-    const resultCss = `
+    let resultCss = `
         .bsl-simscene .hideefw
         {
             display: none;
         }
-    ` +  showCss + `
+    `;
+    if( showCss ){
+        resultCss += `
+        ${showCss}
         {
             display: block;
         }
-    ` +  hideCss + `
+    `;
+    }
+    if( showCss_tb ){
+        resultCss += `
+        ${showCss_tb}
         {
-            display: none;
-        }`
-    ;
-    ns.globalCss.update( resultCss );
+            display: table;
+        }
+    `;
+    }
+    if( showCss_tr ){
+        resultCss += `
+        ${showCss_tr}
+        {
+            display: table-row;
+        }
+    `;
+    }
+    if( showCss_td ){
+        resultCss += `
+        ${showCss_td}
+        {
+            display: table-cell;
+        }
+    `;
+    }
+    if( hideCss ){
+        resultCss += `
+            ${hideCss}
+            {
+                display: none;
+            }
+        `;
+    }
+    gloCss.update( resultCss );
+    //good debug c cc( resultCss );
     //==============================================
     // \\// hide mask core scenario
     //==============================================

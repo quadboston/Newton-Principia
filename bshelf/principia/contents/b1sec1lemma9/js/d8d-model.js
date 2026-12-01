@@ -1,6 +1,7 @@
 ( function() {
     var {
-        ns,
+        haz,
+        gloCss,
         sn,
         bezier,
         fapp,
@@ -88,7 +89,7 @@
         //moves when the tiltAngle changes.  The following needs the initial E y position.  This could be computed using the initial tiltAngle and initial
         //point C y.  However if achieved stored the initial the tiltAngle, it would not have access to the initial point C y.
         var wpoint              = rg.E;
-        wpoint.dragDecorColor   = ns.haz( rg.E, 'pcolor' ) || sDomF.rgn0arrc_2_rgba( 'given' );
+        wpoint.dragDecorColor   = haz( rg.E, 'pcolor' ) || sDomF.rgn0arrc_2_rgba( 'given' );
         wpoint.spinnerClsId       = 'E';
         rgx2dragwraps({
             achieved            : rg.E.pos.concat([]),
@@ -137,7 +138,7 @@
         wpoint.spinnerClsId       = 'C';
         wpoint.dragDecorColor   = sDomF.rgn0arrc_2_rgba( 'given' );
 
-        //todo why this is not included into slider body?
+        //todom why this is not included into slider body?
         //if( !sconf.hideProofSlider ){
             rgx2dragwraps({
                 achieved            : sconf.tC,
@@ -148,7 +149,7 @@
                     var ach = arg.pointWrap.achievedtop;
                     switch( arg.down_move_up ) {
                         case 'up':
-                            ach.achieved = ssD.tC; //todo? //start here
+                            ach.achieved = ssD.tC; //todom? //start here
                             sDomF.shows_book_picture();
                         break;
                         case 'move':
@@ -158,8 +159,8 @@
                                          sconf.med2mod * sDomF.dom2med();
                              newCx = Math.max( newCx, Cx_min );
                              var newTC = ssF.x0y_2_t( newCx, 0 );
-                             ssD.tC = newTC; //todo correct? //start here
-                             stdMod.model8media_upcreate(); //todo correct?
+                             ssD.tC = newTC; //todom correct? //start here
+                             stdMod.model8media_upcreate(); //todom correct?
                         break;
                     }
                 }
@@ -189,7 +190,7 @@
         //  -Works for both lemma 9 and 10
 
         var wpoint              = rg.pivotPoint1;
-        wpoint.dragDecorColor   = ns.haz( rg.pivotPoint1, 'pcolor' )
+        wpoint.dragDecorColor   = haz( rg.pivotPoint1, 'pcolor' )
             || sDomF.rgn0arrc_2_rgba( 'proof' );
         wpoint.spinnerClsId     = 'pivotPoint1';
         rgx2dragwraps({
@@ -237,7 +238,7 @@
         //.........................................
         var mainCurve           = rg['mainCurve'];
         var wpoint              = mainCurve.mediael.pivotPoints[2];
-        wpoint.dragDecorColor   = ns.haz( rg.pivotPoint2, 'pcolor' ) || sDomF.rgn0arrc_2_rgba( 'given' );
+        wpoint.dragDecorColor   = haz( rg.pivotPoint2, 'pcolor' ) || sDomF.rgn0arrc_2_rgba( 'given' );
         wpoint.spinnerClsId        = 'pivotPoint2';
 
         rgx2dragwraps({
@@ -273,7 +274,7 @@
         //.........................................
         // \\// moves bezier end pivot
         //.........................................
-        ns.globalCss.update(); //for decorator
+        gloCss.update(); //for decorator
         return;
 
         function rgx2dragwraps( argc )

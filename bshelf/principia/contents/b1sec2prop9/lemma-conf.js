@@ -4,7 +4,6 @@
         codesList: [
             { src: sm + 'sconf.js' },
             { src: sm + 'model-upcreate.js' },
-            { src: sm + 'main-legend.js' },
         ],
         "contents-list": [
             'txt/latin.txt',

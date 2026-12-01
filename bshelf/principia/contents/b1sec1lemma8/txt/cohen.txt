@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 If the given straight lines ¦AR¦¦ and ¦BR¦¦, together with the arc ¦arc-AB¦ACB¦¦,
@@ -21,7 +21,7 @@ are similar in their ultimate form, and that their ultimate ratio is one of equa
 {
   "subessayCaption" : "Interpretation 1. Bounded triangles.",
   "subessay" : "interpretation1",
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 For while point ¦B¦¦ approaches
@@ -50,7 +50,7 @@ to these, will ultimately become similar and equal to one another. &nbsp; Q.E.D
   "isBonus" : "true",
   "subessayCaption" : "Interpretation 2. Unbounded triangles.",
   "subessay" : "interpretation2",
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 For while point ¦B¦¦ approaches
@@ -75,7 +75,7 @@ to these, will ultimately become similar and equal to one another. &nbsp;&nbsp; 
 
 *::*corollary|english
 {
-  "logic_phaseCaption" : "Corollary"
+  "studystepCaption" : "Corollary"
 }
 *..*
 And hence ¦AR AB BR arc-AB RD AD¦those triangles¦¦ can be used for one another interchangeably in any argumentation concerning ultimate ratios.

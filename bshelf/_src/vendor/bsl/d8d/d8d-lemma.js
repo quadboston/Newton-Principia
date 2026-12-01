@@ -166,17 +166,24 @@ d8dp.lemmaFW = function( apia ){
 
     ///Creates drag handler for each specific point-draggee.
     ///Usually called when each model point is created to be dragged.
-    //todo { var {...} = stripp( api )
-    function pointWrap_2_dragWraps( api ){
+    function pointWrap_2_dragWraps( farg ){
+        const fapi = stripp( farg );
         //---------------------------------------------
         // //\\ AAA PPP III
         //---------------------------------------------
-        var pointWrap = api.pointWrap;
-        //    || {}; //does this has practical value?
-        var cbDownMoveUp_III = api.cbDownMoveUp_III;
-        //to be set at point-def.
-        //:optional
-
+        let {
+            pointWrap,
+            //    || {}; //does this has practical value?
+            cbDownMoveUp_III,
+            //to be set at point-def.
+            update_decPoint,
+            //optional
+            nospinner,
+            orientation,
+            achieved, //a p i sugar
+            dragHandleDOM,
+            tooltip,
+        } = fapi;
         ///////////////////////////////////////////////////////////
         // //\\ the combination of these switches is too convoluted
         //      and needs thought:
@@ -194,22 +201,15 @@ d8dp.lemmaFW = function( apia ){
 
         var individual_zindex    = haz( pointWrap, 'individual_zindex' );
         var makeCentralDiskInvisible = pointWrap.makeCentralDiskInvisible;
-        var update_decPoint      = api.update_decPoint;
-        var nospinner            = api.nospinner;
-        var grabffect            = api.spinnerCursorGrab ||
-                                        spinnerCursorGrab;
-        var grabbedffect         = api.spinnerCursorGrabbed ||
-                                        spinnerCursorGrabbed;
-        var orientation          = api.orientation;
-        var achieved             = api.achieved; //api sugar
-        var dragHandleDOM        = api.dragHandleDOM;
-        var tooltip              = api.tooltip;
+        var grabffect = fapi.spinnerCursorGrab || spinnerCursorGrab;
+        var grabbedffect = fapi.spinnerCursorGrabbed ||
+            spinnerCursorGrabbed;
         //---------------------------------------------
         // \\// AAA PPP III
         //---------------------------------------------
 
         //==============================================
-        // //\\ api.achieved is an optional parameter
+        // //\\ a p i.achieved is an optional parameter
         //      see page footnote comment;
         //==============================================
         if( !has( pointWrap, 'achievedtop' ) ) {
@@ -217,7 +217,7 @@ d8dp.lemmaFW = function( apia ){
                { achieved : achieved } : { achieved : stripp() };
         }
         //==============================================
-        // \\// api.achieved is an optional parameter
+        // \\// a p i.achieved is an optional parameter
         //==============================================
 
         //========================================================
@@ -234,7 +234,7 @@ d8dp.lemmaFW = function( apia ){
 
             if( spinnerClsId ) {
                 //don't do this here: not a d8d concern:
-                //var cssIdLowCase = sDomF.rgid2low(
+                //var cssIdLowCase = nsmethods.rgn2snake(
                 //spinnerClsId );
                 var cssIdLowCase = spinnerClsId;
 
@@ -354,7 +354,7 @@ d8dp.lemmaFW = function( apia ){
         }
 
         ///this thing runs when no update_decPoint is supplied to
-        //      pointWrap_2_dragWraps( api )
+        //      pointWrap_2_dragWraps( a pi )
         ///recall: spinner is a div with two children divs which are animated
         ///        spinner's master-css is made here:
         ///        bsl/d8d/decorator.css.js::creates _spinnerOwnCss

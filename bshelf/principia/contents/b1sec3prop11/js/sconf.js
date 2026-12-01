@@ -1,6 +1,6 @@
 {
 const { nspaste, fconf, sf, tprepo, stripp, CONST, apush, gshapes,
-        tpelect, stdMod, rg
+        tpelect, stdMod, rg, ssF,
       } = window.b$l.atree({ ssFList: { init_conf }});
 const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;
 const el = tpelect;
@@ -60,8 +60,8 @@ function init_conf (){
     sf.curve = stripp({
         ellipseA: 1.07,
         eccentricity: 0.59498295,
-        ORBIT_Q_START: 0,
-        ORBIT_Q_END: 2 * Math.PI,
+        qSTART: 0,
+        qEND: 2 * Math.PI,
         diagramOrigin: sf.diagramOrigin,
         curveParFi0: 0.0 * Math.PI, //todm bug?
     });
@@ -141,12 +141,12 @@ function init_conf (){
     {
         kind: CURVE,
         rgn: 'borbit',
-        initShapes: (gshape)=>{
+        initShape: (gshape)=>{
             const {
-                ellipseA, ellipseB, ORBIT_Q_START, diagramOrigin
+                ellipseA, ellipseB, qSTART, diagramOrigin
             } = sf.curve;
             gshape.rgShape.bodyq2xy = function( q ){
-                q += ORBIT_Q_START;
+                q += qSTART;
                 return [
                     ellipseA * Math.cos( q ) + diagramOrigin[0],
                     ellipseB * Math.sin( q ) + diagramOrigin[1],
@@ -178,7 +178,7 @@ function init_conf (){
     },
 
     { rgn: 'EP', pcolor : el.result,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'ES', pcolor : el.result,
                 cssClass: 'subessay--solution',
@@ -187,7 +187,7 @@ function init_conf (){
                 cssClass: 'subessay--solution',
     },
     { rgn: 'EO', pcolor : el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'PH', pcolor : el.proof,
                 cssClass: 'subessay--solution',
@@ -209,22 +209,22 @@ function init_conf (){
     //-----------------------------------------
 
     { rgn: 'PC', pcolor : el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'SP', pcolor : el.result,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'P,Zminus', pcolor : el.body,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'PZ', pcolor : el.body,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'ZR', pcolor : el.body,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'PR', pcolor : el.body,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'QR', pcolor : el.displacement,
                 cssClass: 'subessay--solution',
@@ -248,10 +248,10 @@ function init_conf (){
                 cssClass: 'subessay--solution',
     },
     { rgn: 'Pv', pcolor : el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'Tv', pcolor : el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'vG', pcolor : el.proof,
                 cssClass: 'subessay--solution',
@@ -260,10 +260,10 @@ function init_conf (){
                 cssClass: 'subessay--solution',
     },
     { rgn: 'A,AA', pcolor : el.proof,
-                    cssClass: 'logic_phase--none'
+                    cssClass: 'studystep--none'
     },
     { rgn: 'B,BB', pcolor : el.proof,
-                    cssClass: 'logic_phase--none'
+                    cssClass: 'studystep--none'
     },
     { rgn: 'AO', pcolor : el.proof,
                 cssClass: 'subessay--solution',
@@ -275,7 +275,7 @@ function init_conf (){
                 cssClass: 'subessay--solution',
     },
     { rgn: 'PO', pcolor : el.proof,
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
     },
     { rgn: 'GO', pcolor : el.proof,
                 cssClass: 'subessay--solution',
@@ -288,19 +288,19 @@ function init_conf (){
                 cssClass: 'subessay--none',
     },
     { rgn: 'u,VV', pcolor : el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'uP', pcolor : el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'PQ', pcolor : el.proof,
                 cssClass: 'subessay--solution',
     },
     { rgn: 'P,VV', pcolor : el.proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     { rgn: 'P,tCircleCenter', pcolor : el.curvature,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     ]);
     //*************************************
@@ -319,7 +319,7 @@ function init_conf (){
         pos: C,
         letterAngle : -135,
         letterRotRadius : 35,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     //-----------------------------------------
     // //\\ Book's prop. 11
@@ -327,7 +327,7 @@ function init_conf (){
     { rgn: 'E',
         pcolor : el.proof,
         letterAngle : 90,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     { rgn: 'H',
         pcolor : el.proof,
@@ -391,7 +391,7 @@ function init_conf (){
     { rgn: 'R',
         pcolor : el.proof,
         letterAngle : 45,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     { rgn: 'Z',
         pcolor : el.body,
@@ -422,7 +422,7 @@ function init_conf (){
         caption : 'V',
         pcolor : el.proof,
         letterAngle : -45,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     //center of instant curvature circle
     { rgn: 'C',
@@ -442,14 +442,14 @@ function init_conf (){
         pcolor : el.proof,
         letterAngle : -45,
         letterRotRadius : 15,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     { rgn: 'tCircleCenter',
         pos : C,
         caption : "C'",
         pcolor : el.curvature,
         letterAngle : -45,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     //----------------------------------------
     // \\// Prop. 10 Book's "another solution"
@@ -469,7 +469,7 @@ function init_conf (){
         pcolor : el.result,
         letterAngle : -45,
         letterRotRadius : 35,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     //----------------------------------------
     // \\// Prop. 11
@@ -484,6 +484,9 @@ function init_conf (){
         letterRotRadius : 35,
         draggableX  : true,
         draggableY  : true,
+        initShape: ()=>{
+            stdMod.creates_S_slider();
+        }
     },
 
     { rgn: 'P',
@@ -493,16 +496,21 @@ function init_conf (){
         letterAngle : 70,
         draggableX  : true,
         draggableY  : true,
+        initShape: (gshape, rgn)=>{
+        rg[rgn].acceptPos =
+            ssF.creates_kepler_P_acceptPos(rg.borbit);
+        }
     },
     { rgn: 'Q',
-        //set in amode8captures
-        //pos: Q,
-
         pcolor : el.proof,
         letterAngle : 225,
         letterRotRadius : 40,
         draggableX  : true,
         draggableY  : true,
+        initShape: (gshape, rgn)=>{
+            rg[rgn].acceptPos =
+                ssF.creates_kepler_Q_acceptPos(rg.borbit);
+        },
         cssClass: 'subessay--solution',
     },
     //---------------------------------------

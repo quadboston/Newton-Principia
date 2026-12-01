@@ -13,11 +13,11 @@
     return;
 
 
-    function makesGraphArray_8_drawsPlots( dyn_q2xy ){
+    function makesGraphArray_8_drawsPlots( bodyq2xy ){
         var xStart   = 0.;
         var xEnd     = sconf.curve.curveParFiMax;
         var rrc      = rg.S.pos;
-        var fun      = dyn_q2xy;
+        var fun      = bodyq2xy;
         var forceGraphArray = [];
         var qPOINTS = 400;
         for (var forceArrayIx = 0; forceArrayIx<=qPOINTS; forceArrayIx++ )
@@ -32,7 +32,7 @@
                 sinOmega, //for Kepler's motion, f = 1/R vₜ² / sin(w)
                 Mu,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.dyn_q2xy,
+                rg.borbit.bodyq2xy,
                 q,
                 rrc,
             );

@@ -39,7 +39,7 @@ function drawAngle(arg){let {
 
         stepsCount,
         captionRadiusIncrease,
-        fill, //todo rid
+        fill, //todom rid
         DRAW_COMPLIMENTARY_SECTOR,
     } = {...arg,__proto__:null};
 
@@ -83,8 +83,8 @@ function drawAngle(arg){let {
     stepsCount = stepsCount || 20;
     fill = fill || rgVertex.pcolor || 'transparent';
 
-    tpClassName = tpClassName || sDomF.rgid2low(
-        //todo rgVertex.rgn or rgidAngle ??
+    tpClassName = tpClassName || nsmethods.rgn2snake(
+        //todom rgVertex.rgn or rgidAngle ??
         rgVertex.rgn );
     angleCaption = angleCaption || caption,
     drawAngleSvg({

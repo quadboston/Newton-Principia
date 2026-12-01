@@ -229,7 +229,7 @@
         });
 
         //:paints colors
-        var lowname = sDomF.rgid2low( rgX.rgn );
+        var lowname = nsmethods.rgn2snake( rgX.rgn );
         rgX.svgel$.addClass( 'to' + fill0stroke + ' thickable tp-' + lowname );
     }
 

@@ -140,14 +140,14 @@
         ///Returns object's property if property does exist. Otherwise, returns empty function.
         ///"Property" is supposed to be of function type.
         ///todm this function should replace haf,
-        function hafa( obj, property ) {
+        function hafa( obj, property ){
             return obj && shortcutInClosure_for_speed.call( obj, property ) ?
                    obj[ property ] : ()=>{};
         };
 
 
         ///Returns function bound to object
-        function hafb( obj, property ) {
+        function hafb( obj, property ){
             return shortcutInClosure_for_speed.call( obj, property ) ?
                    obj[ property ].bind( obj ) : ()=>{};
         };
@@ -156,11 +156,11 @@
         ///empty args, and
         ///               returns function's return.
         ///Otherwise,     returns 'undefined' value.
-        function haff( obj, property ) {
+        function haff( obj, property ){
+            if( !obj ) return;
             if( shortcutInClosure_for_speed.call( obj, property ) ) {
                 if( typeof obj[ property ] === 'function' ) {
-                    var ret = obj[ property ]();
-                    return ret;
+                    return obj[ property ]();
                 }
             }
         }
@@ -829,6 +829,12 @@
         return keys;
     };
 
+    //todom not tested yet, Nov 2026:
+    ns.eachvalue = function( obj, callBack ){
+        if( !obj || typeof obj !== 'object' ) return;
+        Object.values( obj ).forEach( callBack );
+    };
+
     ///maps props of object:
     ///creates new object and copies first level proper props to it,
     ///generalizes Array.map() to Object.map()
@@ -1009,7 +1015,7 @@
 ( function() {
     var DEFAULT_KEY         = 'default-style-tag-class';
  	var ns                  = window.b$l;
-    var globalCss           = ns.sn('globalCss');
+    var gloCss           = ns.sn('gloCss');
     var nsmethods           = ns.sn('methods');
 
     //repo is a set of style-apartments handled separately,
@@ -1017,24 +1023,19 @@
     var repo                = {};
 
     //:methods
-    globalCss.update               = update;
-    globalCss.add8update           = update;
-    globalCss.updateIfDifferent    = updateIfDifferent;
-    globalCss.updateIfKeyDifferent = updateIfKeyDifferent;
-    globalCss.upqueue       = upqueue;
-    globalCss.addText       = addText;
-    globalCss.getText       = getText;
-    globalCss.clearStyleTag = clearStyleTag;
-    globalCss.replace       = replace;
-    globalCss.replaceNow    = replace;
+    gloCss.update               = update;
+    gloCss.add8update           = update;
+    gloCss.updateIfDifferent    = updateIfDifferent;
+    gloCss.updateIfKeyDifferent = updateIfKeyDifferent;
+    gloCss.upqueue       = upqueue;
+    gloCss.addText       = addText;
+    gloCss.getText       = getText;
+    gloCss.clearStyleTag = clearStyleTag;
+    gloCss.replace       = replace;
+    gloCss.replaceNow    = replace;
 
-    nsmethods.rgid2low = rgid2low;
-    nsmethods.camelName2cssName = rgid2low;
+    nsmethods.rgn2snake = rgn2snake;
     return;
-
-
-
-
 
     ///rack is a fully decorated style-tag-unit,
     ///generates rack or returns rack if exists,
@@ -1051,7 +1052,7 @@
                 cssText : '',
                 cssDom$ : ns.$$
                     .style()
-                    .cls( rgid2low( htmlkey ) )
+                    .cls( rgn2snake( htmlkey ) )
                     .to( document.head )
                     ,
                 queueHandle : null, //timeout handle
@@ -1083,7 +1084,7 @@
     };
 
     ///adds text with changing html-tag
-    ///for example:     globalCss.update( cssTxt, 'my-css' )
+    ///for example:     gloCss.update( cssTxt, 'my-css' )
     function update( moreText, htmlkey )
     {
         var rack = key2rack( htmlkey );
@@ -1136,7 +1137,7 @@
     };
 
     ///converts "A" -> "_a",  ... and "," to "_-"
-    function rgid2low( camelId ){
+    function rgn2snake( camelId ){
         return camelId.replace( /([A-Z,])/g,
             ( match, key1 ) => ( key1 === ',' ?
                 '_-' : '_' + key1.toLowerCase() )

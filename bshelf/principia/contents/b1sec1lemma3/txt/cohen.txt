@@ -4,7 +4,7 @@
   "default" : "1",
   "menuCaption" : "Text",
   "mediaBgImage" : "../../b1sec1lemma2/img/lemma-23-3rd-ed.png",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 
@@ -19,7 +19,7 @@
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 
@@ -37,7 +37,7 @@
 
 *::*corollaries|english
 {
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 

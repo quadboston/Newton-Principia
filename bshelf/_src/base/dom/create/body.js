@@ -1,6 +1,6 @@
 ( function() {
     var {
-        ns, $$, haz, userOptions,
+        ns, $$, haz, gloCss, userOptions,
         fapp, sapp, sDomN, html, fconf,
     } = window.b$l.atree({
     });
@@ -57,8 +57,8 @@
         //==========================================
         // //\\ creates basic css
         //==========================================
-        ns.globalCss.update( '', 'home' ); //seems vital ...why?
-        ns.globalCss.update();             //seems vital ...why?
+        gloCss.update( '', 'home' ); //seems vital ...why?
+        gloCss.update();             //seems vital ...why?
         //==========================================
         // \\// creates basic css
         //==========================================
@@ -117,7 +117,6 @@
                     sDomN.midddleButton$ = $$
                     .dc( "master-pagination-btn current-lemma" )
                     .a( 'title', 'Currently chosen item of site content.' )
-                    //todo hard problem: why border is still black?
                     .css( 'border', '3px solid rgba(150, 175, 200, 1)' )
                     .html( caption )
                 )
@@ -220,7 +219,7 @@
             //(I) this replaces "erased css", whish was erased before,
             //this creates exceptionally strong separation of styles of
             //front-page-pane and lemma-pane without reloading the application,
-            ns.globalCss.update('','home');
+            gloCss.update('','home');
 
             fapp.homePage$.removeClass( 'is-hidden' );
             sDomN.returnToLemmaButton$.removeClass( 'non-displayed' );
@@ -235,7 +234,7 @@
 
         } else {
             //(I) this erases css of front-page-pane
-            ns.globalCss.clearStyleTag('home');
+            gloCss.clearStyleTag('home');
 
             fapp.homePage$.addClass( 'is-hidden' );
             sDomN.returnToLemmaButton$.addClass( 'non-displayed' );

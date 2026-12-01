@@ -16,7 +16,7 @@ ssF.init_conf_points=function(){
         pcolor: el.borbit,
         medpos: [ 0, sf.medHeight * BODY_Y ],
         doPaintPname: false,
-        cssClass: 'logic_phase--solution logic_phase--problem',
+        cssClass: 'studystep--solution studystep--problem',
         gconf: {
             startpos: 0.1,
         },
@@ -27,7 +27,7 @@ ssF.init_conf_points=function(){
         pcolor: el['friction-k'],
         medpos: [ sf.mod2med*0.1, sf.medHeight * ALARM_Y ],
         cssClass: 'flcs--off-solvable_orbit ' +
-                  'logic_phase--off-phenomena logic_phase--off-problem',
+                  'studystep--off-phenomena studystep--off-problem',
         fontSize : '25',
     },
     ]);
@@ -42,8 +42,8 @@ ssF.init_conf_points=function(){
             pcolor: el.time,
             cssClass:
                 'tp-time flcs--solvable_orbit' +
-                ' logic_phase--off-phenomena' +
-                ' logic_phase--off-problem',
+                ' studystep--off-phenomena' +
+                ' studystep--off-problem',
             animateDuration_flg: 5000,
             gconf:{
                 caption: 'time, t',
@@ -56,7 +56,7 @@ ssF.init_conf_points=function(){
         {
             rgn: 'm',
             pcolor: el.mass,
-            cssClass: 'tp-mass logic_phase--solution',
+            cssClass: 'tp-mass studystep--solution',
             gconf: {
                 caption: 'mass, m',
                 unit: 'kg',
@@ -68,8 +68,8 @@ ssF.init_conf_points=function(){
         {
             rgn: 'F',
             pcolor: el['applied-force'],
-            cssClass: 'tp-applied-force logic_phase--solution ' +
-                      'logic_phase--problem',
+            cssClass: 'tp-applied-force studystep--solution ' +
+                      'studystep--problem',
             gconf:{
                 caption: 'applied force, F',
                 unit: 'N',
@@ -82,7 +82,7 @@ ssF.init_conf_points=function(){
             rgn: 'k',
             pcolor: el['friction-k'],
             cssClass: 'tp-friction-k ' +
-                      'logic_phase--solution logic_phase--problem',
+                      'studystep--solution studystep--problem',
             gconf:{
                 caption: 'friction-coef., 𝑘',
                 unit: '',
@@ -109,14 +109,14 @@ ssF.init_conf_points=function(){
                 medpos: [ 0, sf.medHeight * BODY_Y - SHIFT_Y ],
                 pcolor: el['applied-force'],
                 cssClass: 'tp-applied-force ' +
-                          'logic_phase--solution logic_phase--problem',
+                          'studystep--solution studystep--problem',
             },
             {
                 rgn: 'Qv',
                 caption: 'Q',
                 medpos: [ 0, sf.medHeight * BODY_Y + SHIFT_Y ],
                 pcolor: el['friction-force'],
-                cssClass: 'tp-friction-force logic_phase--solution',
+                cssClass: 'tp-friction-force studystep--solution',
                 letterAngle : 180,
             },
             {
@@ -125,7 +125,7 @@ ssF.init_conf_points=function(){
                 medpos: [ 0, sf.medHeight * BODY_Y ],
                 pcolor: el['result-force'],
                 cssClass: 'tp-result-force ' +
-                          'logic_phase--solution',
+                          'studystep--solution',
             },
             {
                 rgn: 'Gv',
@@ -134,7 +134,7 @@ ssF.init_conf_points=function(){
                 pcolor: el['gravity-force'],
                 letterAngle: -45,
                 letterRotRadius: 15,
-                cssClass: 'logic_phase--solution logic_phase--problem',
+                cssClass: 'studystep--solution studystep--problem',
             },
             {
                 rgn: 'Nv',
@@ -143,7 +143,7 @@ ssF.init_conf_points=function(){
                 pcolor: el['normal-force'],
                 letterAngle: 45,
                 letterRotRadius: 15,
-                cssClass: 'logic_phase--solution',
+                cssClass: 'studystep--solution',
             },
        ]});
     }

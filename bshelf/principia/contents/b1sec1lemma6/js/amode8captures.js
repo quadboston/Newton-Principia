@@ -1,7 +1,7 @@
 (function(){
 const {
         sn, paste, capture, nspaste,
-        fconf, sconf, sDomF, ssD, ssF, globalCss, sData,
+        fconf, sconf, sDomF, ssD, ssF, gloCss, sData,
         stdMod, amode, toreg, rg,
     } = window.b$l.atree({ ssFList: {
         amode2rgstate,
@@ -81,7 +81,7 @@ function setCapture(){
 }
 
 function amode2rgstate( captured ){
-    var { logic_phase, aspect, subessay } = amode;
+    var { studystep, aspect, subessay } = amode;
     //----------------------------------
     // //\\ common values
     //----------------------------------
@@ -106,7 +106,7 @@ function amode2rgstate( captured ){
     //*****************************************************************************
     rg.L.doPaintPname = false;
     captured = "reset-to-origin";
-    if( logic_phase === 'claim' ) {
+    if( studystep === 'claim' ) {
             captured = 'L-equal-d';
     }
     //nspaste( rg.curveStart.pos, [ -0.2, 0 ] );
@@ -120,7 +120,7 @@ function amode2rgstate( captured ){
         'C',
     ].forEach( gname => { rg[ gname ].undisplay = false; });
     if(
-        logic_phase === 'proof' || logic_phase === 'claim'
+        studystep === 'proof' || studystep === 'claim'
     ) {
         [
             'curve-AB',
@@ -131,7 +131,7 @@ function amode2rgstate( captured ){
 
     //below we do add points and lines which are absent in N. proof
     if(
-        logic_phase === 'proof'
+        studystep === 'proof'
     ) {
         rg.L.hideCaption = true;
         [
@@ -142,7 +142,7 @@ function amode2rgstate( captured ){
     }
 
     if(
-        ( logic_phase === 'proof' || logic_phase === 'claim' ) && aspect === 'model'
+        ( studystep === 'proof' || studystep === 'claim' ) && aspect === 'model'
     ) {
         [
             'arc-Ab',
@@ -157,16 +157,17 @@ function amode2rgstate( captured ){
 
         ///this still needs user action to replace Book's letters with
         ///pop up app. letters
-        if( logic_phase === 'proof' ) {
+        if( studystep === 'proof' ) {
             rg.curveRotationAngle.angle = ANGLE_AUTH;
             sDomF.shows_book_picture( !'show' );
             rg.L.undisplay = false;
             rg.L.hideCaption = false;
             rg.L.doPaintPname = true;
 
+            //todom comply .mlegend.proof with rg.mainlegend.studystep
             ///shows differential tangent row in data table
-            globalCss.update( `
-                .main-legend.proof tr:nth-child(4)
+            gloCss.update( `
+                .mlegend.proof tr:nth-child(4)
                 {
                     display : table-row;
                 }`,

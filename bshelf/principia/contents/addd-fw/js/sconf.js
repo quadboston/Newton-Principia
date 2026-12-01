@@ -1,6 +1,6 @@
 {
 const {
-        ns, tpelect, fconf, sconf, stripp,
+        nspaste, gloCss, tpelect, fconf, sconf, stripp,
     } = window.b$l.atree({ ssFList: { init_conf } });
 
 function init_conf(){
@@ -22,7 +22,7 @@ function init_conf(){
     //todm: the site css runs before this module,
     //      so some settings are skipped here,
     //      patch:
-    ns.globalCss.update(
+    gloCss.update(
         `
             .top-media-controls .help-box {
                 opacity : 0;
@@ -54,7 +54,7 @@ function init_conf(){
 
     //model's spacial unit in pixels of the picture:
     var mod2med = 1;
-    ns.paste( sconf, {
+    nspaste( sconf, {
         medposOfModOrigin_x,
         medposOfModOrigin_y,
         medWidth,

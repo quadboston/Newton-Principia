@@ -1,6 +1,6 @@
 (function(){
 const {
-        ns, sn, $$, haz, userOptions, globalCss,
+        ns, sn, $$, haz, userOptions, gloCss,
         fapp, fconf, sapp, sconf, html, stdMod,
      } = window.b$l.atree();
 html.buildAbout = buildAbout;

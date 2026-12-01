@@ -9,71 +9,73 @@
  *
  * ************************************************************************/
 (function(){
-const {  sn, $$, nssvg, has, haz, mat, mcurve, stripp,
-         nsmethods, fconf, ssF, stdMod, sconf, rg,
-      }= window.b$l.atree({ stdModList: {
-         init__borbitTripleShapes,
-         establishesEccentricity,
-}});
+const {     sn, $$, nssvg, has, haz, mat, mcurve, stripp, apush,
+            tpelect, CONST,
+            nsmethods, fconf, ssF, stdMod, sconf, rg,  gshapes,
+      } = window.b$l.atree({ stdModList: {
+            init__borbitTripleShapes,
+            establishesEccentricity,
+        },
+      });
+const { POINT, CURVE } = CONST;
 return;
 
 
-///executes one-time at app launch at init-sapp.js
-///for different orbPars,
+//todom merge with function init__orbit8graph
 ///creates
-///         dyn_q2xy,
+///         bodyq2xy,
 ///         gshape2svg,
 ///as properties of rg[ dqName ] and rg[ rgn ]
 function init__borbitTripleShapes( orbPars ){
     //camel to snake
-    const c2s = nsmethods.camelName2cssName;
+    const c2s = nsmethods.rgn2snake;
     //------------------------------------------
     // //\\ defaults
     //------------------------------------------
     //options are provided from orbPars for sample or
     //from sconf.orbitParameters for orbit,
-    var op = orbPars;
-    op.body = op.body || 'P';
-    var rgn = op.rgn;
-    var dqName = op.dqName;
-    var areaName = op.areaName;
+    var orp = orbPars;
+    var rgn = orp.rgn;
+    var dqName = orp.dqName;
+    var areaName = orp.areaName;
     var tpname  = c2s('tp-' + rgn);
     var tpname_dq  = dqName ? c2s('tp-' + dqName) : null;
-    var tp_areanmae = areaName ? c2s('tp-' + areaName): null;
+    var tpname_area = areaName ? c2s('tp-' + areaName): null;
     //------------------------------------------
     // \\// defaults
     //------------------------------------------
-
-    var rgBody = rg[ op.body ];
-    op.protectedQ = protectedQ;
+    orp.bodyName = orp.bodyName || 'P';
+    var rgBody = rg[ orp.bodyName ];
+    orp.protectedQ = protectedQ;
     // specify these in orbPars to draw segment, otherwise
     // full ellpse will be drawn
     // these vals are used here & graph-array
-    op.qStart = op.qStart ? op.qStart: -Math.PI;
-    op.qEnd = op.qEnd ? op.End: Math.PI;
+    orp.qSTART = orp.qSTART ? orp.qSTART: -Math.PI;
+    orp.qEND = orp.qEND ? orp.End: Math.PI;
     //must already exist:
     var rgX = rg[ rgn ];
     var rgDq = dqName ? rg[ dqName ] : null; //"twin-object" for rgX
-    {   const result = {
-            dyn_q2xy, // f : q |-> rr, rr is in |R^2
-            gshape2svg: poly2svg,
-        };
-        Object.assign( rgX, result );
-        rgDq && Object.assign( rgDq, result );
-    }
-    poly2svg();
+    const result = {
+        bodyq2xy, // f : q |-> rr, rr is in |R^2
+        gshape2svg,
+    };
+    Object.assign( rgX, result );
+    //todom this does not create gshape for rgDq and
+    //gshape2svg is not autocalled in upcreate_media
+    rgDq && Object.assign( rgDq, result );
+    gshape2svg();
     return;
 
     // algorithm: q -> conic in polar coordinates -> cartesian [x,y]
     // also called from other modules to determine position
     // of specified points,
-    function dyn_q2xy(
+    function bodyq2xy(
         //inner parameter for conics, usually angle,
         //aka below poz.x =
-        //  signedRo * Math.cos( q + op.mainAxisAngle );
+        //  signedRo * Math.cos( q + orp.mainAxisAngle );
         q
     ){
-        var den = 1 - op.eccentricity * Math.cos(q);
+        var den = 1 - orp.eccentricity * Math.cos(q);
         if( den === 0 ) {
             ////floating point error protection:
             ////protection for cos does not work well when cos = 1-x^2/2,
@@ -82,12 +84,12 @@ function init__borbitTripleShapes( orbPars ){
             ////both > 0 and < 0 can happen, so make (todm) it positive:
             den = 1e-20;
         }
-        var signedRo = op.latus / den;
+        var signedRo = orp.latus / den;
         /*
         //covered below? do remove?
         if( fconf.effId === "prop_from_14_to_17" ) {
-            if( op.conicSignum === -1 && Math.abs( rgBody.q ) <
-                op.SINGULARITY_ANGLE ) {
+            if( orp.conicSignum === -1 && Math.abs( rgBody.q ) <
+                orp.SINGULARITY_ANGLE ) {
                 ////in this proposition, we keep position P = constant, so
                 ////do invert signedRo for opposite branch of hyperbola,
                 ////alternatively: signedRo = Math.abs( signedRo );
@@ -95,7 +97,7 @@ function init__borbitTripleShapes( orbPars ){
             }
         }
         */
-        if( op.conicSignum === -1 && Math.abs( rgBody.q ) < op.SINGULARITY_ANGLE ) {
+        if( orp.conicSignum === -1 && Math.abs( rgBody.q ) < orp.SINGULARITY_ANGLE ) {
             ////this probably covers proposition 14,
 
             ////in this proposition, we keep position P = constant, so
@@ -104,50 +106,52 @@ function init__borbitTripleShapes( orbPars ){
             signedRo = -signedRo;
         }
 
-        var x = signedRo * Math.cos( q + op.mainAxisAngle );
-        var y = signedRo * Math.sin( q + op.mainAxisAngle );
+        var x = signedRo * Math.cos( q + orp.mainAxisAngle );
+        var y = signedRo * Math.sin( q + orp.mainAxisAngle );
         return [ x, y ];
     }
 
-    ///draws curve arc for q in [qStart,qEnd)
-    function trange2points({ qStart, qEnd, stepsCount, })
-    {
+    ///prepares array of model points in range qSTART, qEND
+    function trange2points({ qSTART, qEND, stepsCount, }){
         var newpoints = [];
-        var qStep = ( qEnd - qStart ) / stepsCount;
+        var qStep = ( qEND - qSTART ) / stepsCount;
         for( var qix = 0; qix<=stepsCount; qix++ ) {
-            var q = qStart + qStep * qix;
-            if( 1 !== op.conicSignum ) {
+            var q = qSTART + qStep * qix;
+            if( 1 !== orp.conicSignum ) {
                 ////hyperbola or parabola
                 q = protectedQ( q );
             }
-            newpoints.push( dyn_q2xy( q ) );
+            newpoints.push( bodyq2xy( q ) );
         }
         return newpoints;
     }
 
-    ///draws full orbit for angle q in [0,2PI)
+    ///prepares array of model points from rgBody or
+    ///from orp.qSTART
     //returns unclosed curve with end point =/= first point exactly
     function ownrange2points({ stepsCount, doDeltaArc })
     {
         if( doDeltaArc ) {
-            var qStart = rgBody.q;
-            var qEnd = rgBody.q + op.sagittaDelta_q;
+            var qSTART = rgBody.q;
+            var qEND = rgBody.q + orp.sagittaDelta_q;
         } else {
-            var qStart = op.qStart;
-            var qEnd = op.qEnd;
+            var qSTART = orp.qSTART;
+            var qEND = orp.qEND;
         }
-        var points = trange2points({ qStart, qEnd, stepsCount });
-        //points[ points.length - 1 ] = points[ 0 ]; //does close the poly.
+        var points = trange2points({ qSTART, qEND, stepsCount });
+        //does close the poly:
+        //points[ points.length - 1 ] = points[ 0 ];
+
         return points;
     }
-    ///function for code migration
-    function ownrange2points_byStartEnd({ stepsCount, start, end })
-    {
+    ///function for code migration, no protection,
+    ///twin of trange2points
+    function ownrange2points_byStartEnd({ stepsCount, start, end }){
         var points = [];
         var qStep = ( end - start ) / stepsCount;
         for( var qix = 0; qix <= stepsCount; qix++ ) {
             var q = start + qStep * qix;
-            points.push( dyn_q2xy( q ) );
+            points.push( bodyq2xy( q ) );
         }
         return points;
     }
@@ -180,7 +184,7 @@ function init__borbitTripleShapes( orbPars ){
         return [branch1, branch2];
     }
 
-    function poly2svg(arg){const {
+    function gshape2svg(arg){const {
         doDeltaArc //do delta arc only, do not try area,
     }=stripp(arg)
         const rgXX = doDeltaArc ? rgDq : rgX;
@@ -192,15 +196,15 @@ function init__borbitTripleShapes( orbPars ){
         var medpoints = curvePoints.map( cp =>
             ssF.modpos2medpos( cp, stdMod ) );
         // defines segment of conic
-        if(op.highlightSeg) {
+        if(orp.highlightSeg) {
             var segPoints = ownrange2points_byStartEnd({
                 stepsCount:800,
-                start: op.segStart,
-                end: op.segEnd
+                start: orp.segStart,
+                end: orp.segEnd
             });
             segPoints = segPoints.map( sp => ssF.modpos2medpos( sp, stdMod ) );
         }
-        if( -1 === op.conicSignum ) {
+        if( -1 === orp.conicSignum ) {
             // draw hyperbola as two svg curves so asymptotes don't show
             const [branchA, branchB] = splitAtAsymptotes(medpoints);
 
@@ -257,7 +261,7 @@ function init__borbitTripleShapes( orbPars ){
                 svgel: rgA.svgel,
                 parent: stdMod.medScene,
             });
-            rgA.svgel$.addClass('tofill ' + tp_areanmae +
+            rgA.svgel$.addClass('tofill ' + tpname_area +
                 (rgA.cssClass ? ' '+rgA.cssClass : ''));
             if( has( rgA.undisplay )){
                 rgA.svgel$.tgcls( 'undisplay', rgA.undisplay );
@@ -269,19 +273,19 @@ function init__borbitTripleShapes( orbPars ){
     }
 
     function protectedQ( q ) {
-        if( Math.abs( q - op.SINGULARITY_ANGLE ) < op.ANGLE_BOUNDARY ) {
+        if( Math.abs( q - orp.SINGULARITY_ANGLE ) < orp.ANGLE_BOUNDARY ) {
             ////avoids singularity
-            q = q < 0 ? -op.UPPER_BOUNDARY : op.UPPER_BOUNDARY;
+            q = q < 0 ? -orp.UPPER_BOUNDARY : orp.UPPER_BOUNDARY;
         }
         return q;
     }
 }
 
-///sets a,b,c,lambda, excentricity for op from
-///excentricity and op.latus
+///sets a,b,c,lambda, excentricity for orp from
+///excentricity and orp.latus
 function establishesEccentricity(
-    //latus is used from op.latus and
-    //only to set op.B, op.A, op.C
+    //latus is used from orp.latus and
+    //only to set orp.B, orp.A, orp.C
 
     eccentricity,
 
@@ -289,7 +293,7 @@ function establishesEccentricity(
     //"falsy" if orbPars is present
     doAdjustLatus,
 
-    //variable op,
+    //variable orp,
     //for case additional orbit is drawn
     orbPars
 ){
@@ -298,39 +302,39 @@ function establishesEccentricity(
     //and once more per conic when switching tabs
     //console.log('e: ' + eccentricity);
 
-    var op = orbPars || sconf.orbitParameters;
-    var rgBody = rg[ op.body ];
+    var orp = orbPars || sconf.orbitParameters;
+    var rgBody = rg[ orp.bodyName ];
     var SAFE_VALUE = 1e-8;
-    op.ANGLE_BOUNDARY = SAFE_VALUE;
+    orp.ANGLE_BOUNDARY = SAFE_VALUE;
 
     //protects against parabola case by making conic ellipse
     if( ( eccentricity === 1 || eccentricity < 1 ) && eccentricity > 1-SAFE_VALUE ) {
         eccentricity = 1-1.2*SAFE_VALUE;
     }
-    op.conicSignum = eccentricity >= 1 ? -1 : 1;
+    orp.conicSignum = eccentricity >= 1 ? -1 : 1;
 
     if( doAdjustLatus ) {
-        op.latus = Math.abs( rgBody.abs *
+        orp.latus = Math.abs( rgBody.abs *
             ( 1 - eccentricity * Math.cos( rgBody.q ) ) );
     }
-    op.eccentricity = eccentricity;
+    orp.eccentricity = eccentricity;
 
     //// orbit parameters,
     //// derived from eccentricity and latus
-    op.lambda2      = Math.abs( 1 - op.eccentricity*op.eccentricity );
-    op.lambda       = Math.sqrt( op.lambda2 );
-    //if( op.conicSignum === 0 || op.conicSignum === -1 ) {
-    if( op.conicSignum === -1 ) {
+    orp.lambda2      = Math.abs( 1 - orp.eccentricity*orp.eccentricity );
+    orp.lambda       = Math.sqrt( orp.lambda2 );
+    //if( orp.conicSignum === 0 || orp.conicSignum === -1 ) {
+    if( orp.conicSignum === -1 ) {
         ////hyperbola
-        op.SINGULARITY_ANGLE    = Math.acos(1/op.eccentricity);
-        op.LOW_BOUNDARY         = op.SINGULARITY_ANGLE - op.ANGLE_BOUNDARY;
-        op.UPPER_BOUNDARY       = op.SINGULARITY_ANGLE + op.ANGLE_BOUNDARY;
+        orp.SINGULARITY_ANGLE    = Math.acos(1/orp.eccentricity);
+        orp.LOW_BOUNDARY         = orp.SINGULARITY_ANGLE - orp.ANGLE_BOUNDARY;
+        orp.UPPER_BOUNDARY       = orp.SINGULARITY_ANGLE + orp.ANGLE_BOUNDARY;
     }
     //for backward compatibility:
-    //var ellipseType  = Math.sign( 1 - op.eccentricity );
-    op.B = op.latus / op.lambda;
-    op.A = op.B / op.lambda;
-    op.C = op.A * op.eccentricity;
+    //var ellipseType  = Math.sign( 1 - orp.eccentricity );
+    orp.B = orp.latus / orp.lambda;
+    orp.A = orp.B / orp.lambda;
+    orp.C = orp.A * orp.eccentricity;
     !orbPars && eccentricity2sliderPos();
 }
 
@@ -338,12 +342,12 @@ function establishesEccentricity(
 ///only for default sconf.orbitParameters
 function eccentricity2sliderPos (){
     if( !has( rg, 'ZetaEnd' ) ) return;
-    var op = sconf.orbitParameters;
+    var orp = sconf.orbitParameters;
     var scale = rg.ZetaEnd.pos[0] - rg.ZetaStart.pos[0];
-    var zeta = Math.atan( op.eccentricity );
+    var zeta = Math.atan( orp.eccentricity );
     rg.Zeta.pos[0] = zeta / (Math.PI / 2) * scale + rg.ZetaStart.pos[0];
     rg.ZetaCaption.pos[0] = rg.Zeta.pos[0];
-    rg.ZetaCaption.caption = op.eccentricity.toFixed(3);
+    rg.ZetaCaption.caption = orp.eccentricity.toFixed(3);
 }
 
 //what this comment is about?

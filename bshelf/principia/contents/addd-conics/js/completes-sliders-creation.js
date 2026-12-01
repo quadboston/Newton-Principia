@@ -39,7 +39,7 @@
             if( q < Math.PI*0.01 || q > sconf.curve.curveParFiMax ) {
                 q = ( q + sconf.curve.curveParFiMax ) % sconf.curve.curveParFiMax;
             } //  return false;
-            var newP = rg.borbit.dyn_q2xy( q );
+            var newP = rg.borbit.bodyq2xy( q );
             newPos[0] = newP[0];
             newPos[1] = newP[1];
             //-------------------------------------------------------------------

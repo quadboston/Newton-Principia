@@ -30,7 +30,7 @@ function media_upcreate_generic (){
         .toFixed()
         +'%' );
     //:updates subessay menu
-    var exAspect = exegs[ amode.logic_phase ][ amode.aspect ];
+    var exAspect = exegs[ amode.studystep ][ amode.aspect ];
     var subexeg = exAspect.subessay2subexeg[ amode.subessay ];
     sDomF.addsChosenCSSCls_to_subessay8menuSubitem({
         exAspect, subexeg
@@ -63,12 +63,12 @@ function media_upcreate_generic (){
                 doit && ssF.drawAngle( gs );
             //} else if( gs.kind.CURVE ){
             } else if( rg[ gs.rgn ].gshape2svg ){
-                //todo rid:
+                //todom rid:
                 //doit && rg[ gs.rgn ].gshape2svg();
                 doit && rg[ gs.rgn ].gshape2svg();
             }
             if( gs.posAlias ){
-                //todo speedup
+                //todom speedup
                 const ownpos = rg[gs.rgn].pos;
                 const alipos = rg[gs.posAlias].pos;
                 ownpos[0] = alipos[0];
@@ -114,26 +114,21 @@ function media_upcreate_generic (){
         //dragWraps.forEach
         stdMod.lemmaD8D && stdMod.lemmaD8D.updateAllDecPoints();
     }
-    //**************************************************
-    // //\\ note, former lemmas
-    //**************************************************
-    //may have create_digital_legend
-    //ini ssF, so thet skip this block
-    if( has( stdMod, 'create_digital_legend' ) ) {
-        var tlegend = ns.haz( rg[ 'main-legend' ], amode.logic_phase );
-        if( has( stdMod, 'upcreate_mainLegend' ) ){
-            ///above lines do create legend for all theoreons, this line
-            ///shows only for one:
-            stdMod.upcreate_mainLegend();
-        } else if( tlegend ) {
-            tlegend.upcreate_mainLegend();
+    //=========================================================
+    // //\\ alternative main legend updates
+    //=========================================================
+    if( has(stdMod, 'creates_mlegend') ){
+        const ml = rg.mainlegend;
+        var mleg = ml[amode.studystep] || ml['_-id'];
+        if( has( stdMod, 'updates_mainLegend' ) ){
+            stdMod.updates_mainLegend();
         } else {
-            ns.haf( ssF, 'upcreate_mainLegend' );
+            haff( mleg, 'updates_mainLegend' );
         }
     }
-    //**************************************************
-    // \\// note, former lemmas
-    //**************************************************
+    //=========================================================
+    // \\// alternative main legend updates
+    //=========================================================
     haff( stdMod, 'media_upcreate___after_basic' );
     ssF.mediaModelInitialized = true;
 }

@@ -19,7 +19,7 @@ function model_upcreate (){
     stdMod.findsFiniteSagitta(DDD);
     const addendum = amode.aspect === 'addendum';
     const rgCurve = rg.borbit;
-    const fun = rgCurve.dyn_q2xy;
+    const fun = rgCurve.bodyq2xy;
     common_fun = fun;
     var M_v0 = ssD.M_v0;
 

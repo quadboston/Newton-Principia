@@ -73,7 +73,7 @@
         "arc-Ab"        : el.proof, // Acb
 
         // the rest are only used when rgShapesVisible === true
-        // todo: maybe some are not used at all
+        // todom: maybe some are not used at all
         "curve-Ab"      : el.proof,
 
         //addendum
@@ -127,14 +127,14 @@
         { rgn: 'imageOfR,b', pcolor: el.proof }, //rb
 
         // questionable
-        { rgn: 'Ad', pcolor: el.hidden }, // todo: Ad dup
-        { rgn: 'Ar', pcolor: el.hidden }, // todo: this line should not exist
-        { rgn: 'rd', pcolor: el.hidden }, // todo: this line should not exist
-        { rgn: 'rb', pcolor: el.hidden }, // todo: this doesn't seem to exist
+        { rgn: 'Ad', pcolor: el.hidden }, // todom: Ad dup
+        { rgn: 'Ar', pcolor: el.hidden }, // todom: this line should not exist
+        { rgn: 'rd', pcolor: el.hidden }, // todom: this line should not exist
+        { rgn: 'rb', pcolor: el.hidden }, // todom: this doesn't seem to exist
 
 
         // the rest of these are only use if rgShapesVisible
-        // todo: maybe some not at all in L8?
+        // todom: maybe some not at all in L8?
 
         { rgn: 'dr-decorpoint,d', pcolor: el.proof },
         { rgn: 'dr', pcolor: el.proof },
@@ -280,7 +280,7 @@
 
 
         // the rest are only used when rgShapesVisible
-        // todo: maybe some are not used at all
+        // todom: maybe some are not used at all
         { rgn: 'd',
             caption : 'dₒ',
             letterAngle : 90,

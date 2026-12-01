@@ -22,7 +22,7 @@
 <b>In <><>CXX:</b><br>
 
 From "physics"
-<a target="_blank" href="?conf=sappId=b1sec3prop14,logic_phaseId=proof,aspectId=addendum">
+<a target="_blank" href="?conf=sappId=b1sec3prop14,studystepId=proof,aspectId=addendum">
  assuming 𝛾 is the same for all orbits, (S)
 </a>
 

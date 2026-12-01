@@ -65,7 +65,7 @@ function startForwardAnimation(
         var newVal = valStart +
             rangeX*(Math.min(timestamp, partialDuration))
             / partialDuration;
-        //todo why val is not set directly?
+        //todom why val is not set directly?
         const newPosX = rgX.slider_val2railsModQ( newVal ) -
             rgX.achievedtop.achieved[0];
         rgX.cbDownMoveUp_III__from_emulator({

@@ -34,7 +34,7 @@
 
     function amode2rgstate( captured )
     {
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
 
         /*
         //fails:
@@ -61,7 +61,7 @@
         /*
         if( fconf.sappId === "b1sec1lemma6" ) {
             captured = "reset-to-origin";
-            if( logic_phase === 'claim' ) {
+            if( studystep === 'claim' ) {
                  captured = 'L-equal-d';
             }
         }

@@ -178,7 +178,7 @@
 
 
 /*********************************************/
-.todo-this-fails-for-fancy-handlers {
+.todm-this-fails-for-fancy-handlers {
 }
 
 .tp-thickness, .tp-medzoom {
@@ -230,10 +230,9 @@
 
 /*---------------------------------------------
     //\\\\ from css_4_hidden8frag8active8delayed()
-    todo: these used cssp js var for "bsl", ensure it is never changes
   --------------------------------------------*/
 
-  /* ///generic "tohidden" */
+/* ///generic "tohidden" */
 .bsl-approot .tohidden {
     visibility: hidden;
 }

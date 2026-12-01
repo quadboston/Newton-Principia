@@ -80,10 +80,10 @@ svg text {
 
 /*
 .appid-b1sec1lemma2.bsl-approot #widest-visib-toggler-wrap,
-.bsl-approot.logic_phase--claim #widest-visib-toggler-wrap,
+.bsl-approot.studystep--claim #widest-visib-toggler-wrap,
 */
 .widest-rectangular.invisible,
-.bsl-approot.logic_phase--claim .widest-rectangular {
+.bsl-approot.studystep--claim .widest-rectangular {
     display:none;
 }
   

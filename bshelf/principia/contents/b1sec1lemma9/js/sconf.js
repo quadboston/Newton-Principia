@@ -1,6 +1,9 @@
+//todom E slider which changes tilt of "EC", does change
+//curves pivot, which is nearly a bug, these mechanisms must
+//separate,
 (function(){
-    const { sconf, sf, nspaste, fconf, rg, toreg, tprepo, tpelect, ssD,
-            CONST, apush, gshapes,
+    const { sconf, sf, nspaste, fconf, rg, toreg, tprepo, tpelect,
+            ssD, CONST, apush, gshapes,
           } = window.b$l.atree({ ssFList: { init_conf }});
     const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;
     const el = tpelect;
@@ -126,7 +129,7 @@ function init_conf(){
         // //\\ scenario
         //----------------------------------
         SLIDER_LANDING_ANIMATION_DURATION: 0,
-        ancestorClassToHideSlider: 'logic_phase--claim',
+        ancestorClassToHideSlider: 'studystep--claim',
         //as of Jan 18, 2025, this is the only lemma
         //which creates landing-animation for slider,
         //doubtful value, why to not create slider at all?
@@ -143,7 +146,8 @@ function init_conf(){
         APP_MODEL_Y_RANGE,
         //:ranges
         angleA_min : 5.71,  //Degrees
-        pivot1y_max : APP_MODEL_Y_RANGE * 0.99,  //Left here for lemma 10
+        //Left here for lemma 10
+        pivot1y_max : APP_MODEL_Y_RANGE * 0.99,
         pivot2x_max : APP_MODEL_Y_RANGE * 1.8,
         pivot2y_min : APP_MODEL_Y_RANGE * 0.3,
         pivot2y_max : APP_MODEL_Y_RANGE * 0.99,
@@ -204,7 +208,7 @@ function init_conf(){
             draggableY  : true,
             doPaintPname : false,
           })),
-          initShapes: (gshape, rgn)=>{
+          initShape: (gshape, rgn)=>{
             rg[rgn].gshape2svg = _=>{};
             ///reduces pivots back to simple array
             rg[rgn].cpivotsMedpos = rg[rgn].cpivots.map( cp =>
@@ -238,8 +242,7 @@ function init_conf(){
         { rgn: 'AB', pcolor: el.given },
         { rgn: 'AC', pcolor: el.given },
         { rgn: 'AD', pcolor: el.given },
-        { rgn: 'AE', pcolor: el.given,
-            'stroke-width' : 1, },
+        { rgn: 'AE', pcolor: el.given, 'stroke-width' : 1, },
         { rgn: 'AG', pcolor: el.given },
         { rgn: 'EC', pcolor: el.given },
         { rgn: 'DB', pcolor: el.given },

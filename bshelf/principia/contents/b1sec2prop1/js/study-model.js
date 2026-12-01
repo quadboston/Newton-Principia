@@ -1,5 +1,5 @@
 {
-    const { sn, haff, hafff, nspaste, haz, globalCss, mat,
+    const { sn, haff, hafff, nspaste, haz, gloCss, mat,
             rg, sconf, ssF, stdMod,
           } =
           window.b$l.atree({ stdModList: {

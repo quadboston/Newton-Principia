@@ -175,7 +175,7 @@ function syncPoints (){
     //--------------------------------------
     {
         let l2 = fconf.sappId.indexOf('b1sec1lemma2') === 0;
-        let checked = amode.logic_phase !== 'claim';
+        let checked = amode.studystep !== 'claim';
         let undisplay = !checked || onlyFigure;
         rg.F.undisplay = undisplay||l2;
         rg.f.undisplay = undisplay||l2;

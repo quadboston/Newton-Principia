@@ -29,8 +29,8 @@
     */
     function exegs__2__dom_indexedLinks_indexedTopics()
     {
-        eachprop( exegs, ( logic_phaseAspects, mcat_id ) => {
-            eachprop( logic_phaseAspects, ( exAspect, scat_id ) => {
+        eachprop( exegs, ( studystepAspects, mcat_id ) => {
+            eachprop( studystepAspects, ( exAspect, scat_id ) => {
                 exAspect.subexegs.forEach( ( subexeg, exegId ) => {
                     subexeg.cssCls = ' subessay-menuitem-id-' + exegId;
                     //====================================================

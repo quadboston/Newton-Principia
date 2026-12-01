@@ -11,7 +11,7 @@ return;
 
 
 function model_upcreate_addon (){
-    const fun       = rg.borbit.dyn_q2xy;
+    const fun       = rg.borbit.bodyq2xy;
     const op        = sconf.orbitParameters;
     const sop = sn( 'sampleOrbitParameters', sconf );
     //solved orbit hyperbola or ellipse
@@ -23,7 +23,7 @@ function model_upcreate_addon (){
     nspaste( rg.K.pos, mat.dropPerpendicular( rg.S.pos, rg.H.pos, rg.P.pos ) );
     {
         ////sample orbit
-        let fun = rg[ 'borbit-sample' ].dyn_q2xy;
+        let fun = rg[ 'borbit-sample' ].bodyq2xy;
         //orbit
         let rrc = rg.S.pos;
         var {

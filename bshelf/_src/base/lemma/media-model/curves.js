@@ -140,7 +140,7 @@ function gcurve2svg(gshape){ var {
         }
     }
     cssClass = (rgShape && rgShape.cssClass) || cssClass || '';
-    cssClass += ' ' + sDomF.rgid2low( 'tp-' + rgn );
+    cssClass += ' ' + nsmethods.rgn2snake( 'tp-' + rgn );
     cssClass = stripsExtraSpace( cssClass );
     //-----------------------------------------------------------------
     // \\// rgn, pointA,B, start, step, tp-class

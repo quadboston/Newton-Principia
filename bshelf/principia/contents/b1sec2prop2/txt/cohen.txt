@@ -3,7 +3,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Theorem 2"
+  "studystepCaption" : "Theorem 2"
 }
 *..*
 
@@ -17,7 +17,7 @@ motion, describes ¦kepler-triangle-odd kepler-triangle-even¦areas¦¦ around t
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 
@@ -46,7 +46,7 @@ whether it moves uniformly straight forward, together with the body, the
 *::*corollary|english
 {
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 
@@ -72,7 +72,7 @@ meet in the direction toward which the motion takes place.
 
 *::*scholium|english
 {
-  "logic_phaseCaption" : "Scholium"
+  "studystepCaption" : "Scholium"
 }
 *..*
 

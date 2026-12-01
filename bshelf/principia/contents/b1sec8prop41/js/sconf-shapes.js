@@ -55,7 +55,7 @@ ssF.init_conf_shapes=function( {forceStart, B, V} ){
             draggableY  : true,
             doPaintPname : false,
         })),
-        initShapes: (gshape, rgn)=>{
+        initShape: (gshape, rgn)=>{
             rg[rgn].gshape2svg = ()=>{
                 stdMod.pivotsDivDif_2_curve8svg({ rgn });
             };
@@ -76,7 +76,7 @@ ssF.init_conf_shapes=function( {forceStart, B, V} ){
             nspaste( rg.v.pos, mat.sm( rg.V.pos, vv ) );
         },
         resetsLesson: (gshape, rgn)=>{
-            const { logic_phase, aspect, subessay } = amode;
+            const { studystep, aspect, subessay } = amode;
             {
                 ////restores original pivots positions
                 let ini = rg[rgn].cpivots_initial;

@@ -1,7 +1,7 @@
 (function(){
 const {
         ns, sn, nsmethods, $$, has, haz, haff, hafa, userOptions,
-        globalCss, fapp, fconf, sapp, sconf, html, stdMod,
+        gloCss, fapp, fconf, sapp, sconf, html, stdMod,
      } = window.b$l.atree();
 sapp.buildsListOfLemmas = buildListOfLemmas;
 html.builds_homePane = builds_homePane;
@@ -54,7 +54,7 @@ function builds_homePane(){
                 src="${subsiteImg}/${fconf.appDecor.landingImage}">
         `);
 
-        globalCss.add8update(`
+        gloCss.add8update(`
             div header.default {
                 min-height:${fconf['header-default-min-height']};
             }

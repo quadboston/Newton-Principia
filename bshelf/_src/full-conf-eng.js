@@ -46,7 +46,7 @@ function full_conf(){
         doDisplayPageTopNavigatMenu : true,
         lemmaHasHomeButton          : true,
         homeButtonName              : 'Contents',
-        logic_phaseTab_nonClickable : false,
+        studystepTab_nonClickable : false,
 
         //:data
         svgNS : ns.svgNS,

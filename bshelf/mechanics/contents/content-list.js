@@ -12,11 +12,6 @@
             caption: 'Friction force.',
             annotation: "",
         },
-        {   sappId: 'kepler-integration',
-            book: 'Part III. Historical Mechanics',
-            caption: 'Newton solution for centrepetal force.',
-            annotation: "",
-        },
     ];
 }) ();
 

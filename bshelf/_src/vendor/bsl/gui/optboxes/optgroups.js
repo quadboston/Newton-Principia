@@ -2,7 +2,7 @@
 //  partial replacement for browser-native input::rado and input::check html
 ( function() {
     var {
-        $$, nsmethods, globalCss, haz,
+        $$, nsmethods, gloCss, haz,
     } = window.b$l.nstree();
 
     nsmethods.cre__optgroup             = cre__optgroup;
@@ -79,7 +79,7 @@
         ogRack.optBoxes   = [];
         setsOneTimeCss( bosize, ogRack ); //per framework
         if( ogStyle ) {
-            globalCss.update(
+            gloCss.update(
                 '.' + ogClsId + ogStyle,
                 ogClsId, );
         }
@@ -272,7 +272,7 @@
         var fsize           = Math.max( 1, Math.floor( bosize*1 ) );
         var bsize           = Math.max( 1, Math.floor( bosize*0.1 ) );
         var bpadding        = Math.max( 1, Math.floor( bosize*0.2 ) );
-        globalCss.update( `
+        gloCss.update( `
 
             .optbox.radio {
                 border-radius   : ${radioRadius}px;

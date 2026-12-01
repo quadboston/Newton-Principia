@@ -2,7 +2,7 @@
     var {
         $$, haz,
         nsmethods,
-        globalCss,
+        gloCss,
     } = window.b$l.nstree();
 
     nsmethods.create_select_table = create_select_table;
@@ -118,7 +118,7 @@
 
 
         if( sbStyle && selectBoxClassId ) {
-            globalCss.update( sbStyle, selectBoxClassId, );
+            gloCss.update( sbStyle, selectBoxClassId, );
         }
         sboxRack.restart = restart;
         return sboxRack;

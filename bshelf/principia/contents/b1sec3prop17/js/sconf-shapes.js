@@ -44,14 +44,14 @@ ssF.init_conf_shapes=function(){
         {
           kind: CURVE,
           rgn : 'borbit',
-          initShapes: ()=>{
+          initShape: ()=>{
             const op = sf.orbitParameters;
             stdMod.init__borbitTripleShapes( op );
             let {
                 rr,
                 projectionOfCenterOnTangent,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.dyn_q2xy,
+                rg.borbit.bodyq2xy,
                 op.PparQ_initial,
                 rg.S.pos,
             );
@@ -70,7 +70,7 @@ ssF.init_conf_shapes=function(){
             stdMod.establishesEccentricity( op.eccentricity );
           },
           resetsLesson: (gshape, rgn)=>{
-            const logic_phase = amode.logic_phase;
+            const studystep = amode.studystep;
             op.mainAxisAngle = op.mainAxisAngle_initial;
             // //\\ "draws" conics and P
             //1
@@ -78,7 +78,7 @@ ssF.init_conf_shapes=function(){
             //2
             stdMod.establishesEccentricity( op.initialEccentricity )
             op.PparQ_initial = op.PparQ_initial_essay
-            if( logic_phase === 'corollary' &&
+            if( studystep === 'corollary' &&
                 ( amode.subessay === 'corollary1' ||
                 amode.subessay === 'corollary2' )
             ){
@@ -87,7 +87,7 @@ ssF.init_conf_shapes=function(){
             //3
             rg.P.q      = op.PparQ_initial;
             //4
-            nspaste( rg.P.pos, rg.borbit.dyn_q2xy( op.PparQ_initial ));
+            nspaste( rg.P.pos, rg.borbit.bodyq2xy( op.PparQ_initial ));
             // \\// "draws" conics and P
 
             rg.S.pos[0] = 0;
@@ -115,7 +115,7 @@ ssF.init_conf_shapes=function(){
                 //-------------------------------------------------
                 op.cosOmega = op.cosOmega_initial;
                 op.om       = op.om_initial;
-                if( logic_phase === 'corollary' &&
+                if( studystep === 'corollary' &&
                     ( amode.subessay === 'corollary1' || amode.subessay === 'corollary2' )
                 ){
                     op.om = 1;
@@ -125,7 +125,7 @@ ssF.init_conf_shapes=function(){
                     rg.P.q      = 0;;
                     //op.Kepler_v = op.Kepler_v_initial;
                     //op.Dt = op.Dt0;
-                    nspaste( rg.P.pos, rg.borbit.dyn_q2xy( rg.P.q ));
+                    nspaste( rg.P.pos, rg.borbit.bodyq2xy( rg.P.q ));
 
                     rg.omegaHandle.undisplay = true;
                     rg.omegaHandle.hideD8Dpoint = true;
@@ -148,10 +148,10 @@ ssF.init_conf_shapes=function(){
         {
           kind: CURVE,
           rgn : 'borbit-sample',
-          initShapes: ()=>{
+          initShape: ()=>{
             stdMod.init__borbitTripleShapes(sop);
             let { rr } = mcurve.planeCurveDerivatives(
-                rg[ 'borbit-sample' ].dyn_q2xy,
+                rg[ 'borbit-sample' ].bodyq2xy,
                 sop.PparQ_initial,
                 rg.S.pos,
             );
@@ -159,7 +159,7 @@ ssF.init_conf_shapes=function(){
             rg.p.proofPos = nspaste( [], rr );
 
             //cor2.
-            let Dpos = rg.borbit.dyn_q2xy( 0 );
+            let Dpos = rg.borbit.bodyq2xy( 0 );
             let DVect = mat.unitVector( Dpos );
             sop.corII_speed = Math.sqrt( op.Kepler_g / DVect.abs );
             sop.corII_Dpos = Dpos;
@@ -169,13 +169,13 @@ ssF.init_conf_shapes=function(){
                 //-------------------------------------------------
                 // //\\ sop
                 //-------------------------------------------------
-                const logic_phase = amode.logic_phase;
+                const studystep = amode.studystep;
                 sop.latus    = sop.latusInitial;
                 sop.Kepler_g = op.Kepler_gInitial;
                 sop.Kepler_v = sop.Kepler_v_initial;
                 sop.cosOmega = sop.cosOmega_initial;
                 sop.om       = sop.om_initial;
-                if( logic_phase === 'corollary' &&
+                if( studystep === 'corollary' &&
                     amode.subessay === 'corollary2'
                 ){
                     sop.om = 1;

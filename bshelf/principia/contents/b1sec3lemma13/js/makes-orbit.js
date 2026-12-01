@@ -1,5 +1,5 @@
 (function(){
-const { $$, nssvg, haz, mat,
+const { $$, nssvg, nsmethods, haz, mat,
         sDomF, ssF, rg, stdMod, sconf,
 } = window.b$l.atree({ stdModList: {
         init__Shapes,
@@ -10,26 +10,26 @@ return;
 
 ///executes one-time at app launch at init-sapp.js
 ///creates
-///         dyn_q2xy,
+///         bodyq2xy,
 ///         gshape2svg
 ///as properties of rg.borbit
 function init__Shapes(){
     const A     = sconf.curve.curveParA;
     const fi0   = sconf.curve.curveParFi0;
     var rgn = 'borbit';
-    var lowname = sDomF.rgid2low( rgn );
+    var lowname = nsmethods.rgn2snake( rgn );
     var rgX = rg[rgn];
     var result = {
-            dyn_q2xy, // f : x |-> rr, rr is in |R^2
+            bodyq2xy, // f : x |-> rr, rr is in |R^2
             trange2points,
-            gshape2svg: poly2svg,
+            gshape2svg,
     };
     Object.assign( rgX, result );
-    poly2svg();
+    gshape2svg();
     return;
 
     ///param t to [x,y]
-    function dyn_q2xy( t ){
+    function bodyq2xy( t ){
         t += fi0;
         var center = sconf.diagramOrigin;
         return [
@@ -44,7 +44,7 @@ function init__Shapes(){
         var tstep = ( tEnd - tStart ) / stepsCount;
         for( var tix = 0; tix<=stepsCount; tix++ ) {
             var t = tStart + tstep * tix;
-            var xy = dyn_q2xy( t );
+            var xy = bodyq2xy( t );
             newpoints.push( [
                 xy[0], xy[1],
             ]);
@@ -62,7 +62,7 @@ function init__Shapes(){
         return points;
     }
 
-    function poly2svg(){
+    function gshape2svg(){
         var curvePoints = ownrange2points({ stepsCount:80 });
         var medpoints = curvePoints.map(
             cp => ssF.modpos2medpos( cp, stdMod ) );

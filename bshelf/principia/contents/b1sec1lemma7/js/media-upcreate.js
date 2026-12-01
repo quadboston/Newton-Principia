@@ -17,16 +17,16 @@ function media_upcreate___part_of_medupcr_basic (){
     // //\\ manages legend CSS-visibility
     //      by essay-state
     //=================================================
-    var rgMainLegend = haz( rg, 'main-legend' );
+    var rgMainLegend = haz( rg, 'mainlegend' );
     if( rgMainLegend ) {
-        var rgTeoTab = rgMainLegend[ amode.logic_phase ];
-        if( amode.logic_phase === 'corollary' ) {
+        var stdstepLeg = rgMainLegend[ amode.studystep ];
+        if( amode.studystep === 'corollary' ) {
             //console.log(amode.subessay); // "cor-1", "cor-2", "cor-3"
-            const rows = rgTeoTab.tableDom.querySelectorAll('tr');
+            const rows = stdstepLeg.tableDom.querySelectorAll('tr');
             let visibleRows = [];
             switch(amode.subessay) {
                 // rows 0 and 1 are captions added and hidden elsewhere
-                // the rest are defined in main-legend.js as
+                // the rest are defined in mlegend.js as
                 // the array lemma7Data.corollary
                 case 'cor-1': visibleRows = [2, 3, 4, 5]; break;
                 case 'cor-2': visibleRows = [6, 7, 8, 9, 10, 11, 12, 13];
@@ -40,7 +40,7 @@ function media_upcreate___part_of_medupcr_basic (){
                     'table-row' : 'none';
             });
         } else {
-            $$.$( rgTeoTab.tableDom ).removeClass( 'hidden' );
+            $$.$( stdstepLeg.tableDom ).removeClass( 'hidden' );
         }
     }
     //=================================================
@@ -108,7 +108,6 @@ function media_upcreate___part_of_medupcr_basic (){
     // \\// original arc and curve
     //-------------------------------------------------
 
-
     //-------------------------------------------------
     // //\\ paints magnified curve
     //-------------------------------------------------
@@ -134,7 +133,7 @@ function media_upcreate___part_of_medupcr_basic (){
     if( !cls.match( /(^|\s+)tp-debug($|\s+)/ ) ){
         rg['x0,x'].cssClass += ' tp-debug';
     }
-    //todo bug: double tp-x0_-x class
+    //todom bug: double tp-x0_-x class
     //c cc( rg['x0,x'] );
     if( amode.subessay === 'sine-derivative' ) {
         var wwLine = ssF.pivots_2_svgLineInRg( rg['x0,x'] );
@@ -146,10 +145,10 @@ function media_upcreate___part_of_medupcr_basic (){
         wwLine.pnameLabelsvg$.addClass( 'hover-width' );
     } else {
 
-        //todo
+        //todom
         rg['x0,x'].caption = '';
 
-        ////todo patch ... overrides caption by rewriting the line
+        ////todom patch ... overrides caption by rewriting the line
         //ssF.str2line( 'x0,x', 'tp-debug', sconf.lines[ 'x0,x' ], ' ' );
         ssF.pivots_2_svgLineInRg(rg['x0,x']);
     }

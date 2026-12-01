@@ -2,8 +2,8 @@
 //may be overriden later by URL-query or lemma sconf.js,
 (function(){
 
-const {sn, fapp, fconf, sf, userOptions, tprepo,
-    rg, stdMod} =
+const {sn, nspaste, fapp, fconf, sf, userOptions, tprepo,
+       rg, stdMod} =
     window.b$l.atree({});
 fapp.normalizeSliders = normalizeSliders;
 fapp.doesConfigLemma = doesConfigLemma;
@@ -34,8 +34,6 @@ function doesConfigLemma (){
     sf.enableStudylab = false;
     sf.enableTools = false;
     sf.enableZoom = true;
-    //todo true makes a bug
-    //in amode8captures in prop 41
     sf.mediaMover_isDisabled = false;
     //toggles different functions in lemma5 f.e.
     sf.enableDataFunctionsRepository = false;
@@ -64,12 +62,11 @@ function doesConfigLemma (){
     tr.dtime  = [...tr.time, 1];
 
     //moving body on orbit
-    tr.body   = [0,   120,  0,   1 ];
+    tr.body   = [0,   100,  0,   1 ];
     tr.speed  = [...tr.body];
     tr.borbit  = [0,   180, 0,   1  ];
     tr.triangleGreen  = [...tr.borbit];
     tr.tangent = [0, 150, 0];
-    tr.distanceToCenter = [...tr.body];
     tr.borbitdq = [...tr.body];
 
     //distances
@@ -89,13 +86,15 @@ function doesConfigLemma (){
     tr.curvature       = [...tr.force];
     tr.curvatureCircle = [...tr.force];
 
+    //neighbourhood of P
     tr.estimatedForce  = [100, 50,  0       ];
     tr.forceMove       = [250, 0,   0       ];
     tr.sagitta         = [...tr.estimatedForce];
     tr.sagittaeChords  = [...tr.sagitta];
     tr.displacement    = [...tr.estimatedForce];
     tr.fQR             = [...tr.estimatedForce];
-    tr.perpendicular   = [150, 80, 0];
+    tr.perpendicular   = [...tr.estimatedForce];
+    tr.distanceToCenter = [...tr.estimatedForce];
     //-----------------------
     // \\// physics
     //-----------------------
@@ -121,7 +120,7 @@ function doesConfigLemma (){
     tr.legends     = [0,   0,  0,    1  ];
     //tr.attention   = [200, 90, 0 ];
     tr.attention = [255,0,255,1];
-
+    tr['highlight-background'] = [234, 234, 234];
     // //\\ specific groups of lemmas
     //lemma 2,3,4
     tr["circumscribed-rectangles"] = [150, 0, 150, 0.32, 0.64],
@@ -240,6 +239,9 @@ function doesConfigLemma (){
         //---------------------------------------------------------------
         // \\// anchor control
         //---------------------------------------------------------------
+
+        TOPIC_TXT_BG: true,
+        LEGEND_BORDERS: true,
 
         //***************************************************
         // ??? in better design, this setting should come

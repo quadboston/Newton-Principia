@@ -110,7 +110,7 @@ function unmasksVisib (){
                 const act = haz( dec, 'undisplay' );
                 arrow$.tgcls( 'undisplay', act );
             }
-            if( has( dec, 'svgel$' )){ //todo patch
+            if( has( dec, 'svgel$' )){ //todom patch
                 dec.svgel$.tgcls( 'undisplay', haz( dec, 'undisplay' ) );
             }
         }

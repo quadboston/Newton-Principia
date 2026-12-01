@@ -6,9 +6,8 @@
 
 const {
     ns, $$, fmethods, haff, haz, has, nspaste, eachprop,
-    rootWnd,
-    fconf, sconf, ssD, ssF, sDomN, dividorFractions,
-    stdMod, amode,
+    rootWnd, fconf, sconf, ssD, ssF, sDomN, dividorFractions,
+    stdMod, amode, mlegend,
 } = window.b$l.atree({});
 //fake initial values before resize ran
 stdMod.bgImgOffset = 0;
@@ -48,6 +47,11 @@ function start8finish_media8Ess8Legend_resize__upcreate(
     //stdMod.bgImgAsp = haz( sconf, 'bgImgAsp' ) ||
     //                  bgImg.naturalHeight / bgImg.naturalWidth;
     //-------------------------------------------------------------
+
+    //todom do check does this work via current css machinery,
+    //legend tables shown only in some subessays must be shown or
+    //hidden for the current one before the legend is measured
+
     if(
         //isMobile
         ns.widthThresholds[ fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD ]()

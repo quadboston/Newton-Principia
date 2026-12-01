@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Problem 6"
+  "studystepCaption" : "Problem 6"
 }
 *..*
 Let a ¦body P¦body¦¦ revolve in an ¦borbit¦ellipse¦¦;
@@ -19,7 +19,7 @@ it is required to find the law of the centripetal
   "menuCaption" : "Text",
   "subessayCaption" : "[<i>First solution</i>]",
   "subessay" : "solution",
-  "logic_phaseCaption" : "Solutions"
+  "studystepCaption" : "Solutions"
 }
 *..*
 Let ¦S¦¦ be a focus of the ¦borbit¦ellipse¦¦. Draw ¦SP¦¦ cutting both the diameter ¦DK¦¦
@@ -37,7 +37,7 @@ L × ¦Pv¦P𝑣¦¦ will be to ¦vG¦G𝑣¦¦ × ¦Pv¦𝑣P¦¦ as
 L to ¦vG¦G𝑣¦¦; and
  ¦vG¦G𝑣¦¦ × ¦Pv¦vP¦¦ will be to ¦Qv¦Q𝑣¦¦²
  as ¦PC¦¦² to ¦DO¦CD¦¦²; and
-(<a target="_blank" href="?conf=sappId=b1sec1lemma7,logic_phaseId=corollary,aspectId=english">by lem. 7, corol. 2</a>)
+(<a target="_blank" href="?conf=sappId=b1sec1lemma7,studystepId=corollary,aspectId=english">by lem. 7, corol. 2</a>)
 the ratio of ¦Qv¦Q𝑣¦¦² to ¦Qx¦Q𝑥¦¦²,
 with the points ¦Q¦¦ and ¦P¦¦ coming together, is the
 ratio of equality; and ¦Qx¦Q𝑥¦¦² or ¦Qv¦Q𝑣¦¦² is to ¦QT¦¦² as ¦EP¦¦² to ¦PF¦¦²,
@@ -56,7 +56,7 @@ coming together, 2¦PO¦PC¦¦ and ¦vG¦G𝑣¦¦ are equal. Therefore, L × ¦
 are proportional to these, are also equal. Multiply these equals by ¦SP¦¦²&nbsp;/&nbsp;¦QR¦¦, and
 L × ¦SP¦¦²
  will become equal to ¦SP¦¦² × ¦QT¦¦²&nbsp;/&nbsp;¦QR¦¦. Therefore
-(<a target="_blank" href="?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=english,subessayId=corollary1">by prop. 6, corols, 1 and 5
+(<a target="_blank" href="?conf=sappId=b1sec2prop6,studystepId=corollary,aspectId=english,subessayId=corollary1">by prop. 6, corols, 1 and 5
 </a>)
  the ¦force¦centripetal force¦¦ is inversely as L × ¦SP¦¦², that is, inversely as the
 square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
@@ -71,13 +71,13 @@ square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
   "menuCaption" : "Text",
   "subessayCaption" : "<i>Another solution</i>",
   "subessay" : "another-solution",
-  "logic_phaseCaption" : "Solutions"
+  "studystepCaption" : "Solutions"
 }
 *..*
 The ¦force¦¦ which tends toward ¦O¦the center¦¦ of ¦borbit¦the ellipse¦¦, and by which
 ¦P¦body P¦¦ can revolve in ¦borbit¦that ellipse¦¦, is
 (<a target="_blank"
-href="?conf=sappId=b1sec2prop10,logic_phaseId=corollary,aspectId=english,subessayId=corollary1">by
+href="?conf=sappId=b1sec2prop10,studystepId=corollary,aspectId=english,subessayId=corollary1">by
 prop. 10, corol. 1</a>)
 as the distance ¦PO¦CP¦¦
 of the body from the ¦O¦center C¦¦ of the ellipse; hence, if ¦EO¦CE¦¦ is drawn parallel to
@@ -85,7 +85,7 @@ the tangent ¦PR¦¦ of the ellipse and if ¦EO¦CE¦¦ and ¦SP¦PS¦¦ meet at
 which the same ¦P¦body P¦¦ can revolve around any other ¦S¦point S¦¦ of the ellipse
 will
 (<a target="_blank"
-href="?conf=sappId=b1sec2prop7,logic_phaseId=corollary,aspectId=english,subessayId=corollary3">by
+href="?conf=sappId=b1sec2prop7,studystepId=corollary,aspectId=english,subessayId=corollary3">by
 prop. 7, corol. 3</a>)
 be as ¦EP¦PE¦¦³&nbsp;/&nbsp;¦SP¦¦²; that is, if point ¦S¦¦ is a ¦S¦focus of the ellipse¦¦,
 and therefore ¦EP¦PE¦¦ is given, this force will be inversely as ¦SP¦¦². &nbsp;&nbsp; Q.E.I.
@@ -98,7 +98,7 @@ and therefore ¦EP¦PE¦¦ is given, this force will be inversely as ¦SP¦¦².
 *::*comment|english
 {
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Newton's Comment"
+  "studystepCaption" : "Newton's Comment"
 }
 *..*
 This solution could be extended to the parabola and the hyperbola as

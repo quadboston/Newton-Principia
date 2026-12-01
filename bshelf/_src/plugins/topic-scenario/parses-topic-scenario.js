@@ -45,9 +45,9 @@
         var PURGE_EVENT = /^>\s/;
 
         //                 "exersise"
-        eachprop( exegs, ( logic_phaseAspects, logic_phase_id ) => {
+        eachprop( exegs, ( studystepAspects, studystep_id ) => {
         //                               "subtopics"
-            eachprop( logic_phaseAspects, ( exAspect, aspect_id ) => {
+            eachprop( studystepAspects, ( exAspect, aspect_id ) => {
                 exAspect.subexegs.forEach( ( subexeg, exegId ) => {
 
                     var scenarioScript = haz( subexeg, 'scenarioScript' );

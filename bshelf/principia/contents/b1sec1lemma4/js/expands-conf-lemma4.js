@@ -34,14 +34,14 @@ function doExpandConfig_lemma4 (){
     let kindWrap = {kind:''};
     for( let ix=0; ix<gshapes.length; ix++){
         let gs = gshapes[ix] = stripp( gshapes[ix] );
-        ///todo patch
+        ///todom patch
         ///crashes originalPoints and merges it with clean gs
         if( gs.originalPointsParentArrayName ){
             originalPoints[ gs.originalPointsParentArrayName ][
                 gs.originalPointsParentArrayIndex
             ] = gs;
         }
-        ///todo patch
+        ///todom patch
         ///crashes originalPoints and merges it with clean gs
         if( gs.originalPointsParentName ){
             originalPoints[ gs.originalPointsParentName ] = gs;

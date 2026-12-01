@@ -5,7 +5,6 @@
         codesList: [
             { src: sm + 'sconf.js' },
             { src: sm + 'amode8captures-decorator.js' },
-            { src: sm + 'media-upcreate.js' },
         ],
         "contents-list" :
         [

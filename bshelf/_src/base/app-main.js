@@ -12,6 +12,7 @@ const {
     ns, sn, $$, cssp, eachprop, nspaste, haff, has, haz, nsmethods,
     html, userOptions, fapp, sapp, fconf, sf, sconf, engCssMs,
     fmethods, sDomF, sDomN, tpelect, srg_modules, amode, url2conf,
+    gloCss,
     //:nearly a patch
     stdMod, ssD, ssF, rootWnd, lowrgid_2_glocss8anchorRack,
 } = window.b$l.atree({});
@@ -57,7 +58,7 @@ function I__front_page (){
     ssF.spawns_lemsDefArr();
     fapp.lemmaDef = fconf.sappId2lemmaDef[ fconf.sappId ];
     document.title = fapp.lemmaDef.caption;
-    fconf.sappIdUnCamel = nsmethods.camelName2cssName(
+    fconf.sappIdUnCamel = nsmethods.rgn2snake(
         fconf.sappId );
     //=========================
     // \\// sets ids and titles
@@ -93,7 +94,7 @@ function II__starts_lemma (){
     // does first round (of two) of executing setModule for modules
     //=============================================================
     eachprop( srg_modules, function( setModule, debugIdleName ) {
-        //// if order insignificant: todo needless?:
+        //// if order insignificant: todom needless?:
         //// can? be executed when module loaded right away
         setModule();
     });
@@ -107,7 +108,7 @@ function II__starts_lemma (){
     //====================================
     // further-modules-loads: lemmas
     //====================================
-    ns.globalCss.clearStyleTag( 'home' )
+    gloCss.clearStyleTag( 'home' )
     III__config8run_lemmaModules(); //no home-pane modules
 }
 //***********************************************
@@ -266,7 +267,23 @@ function IVc__cb__initiates_lemma8ancestor_JSModules (){
     sDomF.creates_mainWorkspace_domRoots();
     //rename: ?? popul sim Super Scene
     fmethods.populate_mediaSuperRoot();
+
     sDomF.cre_medParent8svg8legendIIslider();
+
+    ///todom, this should run on the same stage as
+    ///!haz(sconf, 'dontRun_ExpandConfig') && ssF.doExpandConfig();
+    ///
+    /// init legends here to ensure they are in DOM
+    /// when layout it calculated
+    if( fconf.sappId !== 'b3lemma5' ){
+        //====================================================
+        //too early for l5, vis. flag rg.m is not yet created?
+        //but l5 fun. did already override core's fun,
+        //l5 will run this fun in media-upcreate.js
+        //====================================================
+        ns.haff( stdMod, 'creates_mlegend' );
+    }
+
     ///loads Book
     //c cc( 'V is called' );
     ssF.LANDING_V___loads_professorList8cont_8_buildsSubexegs(
@@ -281,12 +298,12 @@ function cb__LANDING_VI (){
     //this place looks like
     //the best to establish initial topics,
     //then additional topics will be extracted from exegs
-    var rgid2low = sDomF.rgid2low;
+    var rgn2snake = nsmethods.rgn2snake;
     //ppppppppppppppppppppppppppppppppppppppppppppppp
     // //\\ central step
     //ppppppppppppppppppppppppppppppppppppppppppppppp
     eachprop( tpelect, ( colorArray, camelId ) => {
-        var lowId = rgid2low( camelId );
+        var lowId = rgn2snake( camelId );
         lowrgid_2_glocss8anchorRack[ lowId ] = {
             tpcolarr : colorArray,
             camelId,
@@ -317,39 +334,6 @@ function cb__LANDING_VI (){
             VI__exegs2frags_8_initApp();
             FINISH__landing();
             ns.doScrollToHash();
-
-            /*
-            switch (fconf.sappId) {
-                case 'b1sec1lemma2':
-                case 'b1sec1lemma3':
-                case 'b1sec1lemma4':
-                case 'b1sec1lemma6':
-                case 'b1sec1lemma9':
-                    ccc( 'no time out is set' );
-                    break;
-                default:
-                    //all panes should be already resized,
-                    //why do we bother below with resize and its TimeOut
-                    //again
-
-                    ///.this is a patch: the cause and real solution
-                    ///is not known;
-                    ///.and it still does not work for l2,3
-                    ///
-                    ///.this timeout is vital: it allows to hovering-arrows
-                    ///to get to their
-                    ///.place: othewise, the img.style.top for
-                    ///draggee is wrong which
-                    ///.moves arrows to the top edge of media which is wrong
-                    ///.the value of timeout seems also vital for l9
-                    //setTimeout( fmethods.full Resize, 50 );
-                    //50 is enough for l9
-
-                    //setTimeout( fmethods.fullResize, 500 );
-                    setTimeout( fmethods.fullResize, 2500 );
-                    ccc( 'time out is set' );
-            }
-            */
         }
     );
     //c cc( 'VI done' );
@@ -360,29 +344,8 @@ function VI__exegs2frags_8_initApp (){
     ssF.exegs_2_frags(); //to active-areas
     ssF.frags__2__dom_css_mjax_tpanchors();
 
-    // init legends here to ensure they are in DOM when layout it calculated
-    // todo: some pages use stdMod, others ssF - should be same
-    if( fconf.sappId !== 'b3lemma5' ){
-        //too early for l5, vis. flag rg.m is not yet created?
-        //but l5 fun. did already override core's fun,
-        //l5 will run this fun in media-upcreate.js
-        ns.haff( stdMod, 'create_digital_legend' );
-    }
-    //this works for outdated-lemmas ... l9, l2, (l3) l21, l20,
-    //new lemmas may use stdMod ns,
-    //note, here, legend is created too early, before model,
-    ns.haff( ssF, 'create_digital_legend' );
-
-    //================================================================
-    // **api simSceSvg_narrowestAsp
-    //Asp when scene svg is shrinked to minimal possible value,
-    //when svg-width fits bg image width:
-    //todo rename with simSceSvg_narrowestAsp
-    stdMod.sceBgAspR = stdMod.simSceSvg_narrowestAsp =
+    stdMod.simSceSvg_narrowestAsp =
         sconf.innerMediaHeight/sconf.innerMediaWidth;
-    //======================================================
-    // \\// stdModPatch
-    //======================================================
     ssF.init_sapp();
 
     sDomF.populateMenu();
@@ -391,30 +354,10 @@ function VI__exegs2frags_8_initApp (){
     sapp.isInitialized = true;
     fmethods.setupEvents();
 
-    //todm:
-    //this call is vital for l2: placing it here does
-    //restore proportion text/media to normal: othewise media is small;
-    //this restoration is still abrupt, media is small then jerks to big;
-    //
-    //this resize should fix any graphic misfits
-    //.todm code proliferation with "setStates_when_entering..." for upcreate ...
-    //.includes sapp.up-create();
-
-    // with out this diagram does not show up immediately and
+    // without this diagram does not show up immediately and
     // flickers happens
     rootWnd.start8finish_media8Ess8Legend_resize__upcreate(
         null, !!'doDividorSynch');
-
-    ///.this is a patch: the cause and real solution is not known;
-    ///.and it still does not work for l2,3
-    ///
-    ///.this timeout is vital: it allows to hovering-arrows to get to their
-    ///.place: othewise, the img.style.top for draggee is wrong which
-    ///.moves arrows to the top edge of media which is wrong
-    ///.the value of timeout seems also vital for l9
-    //setTimeout( fmethods.full Resize, 50 ); 50 is enough for l9
-    //setTimeout( fmethods.fullResize, 500 );
-
     fmethods.setupCapturerEvents();
 }
 
@@ -434,9 +377,9 @@ function FINISH__landing (){
     fmethods.does_set_next_lemma_button_event( 'right' );
     fmethods.does_set_next_lemma_button_event( 'left' );
 
-    //todo: do observe does it fix vertical-misplacement-bug?
+    //todom: do observe does it fix vertical-misplacement-bug?
     //      remove this fix, reproduce
     //      vertical-misplacement-bug and solve it thoroughtly:
-    document.body.scrollTop = 0; //todo ... type number? not a "0px"
+    document.body.scrollTop = 0;
 }
 })();

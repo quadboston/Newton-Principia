@@ -14,7 +14,7 @@ return;
 ///****************************************************
 function model_upcreate (){
     ssF.builds_sagitta8fQR( rg.borbit );
-    const dyn_q2xy = rg.borbit.bodyq2xy;
+    const bodyq2xy = rg.borbit.bodyq2xy;
     var Porb = ssD.qix2orb[ rg.P.qix ];
     var rr0 = rg.P.pos;
     var rrc = rg.S.pos;
@@ -99,9 +99,9 @@ function model_upcreate (){
     //================================================
 
     //conjugate diameters
-    nspaste( rg.G.pos, dyn_q2xy( parQ + Math.PI ) );
-    nspaste( rg.D.pos, dyn_q2xy( parQ + Math.PI/2 ) );
-    nspaste( rg.K.pos, dyn_q2xy( parQ + 3/2*Math.PI ) );
+    nspaste( rg.G.pos, bodyq2xy( parQ + Math.PI ) );
+    nspaste( rg.D.pos, bodyq2xy( parQ + Math.PI/2 ) );
+    nspaste( rg.K.pos, bodyq2xy( parQ + 3/2*Math.PI ) );
 
 
     //vuFV
@@ -131,10 +131,10 @@ function model_upcreate (){
 
     //extra points
     nspaste( rg.F.pos, mat.dropPerpendicular( rg.P.pos, rg.D.pos, rg.K.pos ) );
-    nspaste( rg.A.pos, dyn_q2xy( 0 ) );
-    nspaste( rg.AA.pos, dyn_q2xy( Math.PI ) );
-    nspaste( rg.B.pos, dyn_q2xy( Math.PI/2 ) );
-    nspaste( rg.BB.pos, dyn_q2xy( Math.PI*3/2 ) );
+    nspaste( rg.A.pos, bodyq2xy( 0 ) );
+    nspaste( rg.AA.pos, bodyq2xy( Math.PI ) );
+    nspaste( rg.B.pos, bodyq2xy( Math.PI/2 ) );
+    nspaste( rg.BB.pos, bodyq2xy( Math.PI*3/2 ) );
 
     //=============================================================
     // //\\ tan. cir.

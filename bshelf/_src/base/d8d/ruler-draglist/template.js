@@ -14,7 +14,7 @@ return;
 ///needs arg or "this"
 function sliderRgxPos2unscaledSvgs( rgX )
 {
-    rgX = rgX || this; //todo what if both rgX and this missed?
+    rgX = rgX || this; //todm what if both rgX and this missed?
     rgX.medpos = ssF.modpos2medpos_original( rgX.pos, );
     nssvg.u({
         svgel   : rgX.svgel,

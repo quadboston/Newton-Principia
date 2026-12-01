@@ -21,8 +21,8 @@
     function exegs__2__tpAn8dom8css8mjax()
     {
         //c cc( 'exegs__2__... mjax() began' );
-        eachprop( exegs, ( logic_phaseAspects, mcat_id ) => {
-            eachprop( logic_phaseAspects, ( exAspect, scat_id ) => {
+        eachprop( exegs, ( studystepAspects, mcat_id ) => {
+            eachprop( studystepAspects, ( exAspect, scat_id ) => {
                 exAspect.subexegs.forEach( ( subexeg ) => {
                     subexeg.built_act8stat_fragments_texts = [];
 

@@ -102,7 +102,7 @@
 
                 if( fconf.sappId === "b1sec1lemma6" &&
                     //core essays:
-                    ( !(amode.aspect === 'model') && amode.logic_phase === 'proof' ) &&
+                    ( !(amode.aspect === 'model') && amode.studystep === 'proof' ) &&
                     (angleBAM < 0 || cpos[1] > -0.01)
                 ){
                     adjust_new_unrotatedParameterX_asNeccesary();
@@ -161,7 +161,7 @@
         stdMod.createModelFunctions();
 
 
-        //todo: must work in media ... look for call backs and
+        //todom: must work in media ... look for call backs and
         //      find which does once at the media creation
         var wwId = 'proof-pop-up';
         ssF.createButton({

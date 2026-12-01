@@ -1,6 +1,6 @@
 (function(){
 const {
-        sn, nsmethods, $$, nspaste, has, haz, hafff, globalCss, rg,
+        sn, nsmethods, $$, nspaste, has, haz, hafff, gloCss, rg,
         ssF, ssD, fldo, sDomF, sData, amode, stdMod, sconf, tpelect,
       } = window.b$l.atree({ stdModList: {
         creates_lemma_graph_fw,
@@ -144,7 +144,7 @@ function creates_lemma_graph_fw({
     ///the unmasked indices must be the same as here:
     function setsGraphTpClasses (){
         const i2c = gcontent.pix2tpcls;
-        const conv = sDomF.rgid2low;
+        const conv = nsmethods.rgn2snake;
         RETURNS_TP_NAMES().forEach( (nam,ix) => {
             i2c[ ix ] = conv( 'tp-' + nam );
         });
@@ -153,7 +153,7 @@ function creates_lemma_graph_fw({
     function makes_mask (){
         //const subessay = amode.subessay;
         const TIME = sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
-        const solvable_orbit = sn( 'solvable_orbit', fldo, true );
+        const solvable_orbit = fldo.solvable_orbit;
         const mask = gcontent.pix2mask;
         mask[0] = solvable_orbit;
         mask[1] = solvable_orbit;
@@ -305,7 +305,7 @@ function creates_chain_of_containers_under_parent(
     gwrap,            //graph framework
 ){
     gwrap = gwrap || this;
-    gwrap.parent = //todo rid
+    gwrap.parent = //todom rid
     gwrap.parent$ = $$.div()
         .addClass( 'blesson-graph-svg-parent' )
         .to( $$.div()
@@ -331,7 +331,7 @@ function creates_chain_of_containers_under_parent(
 //=========================================
 //put is stdMod only for lemma 4
 function creates_global_css (){
-    globalCss.update( `
+    gloCss.update( `
         .blesson-graph-svg-parent {
             position: relative;
             width   : 95%;

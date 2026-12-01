@@ -36,9 +36,6 @@ ssF.init_conf=function(){
 
     //***************************************************************
     // //\\ GUI cosmetics
-    //      to see templates what to override here, do
-    //      look at c onf/c onf.js or especally at c onf/lemma.c onf.js:
-    //      //t/sf.text_nonhover_width   = 0.01;
     //***************************************************************
     sf.default_tp_lightness = 30;
     //***************************************************************
@@ -142,13 +139,13 @@ ssF.init_conf=function(){
     {
         kind: CURVE,
         rgn : 'borbit',
-        initShapes: ()=>{
+        initShape: ()=>{
             stdMod.init__borbitTripleShapes( op );
             let {
                 rr,
                 projectionOfCenterOnTangent,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.dyn_q2xy,
+                rg.borbit.bodyq2xy,
                 op.PparQ_initial,
                 rg.S.pos,
             );
@@ -163,7 +160,7 @@ ssF.init_conf=function(){
             //was in init_app
             rg.P.q = op.PparQ_initial;
             //massive sliders creation which stems from
-            //borbit, initShapes
+            //borbit, initShape
             stdMod.completesSlidersCreation(); //in-diagram sliders
             stdMod.establishesEccentricity( op.eccentricity );
             //==================================================
@@ -179,7 +176,7 @@ ssF.init_conf=function(){
             //==================================================
         },
         resetsLesson: (gshape, rgn)=>{
-            const { logic_phase, aspect, subessay } = amode;
+            const { studystep, aspect, subessay } = amode;
             op.mainAxisAngle = op.mainAxisAngle_initial;
             // //\\ "draws" conics and P
             //1
@@ -189,7 +186,7 @@ ssF.init_conf=function(){
             //3
             rg.P.q      = op.PparQ_initial;
             //4
-            nspaste( rg.P.pos, rg.borbit.dyn_q2xy( op.PparQ_initial ));
+            nspaste( rg.P.pos, rg.borbit.bodyq2xy( op.PparQ_initial ));
             // \\// "draws" conics and P
 
             rg.S.pos[0] = 0;
@@ -238,7 +235,7 @@ ssF.init_conf=function(){
         //todm: proliferation
         rgn: 'EP',
         pcolor: el.result,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'ES',
@@ -253,12 +250,12 @@ ssF.init_conf=function(){
     {
         rgn: 'PE',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'EC',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'PH',
@@ -287,7 +284,7 @@ ssF.init_conf=function(){
     {
         rgn: 'PC',
         pcolor : el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'S,Fi',
@@ -296,7 +293,7 @@ ssF.init_conf=function(){
     {
         rgn: 'ST',
         pcolor: el.proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
    {
         rgn: 'SY',
@@ -327,7 +324,7 @@ ssF.init_conf=function(){
    {
        rgn: 'P,omegaHandle',
        pcolor: el.context,
-       cssClass: 'logic_phase--none',
+       cssClass: 'studystep--none',
    },
    {
        rgn: 'PZ',
@@ -425,7 +422,7 @@ ssF.init_conf=function(){
     {
         rgn: 'Tv',
         pcolor: el.proof,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'xv',
@@ -450,12 +447,12 @@ ssF.init_conf=function(){
      {
          rgn: 'A,AA',
          pcolor : el.proof,
-         cssClass: 'logic_phase--none',
+         cssClass: 'studystep--none',
      },
      {
          rgn: 'B,BB',
          pcolor: el.proof,
-         cssClass: 'logic_phase--none'
+         cssClass: 'studystep--none'
      },
      {
          rgn: 'AT',
@@ -482,7 +479,7 @@ ssF.init_conf=function(){
      {
          rgn: 'SL',
          pcolor: el.borbit,
-         cssClass: 'logic_phase--none'
+         cssClass: 'studystep--none'
      },
      {
          rgn: 'CD',
@@ -491,7 +488,7 @@ ssF.init_conf=function(){
      },
         /*
         { rgn: 'PO : { pcolor : el.proof,
-                    cssClass: 'logic_phase--proof',
+                    cssClass: 'studystep--proof',
         },
         */
         /*
@@ -514,12 +511,12 @@ ssF.init_conf=function(){
     {
         rgn: 'u,VV',
         pcolor: el.proof,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'uP',
         pcolor: el.proof,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'PQ',
@@ -529,12 +526,12 @@ ssF.init_conf=function(){
     {
         rgn: 'P,VV',
         pcolor: el.proof,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'ZetaStart,ZetaEnd',
         pcolor: el.borbit,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     ]);
     //*************************************
@@ -553,7 +550,7 @@ ssF.init_conf=function(){
         rgn: 'E',
         pcolor: el.proof,
         letterRotRadius: 20,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'H',
@@ -685,7 +682,7 @@ ssF.init_conf=function(){
         draggableX: false,
         draggableY: false,
         fontSize: 20,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'f',
@@ -696,7 +693,7 @@ ssF.init_conf=function(){
         draggableX: false,
         draggableY: false,
         fontSize: 20,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'Z',
@@ -737,14 +734,14 @@ ssF.init_conf=function(){
         caption: 'V',
         pcolor: el.proof,
         letterAngle: -45,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         //orbit's symmetry center
         rgn: 'C',
         pcolor: el.borbit,
         letterAngle: -45,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
 
     //----------------------------------------
@@ -756,7 +753,7 @@ ssF.init_conf=function(){
         pcolor: el.proof,
         letterAngle: -45,
         letterRotRadius: 15,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     //----------------------------------------
     // \\// Prop. 10 Book's "another solution"
@@ -818,7 +815,7 @@ ssF.init_conf=function(){
         unscalable: true,
         undisplayAlways: false,
         doPaintPname: true,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'ZetaCaption',
@@ -829,7 +826,7 @@ ssF.init_conf=function(){
         unscalable: true,
         undisplayAlways: true,
         doPaintPname: true,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'ZetaStart',
@@ -838,7 +835,7 @@ ssF.init_conf=function(){
         unscalable: true,
         undisplayAlways: true,
         doPaintPname: false,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'ZetaEnd',
@@ -847,7 +844,7 @@ ssF.init_conf=function(){
         undisplayAlways: true,
         doPaintPname: false,
         unscalable: true,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     //---------------------------------------
     // \\// eccentricity slider

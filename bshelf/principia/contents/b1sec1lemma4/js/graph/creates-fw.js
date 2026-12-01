@@ -1,7 +1,7 @@
 // wraps graph framework over vendors bsl createsGraphFW()
 ( function() {
     const {
-        ns, sn, $$, nsmethods, nspaste, haz, globalCss,
+        ns, sn, $$, nsmethods, nspaste, haz, gloCss,
         sconf, rg, ssD, stdMod,
     } = window.b$l.atree({
         stdModList : { creates_lemma_graph_fw, },
@@ -55,7 +55,7 @@
     /*
     ///todm must be default in base:
     function creates_global_css(){
-        globalCss.update( `
+        gloCss.update( `
             .graph-box-svg-container {
                 position: absolute;
                 width   : 85%;

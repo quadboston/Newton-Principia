@@ -4,7 +4,7 @@ window.b$l.atree().ssD.lemma_book_text += `
 *::*phenomena|english
 {
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Phenomena"
+  "studystepCaption" : "Phenomena"
 }
 *..*
 Friction is the force resisting the relative motion of solid surfaces, fluid layers, and material elements sliding or grinding against each other. Types of friction include dry, fluid, lubricated, skin, and internal – an incomplete list. <a target="_blank" href="https://en.wikipedia.org/wiki/Friction">[1]</a> <a target="_blank" href="https://www.britannica.com/science/friction">[2]</a>
@@ -12,7 +12,7 @@ Friction is the force resisting the relative motion of solid surfaces, fluid lay
 *::*problem|english
 {
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Problem"
+  "studystepCaption" : "Problem"
 }
 *..*
 
@@ -24,7 +24,7 @@ and path.
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Solution"
+  "studystepCaption" : "Solution"
 }
 *..*
 

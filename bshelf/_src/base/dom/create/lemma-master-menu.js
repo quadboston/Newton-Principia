@@ -1,8 +1,8 @@
 /*
         vital jargon:
-            mcat_id = "logic_phase", "aspect"
+            mcat_id = "studystep", "aspect"
             menu tree is like:
-                mcat_id = "logic_phase"
+                mcat_id = "studystep"
                               scat_id = claim, proof, ...
                 mcat_id = "aspect"
                               scat_id = latin, english, video, ...
@@ -53,8 +53,8 @@
             build_teaf__localfun( mcat_id, subcatsMenu,
             );
         });
-        //:sets up a state and logic_phase-menu
-        var submItem = sconf.asp8theor_menus.logic_phase.duplicates[ amode.logic_phase ];
+        //:sets up a state and studystep-menu
+        var submItem = sconf.asp8theor_menus.studystep.duplicates[ amode.studystep ];
         do_select_leaf__localfun( submItem.leafRk, !'amodel2app_8_extraWork' );
 
         //:sets up aspect menu
@@ -82,7 +82,7 @@
             );
         }
 
-        ['aspect','logic_phase'].forEach( function( mcat_id ) {
+        ['aspect','studystep'].forEach( function( mcat_id ) {
             sDomN.teafs$[ mcat_id ] = $$.dct(
                 'menu-teaf ' + mcat_id,
                 fconf.attach_menu_to_essaion_root ?
@@ -91,8 +91,8 @@
             );
         });
 
-        if( haz( fconf, 'logic_phaseTab_nonClickable' ) ){
-            sDomF.makes_logic_phaseTab_nonClickable();
+        if( haz( fconf, 'studystepTab_nonClickable' ) ){
+            sDomF.makes_studystepTab_nonClickable();
         }
     }
 
@@ -150,8 +150,8 @@
     /// makes tab's components button;
     function make_menu_leaf__onceLocFun( leafRk )
     {
-        var scat_id     = leafRk.scat_id;   //sub category: logic_phase or aspect
-        var mcat_id     = leafRk.mcat_id;   //main category: logic_phase or aspect
+        var scat_id     = leafRk.scat_id;   //sub category: studystep or aspect
+        var mcat_id     = leafRk.mcat_id;   //main category: studystep or aspect
         var mitemIx     = leafRk.ix;
         var caption     = leafRk.caption;
         var studylab    = leafRk.studylab;
@@ -162,9 +162,9 @@
         // //\\ fluid-html part
         // //\\ video-button placeholder
         //------------------------------
-        //if( mcat_id === 'logic_phase' ) {
+        //if( mcat_id === 'studystep' ) {
         ///this thing participate in creation placeholder inside
-        ///logic_phase tab-tags-buttons
+        ///studystep tab-tags-buttons
         var iconClass = 'videoicon-placeholder' +
             ( mcat_id === 'aspect' ? '-aspect' : '' );
         var videoPlaceholder$ = toreg( iconClass )( scat_id,
@@ -194,7 +194,7 @@
             .e('mouseover', ()=>{ decor$.addClass( 'hovered' ) })
             .e('mouseleave', ()=>{ decor$.removeClass( 'hovered' ) })
             .e('click', function( event ) {
-                if( mcat_id !== 'logic_phase' || !fconf.logic_phaseTab_nonClickable ) {
+                if( mcat_id !== 'studystep' || !fconf.studystepTab_nonClickable ) {
 
                     //:todm: it is not clear why this is required, and why flag
                     //:'chosen' is not cleared up downstream automatically
@@ -242,7 +242,7 @@
         var scat_id         = leafRk.scat_id;
         var mcat_id         = leafRk.mcat_id;
         var decorOfShuttle$ = leafRk.decorOfShuttle$;
-        var exAspect        = exegs[ amode.logic_phase ][ amode.aspect ];
+        var exAspect        = exegs[ amode.studystep ][ amode.aspect ];
 
         //todm: with this lemma 2 looks bad ... why? ... missed resize?
         //if( amode[ mcat_id ] === scat_id ) return; //click is idempotent
@@ -253,7 +253,7 @@
         //sets menu flag
         leafRk.li$.removeClass( 'chosen' );
         //sets fappRoot flags
-        fapp.fappRoot$.removeClass( 'logic_phase--' + amode.logic_phase +
+        fapp.fappRoot$.removeClass( 'studystep--' + amode.studystep +
             ' aspect--' + amode.aspect );
         //sets content-text visibility
         if( userOptions.shouldShowSubessayMenu(exAspect) ) {
@@ -275,7 +275,7 @@
         //**************************************************************
         //**************************************************************
         amode[ mcat_id ]    = scat_id;
-        var exAspect        = exegs[ amode.logic_phase ][ amode.aspect ];
+        var exAspect        = exegs[ amode.studystep ][ amode.aspect ];
         //if no default, always selects only the first essay
         var subexeg0        = exAspect.subexegs[ 0 ];
         var subexeg         = ns.haz( exAspect, "default" ) || subexeg0;
@@ -294,7 +294,7 @@
         //==================================================
         //flag to root
         fapp.fappRoot$.addClass(
-            'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect
+            'studystep--' + amode.studystep + ' aspect--' + amode.aspect
         );
         //sets fappRoot flags
 
@@ -318,9 +318,9 @@
         leafRk.li$.addClass( 'chosen' ); //todm redundant state-flag, but fails if omitted
         //flag to shuttle
         decorOfShuttle$.a('class','litem shuttle shuttle-'+leafRk.ix);
-        if( mcat_id === 'logic_phase' ) {
-            ns.eachprop( exegs[ amode.logic_phase ], ( exegAsp, aspId ) => {
-                //updates left menu caption for logic_phases with omitted aspect texts
+        if( mcat_id === 'studystep' ) {
+            ns.eachprop( exegs[ amode.studystep ], ( exegAsp, aspId ) => {
+                //updates left menu caption for studysteps with omitted aspect texts
                 var menItem = sconf.asp8theor_menus.aspect.duplicates[ aspId ];
                 menItem.leafRk.mItemCaptionHtml$.html(
                     exegAsp.subexegs[ 0 ].essayHeader.menuCaption ||
@@ -384,17 +384,19 @@
             var res = rootWnd.start8finish_media8Ess8Legend_resize__upcreate;
             res( null, !!'doDividorSynch');
 
-            //**********************************************************************************
-            //todo patch: this is a vital patch, without it to appear legend needs
+            //**********************************************
+            //todom patch: this is a vital patch, without it
+            //to appear legend needs
             //second resize event,
             //the reason for the bug is unknown,
+            ccc( 'time out' );
             setTimeout(
                 function() {
                     res( null, !!'doDividorSynch' );
                 },
                 100
             );
-            //**********************************************************************************
+            //**********************************************
         }
     }
 
@@ -419,7 +421,7 @@
         ////real human acted on app,
         ////because of this, human activity state-machines are being
         ////informed in this block,
-        eachprop( exegs[ amode.logic_phase ][ amode.aspect ].subessay2subexeg,
+        eachprop( exegs[ amode.studystep ][ amode.aspect ].subessay2subexeg,
                   (subessayRack, sname) => {
 
             ///this is flag of presense of activity-script for this subessay
@@ -434,7 +436,7 @@
         });
 
         var subessayRack =
-            exegs[ amode.logic_phase ][ amode.aspect ].subessay2subexeg[ amode.subessay ];
+            exegs[ amode.studystep ][ amode.aspect ].subessay2subexeg[ amode.subessay ];
         if( haz( subessayRack, 'stateId2state' ) ) {
             ////adds state "start" to avoid entering the state machine in ambiguous state
             ////in plain words, every "user click" is "start over"

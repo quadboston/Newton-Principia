@@ -31,7 +31,7 @@
             lowrgid__2__glocss8anchorRack,
         },
     });
-    sDomF.rgid2low = nsmethods.camelName2cssName;
+    nsmethods.rgn2snake = nsmethods.rgn2snake;
     return;
 
 

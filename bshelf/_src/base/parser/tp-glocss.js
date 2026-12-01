@@ -1,8 +1,8 @@
 (function(){
 
     const {
-        sn, cssp, $$, eachprop, globalCss, nsmethods, nspaste,
-        fapp, sconf, topics, lowrgid_2_glocss8anchorRack,
+        ns, sn, cssp, nsmethods, $$, eachprop, gloCss, tprepo,
+        nspaste, fapp, sconf, topics, lowrgid_2_glocss8anchorRack,
     } = window.b$l.atree({
         ssFList :
         {
@@ -72,14 +72,15 @@ ${ROOT} svg.graph-box-svg tspan.tp-${low_tpID}.hover-width {
 }
 
       `;
-            globalCss.replace( ts, 'glocss-'+low_tpID );
+            gloCss.replace( ts, 'glocss-'+low_tpID );
         });
     }
 
     ///this thing runs in LANDING VI and apparently in
     ///tutor-platform's message
-    function v2_tplinks_2_highlightCss( nextTplinks )
-    {
+    function v2_tplinks_2_highlightCss( nextTplinks ){
+        var highlightBg = ns.arr2rgb_rgba(
+            tprepo['highlight-background']).rgb;
         nextTplinks.forEach( (anrack,tplink_ix) => {
             Object.keys( anrack.rgid2true ).forEach( low_tpID => {
                 var Rix = ROOT + '.tp-' + tplink_ix;
@@ -99,7 +100,17 @@ ${Rix} .tp-${low_tpID}.tobold {
     font-weight : bold;
 }
                     `;
-                        ///todm: very crude and wordy stroke width control
+                if( sconf.TOPIC_TXT_BG ){
+                    ts += `
+${Rix} td.tp-${low_tpID}.tobold,
+${Rix} svg text.tp-${low_tpID}.tobold,
+${Rix} svg tspan.tp-${low_tpID}.tobold,
+${Rix} span.tp-${low_tpID}.tobold {
+    background-color : ${highlightBg};
+}
+                    `;
+                }
+                    ///todm: very crude and wordy stroke width control
                     ts += `
 ${Rix} svg .tp-${low_tpID}.tostroke {
     stroke-width:${ sconf.default_tp_stroke_width }px;
@@ -133,7 +144,7 @@ ${Rix} .tohidden.tp-${low_tpID} {
                 `;
 
 
-                globalCss.update( ts, 'glocss-id-' + low_tpID + '-glocss-ix-'+tplink_ix );
+                gloCss.update( ts, 'glocss-id-' + low_tpID + '-glocss-ix-'+tplink_ix );
             });
         });
     }

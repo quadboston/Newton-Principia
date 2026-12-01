@@ -404,7 +404,7 @@
         {
             kind: CONST.CURVE,
             rgn: 'borbit',
-            initShapes: ()=>{
+            initShape: ()=>{
                 stdMod.init__Shapes()
             },
             //todm apparently needs implementation

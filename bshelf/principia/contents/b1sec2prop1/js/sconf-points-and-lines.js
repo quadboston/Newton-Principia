@@ -56,6 +56,7 @@ function sconf_points8lines (){
     nspaste( tpel, { //need deep copy
         diagram,
         speed,
+        'speed-at-P': speed,
         force,
         forceMove,
         time,                       //Time slider
@@ -173,20 +174,20 @@ function sconf_points8lines (){
 
     //lemma modes
     var theor1corollary = fconf.sappId === 'b1sec2prop2' ?
-        'logic_phase--none subessay--cor-euc' : 'logic_phase--corollary';
+        'studystep--none subessay--cor-euc' : 'studystep--corollary';
     var theor2corollary = fconf.sappId === 'b1sec2prop2' ?
-        'logic_phase--corollary' : 'logic_phase--none';
+        'studystep--corollary' : 'studystep--none';
     var theor1proof = fconf.sappId === 'b1sec2prop2' ?
-        'logic_phase--none' : 'logic_phase--proof';
+        'studystep--none' : 'studystep--proof';
     var theor2proof = fconf.sappId === 'b1sec2prop2' ?
-        'logic_phase--proof' : 'logic_phase--none';
+        'studystep--proof' : 'studystep--none';
     var lemmaModes = fconf.sappId === 'b1sec2prop2' ?
-        'logic_phase--proof logic_phase--corollary' :
-        'logic_phase--proof';
+        'studystep--proof studystep--corollary' :
+        'studystep--proof';
     var cssMove8Mode = 'tp-force-_move ' +
         fconf.sappId === 'b1sec2prop2' ?
-            'logic_phase--corollary' :
-            'logic_phase--proof logic_phase--corollary';
+            'studystep--corollary' :
+            'studystep--proof studystep--corollary';
 
     //******************************
     // //\\ points config
@@ -239,20 +240,20 @@ function sconf_points8lines (){
                 caption : "C'",
                 decStart : decor.C.decStart,
                 decEnd : decor.C.decStart,
-                cssClass : 'logic_phase--corollary',
+                cssClass : 'studystep--corollary',
             },
             //will be repositioned by algo
             Paracc : {
                 caption : "C''",
                 decStart : decor.C.decStart,
                 decEnd : decor.C.decStart,
-                cssClass : 'logic_phase--corollary',
+                cssClass : 'studystep--corollary',
             },
             Varacc : {
                 caption : "V'",
                 decStart : decor.C.decStart,
                 decEnd : decor.C.decStart,
-                cssClass : 'logic_phase--corollary',
+                cssClass : 'studystep--corollary',
             },
         };
     } else {
@@ -269,8 +270,8 @@ function sconf_points8lines (){
             decStart : LOGIC ? 5 : decor.C.decStart,
             decEnd : decor.F.decStart+2, //22, //10,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'subessay--cor-3 logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'subessay--cor-3 studystep--proof',
         },
         d   : {
             caption : '𝑑',
@@ -289,8 +290,8 @@ function sconf_points8lines (){
             decStart : LOGIC ? 17 : decor.F.decStart,
             decEnd : decor.F.decStart+2,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'subessay--cor-3 logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'subessay--cor-3 studystep--proof',
         },
     }
     // \\// c,d,e,f
@@ -298,7 +299,7 @@ function sconf_points8lines (){
     var forceTip_conf = {
         //double sagitta layed down from point B
         V   : { decStart : -2, decEnd : 1111111,
-                cssClass : 'logic_phase--corollary'
+                cssClass : 'studystep--corollary'
               },
         //double sagitta layed down from point E
         Z   : {
@@ -428,23 +429,23 @@ function sconf_points8lines (){
         // //\\ raddi
         { nam : ['S', 'A'],
             decStart : -1, //always started until ended
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
         { nam : ['S', 'B'],
             decStart : -1, //always started until ended
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
         { nam : ['S', 'C'],
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },  // SC
         { nam : ['S', 'D'],
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
         { nam : ['S', 'E'],
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
         { nam : ['S', 'F'],
-            cssClass : 'logic_phase--proof',
+            cssClass : 'studystep--proof',
         },
         // \\// raddi
 
@@ -472,25 +473,25 @@ function sconf_points8lines (){
         { nam : ['D', 'd'],
             decStart : rg.D.decStart,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'studystep--proof',
         },
         { nam : ['C', 'd'],
             decEnd : rg.f.decStart,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'studystep--proof',
         },
         { nam : ['D', 'e'],
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'studystep--proof',
         },
         { nam : ['E', 'e'],
             decStart : rg.E.decStart,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'studystep--proof',
         },
         //------------------------------------
         // //\\ cor3 prop1
@@ -498,25 +499,25 @@ function sconf_points8lines (){
         //normals:
         { nam : ['B', 'c'],
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'subessay--cor-3 logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'subessay--cor-3 studystep--proof',
             decEnd : rg.f.decStart,
         },
         { nam : ['C', 'c'], decStart : rg.C.decStart,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'subessay--cor-3 logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'subessay--cor-3 studystep--proof',
         },
         { nam : ['E', 'f'],
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'subessay--cor-3 logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'subessay--cor-3 studystep--proof',
         },
         { nam : ['F', 'f'],
             decStart : rg.F.decStart,
             cssClass : fconf.sappId === 'b1sec2prop2' ?
-                'logic_phase--proof logic_phase--corollary' :
-                'subessay--cor-3 logic_phase--proof',
+                'studystep--proof studystep--corollary' :
+                'subessay--cor-3 studystep--proof',
         },
         //------------------------------------
         // \\// cor3 prop1
@@ -595,7 +596,7 @@ function sconf_points8lines (){
 
     //==================================================
     // expands rgn into rg
-    // todo rg.SCd will be crashed later without this
+    // todom rg.SCd will be crashed later without this
     // expansion, this scenario must have more steps
     //==================================================
     Object.keys( tpel ).forEach( rgn => {

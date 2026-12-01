@@ -336,12 +336,12 @@ function init_conf(){
         },
         {
             rgn: 'PC',
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
                 pcolor : el[ "static" ],
         },
         {
             rgn: 'PB',
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
                 pcolor : el[ "static" ],
         },
         //-------------------------------------------------
@@ -406,7 +406,7 @@ function init_conf(){
                 pos: pop.O,
                 //pcolor: el[ "g-parameter" ],
                 //cssClass: 'tp-static',
-                //cssClass : 'logic_phase--proof',
+                //cssClass : 'studystep--proof',
                 cssClass: 'aspect--model',
                 initialR,
                 letterAngle : 0,
@@ -414,7 +414,7 @@ function init_conf(){
                 doPaintPname:false,
         },
         {   rgn: 'P',
-                cssClass: 'logic_phase--proof',
+                cssClass: 'studystep--proof',
                 pcolor: el.static,
                 initialR,
                 letterAngle : 0,

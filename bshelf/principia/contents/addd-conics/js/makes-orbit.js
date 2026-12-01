@@ -9,7 +9,7 @@ return;
 
 ///executes one-time at app launch at init-sapp.js
 ///creates
-///         dyn_q2xy,
+///         bodyq2xy,
 ///         trange2points,
 ///         gshape2svg
 ///as properties of rg.borbit
@@ -20,14 +20,14 @@ function init__Shapes (){
     var tpname = 'tp-' + rgn;
     var rgX = rg.borbit;
     Object.assign( rgX, {
-        dyn_q2xy, // f : x |-> rr, rr is in |R^2
+        bodyq2xy, // f : x |-> rr, rr is in |R^2
         trange2points,
         gshape2svg,
     });
     gshape2svg();
     return;
 
-    function dyn_q2xy( q ){
+    function bodyq2xy( q ){
         q += fi0;
         var center = sconf.diagramOrigin;
         return [
@@ -42,7 +42,7 @@ function init__Shapes (){
         var qstep = ( tEnd - tStart ) / stepsCount;
         for( var tix = 0; tix<=stepsCount; tix++ ) {
             var q = tStart + qstep * tix;
-            var xy = dyn_q2xy( q );
+            var xy = bodyq2xy( q );
             newpoints.push( [
                 xy[0], xy[1],
             ]);

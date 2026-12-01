@@ -1,7 +1,7 @@
 // wraps graph framework over vendors bsl createsGraphFW()
 (function(){
 
-    const { ns, sn, $$, nsmethods, haz, globalCss,
+    const { ns, sn, $$, nsmethods, haz, gloCss,
             sconf, rg, ssD, stdMod,
     } = window.b$l.atree({
         stdModList :

@@ -2,7 +2,7 @@
     var {
         $$, haz,
         nsmethods,
-        globalCss,
+        gloCss,
     } = window.b$l.nstree();
 
     nsmethods.create_select_radio_table = create_select_radio_table;
@@ -249,7 +249,7 @@
 
 
         if( sbStyle ) {
-            globalCss.update( sbStyle, selectBoxClassId, );
+            gloCss.update( sbStyle, selectBoxClassId, );
         }
         //=============================================================
         // \\// core-code fo distribution

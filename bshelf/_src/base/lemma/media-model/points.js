@@ -91,7 +91,7 @@ function pos2pointy( rgn, attrs, ){
         /*
         ///shapes without rgn presribed in Topics do
         ///paint colors in own attributes
-        var low_tpID = nsmethods.rgid2low( rgn );
+        var low_tpID = nsmethods.rgn2snake( rgn );
         var tpactive = haz( lowrgid_2_glocss8anchorRack, low_tpID );
         if( !tpactive ) {
             argsvg.fill = pt.fill;
@@ -105,7 +105,7 @@ function pos2pointy( rgn, attrs, ){
         //==================================================
         // //\\ class
         //==================================================
-        var tpclass = nsmethods.rgid2low(
+        var tpclass = nsmethods.rgn2snake(
             ( haz( attrs, 'tpclass' ) ) || rgn
         );
         let cssClass =
@@ -263,7 +263,7 @@ function doesPaintPointCaption( rgn ){
 /// for points, updates their svg
 ///-------------------------------------------------
 function doPaintPoints (){
-    //todo two cooks on the same pot: p2p and rgx.draggedX
+    //todom two cooks on the same pot: p2p and rgx.draggedX
     const keys = Object.keys( point_rgn2rgx );
     if( keys.length === 0 ) return;
     keys.forEach( rgn => {

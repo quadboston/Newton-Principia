@@ -1,5 +1,5 @@
 {
-const { sn, haff, hafff, haz, globalCss, nspaste,
+const { sn, haff, hafff, haz, gloCss, nspaste,
         fconf, sconf, ssF, ssD, stdMod, amode, toreg, rg,
       } =
       window.b$l.atree({ stdModList : {
@@ -10,9 +10,9 @@ const { sn, haff, hafff, haz, globalCss, nspaste,
 const decor = sn( 'decor', stdMod );
 const shapesConf = sn( 'shapes', sconf );
 const theor2corollary = fconf.sappId === 'b1sec2prop2' ?
-      'logic_phase--corollary' : 'logic_phase--none';
+      'studystep--corollary' : 'studystep--none';
 const theor1corollary = fconf.sappId === 'b1sec2prop2' ?
-      'logic_phase--none' : 'logic_phase--corollary';
+      'studystep--none' : 'studystep--corollary';
 
 
 function shapeSconf_2_svg (){
@@ -126,7 +126,7 @@ function keplerPolyNames_2_rg (){
             //must make green:
             //adding "hideefw" is a trick because of these triangles
             //do not pass though expands-c onf.js machine,
-            'tofill hideefw logic_phase--proof ' + theor2corollary,
+            'tofill hideefw studystep--proof ' + theor2corollary,
             null,
             !!'undisplay',
             !'tostroke',

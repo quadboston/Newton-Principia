@@ -31,7 +31,7 @@ ssF.init_conf=function(){
     sf.LETTER_FONT_SIZE_PER_1000 = 20;
 
     sf.default_tp_lightness = 30;
-    //todo ?
+    //todom ?
     //sf.TP_OPACITY_FROM_fixed_colors = true;
     sf.TP_OPACITY_FROM_fixed_colors = false;
     sf.TP_OPACITY_LOW = 0.7;
@@ -77,14 +77,17 @@ ssF.init_conf=function(){
 
 ///=============================================================
 ///protects textarea, form elements ... from dragging
-///    to preserve ordinary clicks on form elements or other
-///    controls disables dragging on form and other elements
+///    was: to preserve ordinary clicks on form elements or other
+///    controls, disabled dragging on form and other elements
 ///=============================================================
 function skipD8D( ev ){
     var tag = ev.target.tagName.toLowerCase();
     // //\\ removes down-event which starts slider animation
-    //todo make geneiric with pref
+    // apparenly, when "start button" is clicked, when
+    // this event does not pass to other dom-elements,
+    //todom make geneiric to principia and all with pref
     //const cl = ns.haz( ev.target, 'classList' );
+    //apparently classList is css class of the dom element,
     const cl = ev.target.classList;
     if(cl){
        const hasMatch = Array.from(cl).some(cls => /\-run$/.test(cls));

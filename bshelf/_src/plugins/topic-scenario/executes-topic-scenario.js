@@ -4,7 +4,7 @@
         ns, sn, $$,
         haz, haf, haff,
         eachprop,
-        globalCss,
+        gloCss,
         fconf,
         sconf,
         exegs, actionsList_coded, actionsList_default,
@@ -39,7 +39,7 @@
 
     function doInitTopicScenarioCss()
     {
-        globalCss.update( `
+        gloCss.update( `
             .model-user-feedback {
                 width           : calc(100% - ${fconf.LEFT_SIDE_MENU_WIDTH+10}px);
                 height          : 400px;
@@ -79,11 +79,11 @@
             return;
         }
 
-        var { logic_phase, aspect, subessay } = amode;
+        var { studystep, aspect, subessay } = amode;
         if( runOnSubessay ) {
             subessay = runOnSubessay;
         }
-        var subessayRack    = exegs[ logic_phase ][ aspect ].subessay2subexeg[ subessay ];
+        var subessayRack    = exegs[ studystep ][ aspect ].subessay2subexeg[ subessay ];
         var stateId2state   = subessayRack.stateId2state;
         var scenarioState   = haz( stateId2state, subessayRack.scenario_stateId );
         if( !scenarioState ) {
@@ -262,13 +262,13 @@
     function restylifyUserConsole({
         subessay,
         style,
-        logic_phase,   //optional, if missed taken from state
+        studystep,   //optional, if missed taken from state
         aspect,     //optional, if missed taken from state
     }){
-        logic_phase = logic_phase || amode.logic_phase;
+        studystep = studystep || amode.studystep;
         aspect = aspect || amode.aspect;
         cssPath = '.original-text' +
-                  '.' + logic_phase +
+                  '.' + studystep +
                   '.' + aspect +
                   '.subessay-' + subessay +
                   ' .model-user-feedback';

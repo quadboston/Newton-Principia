@@ -9,7 +9,7 @@
 */
 ( function() {
     var {
-        ns, sn, cssp, $$, globalCss,
+        ns, sn, cssp, $$, gloCss,
         fconf,
     } = window.b$l.atree({
     });
@@ -53,7 +53,7 @@
            .css( 'position', 'absolute' )
            .css( 'visibility', 'hidden' );
 
-        //we can use globalCss.update(,
+        //we can use gloCss.update(,
         //but like "vanilla js solution" and
         //don't like named style tag
         $$ .style()

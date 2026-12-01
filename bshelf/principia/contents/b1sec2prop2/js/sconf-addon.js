@@ -66,7 +66,7 @@ function init_conf_addon (){
     "__amode2rgstate" :
     [
     [
-        "!ssF.mediaModelInitialized || amode.logic_phase === 'scholium' || amode.logic_phase === 'claim'",
+        "!ssF.mediaModelInitialized || amode.studystep === 'scholium' || amode.studystep === 'claim'",
         {
             "captured" : "initial-state",
             "rg" :
@@ -80,7 +80,7 @@ function init_conf_addon (){
     ],
 
     [
-        "amode.logic_phase === 'proof'",
+        "amode.studystep === 'proof'",
         {
             "rg" :
             {
@@ -93,7 +93,7 @@ function init_conf_addon (){
     ],
 
     [
-        "( logic_phase === 'corollary' )",
+        "( studystep === 'corollary' )",
         {
             "captured" : "t2corollary",
             "rg" :

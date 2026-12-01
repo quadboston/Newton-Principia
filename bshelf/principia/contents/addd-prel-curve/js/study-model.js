@@ -46,7 +46,7 @@
             orientation : 'rotate',
             acceptPos : ( newPos, possibly_dragSurfaceAccomulatedMove ) =>
             {
-                //todo: do name? it (drag?)SurfaceAccomulatedMove
+                //todom: do name? it (drag?)SurfaceAccomulatedMove
                 //ccc( 'total move=' + possibly_dragSurfaceAccomulatedMove[1].toFixed(4),
                 //     't='+rg.B.circleScribedCurvature_param_t.toFixed(4),
                 //);

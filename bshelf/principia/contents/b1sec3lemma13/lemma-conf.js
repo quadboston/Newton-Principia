@@ -7,7 +7,6 @@
             { src: sm + 'model-upcreate.js' },
             { src: sm + 'completes-sliders-creation.js' },
             { src: sm + 'media-upcreate.js' },
-            { src: sm + 'main-legend.js' },
             { src: sm + 'amode8captures.js' },
             { src: sm + 'graph-array.js' },
             { src: sm + 'graph/methods.js' },

@@ -108,7 +108,6 @@
     // \\// pos_med2dom and inverse
     //===============================
 
-    //todo css2svg or css2med, dom2med
     function dom2med (){
         return sconf.innerMediaWidth / stdMod.bgImgW;
     };

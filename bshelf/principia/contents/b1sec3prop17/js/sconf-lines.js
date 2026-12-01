@@ -15,66 +15,66 @@ ssF.init_conf_lines=function(){
         rgn: 'PH',
         pcolor: proof,
         vectorTipIx: 0,
-        cssClass: 'logic_phase--proof subessay--corollary1',
+        cssClass: 'studystep--proof subessay--corollary1',
     },
     {
         rgn: 'PK',
         pcolor: attention,
-        cssClass: 'logic_phase--proof subessay--corollary1',
+        cssClass: 'studystep--proof subessay--corollary1',
     },
     {
         rgn: 'SK',
         pcolor: proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'BH',
         pcolor: proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'SY',
         pcolor: proofHidden,
         captionShiftNorm: -28,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'S,Ys',
         pcolor: proofHidden,
         captionShiftNorm: -28,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'PY',
         pcolor: body,
-        cssClass: 'logic_phase--claim',
+        cssClass: 'studystep--claim',
     },
     {
         rgn: 'CS',
         pcolor: proof,
-        cssClass: 'logic_phase--latin aspect--addendum',
+        cssClass: 'studystep--latin aspect--addendum',
     },
     {
         rgn: 'CH',
         pcolor: proof,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'P,omegaHandle',
         pcolor: context,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'ZR',
         pcolor: body,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'PR',
         pcolor: body,
         'stroke-width': 2,
         captionShiftNorm: -18,
-        cssClass: 'logic_phase--none',
+        cssClass: 'studystep--none',
     },
     {
         rgn: 'P,vb',
@@ -100,36 +100,36 @@ ssF.init_conf_lines=function(){
     {
         rgn: 'DS',
         pcolor: proof,
-                cssClass: 'logic_phase--corollary',
+                cssClass: 'studystep--corollary',
     },
     {
         rgn: 'SD',
         pcolor: proof,
-                cssClass: 'logic_phase--none',
+                cssClass: 'studystep--none',
     },
     {
         rgn: 'DH',
         pcolor: resultingOrbit,
-        cssClass: 'logic_phase--corollary',
+        cssClass: 'studystep--corollary',
     },
     {
         rgn: 'CB',
         pcolor: resultingOrbit,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     {
         rgn: 'L,LL',
         pcolor: latusR,
         captionShiftNorm: 22,
         lposYSugar: 3,
-        cssClass: 'logic_phase--proof subessay--corollary2',
+        cssClass: 'studystep--proof subessay--corollary2',
     },
     {
         rgn: 'l,ll',
         pcolor: latusRgiven,
         captionShiftNorm: 44,
         lposYSugar: -5,
-        cssClass: 'logic_phase--proof aspect--addendum',
+        cssClass: 'studystep--proof aspect--addendum',
     },
     {
         rgn: 'SP',
@@ -142,7 +142,7 @@ ssF.init_conf_lines=function(){
         'stroke-width': 1.1,
         captionShiftNorm: -18,
         vectorTipIx: 1,
-        cssClass: 'subessay--self-test logic_phase--claim',
+        cssClass: 'subessay--self-test studystep--claim',
     },
     //to comply p12
     {
@@ -168,7 +168,7 @@ ssF.init_conf_lines=function(){
     {
         rgn: 'ZetaStart,ZetaEnd',
         pcolor: result,
-        cssClass: 'logic_phase--proof',
+        cssClass: 'studystep--proof',
     },
     ]);
 }}

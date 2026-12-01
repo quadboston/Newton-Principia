@@ -42,6 +42,7 @@ var point_rgn2rgx = sn( 'point_rgn2rgx', sconf );
 var dividorFractions = sn('dividorFractions', rootWnd, []);
 //geometric (and not only) shapes
 var gshapes = sn( 'gshapes', sconf, [] );
+var mlegend = sn( 'mlegend', ssD );
 
 //non-consistent: srg should be under fapp or sapp, not both:
 var srg         = sn('sapprg', fapp );
@@ -55,6 +56,9 @@ var CONST = {
     CURVE: 'curve',
     SHAPE: 'shape',
     GRAPH: 'graph',
+    LEGEND_ROW: 'legend-row',
+    LEGEND_CLUSTER: 'legend-cluster',
+    LEGEND_TABLE: 'legend-table',
 };
 
 //site-wide user options
@@ -219,11 +223,19 @@ function atree(args){ var {
             mCount,
             modName,
             stdMod,
-            fldo: ns.stripp(), //manual assignment to svg and
+            fldo: ns.stripp({
+                //if lemma has model which has to
+                //be solved (many have), then,
+                //initially, it is solvable
+                solvable_orbit: true,
+            }),
+            //todm comments below are unclear:
+            //manual assignment to svg and
                                //effect by manual execution,
             flcs: ns.stripp(), //manual assignment to svg and
                                //effect by css
             gshapes,
+            mlegend,
             lemma_book_text,
         });
     }
@@ -253,7 +265,7 @@ function create_media_upcreate( ssF, createMedia0updateMediaAUX ){
 
 function setsEngineDefaults (){
     //these are pre-professorscripts values: at engine level
-    amode.logic_phase = '';
+    amode.studystep = '';
     amode.aspect = '';
     amode.subessay = '';
     //todm: poor? name: to be "amode.stdmod" //study model

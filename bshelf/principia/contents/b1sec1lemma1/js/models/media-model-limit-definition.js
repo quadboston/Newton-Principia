@@ -84,7 +84,7 @@
         var point_E = pos2pointy4lemma1(
             'point-E',
             {
-                dragDecorColor: 'rgba(42,1,152,1)', //todo ... patch
+                dragDecorColor: 'rgba(42,1,152,1)', //todm ... patch
                 'stroke-width' : 2,
                 cssClass : 'tp-epsilon tostroke',
                 //.fill : 'white', //patch: removes black core from the point
@@ -146,7 +146,7 @@
         var point_D = pos2pointy4lemma1(
             'point-D',
             {
-                dragDecorColor: '#988201', //todo  //blue',
+                dragDecorColor: '#988201', //todm  //blue',
                 cssClass : 'tp-neighborhood tostroke',
                 'stroke-width' : 2,
                 //.fill : 'white', //patch: removes black core from the point

@@ -36,7 +36,7 @@ ssF.init_conf_shapes=function(){
         pcolor: el.borbit,
         fldo: 'solvable_orbit',
         cssClass: 'tp-borbit flcs--solvable_orbit' +
-            ' logic_phase--off-phenomena logic_phase--off-problem',
+            ' studystep--off-phenomena studystep--off-problem',
     },
     //------------------------------------
     // \\// path line
@@ -46,13 +46,13 @@ ssF.init_conf_shapes=function(){
         kind: CONST.GRAPH,
         rgn: 'graph',
         cssClass: 'flcs--solvable_orbit' +
-            ' logic_phase--off-phenomena logic_phase--off-problem',
+            ' studystep--off-phenomena studystep--off-problem',
     },
     {
         kind: CONST.SHAPE,
         rgn: 'body',
         pcolor: arrover( el.body, [,,, 0.3] ),
-        cssClass: 'logic_phase--solution logic_phase--problem',
+        cssClass: 'studystep--solution studystep--problem',
         gshape2svg: (gs) => {
             const w = sf.BODY_SIZE[0] / 2;
             const h = sf.BODY_SIZE[1] / 2;
@@ -83,8 +83,8 @@ ssF.init_conf_shapes=function(){
         ////the body does rest on this base,
         kind: CONST.SHAPE,
         rgn: 'base',
-        cssClass: 'logic_phase--solution logic_phase--problem',
-        initShapes: (gshape, rgn) => {
+        cssClass: 'studystep--solution studystep--problem',
+        initShape: (gshape, rgn) => {
             nssvg.creates_multiStopGrad({
                 svgRoot:stdMod.medScene,
                 gradId: rgn+'-grad',

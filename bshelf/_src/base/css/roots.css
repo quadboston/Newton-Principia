@@ -34,7 +34,7 @@ it has inner links, still outside
     --SHUTTLE_COLOR : rgba(150, 175, 200);
     --SHUTTLE_COLOR_FAINT : rgba(150, 175, 200, 0.4);
     --SHUTTLE_BG_COLOR : rgba(245, 245, 255);
-    --helpBoxOpacity : 1; /* todo: was fconf.appDecor.helpBox_opacity0 ? 0 : 1; but why? */
+    --helpBoxOpacity : 1;
 
     --font-serif : 'Times New Roman', serif;
     --font-sans : 'Arial', sans-serif;
@@ -52,7 +52,7 @@ it has inner links, still outside
     --doDisplayPageTopNavigatMenu : flex;
     --LEFT_SIDE_MENU_WIDTH : 40px; /* from contents\conf\conf.js */
     --LEFT_SIDE_MENU_OFFSET_X: 20px;
-    --logic_phaseChildWidth : 1;
+    --studystepChildWidth : 1;
     --aspectionChildWidth : 1;
     --leftTopLeafLength : 1;
 }
@@ -155,10 +155,10 @@ b {
     width       : 100%;
     margin      : 0;
     padding     : 0;
-    /* todo patch, just to hide accidental misfits, but there
-       must be no misfits
+    /* todom patch, just to hide accidental misfits, but there
+       must be no misfits,
+       ?? todom why needed for shift-up-bug-making-hidden?
     */
-    /* ?? todo why needed for shift-up-bug-making-hidden? */
     overflow    : hidden;
  }
 

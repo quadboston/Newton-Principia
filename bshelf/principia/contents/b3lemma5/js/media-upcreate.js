@@ -1,6 +1,6 @@
 ( function() {
     var {
-        ns, sn, $$, nssvg, has,
+        ns, sn, $$, nssvg, has, haff,
         sconf, ssF, ssD, sDomF, tprepo,
         rg, amode, stdMod, toreg,
     } = window.b$l.atree({
@@ -29,7 +29,7 @@
     {
         if( !ssF.mediaModelInitialized ) {
             ////note: it may create for all theoreons, not only for current
-            ns.haff( stdMod, 'create_digital_legend' );
+            ns.haff( stdMod, 'creates_mlegend' );
         }
         createMedia0updateMediaAUX();
         if( ssF.mediaModelInitialized ) {
@@ -39,12 +39,18 @@
               .html( "function" )
               ;
         }
-        var tlegend = ns.haz( rg[ 'main-legend' ], amode.logic_phase );
-        if( tlegend ) {
-            ///above lines do create legend for all theoreons, this line
-            ///shows only for one:
-            tlegend.upcreate_mainLegend();
+        /*
+        //todom this has been removed, but not proofread
+        if( has( stdMod, 'updates_mainLegend' ) ){
+            stdMod.updates_mainLegend();
+        } else {
+            const ml = rg.mainlegend;
+            const mleg = ml[amode.studystep] || ml['_-id'];
+            haff( mleg, 'updates_mainLegend' );
         }
+        */
+        haff( rg.mainlegend[amode.studystep], 'updates_mainLegend' );
+
         ssF.mediaModelInitialized = true;
     }
     //=========================================================

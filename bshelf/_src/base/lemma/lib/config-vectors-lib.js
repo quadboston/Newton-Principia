@@ -1,6 +1,6 @@
 (function(){
 const {
-    sn, stripp, apush, nspaste,
+    sn, nsmethods, stripp, apush, nspaste,
     tpelect, sf, rg, ssF, sDomF, gshapes, CONST,
 } = window.b$l.atree({ ssFList:{
     conf__vectors,
@@ -34,7 +34,7 @@ function conf__vectors(arg){ let {
         gshapes.push({
             kind: CONST.LINE,
             rgn: elem.rgn + '-start,' + elem.rgn,
-            cssClass: sDomF.rgid2low('tp-'+elem.rgn) +
+            cssClass: nsmethods.rgn2snake('tp-'+elem.rgn) +
                 ' ' + elem.cssClass,
             'stroke-width': 5,
             vectorTipIx: 1,

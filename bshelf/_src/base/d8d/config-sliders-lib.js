@@ -2,7 +2,7 @@
 const {
     sn, nsmethods, stripp, apush, arrover, mat, eachprop, nspaste,
     haf, has, tprepo, tpelect, sf, rg, ssF, sDomF, gshapes, CONST,
-    globalCss
+    gloCss
     } = window.b$l.atree({ ssFList:{
         newPos_2_val8pos,
         slider_val2pos,
@@ -34,7 +34,7 @@ function conf__points2sliders(arg){ let {
       gs_origin.kind = CONST.POINT;
       ///modifying basic definitor, f.e. "t"
       sliders[ix] = Object.assign( gs_origin, {
-        cssClass: 'tp-' + sDomF.rgid2low(gs_origin.rgn) +
+        cssClass: 'tp-' + nsmethods.rgn2snake(gs_origin.rgn) +
             ' ' + gs_origin.cssClass,
         medpos: [0, sf.medHeight *
             (SLIDERS_OFFSET_PER_HEIGHT - ix*SLIDER_SIZE_PER_HEIGHT)],
@@ -48,7 +48,7 @@ function conf__points2sliders(arg){ let {
         letterRotRadius: has( gs_origin, 'letterRotRadius' ) ?
                         gs_origin.letterRotRadius : 20,
         unscalable: !gs_origin.nonInLegendSlider,
-        initShapes: (gs, rgn)=>{
+        initShape: (gs, rgn)=>{
             const rgShape = rg[rgn];
             ssF.slider_conf2boundary({rgn, gs});
 
@@ -79,7 +79,7 @@ function conf__points2sliders(arg){ let {
               };
             }
             if( has( gs_origin, 'afterInitShapes' ) ){
-                //for case if initShapes is preset before
+                //for case if initShape is preset before
                 haf( gs_origin, 'afterInitShapes' )(gs_origin);
             }
         },
@@ -152,7 +152,7 @@ function conf__points2sliders(arg){ let {
                 0.05; //todm: generalize
             animRun.doPaintPname = true;
             //animRun.cssClass += ' '  + // + elem.animateDuration_flg;
-            //    nsmethods.camelName2cssName(elem.rgn);
+            //    nsmethods.rgn2snake(elem.rgn);
             //will be not extended:
             //animRun.animDuration = elem.animateDuration_flg+10;
             animRun.undisplayAlways = true;
@@ -166,7 +166,7 @@ function conf__points2sliders(arg){ let {
                     rgBase.animDuration
                 );
             };
-            animRun.initShapes = (gs, rgn)=>{
+            animRun.initShape = (gs, rgn)=>{
                 ////we use rgX expanded in expands-config-lib.js
                 const rgX = rg[rgn];
                 const fontSizeHover = Math.ceil(rgX.fontSize*1.5);
@@ -174,7 +174,7 @@ function conf__points2sliders(arg){ let {
                     font-size: ${fontSizeHover}px !important;
                     cursor: pointer !important;
                 }`;
-                globalCss.add8update( csstxt, 'anim-sliders' );
+                gloCss.add8update( csstxt, 'anim-sliders' );
             };
             rulers.push( animRun );
         }
@@ -200,12 +200,12 @@ function newPos_2_val8pos({newPos, rgn, gs}){
         !dX && ( newPos[0] = rgShape.pos[0] );
         !dY && ( newPos[1] = rgShape.pos[1] );
     }
-    ///todo make 2d:
+    ///todm make 2d:
     if( dX  ){
         newPos[0] = Math.max( gs.modleft,
             Math.min( gs.modright, newPos[0] ) );
     }
-    ///todo make 2d:
+    ///todm make 2d:
     rgShape.val = gs.valleft + gs.valrange *
         (newPos[0] - gs.modleft) * gs.modrange1;
 }

@@ -70,7 +70,7 @@ In other words, there exist a sequence of points of the curve appraching the tan
 
 Curve L. "Continuous curvature". This means a
 
-<a target="_blank" href="?conf=sappId=addd-prel-curve,logic_phaseId=proof,aspectId=curve,subessayId=circle-based-curvature">"circumscribed curvature"</a>. 
+<a target="_blank" href="?conf=sappId=addd-prel-curve,studystepId=proof,aspectId=curve,subessayId=circle-based-curvature">"circumscribed curvature"</a>.
 
 Assume, this means left and right circumscribed curvature radiuses are the same and left and rigth tangents to left and right curvature circles belong to the same line.<br><br>
 
@@ -94,13 +94,13 @@ Note, that without requirement (a), claim fails, for example, for<br><br>
     y = sin(1/x), or        <br>
     y = 1+sqrt(x)sin(|1/x|),    <br><br>
 at A = 0 and tangent (x=0, y>=0).
-<a target="_blank" href="?conf=sappId=addd-prel-curve,logic_phaseId=proof,aspectId=curve,subessayId=if-curve">Example</a><br><br>
+<a target="_blank" href="?conf=sappId=addd-prel-curve,studystepId=proof,aspectId=curve,subessayId=if-curve">Example</a><br><br>
 
-and <a target="_blank" href="?conf=sappId=addd-prel-curve,logic_phaseId=proof,aspectId=curve,subessayId=continuous-if-curve">continuous example</a>.<br><br>
+and <a target="_blank" href="?conf=sappId=addd-prel-curve,studystepId=proof,aspectId=curve,subessayId=continuous-if-curve">continuous example</a>.<br><br>
 
 Because in modern calculus language, there is no derivative, "differential tangent". But perhaps, recalling and adding (a) existence of "circumscribed curvature", one "fixes" the claim?<br><br>
 
-No. There can be "circumscribed curvature" in some neighbourhood of point A and in point A itself, but "differential tangent" <a target="_blank" href="?conf=sappId=addd-prel-curve,logic_phaseId=proof,aspectId=curve,subessayId=infinite-frequency-circle-based-curvature#if-circlescribed-curve">will be still missed and claim fails</a>.
+No. There can be "circumscribed curvature" in some neighbourhood of point A and in point A itself, but "differential tangent" <a target="_blank" href="?conf=sappId=addd-prel-curve,studystepId=proof,aspectId=curve,subessayId=infinite-frequency-circle-based-curvature#if-circlescribed-curve">will be still missed and claim fails</a>.
 <br><br>
 
 What do we miss? One more supposition fixes the claim.

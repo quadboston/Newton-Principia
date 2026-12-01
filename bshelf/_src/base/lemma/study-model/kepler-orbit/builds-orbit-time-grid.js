@@ -9,9 +9,9 @@ function builds_orbit_time_grid(){
     const qix2o = ssD.qix2orb;
     const tix2qnode = ssD.tix2qnode;
     const qSTEPS = sconf.qPOINTS-1;
-    const tPOINTS = sconf.tPOINTS;
+    const tSTEPS = sconf.tPOINTS-1;
     ssD.tRANGE = qix2o[ qSTEPS ].qnode_t - qix2o[0].qnode_t;
-    const tSTEP = ssD.tRANGE/(tPOINTS-1);
+    const tSTEP = ssD.tRANGE/tSTEPS;
     ssD.tSTEP = tSTEP;
 
     let tnode_t = 0; //time at time grid nodes
@@ -20,8 +20,8 @@ function builds_orbit_time_grid(){
     let qix_former = 0;
     let t_former = 0;
     tix2qnode.length = 0;
-    tix2qnode[0] = {tnode_t, qix, qnode_t };
-    for( let tix = 0; tix<tPOINTS; tix++ ){
+    tix2qnode[0] = {tnode_t, qix, qnode_t, dq_dt: qix2o[0].dq_dt };
+    for( let tix = 0; tix<=tSTEPS; tix++ ){
         tnode_t = tix*tSTEP;
         ///looping qix until qnode_t exceed tnode_t
         while( tnode_t > qnode_t && qix < qSTEPS ){

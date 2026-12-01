@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Claim"
+  "studystepCaption" : "Claim"
 }
 *..*
 With the same suppositions, I say that the ultimate ratios of the ¦arc-AB¦arc¦¦,
@@ -15,7 +15,7 @@ the ¦AB¦chord¦¦, and the ¦AD¦tangent¦¦ ¦conterminousRatio¦to one anoth
 
 *::*proof|english
 {
-  "logic_phaseCaption" : "Proof"
+  "studystepCaption" : "Proof"
 }
 *..*
 For as the point ¦B¦¦ approaches the point ¦A¦¦, let ¦AB¦¦ and ¦AD¦¦ be understood always to be produced to the distant points <i>¦b ¦¦</i> and <i>¦d¦d¦¦</i>, and let <i>¦bd ¦¦</i> be drawn parallel to the intersecting line ¦BD¦¦. And let the arc ¦arc-Ab¦A<i>cb </i>¦¦ be always similar to the arc ¦arc-AB¦ACB¦¦. And, the points ¦A¦¦, ¦B¦¦, coming together, the angle ¦Ab Ad *anch-color*proof¦<i>d</i>A<i>b</i>¦¦, by
@@ -32,7 +32,7 @@ the
 {
   "subessayCaption" : "Corollary 1",
   "subessay" : "cor-1",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 Hence, if ¦BF¦¦ is drawn through ¦B¦¦ parallel to the ¦AD¦tangent¦¦ 

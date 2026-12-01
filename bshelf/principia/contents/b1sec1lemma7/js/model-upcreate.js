@@ -219,7 +219,7 @@
             calculationAccuracy : 1e-4*rg.AB.abs,
         });
 
-        // todo: this curveLength function is returning the wrong value, why?
+        // todom: this curveLength function is returning the wrong value, why?
         // rg.Ab.arcLen = mat.integral.curveLength({
         //     fun             : ssD.repoConf[0].fun,
         //     curveStartParam : rg.A.pos[0],

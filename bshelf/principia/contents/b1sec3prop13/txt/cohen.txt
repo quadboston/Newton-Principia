@@ -2,7 +2,7 @@
 {
   "default" : "1",
   "menuCaption" : "Text",
-  "logic_phaseCaption" : "Problem 8"
+  "studystepCaption" : "Problem 8"
 }
 *..*
 Let a ¦P¦body¦¦ move in the perimeter of a ¦borbit¦parabola¦¦; it is required to find the law of
@@ -18,7 +18,7 @@ the centripetal ¦force¦¦ tending toward a ¦S¦focus¦¦ of the ¦borbit¦fig
   "menuCaption" : "English",
   "subessayCaption" : "<i>[Solution</i>]",
   "subessay" : "solution",
-  "logic_phaseCaption" : "Solution"
+  "studystepCaption" : "Solution"
 }
 *..*
 Let the construction be the same as in lem. 14, and let ¦P¦P be the body¦¦ in
@@ -37,7 +37,7 @@ that is
 (by lem. 13),
 equal to the rectangle 4¦SP¦PS¦¦ × ¦Pv¦P𝑣¦¦, or 4¦SP¦PS¦¦ × ¦QR¦¦, and, the
 points ¦P¦¦ and ¦Q¦¦ coming together, the ratio of ¦Qv¦Q𝑣¦¦ to ¦Qx¦Q𝑥¦¦
-(by <a target="_blank" href="?conf=sappId=b1sec1lemma7,logic_phaseId=corollary,aspectId=english,subessayId=cor-2">lem. 7, corol. 2</a>),
+(by <a target="_blank" href="?conf=sappId=b1sec1lemma7,studystepId=corollary,aspectId=english,subessayId=cor-2">lem. 7, corol. 2</a>),
 becomes the ratio of equality. Therefore, in this case ¦Qx¦Q𝑥¦¦²
  is equal to the
 rectangle 4¦SP¦PS¦¦ × ¦QR¦¦. Moreover (because triangles ¦Qx Tx QT¦Q𝑥T¦¦ and ¦SP NS NP¦SPN¦¦ are similar),
@@ -68,7 +68,7 @@ and
 
 will become equal to ¦SP¦¦² × 4¦SA¦¦;
 and therefore
-(by <a target="_blank" href="?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=english,subessayId=corollary1">prop. 6, corols. 1 and 5</a>),
+(by <a target="_blank" href="?conf=sappId=b1sec2prop6,studystepId=corollary,aspectId=english,subessayId=corollary1">prop. 6, corols. 1 and 5</a>),
 the centripetal force is inversely as ¦SP¦¦²
  × 4¦SA¦¦, that is,
 because 4¦SA¦¦ is given, inversely as the square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
@@ -82,7 +82,7 @@ because 4¦SA¦¦ is given, inversely as the square of the distance ¦SP¦¦. &n
 {
   "subessayCaption" : "Corollary 1",
   "subessay" : "corollary1",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 
@@ -107,7 +107,7 @@ velocity.
 {
   "subessayCaption" : "Corollary 2",
   "subessay" : "corollary2",
-  "logic_phaseCaption" : "Corollaries"
+  "studystepCaption" : "Corollaries"
 }
 *..*
 

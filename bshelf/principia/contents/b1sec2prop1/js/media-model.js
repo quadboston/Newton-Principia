@@ -17,13 +17,13 @@ return;
 
 function media_upcreate___before_basic (){
     //***********************************************************
-    //todo //patch
+    //todom //patch
     sn( 'displayPathStep', rg, { value : 1 } );
     sn( 'stepIx', rg, { value : 1 } );
     sn( 'p', rg.P, { abs : 1 } );
     //***********************************************************
     if( sconf.TIMER_AND_LOGIC_STEPS_COINSIDE ||
-        ( haz( amode, 'logic_phase') === 'proof' &&
+        ( haz( amode, 'studystep') === 'proof' &&
             fconf.sappId === "b1sec2prop1"
         )
     ){
@@ -82,7 +82,7 @@ function media_upcreate___before_basic (){
     if(
         amode.subessay === 'cor-1' ||
         amode.subessay === 'cor-6' ||
-        amode.logic_phase !== 'corollary'
+        amode.studystep !== 'corollary'
     ){
         rg.V.decStart = 11111111;
         rg.V.decEnd   = 1111111;
@@ -103,7 +103,6 @@ function media_upcreate___before_basic (){
     stdMod.slTime_2_stepIndice8tCaption();
     stdMod.doesPosition_PTandTheirLine();
     stdMod.unmasksVisib();
-    stdMod.upcreate_mainLegend();
     if( ssF.mediaModelInitialized ) {
         stdMod.lemmaD8D && stdMod.lemmaD8D.updateAllDecPoints();
     }
@@ -117,22 +116,22 @@ function media_upcreate___before_basic (){
         initialization_is_done = true;
         if( POINTS_BCDE_ARE_ACTIVE ) {
             rg.B.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
+                if( amode.studystep === 'proof' ) {
                     fmethods.executeCapturedState( '1-4' );
                 }
             });
             rg.C.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
+                if( amode.studystep === 'proof' ) {
                     fmethods.executeCapturedState( '1-C' );
                 }
             });
             rg.D.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
+                if( amode.studystep === 'proof' ) {
                     fmethods.executeCapturedState( '1-D' );
                 }
             });
             rg.E.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
+                if( amode.studystep === 'proof' ) {
                     fmethods.executeCapturedState( '1-E' );
                 }
             });
@@ -147,7 +146,7 @@ function media_upcreate___before_basic (){
         }
     }
     var pointsAreOn = POINTS_BCDE_ARE_ACTIVE &&
-                        amode.logic_phase === 'proof';
+                        amode.studystep === 'proof';
     const pathFill = sDomF.rgn0arrc_2_rgba( 'path' );
     ['B', 'C', 'D', 'E'].forEach( id => {
             let rgX = rg[ id ];
@@ -156,7 +155,7 @@ function media_upcreate___before_basic (){
                 rgX.svgel.style[ 'fill' ] = pointsAreOn ?
                 '#cccccc' : pathFill;
             //} else {
-                //todo why is this?
+                //todom why is this?
                 //c cc( rgX.rgn + ' svg is missed in media-model.js' );
             }
             if( POINTS_BCDE_ARE_ACTIVE ) {
@@ -171,8 +170,8 @@ function media_upcreate___before_basic (){
     //----------------------------------------------------
     if(!haz( fconf, 'RESEARCH' )){
         //exists in popular ver:
-        rg['main-legend'].tb.corollary.style.display =
-           ( amode.logic_phase === 'corollary' &&
+        rg.mainlegend.tb.corollary.style.display =
+           ( amode.studystep === 'corollary' &&
              amode.subessay === 'cor-1' ) ?
            'table' : 'none';
     }

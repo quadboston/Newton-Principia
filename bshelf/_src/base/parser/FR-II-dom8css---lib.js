@@ -1,6 +1,6 @@
 (function(){
 var {
-    sn, $$, cssp, nsmethods, globalCss, nspaste, haz, has, eachprop,
+    sn, $$, cssp, nsmethods, gloCss, nspaste, haz, has, eachprop,
     fconf, ssD, sDomF, ssF, exegs, topics, stripp,
     tpelect, lowrgid_2_glocss8anchorRack,
     anid2anrack, anix2anrack,
@@ -121,8 +121,6 @@ function fragment__collectsRawTpLinks(
                     replaceeKey : parsedLink[2], //topic caption
                     //anchor caption = first match key
                 };
-                //todo: what is this about, we don't remember:
-                //now do remove this tp-clause from rawActFrValue
             }
 
             //=========================================
@@ -220,7 +218,7 @@ function fragment__collectsRawTpLinks(
                 //..........................................................
 
                 //lowcase anchor's topic id
-                var low_tpID = nsmethods.rgid2low( anchorOperator );
+                var low_tpID = nsmethods.rgn2snake( anchorOperator );
                 //anchorRack has collection of anchor commands,
                 ///now we do add anchorRack.rgid2tru to anchorRack,
                 if( low_tpID  && low_tpID.replace( / /g, '' ) ) {
@@ -346,7 +344,7 @@ function rawFragments2htmlText(
         //      preconversions before
         //      convertion fragBody_raw to tp-anchor-scripts.
         //***************************************************
-        //todo why canonical version misses this?
+        //todm why canonical version misses this?
         fragBody_raw = doesInsertSiteHTMLMacros( fragBody_raw );
 
         //----------------------------------------------------
@@ -380,7 +378,7 @@ function rawFragments2htmlText(
     //--------------------------------------------------------
     // //\\ html conversion of body fragments
     //--------------------------------------------------------
-    // todo: to fix the bug, topics and links ids must be collected here.
+    // todom: to fix the bug, topics and links ids must be collected here.
     //       perhaps make a special parser for |...|| incursions.
 
     function replWithAnchor(
@@ -459,7 +457,7 @@ function builtFrags_2_dom8mj(
     //      ===from-media---to---text
     //      ===user-action-in-media ---> to book-text
     //-------------------------------------------------------
-    globalCss.updateIfKeyDifferent( `
+    gloCss.updateIfKeyDifferent( `
             .${cssp}-text-widget.active-${fid} .active-${fid} {
                 display : inline;
             }

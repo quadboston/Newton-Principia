@@ -129,6 +129,7 @@
         }
 
         function doHandle( ev ){
+            if( sconf.mediaMover_isDisabled ) return;
             stopsAftershocksForWeel( ev );
             sDomF.shows_book_picture( !'not-moved' );
             var formerScale = rg.medzoom.value;

@@ -87,7 +87,7 @@ function init_conf(){
     sconf.diagramOrigin = [ 0, 0 ];
 
 
-    //todo non-used, why
+    //todom non-used, why
     //var medposOfModOrigin_x = C[0]; //for model's axis x
     //var medposOfModOrigin_y = C[1]; //for model's axis y
 

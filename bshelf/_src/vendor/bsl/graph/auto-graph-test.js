@@ -1,6 +1,6 @@
 ( function() {
     var {
-        ns, sn, nsmethods, haz, nssvg, $$, globalCss,
+        ns, sn, nsmethods, haz, nssvg, $$, gloCss,
     } = window.b$l.nstree();
     window.onload = test;
     return;

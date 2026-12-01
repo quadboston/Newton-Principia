@@ -51,7 +51,7 @@ Full force acting on the body will be
 Now instead of arbitrary speed, take speed v which makes sector speed constant.
 
     <div style="text-align:center;">
-        1/2[𝗿𝘃]𝗸 = 1/2 vr[<a target="_blank" href="?conf=sappId=addd-prel-curveXX,logic_phaseId=proof,aspectId=curve,subessayId=calculus-xx">𝗲𝘂</a>]<sub>𝗸</sub> = M/2 = const,
+        1/2[𝗿𝘃]𝗸 = 1/2 vr[<a target="_blank" href="?conf=sappId=addd-prel-curveXX,studystepId=proof,aspectId=curve,subessayId=calculus-xx">𝗲𝘂</a>]<sub>𝗸</sub> = M/2 = const,
 
         &nbsp;&nbsp;&nbsp;&nbsp;(k)<br>
         M is called orbital momentum.<br>
@@ -371,7 +371,7 @@ forces in respect to each other:
 <br>
 
 
-From <a target="_blank" href="?conf=sappId=addd-conics,logic_phaseId=proof,aspectId=addendum,subessayId=interval">
+From <a target="_blank" href="?conf=sappId=addd-conics,studystepId=proof,aspectId=addendum,subessayId=interval">
 "Interval between conjugate parallels",  (𝛺)</a>:
         𝘨 / ρ<sub>φ</sub> = 𝛺<sub>φ</sub> / 𝛺<sub>𝛙</sub>.
 <br>
