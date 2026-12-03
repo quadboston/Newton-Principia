@@ -1,4 +1,4 @@
-( function() {
+(function () {
     var { mat, mcurve, ssD, } = window.b$l.apptree({});
     mcurve.planeCurveDerivatives = planeCurveDerivatives;
 
@@ -19,7 +19,7 @@
 
         //optional: chosen position for center of forces
         posCenterOfForces = [0, 0],
-    }){
+    }) {
         const delta_q = ssD.delta_q_finite_difference;
 
         //note: protects values against being ∞,
@@ -30,10 +30,10 @@
         //These vectors are positions on the diagram, relative to the diagram
         //origin.  Note they use a different origin than the r (position)
         //vectors, that are relative to the center of forces.
-        const posBody   = pointAt( q );
+        const posBody   = pointAt(q);
         //Two points on the orbit offset slightly from the body
-        const posPlus   = pointAt( q + delta_q );
-        const posMinus  = pointAt( q - delta_q );
+        const posPlus   = pointAt(q + delta_q);
+        const posMinus  = pointAt(q - delta_q);
 
 
         //Note for the dr/dq and d²r/dq² calculations:
@@ -60,8 +60,8 @@
         //r₁ = (posBody + posMinus) / 2
         //dr/dq = ((posPlus + posBody) / 2 - (posBody + posMinus) / 2) / delta_q
         //dr/dq = ((posPlus + posBody) - (posBody + posMinus)) / (2 * delta_q)
-        const dr_dq = [ (posPlus[0] - posMinus[0])/(2*delta_q),
-				        (posPlus[1] - posMinus[1])/(2*delta_q), ];
+        const dr_dq = [(posPlus[0] - posMinus[0])/(2*delta_q),
+                        (posPlus[1] - posMinus[1])/(2*delta_q),];
         const ds_dq_squared = dr_dq[0]**2 + dr_dq[1]**2;
         const ds_dq         = Math.sqrt(ds_dq_squared);
         const uTangential   = [dr_dq[0] / ds_dq, dr_dq[1] / ds_dq];
@@ -92,23 +92,23 @@
         //projection of [dr_dq*d2r_dq2] on ort kk,
         var cv3     = dr_dq[0]*d2r_dq2[1]-dr_dq[1]*d2r_dq2[0];
         //curvature abs. value
-        var c       = Math.abs( cv3 ) / (ds_dq_squared*ds_dq);
-        var bk      = Math.sign( cv3 ); //=orientation = [𝘂𝗻]𝗸
+        var c       = Math.abs(cv3) / (ds_dq_squared*ds_dq);
+        var bk      = Math.sign(cv3); //=orientation = [𝘂𝗻]𝗸
 
         //normal vector, correctly oriented in respect to ort 𝗸,
         //if vector product is along 𝗸, then curvature is
         //rotated counter-clockwise from uTangential:
         var uNormal = bk < 0 ?
-            [ uTangential[1], -uTangential[0], ] : //clockwise
-            [ -uTangential[1], uTangential[0], ];  //counter-clockwise;
+            [uTangential[1], -uTangential[0],] : //clockwise
+            [-uTangential[1], uTangential[0],];  //counter-clockwise;
         //curvature vector
         var cc = [uNormal[0]*c, uNormal[1]*c];
         var R = c < INFINITY_PROTECTOR ? 1/INFINITY_PROTECTOR : 1/c;
 
         //vector from body to curvature circle center
-        var RR = [ uNormal[0]*R, uNormal[1]*R ];
+        var RR = [uNormal[0]*R, uNormal[1]*R];
         //curvature circle center
-        var RC = [ RR[0]+posBody[0], RR[1]+posBody[1], ];
+        var RC = [RR[0]+posBody[0], RR[1]+posBody[1],];
 
 
         //Calculate r (position of body relative to center of forces), includes
@@ -125,12 +125,12 @@
         ///todo slow code, do work around,
         ///fixing extreme cases:
         ///is this bug in JS?
-        if( Math.abs( sinOmega - 1 ) < 1e-15 ) {
+        if (Math.abs(sinOmega - 1) < 1e-15) {
             angleRV = Math.PI/2;
-        } else if( Math.abs( sinOmega + 1 ) < 1e-15 ) {
+        } else if (Math.abs(sinOmega + 1) < 1e-15) {
             angleRV = -Math.PI/2;
         } else {
-            var angleRV = Math.asin( sinOmega );
+            var angleRV = Math.asin(sinOmega);
         }
 
         angleRV = cosOmega > 0 ? angleRV :
@@ -144,7 +144,7 @@
         //      projection-of-diameter-of-curvature-to-radius-vector,
         var ww = mat.scaleV(ww*2, r.unitVec);
         //      this is a point V:
-        var curvatureChordSecondPoint = [ ww[0]+posBody[0], ww[1]+posBody[1] ];
+        var curvatureChordSecondPoint = [ww[0]+posBody[0], ww[1]+posBody[1]];
 
 
         //Projection of radius vector on tangent:
@@ -152,7 +152,7 @@
         // radius vector component along tangent:
         var ww = mat.scaleV(ww, uTangential);
         //this is point V in Newton's Prop6, Theor 5:
-        var projectionOfCenterOnTangent = [ ww[0]+posBody[0], ww[1]+posBody[1] ];
+        var projectionOfCenterOnTangent = [ww[0]+posBody[0], ww[1]+posBody[1]];
 
 
         //Calculate specific angular momentum per speed
@@ -204,4 +204,4 @@
             //for Kepler's motion, f = 1/R vₜ² / sin(w)
         };
     }
-}) ();
+})();
