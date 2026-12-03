@@ -30,8 +30,10 @@
         stdMod.graph.graphArray = graphArray;
         graphArray.length = 0;
         ///prepares averages and placeholder for data graphs
-        const gstart = ssD.qix_graph_start;
-        const gend = ssD.qix_graph_end;
+        //The graph covers the whole orbit, and shows the estimated force
+        //only where P can be for the current Dq or Dt
+        const pStart = ssD.qix_P_start;
+        const pEnd = ssD.qix_P_end;
         let actualForceMax = 0;
         let estimatedForceMax = 0;
         let estimatedForceLargestMax = 0;
@@ -42,14 +44,15 @@
             ssD.MEF = 0;
             ssD.xMaxFixedGraphAxis = 0;
         }
-        //var fullPath = qIndexToOrbit[ gend ].pathAtQ;
-        for (let qix = gstart; qix <= gend; qix++) {
+        for (let qix = 0; qix <= Q_STEPS; qix++) {
             const bP = qIndexToOrbit[qix];
             const actualForce = bP.actualForce;
-            const estimatedForce = bP.estimatedForce;
+            const hasEstimate = qix >= pStart && qix <= pEnd;
+            const estimatedForce = hasEstimate ? bP.estimatedForce : null;
             const estimatedForceLargest = bP.estimatedForceLargest;
 
-            if (!(qix%dataPeriod) || qix === Q_STEPS) {
+            if (!(qix%dataPeriod) || qix === Q_STEPS ||
+                qix === pStart || qix === pEnd) {
                 actualForceMax = Math.max(Math.abs(actualForce), actualForceMax);
                 estimatedForceMax = Math.max(Math.abs(estimatedForce), estimatedForceMax);
                 estimatedForceLargestMax = Math.max(
@@ -82,9 +85,9 @@
         ssD.xMaxCurrentGraphAxis = xMaxGraphAxis;
 
         //Sometimes solvable is true at this point but just barely.  When this
-        //is the case it's possible graphArray can still be empty, meaning no
+        //is the case it's possible P's range can still be empty, meaning no
         //valid position for point P exists.
-        if (ssD.solvable && graphArray.length === 0)
+        if (ssD.solvable && pStart > pEnd)
             ssD.solvable = false;
 
         //------------------------------------------
@@ -92,6 +95,9 @@
         //------------------------------------------
         const estimatedForceScale = (IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX ?
             actualForceMax : estimatedForceMax);
+        //y = 1 on the graph stands for this fraction of a plot's scale
+        //(MAF, actualForceMax or estimatedForceScale)
+        const yUnit = sconf.GRAPH_Y_UNIT || 1;
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
             const ga = graphArray[gix];
@@ -101,6 +107,7 @@
 
             //todo Once all the graphs are adjusted update the following
             let actualForce = Math.abs(bP.actualForce);
+            const hasEstimate = qix >= pStart && qix <= pEnd;
             let estimatedForce = Math.abs(bP.estimatedForce);
             if (ssD.MAF) {
                 //For graphs that have been adjusted
@@ -114,8 +121,8 @@
             }
 
             ga.y = [
-                actualForce,
-                estimatedForce,
+                actualForce / yUnit,
+                hasEstimate ? estimatedForce / yUnit : null,
             ];
         }
         //todo The following variables should probably be renamed, as well as
