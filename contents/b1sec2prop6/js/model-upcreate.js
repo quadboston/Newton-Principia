@@ -109,11 +109,15 @@
                 //printAxisYDigits : true,
             }
 
-            //y max stays at 1.5, or rises to fit the estimated force curve
-            //when that's higher; graph y values are forces divided by MAF
+            //y max stays at 1.5, or rises to fit the actual or estimated
+            //force curve when either is higher; graph y values are forces
+            //divided by MAF
             const Y_MAX_USUAL = 1.5;
-            const yEstimatedPeak = ssD.estimatedForceMaxCurrent / ssD.MAF;
-            graphArg.yMax = Math.max(Y_MAX_USUAL, yEstimatedPeak);
+            const yPeak = Math.max(
+                ssD.actualForceMaxCurrent,
+                ssD.estimatedForceMaxCurrent,
+            ) / ssD.MAF;
+            graphArg.yMax = Math.max(Y_MAX_USUAL, yPeak);
             graphArg.yMin = 0;
 
             stdMod.graph.drawsGraph(graphArg);
