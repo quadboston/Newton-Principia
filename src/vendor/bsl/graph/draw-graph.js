@@ -234,6 +234,13 @@
                     if (pointY === null) return;
                     var mediaY = marginY + dimY_withMarg -
                                  (pointY - yMin) / rangeY * dimY_withMarg;
+                    //keeps points within ten plot heights of the plot,
+                    //because Firefox leaves out parts of a polyline that
+                    //has points millions of pixels away; the clip path
+                    //hides everything outside the plot
+                    const farY = 10 * dimY_withMarg;
+                    mediaY = Math.max(marginY - farY,
+                        Math.min(marginY + dimY_withMarg + farY, mediaY));
                     //makes holes in array:
                     polylines[yix] = polylines[yix] || [];
                     polylines[yix].push([mediaX, mediaY]);
