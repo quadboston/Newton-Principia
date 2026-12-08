@@ -104,7 +104,7 @@
         if (stdMod.graphArray.length) {
             ////for case when curve shape changes,
             //tricky loop: pos -> qix -> pos( in upcreate_model ):
-            rg.P.qix = stdMod.gets_orbit_closest_point(rg.P.pos, !!'fromGraph');
+            rg.P.qix = stdMod.gets_orbit_closest_point(rg.P.pos, !!'forP');
         }
     }
 })();
