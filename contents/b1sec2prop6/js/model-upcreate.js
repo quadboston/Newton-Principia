@@ -109,18 +109,18 @@
                 //printAxisYDigits : true,
             }
 
-            //y max stays at 1.5, or rises to fit the actual or estimated
-            //force curve when either is higher, up to 10000; graph y values
-            //are forces divided by MAF
-            const Y_MAX_USUAL = 1.5;
+            //y max is 1.5 times the actual force's peak, at least 1.5 and
+            //at most 10000; graph y values are forces divided by MAF;
+            //it follows only the actual force, which depends on S and the
+            //curve but not on Q, so the axis stays still while Q is
+            //dragged; the estimated force can spike where S, P and Q line
+            //up, and those spikes run off the top of the graph
+            const Y_HEADROOM = 1.5;
             const Y_MAX_HIGHEST = 10000;
-            const yPeak = Math.max(
-                ssD.actualForceMaxCurrent,
-                ssD.estimatedForceMaxCurrent,
-            ) / ssD.MAF;
+            const actualPeak = ssD.actualForceMaxCurrent / ssD.MAF;
             graphArg.yMax = Math.min(
                 Y_MAX_HIGHEST,
-                Math.max(Y_MAX_USUAL, yPeak),
+                Y_HEADROOM * Math.max(1, actualPeak),
             );
             graphArg.yMin = 0;
 
