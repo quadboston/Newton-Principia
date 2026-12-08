@@ -4,6 +4,7 @@
         stdModExportList: {
             calculateForce,
             calculateDqSubstituteActualForce,
+            substitutesActualForce,
         }, });
     ssD.DT_SUBSTITUTE_ACTUAL_FORCE = 0.0001;
     return;
@@ -81,19 +82,7 @@
         Dq,
         ulitmacy,
     }) {
-        //When Q is close to P, the estimated force calculation can have issues
-        //such as noise.  Therefore if close enough substitute actual force to
-        //prevent issues.
-
-        let substituteActualForce = false;
-        if (!sconf.TIME_IS_FREE_VARIABLE) {
-            //"<=" not "<", because if both values are 0, the substitution
-            //should still occur
-            substituteActualForce = (Dq <= ssD.DqSubstituteActualForce);
-        } else {
-            substituteActualForce = (Dt <= ssD.DT_SUBSTITUTE_ACTUAL_FORCE);
-        }
-
+        const substituteActualForce = substitutesActualForce({ Dt, Dq });
         const isUlitmacyForActualForce = (ulitmacy === sData.ULTIM_ACTUAL);
 
         // //Can be enabled temporarily for testing if needed
@@ -118,6 +107,19 @@
         if (stdMod.forceCorrectionScale)
             force *= stdMod.forceCorrectionScale();
         return force;
+    }
+
+
+    ///When Q is close to P, the estimated force calculation can have issues
+    ///such as noise.  Therefore if close enough the actual force is
+    ///substituted to prevent issues.
+    function substitutesActualForce({ Dt, Dq }) {
+        if (!sconf.TIME_IS_FREE_VARIABLE) {
+            //"<=" not "<", because if both values are 0, the substitution
+            //should still occur
+            return Dq <= ssD.DqSubstituteActualForce;
+        }
+        return Dt <= ssD.DT_SUBSTITUTE_ACTUAL_FORCE;
     }
 
 

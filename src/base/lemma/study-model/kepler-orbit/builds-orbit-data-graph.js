@@ -34,6 +34,7 @@
         //only where P can be for the current Dq or Dt
         const pStart = ssD.qix_P_start;
         const pEnd = ssD.qix_P_end;
+        const poles = findsEstimatedForcePoles(pStart, pEnd);
         let actualForceMax = 0;
         let estimatedForceMax = 0;
         let estimatedForceLargestMax = 0;
@@ -68,7 +69,7 @@
                 let graphColumn = {
                     qix,
                     rr: bP.rr,
-                    x: sData.PLOT_BY_PATH ? bP.pathAtQ : bP.r.abs,
+                    x: graphX(bP),
                 };
                 graphArray.push(graphColumn);
 
@@ -77,6 +78,19 @@
                 xMaxGraphAxis = Math.max(x, xMaxGraphAxis);
             }
             bP.gix = Math.max(0, graphArray.length-1);
+
+            //a pole column sits where the estimated force is infinite,
+            //between this orbit point and the next; it belongs to no
+            //orbit point, so no bP.gix refers to it
+            if (poles.has(qix)) {
+                const x = graphX(bP);
+                const xNext = graphX(qIndexToOrbit[qix+1]);
+                graphArray.push({
+                    qix,
+                    pole: true,
+                    x: x + poles.get(qix) * (xNext - x),
+                });
+            }
         }
         if (setMaxGraphValues) {
             ssD.xMinFixedGraphAxis = xMinGraphAxis;
@@ -101,6 +115,12 @@
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
             const ga = graphArray[gix];
+            if (ga.pole) {
+                //Infinity tells the graph to draw a vertical asymptote;
+                //the actual force has no value here
+                ga.y = [null, Infinity];
+                continue;
+            }
             const qix = ga.qix;
             const bP = qIndexToOrbit[qix];
             bP.gix = gix;
@@ -148,5 +168,45 @@
         //------------------------------------------
         // \\// resets graphArray
         //------------------------------------------
+    }
+
+
+    function graphX(bP) {
+        return sData.PLOT_BY_PATH ? bP.pathAtQ : bP.r.abs;
+    }
+
+
+    ///Finds where the estimated force QR/(SP*QT)^2 is infinite: where S
+    ///lies on line PQ, triangle SPQ has no area, so QT is 0.  As P moves
+    ///along the orbit, S changes sides of line PQ there.  Returns a Map
+    ///from the orbit index just before each such place to how far it is
+    ///towards the next index, from 0 to 1.
+    function findsEstimatedForcePoles(pStart, pEnd) {
+        const poles = new Map();
+        //the plotted estimated force is the actual force then
+        if (stdMod.substitutesActualForce({ Dt: ssD.Dt, Dq: ssD.Dq })) {
+            return poles;
+        }
+        let sidePrevious = null;
+        for (let qix = pStart; qix <= pEnd; qix++) {
+            const bP = qIndexToOrbit[qix];
+            let side = null;
+            if (bP.estimatedForce !== null) {
+                const P = bP.posBody;
+                const Q = stdMod.q2xy(bP.plusQ);
+                const S = bP.posCenterOfForces;
+                //cross product: its sign tells which side of line PQ S is on
+                side = (Q[0]-P[0]) * (S[1]-P[1]) - (Q[1]-P[1]) * (S[0]-P[0]);
+            }
+            if (sidePrevious !== null && side !== null) {
+                if (sidePrevious === 0) {
+                    poles.set(qix-1, 0);
+                } else if (sidePrevious * side < 0) {
+                    poles.set(qix-1, sidePrevious / (sidePrevious - side));
+                }
+            }
+            sidePrevious = side;
+        }
+        return poles;
     }
 })();
