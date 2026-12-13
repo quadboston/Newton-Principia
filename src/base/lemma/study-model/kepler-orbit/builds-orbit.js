@@ -195,6 +195,13 @@
         //Sub v0Normal = 0 and rearrange for time.  Note that displacement only
         //occurs due to acceleration.
         const t = Math.sqrt(2 * deltaPosNormal / a0Normal);
+        //On a straight line no force acts and t has no finite value; the
+        //body can move at any constant speed there, so it gets the speed
+        //that sweeps area at the rate curves have, h = 1/√2: the actual
+        //force, 1/(SY²·PV), is Newton's 2h²/(SY²·PV) with that h
+        if (!(t > 0 && Number.isFinite(t))) {
+            return Math.SQRT1_2 / bP.hPerSpeed;
+        }
 
         //Tangential direction
         //Know deltaPosTangential = v0Tangential*t + 1/2*a0Tangential*t^2
