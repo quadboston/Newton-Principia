@@ -69,7 +69,6 @@
                 h0 = hPerSpeed * ds_dt;
 
                 var timeAtQ = bP.timeAtQ = 0;
-                var pathAtQ = bP.pathAtQ = 0;
                 var dq_dt = ds_dt/ds_dq;
             } else {
                 //Know specific angular momentum is constant
@@ -79,7 +78,6 @@
                 var ds_dt = h0 / hPerSpeed;
 
                 var dq_dt = ds_dt/ds_dq;
-                var pathAtQ = bP.pathAtQ = pathAtQ + delta_q_between_steps * ds_dq;
                 var timeAtQ = bP.timeAtQ = timeAtQ + delta_q_between_steps / dq_dt;
             }
             bP.dq_dt = dq_dt;

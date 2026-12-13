@@ -102,12 +102,8 @@
         //------------------------------------------------
 
         {
-            let graphArg = {
-                //drawDecimalY : true,
-                //drawDecimalX : false,
-                printAxisXDigits: false,
-                //printAxisYDigits : true,
-            }
+            //x starts at 0, as in prop 7
+            let graphArg = { xMin: 0, }
 
             //y max is twice the actual force's peak, at least 2 and at
             //most 10000; graph y values are forces divided by MAF;
