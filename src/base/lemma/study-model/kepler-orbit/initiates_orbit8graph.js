@@ -88,8 +88,8 @@
         stdMod.builds_orbit_data_graph(setMaxGraphValues);
 
         //Adjust point P if out of bounds
-        const qixMin = ssD.qix_graph_start;
-        const qixMax = ssD.qix_graph_end;
+        const qixMin = ssD.qix_P_start;
+        const qixMax = ssD.qix_P_end;
         rg.P.qix = Math.max(qixMin, Math.min(qixMax, rg.P.qix));
     }
 })();

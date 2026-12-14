@@ -30,8 +30,11 @@
         stdMod.graph.graphArray = graphArray;
         graphArray.length = 0;
         ///prepares averages and placeholder for data graphs
-        const gstart = ssD.qix_graph_start;
-        const gend = ssD.qix_graph_end;
+        //The graph covers the whole orbit, and shows the estimated force
+        //only where P can be for the current Dq or Dt
+        const pStart = ssD.qix_P_start;
+        const pEnd = ssD.qix_P_end;
+        const poles = findsEstimatedForcePoles(pStart, pEnd);
         let actualForceMax = 0;
         let estimatedForceMax = 0;
         let estimatedForceLargestMax = 0;
@@ -42,14 +45,15 @@
             ssD.MEF = 0;
             ssD.xMaxFixedGraphAxis = 0;
         }
-        //var fullPath = qIndexToOrbit[ gend ].pathAtQ;
-        for (let qix = gstart; qix <= gend; qix++) {
+        for (let qix = 0; qix <= Q_STEPS; qix++) {
             const bP = qIndexToOrbit[qix];
             const actualForce = bP.actualForce;
-            const estimatedForce = bP.estimatedForce;
+            const hasEstimate = qix >= pStart && qix <= pEnd;
+            const estimatedForce = hasEstimate ? bP.estimatedForce : null;
             const estimatedForceLargest = bP.estimatedForceLargest;
 
-            if (!(qix%dataPeriod) || qix === Q_STEPS) {
+            if (!(qix%dataPeriod) || qix === Q_STEPS ||
+                qix === pStart || qix === pEnd) {
                 actualForceMax = Math.max(Math.abs(actualForce), actualForceMax);
                 estimatedForceMax = Math.max(Math.abs(estimatedForce), estimatedForceMax);
                 estimatedForceLargestMax = Math.max(
@@ -65,7 +69,7 @@
                 let graphColumn = {
                     qix,
                     rr: bP.rr,
-                    x: sData.PLOT_BY_PATH ? bP.pathAtQ : bP.r.abs,
+                    x: graphX(bP),
                 };
                 graphArray.push(graphColumn);
 
@@ -74,6 +78,19 @@
                 xMaxGraphAxis = Math.max(x, xMaxGraphAxis);
             }
             bP.gix = Math.max(0, graphArray.length-1);
+
+            //a pole column sits where the estimated force is infinite,
+            //between this orbit point and the next; it belongs to no
+            //orbit point, so no bP.gix refers to it
+            if (poles.has(qix)) {
+                const x = graphX(bP);
+                const xNext = graphX(qIndexToOrbit[qix+1]);
+                graphArray.push({
+                    qix,
+                    pole: true,
+                    x: x + poles.get(qix) * (xNext - x),
+                });
+            }
         }
         if (setMaxGraphValues) {
             ssD.xMinFixedGraphAxis = xMinGraphAxis;
@@ -82,9 +99,9 @@
         ssD.xMaxCurrentGraphAxis = xMaxGraphAxis;
 
         //Sometimes solvable is true at this point but just barely.  When this
-        //is the case it's possible graphArray can still be empty, meaning no
+        //is the case it's possible P's range can still be empty, meaning no
         //valid position for point P exists.
-        if (ssD.solvable && graphArray.length === 0)
+        if (ssD.solvable && pStart > pEnd)
             ssD.solvable = false;
 
         //------------------------------------------
@@ -92,15 +109,25 @@
         //------------------------------------------
         const estimatedForceScale = (IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX ?
             actualForceMax : estimatedForceMax);
+        //y = 1 on the graph stands for this fraction of a plot's scale
+        //(MAF, actualForceMax or estimatedForceScale)
+        const yUnit = sconf.GRAPH_Y_UNIT || 1;
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
             const ga = graphArray[gix];
+            if (ga.pole) {
+                //Infinity tells the graph to draw a vertical asymptote;
+                //the actual force has no value here
+                ga.y = [null, Infinity];
+                continue;
+            }
             const qix = ga.qix;
             const bP = qIndexToOrbit[qix];
             bP.gix = gix;
 
             //todo Once all the graphs are adjusted update the following
             let actualForce = Math.abs(bP.actualForce);
+            const hasEstimate = qix >= pStart && qix <= pEnd;
             let estimatedForce = Math.abs(bP.estimatedForce);
             if (ssD.MAF) {
                 //For graphs that have been adjusted
@@ -114,8 +141,8 @@
             }
 
             ga.y = [
-                actualForce,
-                estimatedForce,
+                actualForce / yUnit,
+                hasEstimate ? estimatedForce / yUnit : null,
             ];
         }
         //todo The following variables should probably be renamed, as well as
@@ -141,5 +168,45 @@
         //------------------------------------------
         // \\// resets graphArray
         //------------------------------------------
+    }
+
+
+    function graphX(bP) {
+        return sData.PLOT_BY_PATH ? bP.pathAtQ : bP.r.abs;
+    }
+
+
+    ///Finds where the estimated force QR/(SP*QT)^2 is infinite: where S
+    ///lies on line PQ, triangle SPQ has no area, so QT is 0.  As P moves
+    ///along the orbit, S changes sides of line PQ there.  Returns a Map
+    ///from the orbit index just before each such place to how far it is
+    ///towards the next index, from 0 to 1.
+    function findsEstimatedForcePoles(pStart, pEnd) {
+        const poles = new Map();
+        //the plotted estimated force is the actual force then
+        if (stdMod.substitutesActualForce({ Dt: ssD.Dt, Dq: ssD.Dq })) {
+            return poles;
+        }
+        let sidePrevious = null;
+        for (let qix = pStart; qix <= pEnd; qix++) {
+            const bP = qIndexToOrbit[qix];
+            let side = null;
+            if (bP.estimatedForce !== null) {
+                const P = bP.posBody;
+                const Q = stdMod.q2xy(bP.plusQ);
+                const S = bP.posCenterOfForces;
+                //cross product: its sign tells which side of line PQ S is on
+                side = (Q[0]-P[0]) * (S[1]-P[1]) - (Q[1]-P[1]) * (S[0]-P[0]);
+            }
+            if (sidePrevious !== null && side !== null) {
+                if (sidePrevious === 0) {
+                    poles.set(qix-1, 0);
+                } else if (sidePrevious * side < 0) {
+                    poles.set(qix-1, sidePrevious / (sidePrevious - side));
+                }
+            }
+            sidePrevious = side;
+        }
+        return poles;
     }
 })();

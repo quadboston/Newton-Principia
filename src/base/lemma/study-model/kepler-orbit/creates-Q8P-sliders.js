@@ -18,7 +18,7 @@
             //Ensure solvable and qix exist to help prevent P6 errors when orbits
             //are disconnected
             if (ssD.solvable) {
-                const qix = stdMod.gets_orbit_closest_point(newPos, !!'fromGraph');
+                const qix = stdMod.gets_orbit_closest_point(newPos, !!'forP');
                 if (qix != null) {
                     rg.P.qix = qix;
                     stdMod.model8media_upcreate();
@@ -61,6 +61,11 @@
                     } else if (incrementsBtwQandP > ssD.ANGLE_INCREMENTS / 2) {
                         Dt -= ssD.timeRange;
                     }
+                }
+                if (!sconf.CURVE_REVOLVES && rg.rrminus) {
+                    //Q' is a time Dt before P, so Dt stops where Q' reaches
+                    //the start of the orbit
+                    Dt = Math.min(Dt, timeP - qIndexToOrbit[0].timeAtQ);
                 }
 
                 //Clamp as needed
@@ -162,7 +167,7 @@
 
        function gets_orbit_closest_point(
             r, //distance to this point
-            fromGraph //optional, using valid graph points
+            forP //optional, using only points where P can be
         ) {
             //Search every point in the array to ensure point P dragging isn't
             //choppy (previously only some points were checked).  Note this
@@ -175,8 +180,8 @@
             //Always use qIndexToOrbit, rather than optionally use graphArray.
             //Sometimes graphArray skips qix values (eg. 0, 5, 10 etc.) and
             //therefore limits what points can be output.
-            const qS = fromGraph ? ssD.qix_graph_start : 0;
-            const qE = fromGraph ? ssD.qix_graph_end+1 : qIndexToOrbit.length;
+            const qS = forP ? ssD.qix_P_start : 0;
+            const qE = forP ? ssD.qix_P_end+1 : qIndexToOrbit.length;
             for (let qix = qS; qix < qE; qix++) {
                 const point = qIndexToOrbit[qix];
                 if (!point) continue;

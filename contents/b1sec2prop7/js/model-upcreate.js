@@ -139,7 +139,19 @@
         }
 
         {
+            //y max fits the plotted curves, but stays between Y_MAX_LOWEST
+            //and Y_MAX_HIGHEST; graph y values are forces divided by MAF
+            const Y_MAX_LOWEST = 0.5;
+            const Y_MAX_HIGHEST = 10;
+            const showsEstimated = stdMod.graph.graphArrayMask[1];
+            const yPeak = Math.max(
+                ssD.actualForceMaxCurrent,
+                showsEstimated ? ssD.estimatedForceMaxCurrent : 0,
+            ) / ssD.MAF;
             let graphArg = {
+                xMin: 0,
+                yMin: 0,
+                yMax: Math.min(Y_MAX_HIGHEST, Math.max(Y_MAX_LOWEST, yPeak)),
                 //drawDecimalY : true,
                 //drawDecimalX : false,
                 //printAxisXDigits : false,

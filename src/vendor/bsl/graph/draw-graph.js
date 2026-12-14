@@ -154,6 +154,11 @@
                     if (find_y) {
                         points.y.forEach((pointY, yix) => {
                             if (graphArrayMask && !graphArrayMask[yix]) return;
+                            //null: this plot has no value at this x;
+                            //Infinity: it has a vertical asymptote here
+                            if (pointY === null || pointY === Infinity) {
+                                return;
+                            }
                             if (find_yMin && yMin > pointY) {
                                 yMin = pointY;
                             }
@@ -212,6 +217,7 @@
             ///effective polylines - masked lines are erased,
             ///
             ///note: this must work for sparse array too
+            const asymptotes = [];
             graphArray.forEach((points, pix) => {
                 //"undefined", null, '' skipped
                 if (!points) return;
@@ -228,6 +234,13 @@
                     if (graphArrayMask && !graphArrayMask[yix]) return;
 
                     if (plotCurvesCount <= yix) return;
+                    //null: this plot has no value at this x
+                    if (pointY === null) return;
+                    //Infinity: the plot runs to the top of the graph here,
+                    //and gets an asymptote line
+                    if (pointY === Infinity) {
+                        asymptotes.push({ mediaX, yix });
+                    }
                     var mediaY = marginY + dimY_withMarg -
                                  (pointY - yMin) / rangeY * dimY_withMarg;
                     //keeps points within ten plot heights of the plot,
@@ -328,6 +341,8 @@
                 */
             });
             //ccc( plotIx2plotSvg );
+            drawsAsymptotes(gMedia, asymptotes, colorThreadArray,
+                             marginX, marginY, dimX_withMarg, dimY_withMarg);
             //======================================================
             // \\// draws svg-plots from polylines
             //======================================================
@@ -378,6 +393,59 @@
             rect.setAttribute('y', marginY - HALF_STROKE);
             rect.setAttribute('width', width + 2 * HALF_STROKE);
             rect.setAttribute('height', height + 2 * HALF_STROKE);
+        }
+
+
+        ///a dashed vertical line across the plot area, marked "∞" at the
+        ///top, in the plot's color, for each place where a plot is infinite
+        function drawsAsymptotes(gMedia, asymptotes, colors,
+                                 marginX, marginY, width, height) {
+            const SVG_NS = 'http://www.w3.org/2000/svg';
+            const FONT_SIZE = 40;
+            const LABEL_GAP = 6;
+            let group = gMedia.querySelector('.graph-asymptotes');
+            if (!group) {
+                group = document.createElementNS(SVG_NS, 'g');
+                group.setAttribute('class', 'graph-asymptotes');
+            }
+            //keeps the group above the plots
+            gMedia.appendChild(group);
+            group.replaceChildren();
+            //x spans of labels drawn so far, so close asymptotes share one
+            const labelSpans = [];
+            const LABEL_WIDTH = FONT_SIZE;
+            asymptotes.forEach(({ mediaX, yix }) => {
+                const color = colors[yix];
+                const line = document.createElementNS(SVG_NS, 'line');
+                line.setAttribute('x1', mediaX);
+                line.setAttribute('x2', mediaX);
+                line.setAttribute('y1', marginY);
+                line.setAttribute('y2', marginY + height);
+                line.setAttribute('stroke', color);
+                line.setAttribute('stroke-width', 2);
+                line.setAttribute('stroke-dasharray', '8 6');
+                group.appendChild(line);
+
+                //label on the side with more room
+                const onRight = mediaX < marginX + width / 2;
+                const labelX = mediaX + (onRight ? LABEL_GAP : -LABEL_GAP);
+                const span = onRight ? [labelX, labelX + LABEL_WIDTH] :
+                                       [labelX - LABEL_WIDTH, labelX];
+                if (labelSpans.some(([a, b]) => span[0] < b && a < span[1])) {
+                    return;
+                }
+                labelSpans.push(span);
+                const label = document.createElementNS(SVG_NS, 'text');
+                label.setAttribute('x', labelX);
+                label.setAttribute('y', marginY + FONT_SIZE);
+                label.setAttribute('text-anchor', onRight ? 'start' : 'end');
+                //inline style, because the page's stylesheet sets svg text
+                //to a small black font
+                label.setAttribute('style', `font-size: ${FONT_SIZE}px; ` +
+                    `fill: ${color}; stroke: ${color};`);
+                label.textContent = '∞';
+                group.appendChild(label);
+            });
         }
 
 

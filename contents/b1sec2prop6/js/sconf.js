@@ -91,6 +91,7 @@
         sconf.DT_FRACTION_OF_T_RANGE_MAX = 0.23;
         var Q_STEPS = 1500;
         var DATA_GRAPH_STEPS = 200;
+        sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX = true;
         sconf.RESHAPABLE_ORBIT = 2; //omitted or 1-once, 2-many
         sData.PLOT_BY_PATH = true;
         //-------------------------------------------

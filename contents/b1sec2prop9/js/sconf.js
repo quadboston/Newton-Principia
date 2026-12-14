@@ -86,6 +86,8 @@
         var Q_STEPS = 1000;
         var DATA_GRAPH_STEPS = 200;
         sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX = true;
+        //y = 1 on the graph is this fraction of the largest actual force
+        sconf.GRAPH_Y_UNIT = 0.003;
         //-------------------------------------------
         // \\// calculation algo parameters
         //-------------------------------------------

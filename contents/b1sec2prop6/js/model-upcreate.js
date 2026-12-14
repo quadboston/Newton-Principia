@@ -109,25 +109,19 @@
                 //printAxisYDigits : true,
             }
 
-            let ga = stdMod.graph.graphArray;
-            let len = ga.length;
-            let sumAbs = 0;
-            var yMax = 0;
-            //let leny = ga[0].y.length;
-            for (ix = 0; ix < len; ix++) {
-                let gaix = ga[ix];
-                //if( !solvable ){
-                //    for( let iy=0; iy<leny; iy++ ){
-                //        gaix.y[iy] = ix/len;
-                //    }
-                //}
-                let yy = Math.abs(gaix.y[0]);
-                sumAbs += yy;
-                yMax = Math.max(yMax, yy);
-            }
-            let averageY = sumAbs/len;
-
-            graphArg.yMax = Math.max(yMax, averageY*1.5);
+            //y max is twice the actual force's peak, at least 2 and at
+            //most 10000; graph y values are forces divided by MAF;
+            //it follows only the actual force, which depends on S and the
+            //curve but not on Q, so the axis stays still while Q is
+            //dragged; the estimated force can spike where S, P and Q line
+            //up, and those spikes run off the top of the graph
+            const Y_HEADROOM = 2;
+            const Y_MAX_HIGHEST = 10000;
+            const actualPeak = ssD.actualForceMaxCurrent / ssD.MAF;
+            graphArg.yMax = Math.min(
+                Y_MAX_HIGHEST,
+                Y_HEADROOM * Math.max(1, actualPeak),
+            );
             graphArg.yMin = 0;
 
             stdMod.graph.drawsGraph(graphArg);
