@@ -142,7 +142,12 @@
         function axisYStyle(textColor) {
             return {
                 'font-size': '20px',
-                fontShiftX: -45, //in media scale
+                //labels end this far left of the axis, so longer ones,
+                //such as negative values, grow away from the plot; far
+                //enough that the lowest y label and the first x label,
+                //which meet at the bottom left corner, read as two labels
+                fontShiftX: -21, //in media scale
+                'text-anchor': 'end',
                 fontShiftY: +5,
                 decimalDigits: 1,
                 stroke: textColor,
