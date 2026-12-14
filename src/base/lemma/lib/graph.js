@@ -68,7 +68,7 @@
                 customXLegend() :
                 { legendText: 'Distance from force (SP)', legendX: -560 };
             const { textColor, axisYLegend, axisXLegend, } =
-                graphAxisLegends(legendText, legendX);
+                graphAxisLegends(legendText, legendX, graph_dimX);
             //==================================================
             // //\\ calls api
             // //\\ calls low tier api
@@ -241,7 +241,7 @@
         return { container$, graph_dimX, graph_dimY }
     }
 
-    function graphAxisLegends(legendText, legendX) {
+    function graphAxisLegends(legendText, legendX, graph_dimX) {
         const getFixedColor = sDomF.getFixedColor;
 
         //==================================================
@@ -272,12 +272,15 @@
                             '>Estimated' +
                             '</tspan>' +
 
-                            '<tspan> forces</tspan>' +
+                            '<tspan> centripetal forces</tspan>' +
                             '</text>',
-                x: 310,
+                //the plot area has equal margins on both sides, so its
+                //center is the middle of the graph's width
+                x: graph_dimX / 2,
                 y: 40,
                 style: {
                             'font-size': '30px',
+                            'text-anchor': 'middle',
                 },
             },
         ];
