@@ -132,7 +132,7 @@
                 'font-size': '18px',
                 fontShiftX: -12, //in media scale
                 fontShiftY: +14,
-                decimalDigits: 3,
+                decimalDigits: 1,
                 stroke: textColor,
                 fill: textColor,
                 'stroke-width': '0.2',

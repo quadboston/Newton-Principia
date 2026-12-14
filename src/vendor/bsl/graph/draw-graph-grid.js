@@ -280,8 +280,14 @@
                             }
                             ///forbids too dence marks along axis x
                             if (!labelForbidden) {
+                                //an axis's decimalDigits is a minimum: labels
+                                //get as many digits as the gridline spacing
+                                //needs, so close gridlines don't print the
+                                //same label
+                                const stepDigits =
+                                    Math.max(0, Math.round(-Math.log10(decUnit)));
                                 var decimalDigits = aIx === 0 ?
-                                        effectiveAxis.decimalDigits :
+                                        Math.max(effectiveAxis.decimalDigits, stepDigits) :
                                         EXTRA_AXIS_DIGITS;
                                 nssvg.printText({
                                     text: gline.toFixed(decimalDigits),
