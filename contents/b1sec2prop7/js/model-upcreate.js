@@ -141,6 +141,8 @@
         {
             //y max fits the plotted curves, but stays between Y_MAX_LOWEST
             //and Y_MAX_HIGHEST; graph y values are forces divided by MAF
+            //y min is 0, or, where part of the orbit needs centrifugal
+            //force, the actual force's lowest value, at least -Y_MAX_HIGHEST
             const Y_MAX_LOWEST = 0.5;
             const Y_MAX_HIGHEST = 10;
             const showsEstimated = stdMod.graph.graphArrayMask[1];
@@ -150,7 +152,7 @@
             ) / ssD.MAF;
             let graphArg = {
                 xMin: 0,
-                yMin: 0,
+                yMin: Math.max(-Y_MAX_HIGHEST, ssD.actualForceGraphYLowest),
                 yMax: Math.min(Y_MAX_HIGHEST, Math.max(Y_MAX_LOWEST, yPeak)),
                 //drawDecimalY : true,
                 //drawDecimalX : false,
