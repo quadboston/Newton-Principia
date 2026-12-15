@@ -327,6 +327,7 @@
         graphFM_self,
         graphArray,
         abscissaIxValue,
+        abscissaX, //optional: the line's x, in place of the column's x
 
         colorThreadArray,
         marginX,
@@ -352,7 +353,8 @@
 
         var svgParent = graphFM_self.gmedia$();
 
-        var l_media = marginX + (graphElement.x - xMin) / rangeX * dimA;
+        const lineX = typeof abscissaX === 'number' ? abscissaX : graphElement.x;
+        var l_media = marginX + (lineX - xMin) / rangeX * dimA;
         var pivots = [[l_media, marginY], [l_media, marginY + dimB],];
 
         //======================================================

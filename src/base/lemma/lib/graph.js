@@ -122,6 +122,8 @@
                     'stroke-width': 2,
                 },
                 abscissaIxValue: stdMod.qIndexFromPointPToGraphIndex(),
+                //the line is drawn at P's own x, not at its column's
+                abscissaX: stdMod.graphXOfPointP(),
                 numberMarks: false,
             };
         }

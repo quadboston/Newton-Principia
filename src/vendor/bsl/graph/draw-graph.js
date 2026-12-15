@@ -369,6 +369,7 @@
                     dimA: dimX_withMarg,
                     toollineStyle: doDrawToolline.toollineStyle,
                     abscissaIxValue: doDrawToolline.abscissaIxValue,
+                    abscissaX: doDrawToolline.abscissaX,
                     numberMarks: doDrawToolline.numberMarks,
                 });
             }
