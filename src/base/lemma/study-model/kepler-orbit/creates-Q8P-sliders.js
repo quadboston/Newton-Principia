@@ -70,6 +70,9 @@
 
                 //Clamp as needed
                 ssD.Dt = Math.max(Math.min(Dt, sconf.DT_SLIDER_MAX), 0);
+                //the Dt the reader chose, which the orbit returns to when
+                //it has room again after being too short for it
+                ssD.DtChosen = ssD.Dt;
             } else {
                 const qQ = qIndexToOrbit[Qqix].q;
                 const qP = qIndexToOrbit[Pqix].q;

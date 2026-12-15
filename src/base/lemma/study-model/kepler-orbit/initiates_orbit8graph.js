@@ -82,6 +82,17 @@
         const prevDt = ssD.Dt;
         ssD.Dq = prevDq !== undefined ? prevDq : sconf.Dq0;
         ssD.Dt = prevDt !== undefined ? prevDt : sconf.Dt0;
+        //On an orbit with ends, P needs Dt of the orbit before it, for Q',
+        //and Dt after it, for Q. When the whole orbit takes less than 2Dt,
+        //such as a line with S close to it, Dt is shortened to fit, a
+        //little under half the orbit's time so P's range still covers
+        //some orbit points. It's fitted from the Dt the reader chose, so
+        //it returns to that when the orbit has room again.
+        if (sconf.TIME_IS_FREE_VARIABLE && !sconf.CURVE_REVOLVES) {
+            const DT_FIT = 0.95;
+            const DtChosen = ssD.DtChosen !== undefined ? ssD.DtChosen : ssD.Dt;
+            ssD.Dt = Math.min(DtChosen, DT_FIT * ssD.timeRange / 2);
+        }
         stdMod.builds_force_plusQ_minusQ_and_related(sData.ULTIM_MAX);
         stdMod.builds_force_plusQ_minusQ_and_related(sData.ULTIM_ACTUAL);
         stdMod.builds_force_plusQ_minusQ_and_related();

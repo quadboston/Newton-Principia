@@ -102,6 +102,7 @@
             //P and Q start where they do on page load
             rg.P.qix = Math.floor(sconf.parQ / sconf.delta_q_between_steps);
             ssD.Dt = sconf.Dt0;
+            ssD.DtChosen = sconf.Dt0;
 
             //graph forces are divided by the new curve's largest actual
             //force, as on page load; a line needs no force, so it keeps the
