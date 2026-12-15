@@ -320,6 +320,15 @@
                 pcolor: invalid,
                 unscalable: true,
             },
+            //the message's second line, one line below it, with no dot, so
+            //its caption lines up with the message's
+            errorMessageLine2: {
+                pos: [20, 52],
+                fontSize: '25',
+                pcolor: invalid,
+                unscalable: true,
+                undisplayAlways: true,
+            },
         });
 
         //model's spacial unit expressed in pixels of the picture:

@@ -14,6 +14,14 @@
     ///****************************************************
     function model_upcreate() {
         const solvable = ssD.solvable;
+        //while the orbit can't be solved, P stays where it was, which can
+        //be right on top of S; S then takes priority over P (10), so it
+        //can still be dragged away
+        if (solvable) {
+            delete rg.S.dragPriority;
+        } else {
+            rg.S.dragPriority = 20;
+        }
         //qIndexToOrbit is meta data for all points on orbit, qix is index of P
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         if (Porb) {
@@ -60,35 +68,50 @@
             //================================================
             // //\\ curvature circle
             //================================================
-            rg.C.pos[0] = RC[0];
-            rg.C.pos[1] = RC[1];
-            rg.V.pos[0] = curvatureChordSecondPoint[0];
-            rg.V.pos[1] = curvatureChordSecondPoint[1];
+            //where the curve is straight at P, C and V are effectively at
+            //infinity: they keep their last positions, and they, the lines
+            //to them and the curvature circle are hidden; coordinates that
+            //large would be written in exponent form, which SVG rejects
+            const isStraight = stdMod.isStraightAt(Porb);
+            if (!isStraight) {
+                rg.C.pos[0] = RC[0];
+                rg.C.pos[1] = RC[1];
+                rg.V.pos[0] = curvatureChordSecondPoint[0];
+                rg.V.pos[1] = curvatureChordSecondPoint[1];
+            }
+            rg.C.undisplay = isStraight;
+            rg.V.undisplay = isStraight;
+            rg.PC.undisplay = isStraight;
+            rg.PV.undisplay = isStraight;
             rg.Y.pos[0] = projectionOfCenterOnTangent[0];
             rg.Y.pos[1] = projectionOfCenterOnTangent[1];
             {
-                const RCmedpos = ssF.mod2inn(RC,);
-                const RRmedpos = sconf.mod2inn_scale * Rc;
                 //todo nearly bug: why create svg and set cls every time?
                 const CCName = 'curvatureCircle';
                 var rgCC = toreg(CCName)();
-                rgCC.svgel = nssvg.u({
-                    svgel: rgCC.svgel,
-                    parent: stdMod.mmedia,
-                    type: 'circle',
-                    stroke: rg.C.pcolor,
-                    fill: 'transparent',
-                    'stroke-width': '1',
-                    cx: RCmedpos[0],
-                    cy: RCmedpos[1],
-                    r: RRmedpos,
-                });
-                $$.$(rgCC.svgel).addClass(
-                    'tp-' + nsmethods.toCssIdentifier(CCName) +
-                    ' tostroke'
-                );
-                rgCC.svgel.style.display =
-                    rgCC.undisplay ? 'none' : 'block';
+                if (!isStraight) {
+                    const RCmedpos = ssF.mod2inn(RC,);
+                    const RRmedpos = sconf.mod2inn_scale * Rc;
+                    rgCC.svgel = nssvg.u({
+                        svgel: rgCC.svgel,
+                        parent: stdMod.mmedia,
+                        type: 'circle',
+                        stroke: rg.C.pcolor,
+                        fill: 'transparent',
+                        'stroke-width': '1',
+                        cx: RCmedpos[0],
+                        cy: RCmedpos[1],
+                        r: RRmedpos,
+                    });
+                    $$.$(rgCC.svgel).addClass(
+                        'tp-' + nsmethods.toCssIdentifier(CCName) +
+                        ' tostroke'
+                    );
+                }
+                if (rgCC.svgel) {
+                    rgCC.svgel.style.display =
+                        rgCC.undisplay || isStraight ? 'none' : 'block';
+                }
             }
             //================================================
             // \\// curvature circle
@@ -180,12 +203,15 @@
                 nsp.pos[1] = ssD.foldPoints[len-1][1];
                 rg.errorMessage.caption = ssD.nonSolvablePointCaption;
                 rg.errorMessage.undisplay = false;
+                rg.errorMessageLine2.caption = ssD.nonSolvablePointCaption2;
+                rg.errorMessageLine2.undisplay = !ssD.nonSolvablePointCaption2;
                 nsp.undisplay = false;
                 nsl.undisplay = false;
             } else {
                 nsp.undisplay = true;
                 nsl.undisplay = true;
                 rg.errorMessage.undisplay = true;
+                rg.errorMessageLine2.undisplay = true;
             }
         }
         //================================================

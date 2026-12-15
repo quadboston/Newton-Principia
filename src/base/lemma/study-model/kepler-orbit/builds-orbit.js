@@ -28,6 +28,8 @@
         var solvable = true;
         var foldPoints = [];
         ssD.nonSolvablePointCaption = "The orbit's tangent cannot pass through center of force";
+        //a second line, for a message too long for one; '' for none
+        ssD.nonSolvablePointCaption2 = '';
 
         //there are no prebuilt orbit points, they are built and
         //embedded into svg in other place,
@@ -57,6 +59,23 @@
                 solvable = false;
                 foldPoints.push([posBody[0], posBody[1]]);
                 bP.solvablePoint = solvable;
+                //the message describes the last such point, which is the
+                //one marked; on a curve, a tangent through S would need the
+                //force along the motion to bend it, which is impossible;
+                //on a straight stretch, S is on the path itself, which is
+                //possible, but no area is swept about S, and the model's
+                //times come from the area swept; that message is in two
+                //lines, since in one it's wider than the diagram can be
+                if (stdMod.isStraightAt(bP)) {
+                    ssD.nonSolvablePointCaption =
+                        'The path passes through the center of force,';
+                    ssD.nonSolvablePointCaption2 =
+                        'so it sweeps no area and its timing is undefined.';
+                } else {
+                    ssD.nonSolvablePointCaption =
+                        "The orbit's tangent cannot pass through center of force";
+                    ssD.nonSolvablePointCaption2 = '';
+                }
             }
 
             //------------------------------------------
