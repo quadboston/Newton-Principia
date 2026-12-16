@@ -2,6 +2,10 @@
     var { mat, sn, has, mcurve, stdMod, rg, sconf, ssD, sData, }
         = window.b$l.apptree({ stdModExportList: { buildsOrbit, }, });
     var NON_SOLVABLE_THRESHOLD = 0.05;
+    //on a straight stretch, the speed is constant whatever the angle to S,
+    //so the stretch is unsolvable only with S on its line: within this
+    //distance, in model units, which at normal zoom is within S's dot
+    const S_ON_STRAIGHT_PATH_DISTANCE = 0.005;
 
     //A large arbitrary value.  It should ensure smooth behavior (not too small
     //eg. 10 would mean each increment is 36 degrees), and round-off error isn't
@@ -55,20 +59,26 @@
             // Kepler's motion: rvₜcos(w) = M
             // f = M²/(Rr²cos³(w))
             sinAbs = Math.abs(sinOmega);
-            if (NON_SOLVABLE_THRESHOLD > sinAbs) {
+            const isStraight = stdMod.isStraightAt(bP);
+            //hPerSpeed is S's signed distance from the tangent line
+            const isUnsolvable = isStraight ?
+                Math.abs(hPerSpeed) < S_ON_STRAIGHT_PATH_DISTANCE :
+                NON_SOLVABLE_THRESHOLD > sinAbs;
+            if (isUnsolvable) {
                 solvable = false;
                 foldPoints.push([posBody[0], posBody[1]]);
                 bP.solvablePoint = solvable;
                 //the message describes the last such point, which is the
                 //one marked; on a curve, a tangent through S would need the
                 //force along the motion to bend it, which is impossible;
-                //on a straight stretch, S is on the path itself, which is
-                //possible, but no area is swept about S, and the model's
-                //times come from the area swept; that message is in two
-                //lines, since in one it's wider than the diagram can be
-                if (stdMod.isStraightAt(bP)) {
+                //on a straight stretch, S is on the path's line, on the
+                //path or beyond its end, which is possible, but no area is
+                //swept about S, and the model's times come from the area
+                //swept; that message is in two lines, since in one it's
+                //wider than the diagram can be
+                if (isStraight) {
                     ssD.nonSolvablePointCaption =
-                        'The path passes through the center of force,';
+                        'The path lines up with the center of force,';
                     ssD.nonSolvablePointCaption2 =
                         'so it sweeps no area and its timing is undefined.';
                 } else {
@@ -219,7 +229,7 @@
         //that sweeps area at the rate curves have, h = 1/√2: the actual
         //force, 1/(SY²·PV), is Newton's 2h²/(SY²·PV) with that h
         if (!(t > 0 && Number.isFinite(t))) {
-            return Math.SQRT1_2 / bP.hPerSpeed;
+            return Math.SQRT1_2 / Math.abs(bP.hPerSpeed);
         }
 
         //Tangential direction
