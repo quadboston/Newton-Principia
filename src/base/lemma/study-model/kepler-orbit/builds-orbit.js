@@ -4,8 +4,10 @@
     var NON_SOLVABLE_THRESHOLD = 0.05;
     //on a straight stretch, the speed is constant whatever the angle to S,
     //so the stretch is unsolvable only with S on its line: within this
-    //distance, in model units, which at normal zoom is within S's dot
-    const S_ON_STRAIGHT_PATH_DISTANCE = 0.005;
+    //distance, in model units; S's dot covers it up to about 35x zoom,
+    //though at normal zoom it's a fifth of a pixel, so dragging S across
+    //the line only sometimes lands within it
+    const S_ON_STRAIGHT_PATH_DISTANCE = 0.0002;
 
     //A large arbitrary value.  It should ensure smooth behavior (not too small
     //eg. 10 would mean each increment is 36 degrees), and round-off error isn't
