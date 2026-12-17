@@ -102,10 +102,14 @@
         stdMod.builds_force_plusQ_minusQ_and_related();
         stdMod.builds_orbit_data_graph(setMaxGraphValues);
 
-        //Adjust point P if out of bounds
-        const qixMin = ssD.qix_P_start;
-        const qixMax = ssD.qix_P_end;
-        rg.P.qix = Math.max(qixMin, Math.min(qixMax, rg.P.qix));
+        //Adjust point P if out of bounds; an unsolvable orbit's times can
+        //run backward, which gives P a range that can be partial or empty,
+        //so P stays where it was then
+        if (ssD.solvable) {
+            const qixMin = ssD.qix_P_start;
+            const qixMax = ssD.qix_P_end;
+            rg.P.qix = Math.max(qixMin, Math.min(qixMax, rg.P.qix));
+        }
     }
 
 
