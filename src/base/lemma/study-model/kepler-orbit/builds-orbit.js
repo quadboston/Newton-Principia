@@ -2,6 +2,12 @@
     var { mat, sn, has, mcurve, stdMod, rg, sconf, ssD, sData, }
         = window.b$l.apptree({ stdModExportList: { buildsOrbit, }, });
     var NON_SOLVABLE_THRESHOLD = 0.05;
+    //on a straight stretch, the speed is constant whatever the angle to S,
+    //so the stretch is unsolvable only with S on its line: within this
+    //distance, in model units; S's dot covers it up to about 35x zoom,
+    //though at normal zoom it's a fifth of a pixel, so dragging S across
+    //the line only sometimes lands within it
+    const S_ON_STRAIGHT_PATH_DISTANCE = 0.0002;
 
     //A large arbitrary value.  It should ensure smooth behavior (not too small
     //eg. 10 would mean each increment is 36 degrees), and round-off error isn't
@@ -28,6 +34,8 @@
         var solvable = true;
         var foldPoints = [];
         ssD.nonSolvablePointCaption = "The orbit's tangent cannot pass through center of force";
+        //a second line, for a message too long for one; '' for none
+        ssD.nonSolvablePointCaption2 = '';
 
         //there are no prebuilt orbit points, they are built and
         //embedded into svg in other place,
@@ -53,10 +61,33 @@
             // Kepler's motion: rvₜcos(w) = M
             // f = M²/(Rr²cos³(w))
             sinAbs = Math.abs(sinOmega);
-            if (NON_SOLVABLE_THRESHOLD > sinAbs) {
+            const isStraight = stdMod.isStraightAt(bP);
+            //hPerSpeed is S's signed distance from the tangent line
+            const isUnsolvable = isStraight ?
+                Math.abs(hPerSpeed) < S_ON_STRAIGHT_PATH_DISTANCE :
+                NON_SOLVABLE_THRESHOLD > sinAbs;
+            if (isUnsolvable) {
                 solvable = false;
                 foldPoints.push([posBody[0], posBody[1]]);
                 bP.solvablePoint = solvable;
+                //the message describes the last such point, which is the
+                //one marked; on a curve, a tangent through S would need the
+                //force along the motion to bend it, which is impossible;
+                //on a straight stretch, S is on the path's line, on the
+                //path or beyond its end, which is possible, but no area is
+                //swept about S, and the model's times come from the area
+                //swept; that message is in two lines, since in one it's
+                //wider than the diagram can be
+                if (isStraight) {
+                    ssD.nonSolvablePointCaption =
+                        'The path lines up with the center of force,';
+                    ssD.nonSolvablePointCaption2 =
+                        'so it sweeps no area and its timing is undefined.';
+                } else {
+                    ssD.nonSolvablePointCaption =
+                        "The orbit's tangent cannot pass through center of force";
+                    ssD.nonSolvablePointCaption2 = '';
+                }
             }
 
             //------------------------------------------
@@ -69,7 +100,6 @@
                 h0 = hPerSpeed * ds_dt;
 
                 var timeAtQ = bP.timeAtQ = 0;
-                var pathAtQ = bP.pathAtQ = 0;
                 var dq_dt = ds_dt/ds_dq;
             } else {
                 //Know specific angular momentum is constant
@@ -79,7 +109,6 @@
                 var ds_dt = h0 / hPerSpeed;
 
                 var dq_dt = ds_dt/ds_dq;
-                var pathAtQ = bP.pathAtQ = pathAtQ + delta_q_between_steps * ds_dq;
                 var timeAtQ = bP.timeAtQ = timeAtQ + delta_q_between_steps / dq_dt;
             }
             bP.dq_dt = dq_dt;
@@ -197,6 +226,13 @@
         //Sub v0Normal = 0 and rearrange for time.  Note that displacement only
         //occurs due to acceleration.
         const t = Math.sqrt(2 * deltaPosNormal / a0Normal);
+        //On a straight line no force acts and t has no finite value; the
+        //body can move at any constant speed there, so it gets the speed
+        //that sweeps area at the rate curves have, h = 1/√2: the actual
+        //force, 1/(SY²·PV), is Newton's 2h²/(SY²·PV) with that h
+        if (!(t > 0 && Number.isFinite(t))) {
+            return Math.SQRT1_2 / Math.abs(bP.hPerSpeed);
+        }
 
         //Tangential direction
         //Know deltaPosTangential = v0Tangential*t + 1/2*a0Tangential*t^2

@@ -11,6 +11,7 @@
     // //\\ lemma custom addons
     //=========================================================
     function media_upcreate___part_of_medupcr_basic() {
+        stdMod.positions_curve_presets_selector();
         stdMod.createOrUpdateOrbit({});
 
         // entire green curve

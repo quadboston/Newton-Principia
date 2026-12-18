@@ -1,10 +1,13 @@
 (function () {
     var { $$, nsmethods, nssvg, mat, has,
-        ssF, ssD, stdMod, sconf, rg, toreg, }
+        ssF, ssD, stdMod, sconf, fconf, rg, toreg, }
         = window.b$l.apptree({ stdModExportList: {
             model_upcreate,
             restoresStashedVisibility,
         }, });
+    //Q's drag priority when it can split from P, as set when the model
+    //starts
+    let qSplitPriority = null;
     return;
 
 
@@ -14,6 +17,14 @@
     ///****************************************************
     function model_upcreate() {
         const solvable = ssD.solvable;
+        //while the orbit can't be solved, P stays where it was, which can
+        //be right on top of S; S then takes priority over P (10), so it
+        //can still be dragged away
+        if (solvable) {
+            delete rg.S.dragPriority;
+        } else {
+            rg.S.dragPriority = 20;
+        }
         //qIndexToOrbit is meta data for all points on orbit, qix is index of P
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         if (Porb) {
@@ -33,6 +44,7 @@
                 rg.Q.q_minus = Porb.minusQ;
                 rg.Q.pos[0] = rrplus[0];
                 rg.Q.pos[1] = rrplus[1];
+                setsQDragPriority();
 
                 const chord = rg.chord = [rrplus[0] - rrminus[0], rrplus[1] - rrminus[1],];
                 rg.chord2 = chord[0]*chord[0]+chord[1]*chord[1];
@@ -60,35 +72,50 @@
             //================================================
             // //\\ curvature circle
             //================================================
-            rg.C.pos[0] = RC[0];
-            rg.C.pos[1] = RC[1];
-            rg.V.pos[0] = curvatureChordSecondPoint[0];
-            rg.V.pos[1] = curvatureChordSecondPoint[1];
+            //where the curve is straight at P, C and V are effectively at
+            //infinity: they keep their last positions, and they, the lines
+            //to them and the curvature circle are hidden; coordinates that
+            //large would be written in exponent form, which SVG rejects
+            const isStraight = stdMod.isStraightAt(Porb);
+            if (!isStraight) {
+                rg.C.pos[0] = RC[0];
+                rg.C.pos[1] = RC[1];
+                rg.V.pos[0] = curvatureChordSecondPoint[0];
+                rg.V.pos[1] = curvatureChordSecondPoint[1];
+            }
+            rg.C.undisplay = isStraight;
+            rg.V.undisplay = isStraight;
+            rg.PC.undisplay = isStraight;
+            rg.PV.undisplay = isStraight;
             rg.Y.pos[0] = projectionOfCenterOnTangent[0];
             rg.Y.pos[1] = projectionOfCenterOnTangent[1];
             {
-                const RCmedpos = ssF.mod2inn(RC,);
-                const RRmedpos = sconf.mod2inn_scale * Rc;
                 //todo nearly bug: why create svg and set cls every time?
                 const CCName = 'curvatureCircle';
                 var rgCC = toreg(CCName)();
-                rgCC.svgel = nssvg.u({
-                    svgel: rgCC.svgel,
-                    parent: stdMod.mmedia,
-                    type: 'circle',
-                    stroke: rg.C.pcolor,
-                    fill: 'transparent',
-                    'stroke-width': '1',
-                    cx: RCmedpos[0],
-                    cy: RCmedpos[1],
-                    r: RRmedpos,
-                });
-                $$.$(rgCC.svgel).addClass(
-                    'tp-' + nsmethods.toCssIdentifier(CCName) +
-                    ' tostroke'
-                );
-                rgCC.svgel.style.display =
-                    rgCC.undisplay ? 'none' : 'block';
+                if (!isStraight) {
+                    const RCmedpos = ssF.mod2inn(RC,);
+                    const RRmedpos = sconf.mod2inn_scale * Rc;
+                    rgCC.svgel = nssvg.u({
+                        svgel: rgCC.svgel,
+                        parent: stdMod.mmedia,
+                        type: 'circle',
+                        stroke: rg.C.pcolor,
+                        fill: 'transparent',
+                        'stroke-width': '1',
+                        cx: RCmedpos[0],
+                        cy: RCmedpos[1],
+                        r: RRmedpos,
+                    });
+                    $$.$(rgCC.svgel).addClass(
+                        'tp-' + nsmethods.toCssIdentifier(CCName) +
+                        ' tostroke'
+                    );
+                }
+                if (rgCC.svgel) {
+                    rgCC.svgel.style.display =
+                        rgCC.undisplay || isStraight ? 'none' : 'block';
+                }
             }
             //================================================
             // \\// curvature circle
@@ -102,12 +129,8 @@
         //------------------------------------------------
 
         {
-            let graphArg = {
-                //drawDecimalY : true,
-                //drawDecimalX : false,
-                printAxisXDigits: false,
-                //printAxisYDigits : true,
-            }
+            //x starts at 0, as in prop 7
+            let graphArg = { xMin: 0, }
 
             //y max is twice the actual force's peak, at least 2 and at
             //most 10000; graph y values are forces divided by MAF;
@@ -184,12 +207,15 @@
                 nsp.pos[1] = ssD.foldPoints[len-1][1];
                 rg.errorMessage.caption = ssD.nonSolvablePointCaption;
                 rg.errorMessage.undisplay = false;
+                rg.errorMessageLine2.caption = ssD.nonSolvablePointCaption2;
+                rg.errorMessageLine2.undisplay = !ssD.nonSolvablePointCaption2;
                 nsp.undisplay = false;
                 nsl.undisplay = false;
             } else {
                 nsp.undisplay = true;
                 nsl.undisplay = true;
                 rg.errorMessage.undisplay = true;
+                rg.errorMessageLine2.undisplay = true;
             }
         }
         //================================================
@@ -254,5 +280,36 @@
             }
         });
         ssD.stashedVisibility = null;
+    }
+
+    ///At Dt 0, Q is on top of P, and Q takes the click, so dragging
+    ///splits it off. Q can't always move clear of P's click area: Q' is
+    ///Dt before P and Q is Dt after it, so with P at or near either end
+    ///of the orbit, Dt has almost no room. Neither point could then be
+    ///dragged, so P takes the click instead, and once it's off the end,
+    ///Q can split from it again.
+    function setsQDragPriority() {
+        if (qSplitPriority === null) {
+            qSplitPriority = rg.Q.dragPriority;
+        }
+        const orbit = ssD.qIndexToOrbit;
+        const timeP = orbit[rg.P.qix].timeAtQ;
+        const DtMax = Math.min(
+            timeP - orbit[0].timeAtQ,
+            orbit[orbit.length - 1].timeAtQ - timeP,
+            sconf.DT_SLIDER_MAX,
+        );
+        const qFar = stdMod.convertTimeTo_q(timeP + DtMax);
+        let qCanClearP = false;
+        if (qFar !== null) {
+            //the click area is a square, DRAGGER_TOLERANCE from the point
+            //in media units, as the drag code measures it
+            const pMed = ssF.mod2inn(rg.P.pos);
+            const qMed = ssF.mod2inn(stdMod.q2xy(qFar));
+            qCanClearP = fconf.DRAGGER_TOLERANCE < Math.max(
+                Math.abs(qMed[0] - pMed[0]), Math.abs(qMed[1] - pMed[1]));
+        }
+        rg.Q.dragPriority = qCanClearP ?
+            qSplitPriority : rg.P.dragPriority - 1;
     }
 })();
