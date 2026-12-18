@@ -1,10 +1,13 @@
 (function () {
     var { $$, nsmethods, nssvg, mat, has,
-        ssF, ssD, stdMod, sconf, rg, toreg, }
+        ssF, ssD, stdMod, sconf, fconf, rg, toreg, }
         = window.b$l.apptree({ stdModExportList: {
             model_upcreate,
             restoresStashedVisibility,
         }, });
+    //Q's drag priority when it can split from P, as set when the model
+    //starts
+    let qSplitPriority = null;
     return;
 
 
@@ -41,6 +44,7 @@
                 rg.Q.q_minus = Porb.minusQ;
                 rg.Q.pos[0] = rrplus[0];
                 rg.Q.pos[1] = rrplus[1];
+                setsQDragPriority();
 
                 const chord = rg.chord = [rrplus[0] - rrminus[0], rrplus[1] - rrminus[1],];
                 rg.chord2 = chord[0]*chord[0]+chord[1]*chord[1];
@@ -276,5 +280,36 @@
             }
         });
         ssD.stashedVisibility = null;
+    }
+
+    ///At Dt 0, Q is on top of P, and Q takes the click, so dragging
+    ///splits it off. Q can't always move clear of P's click area: Q' is
+    ///Dt before P and Q is Dt after it, so with P at or near either end
+    ///of the orbit, Dt has almost no room. Neither point could then be
+    ///dragged, so P takes the click instead, and once it's off the end,
+    ///Q can split from it again.
+    function setsQDragPriority() {
+        if (qSplitPriority === null) {
+            qSplitPriority = rg.Q.dragPriority;
+        }
+        const orbit = ssD.qIndexToOrbit;
+        const timeP = orbit[rg.P.qix].timeAtQ;
+        const DtMax = Math.min(
+            timeP - orbit[0].timeAtQ,
+            orbit[orbit.length - 1].timeAtQ - timeP,
+            sconf.DT_SLIDER_MAX,
+        );
+        const qFar = stdMod.convertTimeTo_q(timeP + DtMax);
+        let qCanClearP = false;
+        if (qFar !== null) {
+            //the click area is a square, DRAGGER_TOLERANCE from the point
+            //in media units, as the drag code measures it
+            const pMed = ssF.mod2inn(rg.P.pos);
+            const qMed = ssF.mod2inn(stdMod.q2xy(qFar));
+            qCanClearP = fconf.DRAGGER_TOLERANCE < Math.max(
+                Math.abs(qMed[0] - pMed[0]), Math.abs(qMed[1] - pMed[1]));
+        }
+        rg.Q.dragPriority = qCanClearP ?
+            qSplitPriority : rg.P.dragPriority - 1;
     }
 })();
