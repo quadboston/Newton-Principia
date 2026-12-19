@@ -133,12 +133,10 @@
             const bP = qIndexToOrbit[qix];
             bP.gix = gix;
 
-            //The graph plots centripetal force as positive and
-            //centrifugal force as negative
             //todo Once all the graphs are adjusted update the following
-            let actualForce = centripetal(bP.actualForce);
+            let actualForce = bP.actualForce;
             const hasEstimate = qix >= pStart && qix <= pEnd;
-            let estimatedForce = centripetal(bP.estimatedForce);
+            let estimatedForce = bP.estimatedForce;
             if (ssD.MAF) {
                 //For graphs that have been adjusted
                 actualForce /= ssD.MAF;
@@ -192,13 +190,6 @@
 
     function graphX(bP) {
         return sData.PLOT_BY_PATH ? bP.pathAtQ : bP.r.abs;
-    }
-
-
-    ///Forces are calculated along SP, from S to P, so a centripetal force
-    ///is negative; returns the force with centripetal positive
-    function centripetal(force) {
-        return -force;
     }
 
 
