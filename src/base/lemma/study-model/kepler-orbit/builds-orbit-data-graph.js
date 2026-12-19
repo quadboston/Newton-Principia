@@ -112,10 +112,12 @@
         //y = 1 on the graph stands for this fraction of a plot's scale
         //(MAF, actualForceMax or estimatedForceScale)
         const yUnit = sconf.GRAPH_Y_UNIT || 1;
-        //lowest y of the actual force plot, or 0 if it is never below 0,
-        //and highest y
+
+        //lowest and highest actual-force y, which set the y-axis; the lowest
+        //is 0 when there's no centrifugal force, and negative when there is
         let actualYLowest = 0;
         let actualYHighest = -Infinity;
+
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
             const ga = graphArray[gix];
