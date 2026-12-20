@@ -112,12 +112,20 @@
         //y = 1 on the graph stands for this fraction of a plot's scale
         //(MAF, actualForceMax or estimatedForceScale)
         const yUnit = sconf.GRAPH_Y_UNIT || 1;
+
+        //lowest and highest actual-force y, which set the y-axis; the lowest
+        //is 0 when there's no centrifugal force, and negative when there is
+        let actualYLowest = 0;
+        let actualYHighest = -Infinity;
+
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
             const ga = graphArray[gix];
             if (ga.pole) {
                 //Infinity tells the graph to draw a vertical asymptote;
-                //the actual force has no value here
+                //the actual force has no value here; the estimate is
+                //centripetal at a pole unless the orbit winds a full turn
+                //around S between P and Q
                 ga.y = [null, Infinity];
                 continue;
             }
@@ -126,9 +134,9 @@
             bP.gix = gix;
 
             //todo Once all the graphs are adjusted update the following
-            let actualForce = Math.abs(bP.actualForce);
+            let actualForce = bP.actualForce;
             const hasEstimate = qix >= pStart && qix <= pEnd;
-            let estimatedForce = Math.abs(bP.estimatedForce);
+            let estimatedForce = bP.estimatedForce;
             if (ssD.MAF) {
                 //For graphs that have been adjusted
                 actualForce /= ssD.MAF;
@@ -144,7 +152,16 @@
                 actualForce / yUnit,
                 hasEstimate ? estimatedForce / yUnit : null,
             ];
+            actualYLowest = Math.min(actualYLowest, ga.y[0]);
+            actualYHighest = Math.max(actualYHighest, ga.y[0]);
         }
+        //props 6 and 7, whose orbits can need centrifugal force, set the
+        //graph's y min from this, so the y axis goes below 0 only when part
+        //of the orbit needs it
+        ssD.actualForceGraphYLowest = actualYLowest;
+        //prop 6 sets the graph's y max from this; unlike
+        //actualForceMaxCurrent, a centrifugal force doesn't raise it
+        ssD.actualForceGraphYHighest = actualYHighest;
         //todo The following variables should probably be renamed, as well as
         //other similar ones related to the graph.  There are starting to be so
         //many that store data eg. on page load, when the orbit is adjusted for

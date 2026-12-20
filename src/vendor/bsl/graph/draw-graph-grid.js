@@ -207,7 +207,13 @@
                     } else {
                         l_media += marginX;
                     }
-                    var labelForbidden = labelCountEstimation > 3 && !(gcount%2);
+                    //when labels are thinned to every other gridline, y labels
+                    //go on gridlines an even number of steps from 0, so 0 is
+                    //labeled whenever it's on the axis; x labels skip the
+                    //first gridline and alternate from there
+                    const isOddStepFromZero = Math.round(gline / decUnit) % 2 !== 0;
+                    var labelForbidden = labelCountEstimation > 3 &&
+                        (gridAlongY ? isOddStepFromZero : !(gcount%2));
 
                     //dimB is live len, no any margins or idle fields,
                     //gridAlongY: paint horizontal lines indexed along axis y
@@ -274,8 +280,14 @@
                             }
                             ///forbids too dence marks along axis x
                             if (!labelForbidden) {
+                                //an axis's decimalDigits is a minimum: labels
+                                //get as many digits as the gridline spacing
+                                //needs, so close gridlines don't print the
+                                //same label
+                                const stepDigits =
+                                    Math.max(0, Math.round(-Math.log10(decUnit)));
                                 var decimalDigits = aIx === 0 ?
-                                        effectiveAxis.decimalDigits :
+                                        Math.max(effectiveAxis.decimalDigits, stepDigits) :
                                         EXTRA_AXIS_DIGITS;
                                 nssvg.printText({
                                     text: gline.toFixed(decimalDigits),
@@ -288,6 +300,10 @@
                                                 'stroke-width': effectiveAxis['stroke-width'],
                                                 'stroke': fontStroke,
                                                 'fill': fontFill,
+                                                //optional: "end" puts the
+                                                //label's right edge at x
+                                                ...(effectiveAxis['text-anchor'] &&
+                                                    { 'text-anchor': effectiveAxis['text-anchor'] }),
                                     },
                                 });
                             }
