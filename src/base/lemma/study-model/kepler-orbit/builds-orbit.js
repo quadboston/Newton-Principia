@@ -213,8 +213,9 @@
             bP,
             ulitmacy: sData.ULTIM_ACTUAL
         });
-        //Know F = m * a, assuming m = 1, then a = F
-        const a0 = mat.scaleV(actualForce, bP.r.unitVec);
+        //Know F = m * a, assuming m = 1, then a = F; a positive force is
+        //centripetal, toward S, which is against r's direction
+        const a0 = mat.scaleV(-actualForce, bP.r.unitVec);
 
         //Calculate normal and tangential components
         const a0Normal = mat.scalarProduct(a0, bP.uNormal);

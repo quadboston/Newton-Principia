@@ -132,20 +132,24 @@
             //x starts at 0, as in prop 7
             let graphArg = { xMin: 0, }
 
-            //y max is twice the actual force's peak, at least 2 and at
-            //most 10000; graph y values are forces divided by MAF;
+            //y max is twice the actual force's highest value, at least 2
+            //and at most 10000; graph y values are forces divided by MAF;
             //it follows only the actual force, which depends on S and the
             //curve but not on Q, so the axis stays still while Q is
             //dragged; the estimated force can spike where S, P and Q line
             //up, and those spikes run off the top of the graph
+            //y min is 0, or, where part of the curve needs centrifugal
+            //force, the actual force's lowest value, at least -10000
             const Y_HEADROOM = 2;
             const Y_MAX_HIGHEST = 10000;
-            const actualPeak = ssD.actualForceMaxCurrent / ssD.MAF;
             graphArg.yMax = Math.min(
                 Y_MAX_HIGHEST,
-                Y_HEADROOM * Math.max(1, actualPeak),
+                Y_HEADROOM * Math.max(1, ssD.actualForceGraphYHighest),
             );
-            graphArg.yMin = 0;
+            graphArg.yMin = Math.max(
+                -Y_MAX_HIGHEST,
+                ssD.actualForceGraphYLowest,
+            );
 
             stdMod.graph.drawsGraph(graphArg);
         }

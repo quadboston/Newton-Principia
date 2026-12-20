@@ -68,7 +68,7 @@
                 customXLegend() :
                 { legendText: 'Distance from force (SP)', legendX: -560 };
             const { textColor, axisYLegend, axisXLegend, } =
-                graphAxisLegends(legendText, legendX);
+                graphAxisLegends(legendText, legendX, graph_dimX);
             //==================================================
             // //\\ calls api
             // //\\ calls low tier api
@@ -132,7 +132,7 @@
                 'font-size': '18px',
                 fontShiftX: -12, //in media scale
                 fontShiftY: +14,
-                decimalDigits: 3,
+                decimalDigits: 1,
                 stroke: textColor,
                 fill: textColor,
                 'stroke-width': '0.2',
@@ -142,7 +142,12 @@
         function axisYStyle(textColor) {
             return {
                 'font-size': '20px',
-                fontShiftX: -45, //in media scale
+                //labels end this far left of the axis, so longer ones,
+                //such as negative values, grow away from the plot; far
+                //enough that the lowest y label and the first x label,
+                //which meet at the bottom left corner, read as two labels
+                fontShiftX: -21, //in media scale
+                'text-anchor': 'end',
                 fontShiftY: +5,
                 decimalDigits: 1,
                 stroke: textColor,
@@ -241,7 +246,7 @@
         return { container$, graph_dimX, graph_dimY }
     }
 
-    function graphAxisLegends(legendText, legendX) {
+    function graphAxisLegends(legendText, legendX, graph_dimX) {
         const getFixedColor = sDomF.getFixedColor;
 
         //==================================================
@@ -273,12 +278,15 @@
                             '>Estimated' +
                             '</tspan>' +
 
-                            '<tspan> forces</tspan>' +
+                            '<tspan> centripetal forces</tspan>' +
                             '</text>',
-                x: 310,
+                //the plot area has equal margins on both sides, so its
+                //center is the middle of the graph's width
+                x: graph_dimX / 2,
                 y: 40,
                 style: {
                             'font-size': '30px',
+                            'text-anchor': 'middle',
                             'fill': textColor,
                 },
             },

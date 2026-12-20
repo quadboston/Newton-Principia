@@ -87,6 +87,8 @@
     }
 
 
+    ///Returns the force at orbit point bP: positive when centripetal,
+    ///toward S, and negative when centrifugal
     function calculateForce({
         parq, //orbit argument
         bP,   //orbit point P rack
@@ -194,9 +196,11 @@
     }
 
 
+    ///Returns 1 when direction points toward S, as a centripetal force
+    ///does, and -1 when it points away from S
     function calculateSign(bP, direction) {
         //Calculate by comparing directions of the following vectors
         const r = bP.r; //from S to P
-        return Math.sign(r.vector[0]*direction[0] + r.vector[1]*direction[1]);
+        return -Math.sign(r.vector[0]*direction[0] + r.vector[1]*direction[1]);
     }
 })();
