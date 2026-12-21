@@ -2,6 +2,8 @@
     var { $$, nsmethods, nssvg, mat, has, ssF, ssF, ssD, stdMod, amode, sconf,
         rg, toreg, mcurve, } = window.b$l.apptree({ stdModExportList: {
             model_upcreate, }, });
+    //the graph's y range when the orbit was last solvable
+    let lastSolvableGraphYRange = null;
     return;
 
 
@@ -133,8 +135,9 @@
         //================================================
         {
             const mask = stdMod.graph.graphArrayMask;
-            //Only plot estimated force curve if solvable, otherwise data is
-            //invalid and can cause errors.
+            //Plot neither force if the orbit is unsolvable, as its data is
+            //then invalid and can cause errors.
+            mask[0] = solvable && mask[0];
             mask[1] = solvable && sconf.TIME_IS_FREE_VARIABLE;
         }
 
@@ -159,6 +162,14 @@
                 //printAxisXDigits : false,
                 //printAxisYDigits : true,
             };
+            //nothing is plotted while the orbit is unsolvable, so the y
+            //axis keeps its range from when the orbit was last solvable
+            if (solvable) {
+                lastSolvableGraphYRange =
+                    { yMin: graphArg.yMin, yMax: graphArg.yMax };
+            } else if (lastSolvableGraphYRange) {
+                Object.assign(graphArg, lastSolvableGraphYRange);
+            }
             stdMod.graph.drawsGraph(graphArg);
         }
         //------------------------------------------------
