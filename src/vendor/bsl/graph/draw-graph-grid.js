@@ -3,7 +3,7 @@
         ns, sn, nsmethods, haz, nssvg, $$,
     } = window.b$l.nstree();
     nsmethods.drawGrid8Axes = drawGrid8Axes;
-    nsmethods.drawToolline = drawToolline;
+    nsmethods.drawMarkerLine = drawMarkerLine;
     return;
 
 
@@ -320,9 +320,11 @@
 
 
     ///======================================================
-    /// generic: draws x or y grid and axes
+    /// draws a vertical marker line at a graph column, or at
+    /// abscissaX when given, and with numberMarks, the curves'
+    /// values where it crosses them
     ///======================================================
-    function drawToolline({
+    function drawMarkerLine({
         polylines,
         graphFM_self,
         graphArray,
@@ -343,11 +345,11 @@
 
         dimB,
         dimA,
-        toollineStyle,
+        markerLineStyle,
         numberMarks, //see //number Marks api
     }) {
-        toollineStyle = toollineStyle || {};
-        sn('stroke', toollineStyle, 'rgba( 0,0,0, 1 )');
+        markerLineStyle = markerLineStyle || {};
+        sn('stroke', markerLineStyle, 'rgba( 0,0,0, 1 )');
         var graphElement = graphArray[Math.floor(abscissaIxValue)];
         if (!graphElement) return;
 
@@ -358,15 +360,15 @@
         var pivots = [[l_media, marginY], [l_media, marginY + dimB],];
 
         //======================================================
-        // //\\ prints toolline
+        // //\\ prints marker line
         //======================================================
         nssvg.polyline({
             pivots,
             parent: graphFM_self.gmedia$(),
-            style: toollineStyle,
+            style: markerLineStyle,
         });
         //======================================================
-        // \\// prints toolline
+        // \\// prints marker line
         //======================================================
 
 

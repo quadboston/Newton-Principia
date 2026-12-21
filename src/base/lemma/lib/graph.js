@@ -96,7 +96,7 @@
                 axisXLegend,
                 plotsCount_overrider: 1000,
                 doPaintGridOnlyOnce: false,
-                doDrawToolline: toollineConfig(),
+                markerLine: pLineConfig(),
                 brightenGrid: 0.3,
                 xMin,
                 xMax,
@@ -116,9 +116,9 @@
         //===================================================
 
 
-        function toollineConfig() {
+        function pLineConfig() {
             return {
-                toollineStyle: {
+                markerLineStyle: {
                     'stroke-width': 2,
                     //P's color in the diagram
                     'stroke': sDomF.getFixedColor(topicColors_repo.bodyColor),
