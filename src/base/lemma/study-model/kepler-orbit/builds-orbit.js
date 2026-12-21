@@ -8,6 +8,11 @@
     //though at normal zoom it's a fifth of a pixel, so dragging S across
     //the line only sometimes lands within it
     const S_ON_STRAIGHT_PATH_DISTANCE = 0.0002;
+    //on a path that's straight throughout, no force acts, so the body
+    //keeps one speed wherever S is; this one sweeps area about the Line
+    //preset's S in prop 6, 0.45 from the line, at the rate the curves
+    //have, h = 1/√2, so that preset's times are comparable with theirs
+    const STRAIGHT_PATH_SPEED = Math.SQRT1_2 / 0.45;
 
     //A large arbitrary value.  It should ensure smooth behavior (not too small
     //eg. 10 would mean each increment is 36 degrees), and round-off error isn't
@@ -89,12 +94,24 @@
                     ssD.nonSolvablePointCaption2 = '';
                 }
             }
+        }
 
+        //times come after every point is built, since a path that's
+        //straight throughout gets its own speed
+        const isStraightPath = qIndexToOrbit.every(stdMod.isStraightAt);
+        for (let qix = 0; qix <= Q_STEPS; qix++) {
+            const bP = qIndexToOrbit[qix];
+            const { ds_dq, hPerSpeed } = bP;
             //------------------------------------------
             // //\\ preparing time array
             //------------------------------------------
             //meaning: dq_dt = dq/dt
-            if (0 === qix) {
+            if (isStraightPath) {
+                var ds_dt = STRAIGHT_PATH_SPEED;
+                var dq_dt = ds_dt/ds_dq;
+                var timeAtQ = bP.timeAtQ = 0 === qix ?
+                    0 : timeAtQ + delta_q_between_steps / dq_dt;
+            } else if (0 === qix) {
                 var ds_dt = calculate_ds_dt(bP);
                 //Specific angular momentum for first point
                 h0 = hPerSpeed * ds_dt;
