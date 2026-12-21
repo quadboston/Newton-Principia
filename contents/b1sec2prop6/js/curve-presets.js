@@ -1,5 +1,5 @@
 (function () {
-    var { $$, nspaste, ssD, stdMod, sconf, rg, } = window.b$l.apptree({
+    var { $$, nspaste, ssD, ssF, sDomF, stdMod, sconf, rg, } = window.b$l.apptree({
         stdModExportList: {
             creates_curve_presets_selector,
             positions_curve_presets_selector,
@@ -98,6 +98,13 @@
             const pivots = shape.pivots || handlesToBezierPivots(shape.handles);
             pivots.forEach((pos, ix) => bezio.updatesPivot(pos, ix));
             nspaste(rg.S.pos, shape.S);
+
+            //the diagram's zoom and position return to their page-load
+            //values, which zooming changes by scaling about the mouse
+            rg.media_scale.value = 1;
+            ssF.scaleValue2app(1);
+            rg.media_scale.modPos_2_GUI();
+            sDomF.resetModelPos();
 
             //P and Q start where they do on page load
             rg.P.qix = Math.floor(sconf.parQ / sconf.delta_q_between_steps);
