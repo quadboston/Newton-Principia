@@ -18,8 +18,11 @@
         ////see: function dataSourceParsed1__2__makesBodyCluster({
         ////
         ////**********************************************************************************
+        //Δt is blank while the orbit is unsolvable, since its times are
+        //undefined then
         var legendScriptParsed = [
             [['time<_>data-monospace', 'Δt',
+                'ssD.solvable === false ? "" : ' +
                 '(stdMod.calculateTimeBetweenQAndP()*2).toFixed(4)']]
         ];
         var rowsCount       = legendScriptParsed.length;

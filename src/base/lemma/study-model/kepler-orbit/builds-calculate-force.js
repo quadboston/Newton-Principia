@@ -5,9 +5,21 @@
             calculateForce,
             calculateDqSubstituteActualForce,
             substitutesActualForce,
+            isStraightAt,
         }, });
     ssD.DT_SUBSTITUTE_ACTUAL_FORCE = 0.0001;
+    //where the radius of curvature is this large or larger, in model units,
+    //the curve is treated as straight; on a straight line the computed
+    //radius is about 10^7 or more, from rounding, rather than infinite
+    const STRAIGHT_CURVATURE_RADIUS = 1e6;
     return;
+
+
+    ///true where the curve is straight at orbit point bP: no force acts
+    ///there, and the center of curvature has no finite position
+    function isStraightAt(bP) {
+        return !(Math.abs(bP.R) < STRAIGHT_CURVATURE_RADIUS);
+    }
 
 
     function calculateDqSubstituteActualForce() {
@@ -128,6 +140,11 @@
     function calculateActualForce({
         bP    //orbit point P rack
     }) {
+        //with S on a straight line, SY is rounding error too, and the
+        //formula below would give noise of any size and sign
+        if (isStraightAt(bP)) {
+            return 0;
+        }
         const P = bP.posBody;
         const S = bP.posCenterOfForces;
         const V = bP.curvatureChordSecondPoint;

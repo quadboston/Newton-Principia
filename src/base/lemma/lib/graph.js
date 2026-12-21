@@ -200,7 +200,7 @@
 
             .graph-media {
                 position: relative;
-                border  : 2px solid black;
+                border  : 2px solid var(--border-color);
                 width   : 100%;
                 left    : 0%;
                 top     : 0%;
@@ -252,7 +252,7 @@
         //==================================================
         // //\\ calls api
         //==================================================
-        var textColor      = 'rgba(0,0,0,1)';
+        var textColor      = 'var(--color-medium-grey)';
         var axisYLegend = [
             {
                 //together, tobold hover-width and tostroke can be redundant
@@ -262,6 +262,7 @@
                 y: 25,
                 style: {
                             'font-size': 28 + 'px',
+                            'fill': textColor,
                 },
             },
             {	// chart title
@@ -286,6 +287,7 @@
                 style: {
                             'font-size': '30px',
                             'text-anchor': 'middle',
+                            'fill': textColor,
                 },
             },
         ];

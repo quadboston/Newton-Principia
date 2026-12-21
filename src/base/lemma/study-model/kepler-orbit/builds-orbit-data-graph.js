@@ -1,5 +1,5 @@
 (function () {
-    var { sn, rg, stdMod, sconf, ssD, sData, }
+    var { sn, rg, stdMod, sconf, ssD, }
         = window.b$l.apptree({ stdModExportList: {
             builds_orbit_data_graph,
             qIndexFromPointPToGraphIndex,
@@ -189,7 +189,7 @@
 
 
     function graphX(bP) {
-        return sData.PLOT_BY_PATH ? bP.pathAtQ : bP.r.abs;
+        return bP.r.abs;
     }
 
 

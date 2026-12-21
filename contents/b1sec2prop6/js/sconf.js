@@ -1,5 +1,5 @@
 (function () {
-    var { ns, fconf, sData, sconf, topicColors_repo, } =
+    var { ns, fconf, sconf, topicColors_repo, } =
         window.b$l.apptree({ ssFExportList: { init_conf } });
     return;
 
@@ -93,7 +93,6 @@
         var DATA_GRAPH_STEPS = 200;
         sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX = true;
         sconf.RESHAPABLE_ORBIT = 2; //omitted or 1-once, 2-many
-        sData.PLOT_BY_PATH = true;
         //-------------------------------------------
         // \\// calculation algo parameters
         //-------------------------------------------
@@ -320,6 +319,15 @@
                 fontSize: '25',
                 pcolor: invalid,
                 unscalable: true,
+            },
+            //the message's second line, one line below it, with no dot, so
+            //its caption lines up with the message's
+            errorMessageLine2: {
+                pos: [20, 52],
+                fontSize: '25',
+                pcolor: invalid,
+                unscalable: true,
+                undisplayAlways: true,
             },
         });
 

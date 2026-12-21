@@ -67,6 +67,7 @@
 
         stdMod.initiates_orbit8graph();
         stdMod.creates__curve_pivots_sliders();
+        stdMod.creates_curve_presets_selector();
 
         //creates placeholder
         toreg('curvatureCircle');

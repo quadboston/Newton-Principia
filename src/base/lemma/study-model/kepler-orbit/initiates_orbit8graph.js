@@ -82,14 +82,49 @@
         const prevDt = ssD.Dt;
         ssD.Dq = prevDq !== undefined ? prevDq : sconf.Dq0;
         ssD.Dt = prevDt !== undefined ? prevDt : sconf.Dt0;
+        //On an orbit with ends, P needs Dt of the orbit before it, for Q',
+        //and Dt after it, for Q. When the orbit is too short for that,
+        //such as a line with S close to it, Dt is shortened to the longest
+        //that leaves P an orbit point, which is also the longest dragging
+        //Q allows. It's fitted from the Dt the reader chose, so it returns
+        //to that when the orbit has room again. An unsolvable orbit's
+        //times can run backward, so Dt keeps the chosen value then.
+        if (sconf.TIME_IS_FREE_VARIABLE && !sconf.CURVE_REVOLVES) {
+            if (ssD.DtChosen === undefined) {
+                ssD.DtChosen = ssD.Dt;
+            }
+            ssD.Dt = ssD.solvable ?
+                Math.min(ssD.DtChosen, longestDtWithRoomForP()) :
+                ssD.DtChosen;
+        }
         stdMod.builds_force_plusQ_minusQ_and_related(sData.ULTIM_MAX);
         stdMod.builds_force_plusQ_minusQ_and_related(sData.ULTIM_ACTUAL);
         stdMod.builds_force_plusQ_minusQ_and_related();
         stdMod.builds_orbit_data_graph(setMaxGraphValues);
 
-        //Adjust point P if out of bounds
-        const qixMin = ssD.qix_P_start;
-        const qixMax = ssD.qix_P_end;
-        rg.P.qix = Math.max(qixMin, Math.min(qixMax, rg.P.qix));
+        //Adjust point P if out of bounds; an unsolvable orbit's times can
+        //run backward, which gives P a range that can be partial or empty,
+        //so P stays where it was then
+        if (ssD.solvable) {
+            const qixMin = ssD.qix_P_start;
+            const qixMax = ssD.qix_P_end;
+            rg.P.qix = Math.max(qixMin, Math.min(qixMax, rg.P.qix));
+        }
+    }
+
+
+    ///the longest Dt that leaves P an orbit point with Dt of the orbit on
+    ///each side: the time from the point nearest the orbit's middle in
+    ///time to the nearer end
+    function longestDtWithRoomForP() {
+        const Q_STEPS = sconf.Q_STEPS;
+        const timeS = qIndexToOrbit[0].timeAtQ;
+        const timeE = qIndexToOrbit[Q_STEPS].timeAtQ;
+        let longest = 0;
+        for (let qix = 0; qix <= Q_STEPS; qix++) {
+            const time = qIndexToOrbit[qix].timeAtQ;
+            longest = Math.max(longest, Math.min(time - timeS, timeE - time));
+        }
+        return longest;
     }
 })();
