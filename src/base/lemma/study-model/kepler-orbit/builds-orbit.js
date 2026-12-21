@@ -62,10 +62,16 @@
             // f = M²/(Rr²cos³(w))
             sinAbs = Math.abs(sinOmega);
             const isStraight = stdMod.isStraightAt(bP);
-            //hPerSpeed is S's signed distance from the tangent line
-            const isUnsolvable = isStraight ?
+            //hPerSpeed is S's signed distance from the tangent line; where
+            //its sign differs from the previous point's, S has crossed the
+            //tangent between the two, which a tight bend, such as a hook
+            //at an end of the curve, can do with neither point's tangent
+            //close enough to S for the checks on each point alone
+            const crossesTangent = qix > 0 &&
+                Math.sign(hPerSpeed) !== Math.sign(qIndexToOrbit[qix-1].hPerSpeed);
+            const isUnsolvable = crossesTangent || (isStraight ?
                 Math.abs(hPerSpeed) < S_ON_STRAIGHT_PATH_DISTANCE :
-                NON_SOLVABLE_THRESHOLD > sinAbs;
+                NON_SOLVABLE_THRESHOLD > sinAbs);
             if (isUnsolvable) {
                 solvable = false;
                 foldPoints.push([posBody[0], posBody[1]]);
