@@ -4,7 +4,7 @@
 // Any number of graphs can be created.
 
 (function () {
-    var { $$, sDomF, nsmethods, haz, globalCss, stdMod, }
+    var { $$, sDomF, nsmethods, haz, globalCss, stdMod, topicColors_repo, }
         = window.b$l.apptree({ stdModExportList: { createsGraph, }, });
     var GLOBAL_CSS_APPENDED = false;
     return;
@@ -120,6 +120,8 @@
             return {
                 toollineStyle: {
                     'stroke-width': 2,
+                    //P's color in the diagram
+                    'stroke': sDomF.getFixedColor(topicColors_repo.bodyColor),
                 },
                 abscissaIxValue: stdMod.qIndexFromPointPToGraphIndex(),
                 //the line is drawn at P's own x, not at its column's
