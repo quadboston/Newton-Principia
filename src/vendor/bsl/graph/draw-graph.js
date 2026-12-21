@@ -72,7 +72,7 @@
                 drawAllAxes,
                 plotsCount_overrider,
                 doPaintGridOnlyOnce,
-                doDrawToolline,
+                markerLine,
                 brightenGrid,
         }) {
             style = style || {};
@@ -347,8 +347,8 @@
             // \\// draws svg-plots from polylines
             //======================================================
 
-            if (doDrawToolline) {
-                nsmethods.drawToolline({
+            if (markerLine) {
+                nsmethods.drawMarkerLine({
                     polylines,
                     graphFM_self,
                     graphArray,
@@ -367,9 +367,10 @@
 
                     dimB: dimY_withMarg,
                     dimA: dimX_withMarg,
-                    toollineStyle: doDrawToolline.toollineStyle,
-                    abscissaIxValue: doDrawToolline.abscissaIxValue,
-                    numberMarks: doDrawToolline.numberMarks,
+                    markerLineStyle: markerLine.markerLineStyle,
+                    abscissaIxValue: markerLine.abscissaIxValue,
+                    abscissaX: markerLine.abscissaX,
+                    numberMarks: markerLine.numberMarks,
                 });
             }
             return;

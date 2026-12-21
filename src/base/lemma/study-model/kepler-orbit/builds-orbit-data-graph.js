@@ -3,6 +3,7 @@
         = window.b$l.apptree({ stdModExportList: {
             builds_orbit_data_graph,
             qIndexFromPointPToGraphIndex,
+            graphXOfPointP,
         },
     });
     const graphArray = sn('graphArray', stdMod, []);
@@ -14,6 +15,14 @@
         const qix = rg.P.qix;
         const gix = qIndexToOrbit[qix]?.gix;
         return gix;
+    }
+
+
+    ///P's own x on the graph; the graph's columns sample only some orbit
+    ///points, so the column at or before P can be several points away
+    function graphXOfPointP() {
+        const bP = qIndexToOrbit[rg.P.qix];
+        return bP ? graphX(bP) : undefined;
     }
 
 

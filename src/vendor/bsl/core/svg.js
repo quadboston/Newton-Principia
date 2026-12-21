@@ -39,7 +39,7 @@
         } else if (!svgel.parentNode && has(arg, 'parent')) {
             //todm perhaps this condition is non relilable:
             //parent node can exist, but be removed and svgel will be "lost"
-            //as similar case happened with graph's tool line:
+            //as similar case happened with graph's marker line:
             arg.parent.appendChild(svgel);
         }
         Object.keys(arg).forEach(function (key) {
