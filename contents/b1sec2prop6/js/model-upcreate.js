@@ -8,6 +8,8 @@
     //Q's drag priority when it can split from P, as set when the model
     //starts
     let qSplitPriority = null;
+    //the graph's y range when the orbit was last solvable
+    let lastSolvableGraphYRange = null;
     return;
 
 
@@ -150,6 +152,19 @@
                 -Y_MAX_HIGHEST,
                 ssD.actualForceGraphYLowest,
             );
+
+            //neither force is plotted if the orbit is unsolvable, as its
+            //data is then invalid, and the y axis keeps its range from
+            //when the orbit was last solvable
+            const mask = stdMod.graph.graphArrayMask;
+            mask[0] = solvable && mask[0];
+            mask[1] = solvable && mask[1];
+            if (solvable) {
+                lastSolvableGraphYRange =
+                    { yMin: graphArg.yMin, yMax: graphArg.yMax };
+            } else if (lastSolvableGraphYRange) {
+                Object.assign(graphArg, lastSolvableGraphYRange);
+            }
 
             stdMod.graph.drawsGraph(graphArg);
         }
