@@ -61,6 +61,9 @@
                 drawDecimalY,
                 drawDecimalX,
                 doSideAxes,
+                margins,    //optional, with doSideAxes: { left, right, top,
+                            //bottom }, the space on each side of the plot in
+                            //viewBox units; a side not given gets the default
                 printAxisDigits,
                     printAxisXDigits,
                     printAxisYDigits,
@@ -190,10 +193,17 @@
             if (doSideAxes) {
                 //shrinks graph area to leave space for axes
                 var SHRINK_RATIO = 0.2;
-                var marginY = dimY * SHRINK_RATIO / 2;
-                var marginX = dimX * SHRINK_RATIO / 2;
-                var dimY_withMarg = dimY - marginY*2;
-                var dimX_withMarg = dimX - marginX*2;
+                const defaultMarginX = dimX * SHRINK_RATIO / 2;
+                const defaultMarginY = dimY * SHRINK_RATIO / 2;
+                const {
+                    left = defaultMarginX, right = defaultMarginX,
+                    top = defaultMarginY, bottom = defaultMarginY,
+                } = margins || {};
+                //marginX and marginY are the plot's left and top edges
+                var marginY = top;
+                var marginX = left;
+                var dimY_withMarg = dimY - top - bottom;
+                var dimX_withMarg = dimX - left - right;
                 if (drawAllAxes) {
                     ////possibly decreases available plotsCount from available
                     ////graph container width
