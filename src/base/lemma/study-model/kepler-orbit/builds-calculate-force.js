@@ -113,13 +113,14 @@
             calculateActualForce({ bP }) :
             calculateEstimatedForce({ parq, bP });
 
-        //The functions above that calculate force are proportional to the exact
-        //solution.  This means when comparing one orbit to another orbit, the
-        //forces they calculate for one orbit can end up getting scaled relative
-        //to another orbit.  The following corrects this, and ensures forces can
-        //be compared correctly across orbits.
-        if (stdMod.forceCorrectionScale)
-            force *= stdMod.forceCorrectionScale();
+        //The functions above give the force as 1/(SY²·PV), as in prop 6,
+        //cor. 3, or tending to it.  A prop that sets forceCoefficient, c,
+        //has the force c/(SY²·PV), and since that's 2h²/(SY²·PV), c also
+        //sets the areal constant h, and so the speed, in builds-orbit.js;
+        //props 10 and 11 choose c so that every orbit has the same force
+        //law, which lets forces be compared across orbits.
+        if (stdMod.forceCoefficient)
+            force *= stdMod.forceCoefficient();
         return force;
     }
 
