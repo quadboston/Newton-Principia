@@ -15,7 +15,7 @@
         const fi0 = sconf.orbit_q_start;
         const center = sconf.diagramOrigin;
         stdMod.q2xy = q2xy;
-        stdMod.forceCorrectionScale = forceCorrectionScale;
+        stdMod.forceCoefficient = forceCoefficient;
         return;
 
         function q2xy(q) {
@@ -26,7 +26,9 @@
             ];
         }
 
-        function forceCorrectionScale() {
+        //c in the force c/(SY²·PV); this c makes the force 1/r² in every
+        //ellipse
+        function forceCoefficient() {
             return 2 * ellipseB ** 2 / ellipseA;
         }
     }

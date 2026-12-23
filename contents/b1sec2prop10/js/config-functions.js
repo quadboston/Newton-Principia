@@ -13,7 +13,7 @@
         const B     = sconf.ellipseB;
         const fi0   = sconf.orbit_q_start;
         stdMod.q2xy = q2xy;
-        stdMod.forceCorrectionScale = forceCorrectionScale;
+        stdMod.forceCoefficient = forceCoefficient;
         return;
 
         function q2xy(q) {
@@ -24,7 +24,9 @@
             ];
         }
 
-        function forceCorrectionScale() {
+        //c in the force c/(SY²·PV); this c makes the force r in every
+        //ellipse, so all of them have the same period, as in cor. 2
+        function forceCoefficient() {
             return 2 * B * B * A * A;
         }
     }

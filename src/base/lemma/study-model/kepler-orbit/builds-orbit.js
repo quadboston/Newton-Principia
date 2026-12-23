@@ -119,12 +119,12 @@
                     0 : timeAtQ + delta_q_between_steps / dq_dt;
             } else if (0 === qix) {
                 //Specific angular momentum, h: the actual force is
-                //c/(SY²·PV), where c is forceCorrectionScale, 1 where a
-                //prop doesn't set it, and in Newton's terms (prop 6, cor. 3)
+                //c/(SY²·PV), where c is forceCoefficient, 1 where a prop
+                //doesn't set it, and in Newton's terms (prop 6, cor. 3)
                 //the force is 2h²/(SY²·PV), so h = √(c/2); it has
                 //hPerSpeed's sign, so the speed is positive
-                const c = stdMod.forceCorrectionScale ?
-                    stdMod.forceCorrectionScale() : 1;
+                const c = stdMod.forceCoefficient ?
+                    stdMod.forceCoefficient() : 1;
                 h0 = Math.sign(hPerSpeed) * Math.sqrt(c / 2);
                 var ds_dt = h0 / hPerSpeed;
 
