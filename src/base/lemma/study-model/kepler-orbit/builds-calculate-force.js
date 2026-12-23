@@ -146,22 +146,21 @@
         if (isStraightAt(bP)) {
             return 0;
         }
+        //prop 6, cor. 3: Y is the foot of the perpendicular from S to the
+        //tangent at P, and PV is the chord of the circle of curvature at P
+        //that passes through S
         const P = bP.posBody;
         const S = bP.posCenterOfForces;
         const V = bP.curvatureChordSecondPoint;
         const Y = bP.projectionOfCenterOnTangent;
 
-        const SY0 = S[0]-Y[0];
-        const SY1 = S[1]-Y[1];
-        const SY = Math.sqrt(SY0*SY0 + SY1*SY1);
+        const SY = mat.p1_to_p2(S, Y).abs;
+        const PtoV = mat.p1_to_p2(P, V);
+        const force = 1 / (SY ** 2 * PtoV.abs);
 
-        const PV0 = P[0]-V[0];
-        const PV1 = P[1]-V[1];
-        const PV = Math.sqrt(PV0*PV0 + PV1*PV1);
-
-        const force = 1 / (SY ** 2 * PV);
-
-        const sign = calculateSign(bP, [-PV0, -PV1]);
+        //the chord from P toward V points toward S where the force is
+        //centripetal
+        const sign = calculateSign(bP, PtoV.vector);
         return sign * force;
     }
 
