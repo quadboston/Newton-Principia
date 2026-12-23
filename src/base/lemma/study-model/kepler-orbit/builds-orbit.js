@@ -1,5 +1,5 @@
 (function () {
-    var { mat, sn, has, mcurve, stdMod, rg, sconf, ssD, sData, }
+    var { sn, has, mcurve, stdMod, rg, sconf, ssD, }
         = window.b$l.apptree({ stdModExportList: { buildsOrbit, }, });
     var NON_SOLVABLE_THRESHOLD = 0.05;
     //on a straight stretch, the speed is constant whatever the angle to S,
@@ -118,9 +118,15 @@
                 var timeAtQ = bP.timeAtQ = 0 === qix ?
                     0 : timeAtQ + delta_q_between_steps / dq_dt;
             } else if (0 === qix) {
-                var ds_dt = calculate_ds_dt(bP);
-                //Specific angular momentum for first point
-                h0 = hPerSpeed * ds_dt;
+                //Specific angular momentum, h: the actual force is
+                //c/(SY²·PV), where c is forceCorrectionScale, 1 where a
+                //prop doesn't set it, and in Newton's terms (prop 6, cor. 3)
+                //the force is 2h²/(SY²·PV), so h = √(c/2); it has
+                //hPerSpeed's sign, so the speed is positive
+                const c = stdMod.forceCorrectionScale ?
+                    stdMod.forceCorrectionScale() : 1;
+                h0 = Math.sign(hPerSpeed) * Math.sqrt(c / 2);
+                var ds_dt = h0 / hPerSpeed;
 
                 var timeAtQ = bP.timeAtQ = 0;
                 var dq_dt = ds_dt/ds_dq;
@@ -203,66 +209,5 @@
         //error always results in the maximum increment, rather than ambiguity
         //between 0 vs the maximum increment.
         return Math.round(angle * incrementsPerRadian);
-    }
-
-
-    function calculate_ds_dt(bP) {
-        //Calculate speed (ds/dt) of the body at the input point on the orbit
-
-        //Compare the body at the input point, to a point slightly further along
-        //the orbit, from the perspective of the input point's tangential and
-        //normal directions.  When the body is at the input point, its entire
-        //instantaneous velocity is in the tangential direction therefore:
-        //v0Tangential = speed
-        //v0Normal = 0
-
-        const q2xy = stdMod.q2xy;
-        const delta_q_finite_difference = ssD.delta_q_finite_difference;
-
-        //Positions
-        const pos0 = bP.posBody;
-        //Point slightly further along the orbit.  Ensure much further than
-        //delta_q_finite_difference to prevent problems.
-        const pos1 = q2xy(bP.q + delta_q_finite_difference * 10);
-        const deltaPos = mat.p1_to_p2(pos0, pos1).vector;
-
-        //Calculate normal and tangential components
-        const deltaPosNormal = mat.scalarProduct(deltaPos, bP.uNormal);
-        const deltaPosTangential = mat.scalarProduct(deltaPos, bP.uTangential);
-
-
-        //Acceleration (dv/dt) for input point
-        const actualForce = stdMod.calculateForce({
-            bP,
-            ulitmacy: sData.ULTIM_ACTUAL
-        });
-        //Know F = m * a, assuming m = 1, then a = F; a positive force is
-        //centripetal, toward S, which is against r's direction
-        const a0 = mat.scaleV(-actualForce, bP.r.unitVec);
-
-        //Calculate normal and tangential components
-        const a0Normal = mat.scalarProduct(a0, bP.uNormal);
-        const a0Tangential = mat.scalarProduct(a0, bP.uTangential);
-
-
-        //Normal direction
-        //Know deltaPosNormal = v0Normal*t + 1/2*a0Normal*t^2
-        //Sub v0Normal = 0 and rearrange for time.  Note that displacement only
-        //occurs due to acceleration.
-        const t = Math.sqrt(2 * deltaPosNormal / a0Normal);
-        //On a straight line no force acts and t has no finite value; the
-        //body can move at any constant speed there, so it gets the speed
-        //that sweeps area at the rate curves have, h = 1/√2: the actual
-        //force, 1/(SY²·PV), is Newton's 2h²/(SY²·PV) with that h
-        if (!(t > 0 && Number.isFinite(t))) {
-            return Math.SQRT1_2 / Math.abs(bP.hPerSpeed);
-        }
-
-        //Tangential direction
-        //Know deltaPosTangential = v0Tangential*t + 1/2*a0Tangential*t^2
-        //Sub v0Tangential = speed, and rearrange
-        const speed = deltaPosTangential / t - a0Tangential * t / 2;
-        //Ensure always +ve as interested in magnitude only
-        return Math.abs(speed);
     }
 })();
