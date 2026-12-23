@@ -4,7 +4,8 @@
 // Any number of graphs can be created.
 
 (function () {
-    var { $$, sDomF, nsmethods, haz, globalCss, stdMod, topicColors_repo, }
+    var { $$, sDomF, nsmethods, haz, globalCss, stdMod, topicColors_repo,
+          userOptions, wrkwin, }
         = window.b$l.apptree({ stdModExportList: { createsGraph, }, });
     var GLOBAL_CSS_APPENDED = false;
     //the space around the plot, in the graph's viewBox, which is 1000 by
@@ -33,6 +34,7 @@
         //exports painter
         graph.drawsGraph = drawsGraph;
         graph.setsGraphVisible = setsGraphVisible;
+        const showGraph = createsShowGraphCheckbox(parentDom$);
         ///creates graph dom container
         const { container$, graph_dimX, graph_dimY } =
             createsGraphContainer(parentDom$);
@@ -45,6 +47,15 @@
         //===========================================
         // \\// fills graph object
         //===========================================
+
+        showGraph.checked = userOptions.showingGraph();
+        setsGraphVisible(showGraph.checked);
+        showGraph.addEventListener('change', () => {
+            userOptions.storesShowingGraph(showGraph.checked);
+            setsGraphVisible(showGraph.checked);
+            wrkwin.start8finish_media8Ess8Legend_resize__upcreate(
+                null, !!'doDividorSynch');
+        });
 
         appendsGraphCSS();
         return graph;
@@ -176,12 +187,12 @@
         //==================================================
         // //\\ shows/hides graph container
         //==================================================
+        //while the graph is hidden, the diagram gets its room, and the
+        //legend, with Δt and the checkbox, goes below the diagram, unless
+        //that leaves the diagram smaller than keeping it on the right
         function setsGraphVisible(isVisible) {
-            if (isVisible) {
-                container$.removeClass('hidden');
-            } else {
-                container$.addClass('hidden');
-            }
+            container$().parentNode.classList.toggle('display-none', !isVisible);
+            stdMod.prefersLegendBelowMedia = !isVisible;
         }
         //==================================================
         // \\// shows/hides graph container
@@ -206,13 +217,29 @@
                 position: relative;
                 width   : 95%;
                 left    : 2%;
-                top     : 10px;
+                top     : 5px;
                 z-index : 1100;
-                transition : top 1s ease-in-out;
             }
 
-            .graph-container.hidden {
-                top     : -200%;
+            /* above the diagram's background image, which can reach below
+               the diagram and over the legend, as the graph's container is */
+            .show-graph {
+                position    : relative;
+                z-index     : 1100;
+                display     : block;
+                text-align  : center;
+                font-size   : 14px;
+                line-height : 14px;
+                margin-top  : 8px;
+                color       : var(--color-medium-grey);
+                cursor      : pointer;
+                user-select : none;
+            }
+
+            .show-graph input {
+                vertical-align : middle;
+                margin         : 0 4px 0 0;
+                cursor         : pointer;
             }
 
             .graph-media {
@@ -241,6 +268,16 @@
             sDomF.getFixedColor('estimatedForceColor'),
         ];
         return colorThreadArray;
+    }
+
+    //the "Show graph" checkbox, above the graph, which stays when the graph
+    //is hidden; returns the input
+    function createsShowGraphCheckbox(parentDom$) {
+        const label$ = $$.c('label')
+            .addClass('show-graph')
+            .to(parentDom$)
+            .html('<input type="checkbox">Show graph');
+        return label$().querySelector('input');
     }
 
     function createsGraphContainer(parentDom$) {

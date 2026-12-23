@@ -1,5 +1,5 @@
 (function () {
-    var { ssF, stdMod, } = window.b$l.apptree({ stdModExportList: {
+    var { ssF, stdMod, rg, } = window.b$l.apptree({ stdModExportList: {
         create_digital_legend, }, });
     return;
 
@@ -39,6 +39,9 @@
             makesBodyCluster,
             updatesDataInCell,
         });
+        //styled in subroots.css: its label is two characters, so it needs
+        //less room than other data tables' labels
+        rg['main-legend'][logic_phase].tableDom.classList.add('dt-legend');
 
         function makesBodyCluster({ rowIx, clusterIx, }) {
             return ssF.dataSourceParsed1__2__makesBodyCluster({

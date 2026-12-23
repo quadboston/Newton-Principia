@@ -172,6 +172,17 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
     font-family: var(--font-condensed);
 }
 
+/* the orbit lemmas' Δt table: its label is only two characters wide, and
+   its value, such as 0.4552, six; the value's cell keeps that width when
+   the value is blank, so the table doesn't change size */
+.main-legend.dt-legend td:not(.value) {
+    padding-left: 0.5rem !important;
+    min-width: 0;
+}
+.main-legend.dt-legend td.value {
+    min-width: 6ch;
+}
+
 /* graphs in P6, P7, etc */
 .graph-parent {
     padding-bottom: 1rem; /* so there's space between graph and data table */

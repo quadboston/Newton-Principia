@@ -228,6 +228,16 @@
         var svgH_min = svgW_min * stdMod.simSceSvg_narrowestAsp;
         //***************************************************************************
 
+        //a lemma can prefer its legend below the media, as an orbit lemma
+        //does while its graph is hidden; the legend goes there unless it
+        //leaves the media smaller than the legend on the right would, as
+        //where the media's height limits it; these widths are bgImgW's
+        //below for each place
+        const mediaW_legendRight = Math.min(
+            (simSceneH - 50) / stdMod.simSceSvg_narrowestAsp - bases_slidersH,
+            proposedRightW - legendWidth + 20);
+        const mediaW_legendBelow = svgW_min - bases_slidersH;
+
         //-------------------------------------------------------------
         // //\\ wide screen,
         //      legend stays on the right from model
@@ -236,12 +246,15 @@
             //never wide if ...FIXED...
             !STATIC_LEGEND
             &&
-            (
+            (stdMod.prefersLegendBelowMedia ?
+                mediaW_legendRight > mediaW_legendBelow :
+                (
                 svgW_Leg + consideredLegendWidth < proposedRightW &&
                 ////narrow screen,
                 //if legend aspect ratio is too small, then
                 //doesn't give right side space to legend: will look silly,
                 simSceneH/proposedRightW < 3*legendHeight/consideredLegendWidth
+                )
             )
         ) {
             //console.log('wide screen');
