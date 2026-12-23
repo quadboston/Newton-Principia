@@ -26,17 +26,17 @@
         const op        = sconf.orbitParameters;
         var cosAxis     = Math.cos(op.mainAxisAngle);
         var sinAxis     = Math.sin(op.mainAxisAngle);
-        const pointAt       = rg['approximated-curve'].t2xy; //returns [x, y], defined in makes-orbit.js
+        const pointOnCurve = rg['approximated-curve'].t2xy; //returns [x, y], defined in makes-orbit.js
         const q         = rg.P.q; //PparQ (position of P,Q,R on conic), gets set to initial, then updated with sliders Pv and f
 
-        const rr0 = pointAt(q); // rg.P.pos
+        const rr0 = pointOnCurve(q); // rg.P.pos
         // rg.S.pos is [0,0] as defined in amode8captures.js
         const posCenterOfForces = rg.S.pos;
         //nspaste( rg.P.pos, rr0 ); // rg.P.pos does not move
 
         // **api-input---plane-curve-derivatives
         var diff = mcurve.planeCurveDerivatives({
-            pointAt,
+            pointOnCurve,
             q,
             posCenterOfForces,
         });
@@ -55,13 +55,13 @@
         rg.H.pos[0]     = 2*rg.C.pos[0];
         rg.H.pos[1]     = 2*rg.C.pos[1];
 
-        nspaste(rg.A.pos, pointAt(Math.PI));
+        nspaste(rg.A.pos, pointOnCurve(Math.PI));
 
         ////hyperbola or ellipse
         if (amode.subessay === 'corollary1' || amode.subessay === 'corollary2') {
             nspaste(rg.D.pos, rg.P.pos);
         } else {
-            nspaste(rg.D.pos, pointAt(0));
+            nspaste(rg.D.pos, pointOnCurve(0));
         }
 
         nspaste(rg.K.pos, mat.dropPerpendicular(rg.S.pos, rg.H.pos, rg.P.pos));
@@ -110,7 +110,7 @@
         //=============================================================
         {
             ////sample orbit
-            let pointAt = rg['approximated-curve-sample'].t2xy;
+            let pointOnCurve = rg['approximated-curve-sample'].t2xy;
             var {
                 posBody,
                 uTangential,
@@ -119,7 +119,7 @@
                 sinOmega,
                 cosOmega,
             } = mcurve.planeCurveDerivatives({
-                pointAt,
+                pointOnCurve,
                 q: rg.p.q,
                 posCenterOfForces,
             });
@@ -143,7 +143,7 @@
             var {
                 posBody,
             } = mcurve.planeCurveDerivatives({
-                pointAt,
+                pointOnCurve,
                 q: rg.p.q + sop.sagittaDelta_q_initial,
                 posCenterOfForces,
             });
@@ -188,14 +188,14 @@
 
         op = sconf.orbitParameters;
         const posCenterOfForces = rg.S.pos;
-        const pointAt = rg['approximated-curve'].t2xy;
+        const pointOnCurve = rg['approximated-curve'].t2xy;
         var q = rg.P.q;
         var {
             ds_dq,
             sinOmega,
             cosOmega,
         } = mcurve.planeCurveDerivatives({
-            pointAt,
+            pointOnCurve,
             q,
             posCenterOfForces,
         });
@@ -207,7 +207,7 @@
                 ds_dq, //=ds_by_dfi
                 posBody,
             } = mcurve.planeCurveDerivatives({
-                pointAt,
+                pointOnCurve,
                 q,
                 posCenterOfForces,
             });

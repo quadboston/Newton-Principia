@@ -198,7 +198,7 @@
         // //\\ corollary 2,3
         //------------------------------------------------
         var curveP = mcurve.planeCurveDerivatives({
-            pointAt: q2xy,
+            pointOnCurve: q2xy,
             q: rg.P.q,
             posCenterOfForces: rg.Rcol2.pos,
         });

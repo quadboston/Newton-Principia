@@ -13,7 +13,7 @@
         //2d curve function: q|-> posBody,
         //  inputs: parameter q
         //  outputs: position = 2d-vector = posBody
-        pointAt,
+        pointOnCurve,
 
         q, //param q, not to be confused with point Q
 
@@ -30,10 +30,10 @@
         //These vectors are positions on the diagram, relative to the diagram
         //origin.  Note they use a different origin than the r (position)
         //vectors, that are relative to the center of forces.
-        const posBody   = pointAt(q);
+        const posBody   = pointOnCurve(q);
         //Two points on the orbit offset slightly from the body
-        const posPlus   = pointAt(q + delta_q);
-        const posMinus  = pointAt(q - delta_q);
+        const posPlus   = pointOnCurve(q + delta_q);
+        const posMinus  = pointOnCurve(q - delta_q);
 
 
         //Note for the dr/dq and d²r/dq² calculations:

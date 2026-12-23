@@ -48,7 +48,7 @@
         ///with other step here for derivative params,
         for (var qix = 0; qix <= Q_STEPS; qix++) {
             var bP = qIndexToOrbit[qix] = mcurve.planeCurveDerivatives({
-                pointAt: q2xy,
+                pointOnCurve: q2xy,
                 q: orbit_q_start + qix * delta_q_between_steps,
                 posCenterOfForces: rg.S.pos,
             });
