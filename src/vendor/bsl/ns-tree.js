@@ -10,6 +10,9 @@
     const fconf     = sn('fconf', fapp);
     const sconf     = sn('sconf', fconf);
     ns.nstree       = nstree;
+    //true in development, where index.src.html loads this file by itself;
+    //false in production, where it's part of prod/app.src.js
+    const isOwnScript = /\/ns-tree\.js$/.test(document.currentScript.src);
     let ret = null;
     return;
 
@@ -73,6 +76,25 @@
             sf: sconf, //just providing a shorter name,
             nsconf: sn('conf'),
         };
+        if (isOwnScript) {
+            ret = throwsOnUnknownNames(ret);
+        }
         return ret;
+    }
+
+    ///makes a misspelled name in a file's
+    ///"var { ... } = window.b$l.apptree({})" an error where it's read,
+    ///rather than an undefined variable that fails later;
+    ///apptree adds its names to the same object, so they're checked too
+    function throwsOnUnknownNames(names) {
+        return new Proxy(names, {
+            get(target, name) {
+                if (typeof name === 'string' && !(name in target)) {
+                    throw new ReferenceError(
+                        `nstree and apptree have no "${name}"`);
+                }
+                return target[name];
+            },
+        });
     }
 })();
