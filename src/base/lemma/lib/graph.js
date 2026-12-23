@@ -7,6 +7,11 @@
     var { $$, sDomF, nsmethods, haz, globalCss, stdMod, topicColors_repo, }
         = window.b$l.apptree({ stdModExportList: { createsGraph, }, });
     var GLOBAL_CSS_APPENDED = false;
+    //the space around the plot, in the graph's viewBox, which is 1000 by
+    //580: the left side holds the y labels, up to 7 characters, and the
+    //upright "Force" label; the bottom holds the x labels and, below them,
+    //the x-axis title; the top holds the chart title
+    const PLOT_MARGINS = { left: 146, right: 60, top: 58, bottom: 84 };
     return;
 
 
@@ -68,7 +73,7 @@
                 customXLegend() :
                 { legendText: 'Distance from force (SP)', legendX: -560 };
             const { textColor, axisYLegend, axisXLegend, } =
-                graphAxisLegends(legendText, legendX, graph_dimX);
+                graphAxisLegends(legendText, legendX, graph_dimX, graph_dimY);
             //==================================================
             // //\\ calls api
             // //\\ calls low tier api
@@ -87,6 +92,7 @@
                 drawDecimalY,
                 drawDecimalX,
                 doSideAxes: true,
+                margins: PLOT_MARGINS,
 
                 printAxisDigits: true,
                     printAxisXDigits,
@@ -141,7 +147,8 @@
             return {
                 'font-size': '18px',
                 fontShiftX: -12, //in media scale
-                fontShiftY: +14,
+                //the labels' tops are about 10 below the plot
+                fontShiftY: +26,
                 decimalDigits: 1,
                 stroke: textColor,
                 fill: textColor,
@@ -256,8 +263,11 @@
         return { container$, graph_dimX, graph_dimY }
     }
 
-    function graphAxisLegends(legendText, legendX, graph_dimX) {
+    function graphAxisLegends(legendText, legendX, graph_dimX, graph_dimY) {
         const getFixedColor = sDomF.getFixedColor;
+        const { left, right, top, bottom } = PLOT_MARGINS;
+        const plotCenterX = left + (graph_dimX - left - right) / 2;
+        const plotCenterY = top + (graph_dimY - top - bottom) / 2;
 
         //==================================================
         // //\\ calls api
@@ -268,10 +278,14 @@
                 //together, tobold hover-width and tostroke can be redundant
                 text: '<text><tspan class="tofill tobold hover-width"' +
                             '>Force</tspan></text>',
-                x: 40,
-                y: 25,
+                //runs upward along the left edge, centered on the plot;
+                //x is the text's baseline, which its letters rise left of
+                x: 42,
+                y: plotCenterY,
+                rotate: -90,
                 style: {
                             'font-size': 28 + 'px',
+                            'text-anchor': 'middle',
                             'fill': textColor,
                 },
             },
@@ -290,9 +304,7 @@
 
                             '<tspan> centripetal forces</tspan>' +
                             '</text>',
-                //the plot area has equal margins on both sides, so its
-                //center is the middle of the graph's width
-                x: graph_dimX / 2,
+                x: plotCenterX,
                 y: 40,
                 style: {
                             'font-size': '30px',
@@ -303,9 +315,11 @@
         ];
         var axisXLegend = [
             {
+                //x and y are from the plot's bottom right corner; the
+                //baseline is low enough to clear the x labels
                 text: legendText,
                 x: legendX,
-                y: 25,
+                y: 66,
                 style: {
                             'font-size': '30px',
                             'stroke': textColor,

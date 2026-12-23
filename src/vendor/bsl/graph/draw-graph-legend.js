@@ -22,10 +22,11 @@
         // //\\ draws legend
         //======================================================
         drawsLegendl({ legend: axisYLegend, gname: 'y' });
+        //the x legend's positions are from the plot's bottom right corner
         drawsLegendl({ legend: axisXLegend, gname: 'x',
             offset: {
                 x: dimX_withMarg + marginX,
-                y: dimY_withMarg + marginY*(1.3),
+                y: dimY_withMarg + marginY,
         } });
         //======================================================
         // \\// draws legend
@@ -50,11 +51,19 @@
                 var sstyle = haz(subLeg, 'style') || {};
                 if (subLeg.text.match(/^\s*<text>/)) {
                         let html = subLeg.text.replace(/<text>/, '').replace(/<\/text>/, '');
+                        const x = offset.x + subLeg.x;
+                        const y = offset.y + subLeg.y;
                         var t = $$.cNS('text')
                             .to(med)
-                            .aNS('x', offset.x + subLeg.x)
-                            .aNS('y', offset.y + subLeg.y)
+                            .aNS('x', x)
+                            .aNS('y', y)
                             ();
+                        //optional: degrees to turn the text about its x, y;
+                        //-90 runs it upward
+                        if (subLeg.rotate) {
+                            t.setAttribute('transform',
+                                `rotate(${subLeg.rotate} ${x} ${y})`);
+                        }
                         t.innerHTML = html;
                         eachprop(sstyle, (prop, pname) => {
                            t.style[pname] = prop;
