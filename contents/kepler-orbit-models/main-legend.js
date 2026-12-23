@@ -19,10 +19,12 @@
         ////
         ////**********************************************************************************
         //Δt is blank while the orbit is unsolvable, since its times are
-        //undefined then
+        //undefined then; the blank is a non-breaking space, since an empty
+        //cell has no text to share the row's baseline, and the label would
+        //shift to a baseline of its own
         var legendScriptParsed = [
             [['time<_>data-monospace', 'Δt',
-                'ssD.solvable === false ? "" : ' +
+                'ssD.solvable === false ? "&nbsp;" : ' +
                 '(stdMod.calculateTimeBetweenQAndP()*2).toFixed(4)']]
         ];
         var rowsCount       = legendScriptParsed.length;
