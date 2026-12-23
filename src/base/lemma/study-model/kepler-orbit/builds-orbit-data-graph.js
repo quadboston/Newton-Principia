@@ -8,6 +8,9 @@
     });
     const graphArray = sn('graphArray', stdMod, []);
     const qIndexToOrbit = sn('qIndexToOrbit', ssD, []);
+    //the share of an orbit's points, at each of its ends, that the actual
+    //force's y range leaves out
+    const AXIS_SKIPS_ORBIT_END_SHARE = 0.03;
     return;
 
 
@@ -126,6 +129,13 @@
         //is 0 when there's no centrifugal force, and negative when there is
         let actualYLowest = 0;
         let actualYHighest = -Infinity;
+        //on an orbit with ends, the points near each end don't count toward
+        //them: an end handle dragged up to its neighbour makes a cusp at
+        //that end, where the force grows without limit, and the axis would
+        //scale to that, leaving the rest of the curve flat; those points
+        //are still plotted and run off the graph like the estimate's spikes
+        const axisSkipsPoints = sconf.CURVE_REVOLVES ?
+            0 : Math.round(AXIS_SKIPS_ORBIT_END_SHARE * Q_STEPS);
 
         var arrLen = graphArray.length;
         for (var gix = 0; gix < arrLen; gix++) {
@@ -161,8 +171,10 @@
                 actualForce / yUnit,
                 hasEstimate ? estimatedForce / yUnit : null,
             ];
-            actualYLowest = Math.min(actualYLowest, ga.y[0]);
-            actualYHighest = Math.max(actualYHighest, ga.y[0]);
+            if (qix >= axisSkipsPoints && qix <= Q_STEPS - axisSkipsPoints) {
+                actualYLowest = Math.min(actualYLowest, ga.y[0]);
+                actualYHighest = Math.max(actualYHighest, ga.y[0]);
+            }
         }
         //props 6 and 7, whose orbits can need centrifugal force, set the
         //graph's y min from this, so the y axis goes below 0 only when part

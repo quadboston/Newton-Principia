@@ -134,14 +134,16 @@
             //x starts at 0, as in prop 7
             let graphArg = { xMin: 0, }
 
-            //y max is twice the actual force's highest value, at least 2
-            //and at most 10000; graph y values are forces divided by MAF;
+            //y max is twice the actual force's highest value away from the
+            //orbit's ends, at least 2 and at most 10000; graph y values
+            //are forces divided by MAF;
             //it follows only the actual force, which depends on S and the
             //curve but not on Q, so the axis stays still while Q is
             //dragged; the estimated force can spike where S, P and Q line
             //up, and those spikes run off the top of the graph
             //y min is 0, or, where part of the curve needs centrifugal
-            //force, the actual force's lowest value, at least -10000
+            //force, the actual force's lowest value away from the ends, at
+            //least -10000
             const Y_HEADROOM = 2;
             const Y_MAX_HIGHEST = 10000;
             graphArg.yMax = Math.min(

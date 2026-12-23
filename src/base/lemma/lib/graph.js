@@ -117,11 +117,17 @@
 
 
         function pLineConfig() {
+            //a darker shade of P's color in the diagram, with the same hue,
+            //so the line stands out from the graph's gray grid
+            const P_LINE_SHADE = 0.75;
+            const [red, green, blue, ...opacity] = topicColors_repo.bodyColor;
+            const shade = value => Math.round(value * P_LINE_SHADE);
             return {
                 markerLineStyle: {
                     'stroke-width': 2,
-                    //P's color in the diagram
-                    'stroke': sDomF.getFixedColor(topicColors_repo.bodyColor),
+                    'stroke': sDomF.getFixedColor(
+                        [shade(red), shade(green), shade(blue), ...opacity]
+                    ),
                 },
                 abscissaIxValue: stdMod.qIndexFromPointPToGraphIndex(),
                 //the line is drawn at P's own x, not at its column's
