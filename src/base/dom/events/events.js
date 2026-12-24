@@ -54,7 +54,7 @@
     };
 
     function fullResize() {
-        wrkwin.start8finish_media8Ess8Legend_resize__upcreate(null, !!'doDividorSynch');
+        wrkwin.laysOutPage(null, !!'doDividerSynch');
     }
 
 

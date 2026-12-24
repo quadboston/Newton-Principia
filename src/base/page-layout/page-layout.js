@@ -1,10 +1,10 @@
 (function () {
     const { ns, haff, wrkwin, fconf, sconf, ssF, sDomN, stdMod, }
         = window.b$l.apptree({});
-    wrkwin.start8finish_media8Ess8Legend_resize__upcreate =
-           start8finish_media8Ess8Legend_resize__upcreate;
-    wrkwin.doesTopContainersSizing = doesTopContainersSizing;
-    wrkwin.makes_svgViewBox = makes_svgViewBox;
+    wrkwin.laysOutPage =
+           laysOutPage;
+    wrkwin.sizesDiagramContainers = sizesDiagramContainers;
+    wrkwin.setsSvgViewBox = setsSvgViewBox;
     wrkwin.calculateSliderWidth = calculateSliderWidth;
     return;
 
@@ -12,11 +12,11 @@
     ///=============================================================================
     /// //\\ restricts and sets super root and text pane sizes,
     //       main resize engine manager,
-    ///      used in resize and in master-dividor-slider
+    ///      used in resize and in master-divider-slider
     ///=============================================================================
-    function start8finish_media8Ess8Legend_resize__upcreate(
-             draggerMove,
-             doDividorSynch,
+    function laysOutPage(
+             dividerMove,
+             doDividerSynch,
     ) {
         // legend tables shown only in some subessays must be shown or
         // hidden for the current one before the legend is measured
@@ -25,11 +25,11 @@
             //isMobile
             ns.widthThresholds[fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD]()
         ) {
-            wrkwin.preparesMobile();
+            wrkwin.laysOutMobile();
         } else {
-            wrkwin.preparesDesktop({
-                draggerMove,
-                doDividorSynch,
+            wrkwin.laysOutDesktop({
+                dividerMove,
+                doDividerSynch,
             });
         }
         haff(stdMod, 'model8media_upcreate');
@@ -39,7 +39,7 @@
     ///========================================================
 
 
-    function doesTopContainersSizing() {
+    function sizesDiagramContainers() {
         sDomN.simSScene$
             .css('width', stdMod.simSceneW.toFixed(1) + 'px')
             .css('height', stdMod.simSceneH.toFixed(1) + 'px')
@@ -55,7 +55,7 @@
     /// expands media playable area to margins
     /// be aware: this can damage shrink to mobile: do cleanup in mobile,
     ///=============================================================================
-    function makes_svgViewBox() {
+    function setsSvgViewBox() {
         const offset_x    = stdMod.svgVB_offsX.toFixed(4);
         const offset_y    = '0';
         const width       = stdMod.svgVB_W.toFixed(4);

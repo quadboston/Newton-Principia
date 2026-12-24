@@ -35,7 +35,7 @@
             // for 5px of image width + 2*8px margin from
             //     subroots.css.js::#bsl-resizable-handle
             // and not from dpdec.dimensions.WIDTH as may appear,
-            main_horizontal_dividor_width_px: 21,
+            main_horizontal_divider_width_px: 21,
             //***************************************************
 
             mediaOffset: [0, 0], //in respect to simscene

@@ -384,7 +384,7 @@
     ///second click is for submenu,
     ///param = false on initial page load, true on tab switch
     function menu2lemma(amodel2app_8_extraWork) {
-        var res = wrkwin.start8finish_media8Ess8Legend_resize__upcreate;
+        var res = wrkwin.laysOutPage;
 
         //we need to run "media" updater because we need to update
         //archived, "sleeping", d8d past values,
@@ -398,10 +398,10 @@
             haff(stdMod, 'sliders_value2pos');
 
             //Tab (text or video) changed so load the following.
-            wrkwin.loadPosPartitionHandle();
+            wrkwin.loadsDividerPosition();
 
             //.todm code proliferation ... model runs twice?
-            res(null, !!'doDividorSynch');
+            res(null, !!'doDividerSynch');
         }
 
         //**********************************************************************************
@@ -411,7 +411,7 @@
         if (fconf.sappId === 'b1sec1lemma7' || fconf.sappId === 'b1sec2prop1') {
             setTimeout(
                 function () {
-                    res(null, !!'doDividorSynch');
+                    res(null, !!'doDividerSynch');
                 },
                 100
             );

@@ -1,11 +1,11 @@
 (function () {
     const { haz, wrkwin, fconf, sconf, sDomN, stdMod, }
         = window.b$l.apptree({});
-    wrkwin.preparesMobile = preparesMobile;
+    wrkwin.laysOutMobile = laysOutMobile;
     return;
 
 
-    function preparesMobile() {
+    function laysOutMobile() {
         const wid             = window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN) - 50;
         stdMod.bgImgW       = wid;
         stdMod.bgImgH       = wid * stdMod.simSceSvg_narrowestAsp;
@@ -84,13 +84,13 @@
             }
         }
 
-        wrkwin.makes_svgViewBox();
-        wrkwin.doesTopContainersSizing();
-        buildsMobile();
+        wrkwin.setsSvgViewBox();
+        wrkwin.sizesDiagramContainers();
+        appliesMobileCss();
     }
 
 
-    function buildsMobile() {
+    function appliesMobileCss() {
         //------------------------------------------------------------------
         // //\\ essays css
         // //\\ very tedious way to get the necessary height of visible text

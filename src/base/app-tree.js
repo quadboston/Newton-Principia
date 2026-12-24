@@ -43,7 +43,7 @@
 
     var sconf       = sn('sconf', fconf);
     var originalPoints = sn('originalPoints', sconf);
-    var dividorFractions = sn('dividorFractions', wrkwin, []);
+    var dividerFractions = sn('dividerFractions', wrkwin, []);
 
     //non-consistent: srg should be under fapp or sapp, not both:
     var srg         = sn('sapprg', fapp);
@@ -173,7 +173,7 @@
             sDomF,
             sData,
 
-            dividorFractions,
+            dividerFractions,
 
             srg,
             srg_modules,

@@ -1,13 +1,13 @@
 (function () {
     const {
         $$, nspaste, cssp, d8dp,
-        fapp, fmethods, fconf, sDomN, wrkwin, dividorFractions,
+        fapp, fmethods, fconf, sDomN, wrkwin, dividerFractions,
         amode,
     } = window.b$l.apptree({
     });
-    wrkwin.loadPosPartitionHandle = loadPosPartitionHandle;
-    wrkwin.storePosPartitionHandle = storePosPartitionHandle;
-    wrkwin.createDividorResizer = createDividorResizer;
+    wrkwin.loadsDividerPosition = loadsDividerPosition;
+    wrkwin.storesDividerPosition = storesDividerPosition;
+    wrkwin.createsDivider = createsDivider;
     return;
 
 
@@ -18,7 +18,7 @@
     //-Different for the text and video tabs
     //-Remembered when refreshing the page
 
-    function keyPosPartitionHandle() {
+    function dividerPositionKey() {
         //Determine the key (in sessionStorage) for the current tab (text or video).
         //Note that amode['aspect'] stores the relevant tab information.  It equals 'video'
         //for the video tab (also 'video' for the "Elucidation" tab for "Book 1, Sec 1, Lemma 9").
@@ -27,53 +27,53 @@
         return "pos-partition-handle-" + (isVideo ? "video" : "text");
     }
 
-    function loadPosPartitionHandle() {
+    function loadsDividerPosition() {
         //Load partition handle values for the current tab from sessionStorage.
-        if (dividorFractions?.length === 2 && wrkwin?.dividor?.achieved?.achieved) {
-            const key = keyPosPartitionHandle();
+        if (dividerFractions?.length === 2 && wrkwin?.divider?.achieved?.achieved) {
+            const key = dividerPositionKey();
             const value = sessionStorage.getItem(key);
             //Load values if exist.
             if (value) {
                 const values = JSON.parse(value);
-                if (values?.dividorFractions?.length === 2 && values?.achieved?.length === 2) {
-                    dividorFractions[0] = values.dividorFractions[0];
-                    dividorFractions[1] = values.dividorFractions[1];
-                    wrkwin.dividor.achieved.achieved = nspaste([], values.achieved);
+                if (values?.dividerFractions?.length === 2 && values?.achieved?.length === 2) {
+                    dividerFractions[0] = values.dividerFractions[0];
+                    dividerFractions[1] = values.dividerFractions[1];
+                    wrkwin.divider.achieved.achieved = nspaste([], values.achieved);
                     return;
                 }
             }
 
             //Values not set so use default.
-            const dividorFractionsDefault = computeDividorFractionsDefault();
-            dividorFractions[0] = dividorFractionsDefault[0];
-            dividorFractions[1] = dividorFractionsDefault[1];
-            wrkwin.dividor.achieved.achieved = nspaste([], dividorFractions);
+            const dividerFractionsDefault = defaultDividerFractions();
+            dividerFractions[0] = dividerFractionsDefault[0];
+            dividerFractions[1] = dividerFractionsDefault[1];
+            wrkwin.divider.achieved.achieved = nspaste([], dividerFractions);
         }
     }
 
-    function storePosPartitionHandle() {
+    function storesDividerPosition() {
         //Store partition handle values for the current tab in sessionStorage.
         const values = {
-            dividorFractions: wrkwin?.dividorFractions || "",
-            achieved: wrkwin?.dividor?.achieved?.achieved || ""
+            dividerFractions: wrkwin?.dividerFractions || "",
+            achieved: wrkwin?.divider?.achieved?.achieved || ""
         };
 
-        const key = keyPosPartitionHandle();
+        const key = dividerPositionKey();
         sessionStorage.setItem(key, JSON.stringify(values));
     }
 
 
     //=========================================================
-    /// creates DividorResizer
+    /// creates DividerResizer
     //=========================================================
-    function computeDividorFractionsDefault() {
+    function defaultDividerFractions() {
         const fracLeft = fconf.ESSAY_FRACTION_IN_WORKPANE;
         return [fracLeft, 1 - fracLeft];
     }
 
-    function createDividorResizer() {
-        nspaste(dividorFractions, computeDividorFractionsDefault());
-        wrkwin.dividor = {};
+    function createsDivider() {
+        nspaste(dividerFractions, defaultDividerFractions());
+        wrkwin.divider = {};
 
         //---------------------------
         // //\\ dom roots
@@ -107,10 +107,10 @@
         ///============================================================
         /// creates point dragger
         ///============================================================
-        //.id is vital to have for removing extra disk over dividor
-        wrkwin.dividor.spinnerClsId = 'dividor';   //makes a placeholder for handler
+        //.id is vital to have for removing extra disk over divider
+        wrkwin.divider.spinnerClsId = 'divider';   //makes a placeholder for handler
         D8D_fw.pointWrap_2_dragWrap_BSLd8d2PIPE({
-            pointWrap: wrkwin.dividor,
+            pointWrap: wrkwin.divider,
             update_decPoint: 'update_decPoint_default',
             doProcess: doProcess,
             dragHandleDOM: mediaHorizontalHandler,
@@ -118,7 +118,7 @@
         });
 
         //Load the following now that the dragger is setup.
-        loadPosPartitionHandle();
+        loadsDividerPosition();
         return;
 
 
@@ -130,14 +130,14 @@
                 case 'down':
                     //Store the partition handle's start position,
                     //also update the sessionStorage.
-                    wrkwin.dividor.achieved.achieved = nspaste([], dividorFractions);
-                    wrkwin.storePosPartitionHandle();
+                    wrkwin.divider.achieved.achieved = nspaste([], dividerFractions);
+                    wrkwin.storesDividerPosition();
                     break;
                 case 'move':
                     //Move the partition handle, and adjust the width
                     //of the text and model areas.
                     const xOffset = arg.surfMove[0];
-                    wrkwin.start8finish_media8Ess8Legend_resize__upcreate(xOffset);
+                    wrkwin.laysOutPage(xOffset);
                     break;
             }
         }

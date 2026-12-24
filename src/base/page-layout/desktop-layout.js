@@ -1,14 +1,14 @@
 (function () {
     const { fmethods, haz, nspaste, wrkwin, fconf,
-        sconf, sDomN, dividorFractions, stdMod, }
+        sconf, sDomN, dividerFractions, stdMod, }
         = window.b$l.apptree({});
-    wrkwin.preparesDesktop = preparesDesktop;
+    wrkwin.laysOutDesktop = laysOutDesktop;
     return;
 
 
-    function preparesDesktop({
-        draggerMove,
-        doDividorSynch,
+    function laysOutDesktop({
+        dividerMove,
+        doDividerSynch,
     }) {
         //========================================
         // //\\ phase 1. detects parameters
@@ -71,17 +71,17 @@
 
         //Compute the desired width of the right area.
         let proposedRightW = 0;
-        if (draggerMove == null) {
+        if (dividerMove == null) {
             //Partition handle was NOT moved (eg. window resize, tab pressed).
             //Frac represents partition handle's current position.
-            const frac = dividorFractions;
+            const frac = dividerFractions;
             proposedRightW = frac[1] / (frac[0] + frac[1]) * winW;
         } else {
-            //Partition handle was moved (draggerMove is the x offset from where it started).
+            //Partition handle was moved (dividerMove is the x offset from where it started).
             //Frac represents partition handle's starting position (before dragging).
-            const frac = wrkwin.dividor.achieved.achieved;
-            //When dragging the media area width changes, so offset by draggerMove.
-            proposedRightW = frac[1] / (frac[0] + frac[1]) * winW - draggerMove;
+            const frac = wrkwin.divider.achieved.achieved;
+            //When dragging the media area width changes, so offset by dividerMove.
+            proposedRightW = frac[1] / (frac[0] + frac[1]) * winW - dividerMove;
         }
         proposedRightW = Math.max(
             consideredLegendWidth,
@@ -91,20 +91,20 @@
 
         //Compute the essayWidth.
         let essayWidth = Math.max(fconf.ESSAY_MIN_WIDTH, winW - proposedRightW);
-        if (draggerMove == null) {
+        if (dividerMove == null) {
             //As the browser is widened, the text and model areas maintain a specific ratio
             //until the text reaches a max-width, after which all extra space is allocated
             //to the model area. The following ensures the same happens in reverse.
             //
             //If essayWidth would be above it's maximum set it to that, and don't update
-            //wrkwin.dividor.achieved.achieved so that the desired ratio is remembered.
+            //wrkwin.divider.achieved.achieved so that the desired ratio is remembered.
             //Otherwise when decreasing both areas would decrease at a new ratio.  Note
-            //that wrkwin.dividor is still updated.
-            const frac = wrkwin.dividor.achieved.achieved;
+            //that wrkwin.divider is still updated.
+            const frac = wrkwin.divider.achieved.achieved;
             const essayWidthNoMax = frac[0] / (frac[0] + frac[1]) * winW;
             if (essayWidthNoMax > fconf.ESSAY_MAX_WIDTH) {
                 essayWidth = fconf.ESSAY_MAX_WIDTH;
-                doDividorSynch = false;
+                doDividerSynch = false;
             }
         }
         //Constrain to ensure not above maximum.
@@ -117,21 +117,21 @@
         //========================================
 
         //==========================================================
-        // //\\ phase 3. synchs results with dividor-slider states
+        // //\\ phase 3. synchs results with divider-slider states
         //==========================================================
         const fracLeft = essayWidth / winW;
-        dividorFractions[0] = fracLeft;
-        dividorFractions[1] = 1 - fracLeft;
-        if (doDividorSynch) {
+        dividerFractions[0] = fracLeft;
+        dividerFractions[1] = 1 - fracLeft;
+        if (doDividerSynch) {
             //Refer to "As the browser is widened..." comment (phase 2), for more detail on when
             //achieved needs to be set here.
-            wrkwin.dividor.achieved.achieved = nspaste([], dividorFractions)
+            wrkwin.divider.achieved.achieved = nspaste([], dividerFractions)
             fmethods.panesD8D.updateAllDecPoints();
         }
         //Store the following (when resizing the window or dragging the partition handle).
-        wrkwin.storePosPartitionHandle();
+        wrkwin.storesDividerPosition();
         //==========================================================
-        // \\// phase 3. synchs results with dividor-slider states
+        // \\// phase 3. synchs results with divider-slider states
         //==========================================================
 
 
@@ -149,7 +149,7 @@
         //***************************************************************************
         //svgW_min is narrowestASP-synched narrowest width
         const svgW_min = Math.min(
-            proposedRightW - sconf.main_horizontal_dividor_width_px,
+            proposedRightW - sconf.main_horizontal_divider_width_px,
             svgW_Leg);
         //***************************************************************************
 
@@ -275,10 +275,10 @@
         }
 
 
-        wrkwin.makes_svgViewBox();
-        wrkwin.doesTopContainersSizing();
+        wrkwin.setsSvgViewBox();
+        wrkwin.sizesDiagramContainers();
 
-        buildsNonMobile({
+        appliesDesktopCss({
             wideScreen_flag,
             SSceneH,
             essayWidth,
@@ -295,7 +295,7 @@
     }
 
 
-    function buildsNonMobile({
+    function appliesDesktopCss({
         wideScreen_flag,
         SSceneH,
         essayWidth,
@@ -330,7 +330,7 @@
         // //\\ super scene csss
         //---------------------------------------------------------
         sDomN.simSScene$
-            //needed for horizontal dividor setting of 100%
+            //needed for horizontal divider setting of 100%
             .css('height', SSceneH.toFixed() + 'px')
             ;
         //---------------------------------------------------------
