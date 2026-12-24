@@ -3,6 +3,15 @@
     var mat         = sn('mat');
     var integral    = sn('integral', mat);
 
+    //todm: need a generic math module, put this
+    //there:
+    var p = 1;
+    var powersOf2 = [p];
+    for (var i = 1; i < 61; i++) {
+        p *= 2;
+        powersOf2[i] = p;
+    }
+
     integral.curveLength = curveLength;
     return;
 
@@ -30,7 +39,7 @@
 
 
         var expo                = STARTING_EXPONENT_FOR_2;
-        var basePointsCount     = mat.powersOf2[expo];
+        var basePointsCount     = powersOf2[expo];
         basePoints              = [];
         funPoints               = [];
         var currentBasePoints   = basePoints[expo] = [];
@@ -65,7 +74,7 @@
         for (var expo = STARTING_EXPONENT_FOR_2 + 1;
              expo < SAFETY_INTERACTIONS_LIM; expo++
         ) {
-            var prevPC              = mat.powersOf2[expo-1];
+            var prevPC              = powersOf2[expo-1];
             var prevBP              = basePoints[expo-1];
             var prevFP              = funPoints[expo-1];
             var currentBasePoints   = basePoints[expo] = [];
