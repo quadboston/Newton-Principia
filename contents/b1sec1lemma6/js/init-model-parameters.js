@@ -82,7 +82,7 @@
                 const angleBAM = mat.angleBetweenLines([
                   [rg.A.pos, cpos],
                   [rg.A.pos, rg.L.pos],
-                ]).angle
+                ]);
 
                 if (fconf.sappId === "b1sec1lemma6" &&
                     //core essays:
@@ -154,7 +154,7 @@
 
         //getting original gap tangent
         const orTan = rg.originalGapTangent = {};
-        orTan.tangent = mat.calculate_divided_differences(
+        orTan.tangent = mat.newtonPolynomial(
             sconf.givenCurve_pivots_inModel
         ).derivativeAtZero();
         orTan.angle = Math.atan(rg.originalGapTangent.tangent);

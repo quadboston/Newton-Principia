@@ -47,13 +47,7 @@
         nspaste(rg.T.pos, mat.dropPerpendicular(rg.Q.pos, rg.S.pos, rg.P.pos));
 
         nspaste(rg.Z.pos,
-            mat.dropLine(
-                1.3,
-                rg.P.pos,
-                null,
-                null,
-                uTangential,
-            )
+            mat.linearCombination(rg.P.pos, 1.3, uTangential)
         );
         //================================================
         // \\// arc, sagittae and related
@@ -61,13 +55,7 @@
 
         // Zminus
         nspaste(rg.Zminus.pos,
-            mat.dropLine(
-                -1.3,
-                rg.P.pos,
-                null,
-                null,
-                uTangential,
-            )
+            mat.linearCombination(rg.P.pos, -1.3, uTangential)
         );
         nspaste(rg.A.pos, q2xy(Math.PI));
         nspaste(rg.AA.pos, q2xy(0));
@@ -87,13 +75,12 @@
         const sqDiameterConstant = sqAC - sqBC;
         const SqDC = mat.squaredDistance(rg.P, rg.C) - sqDiameterConstant;
         const DC = Math.sqrt(Math.abs(SqDC));
-        let D = mat.sm(rg.C.pos, -DC, uTangential);
+        let D = mat.linearCombination(rg.C.pos, -DC, uTangential);
         nspaste(rg.D.pos, D);
-        let K = mat.sm(rg.C.pos,  DC, uTangential);
+        let K = mat.linearCombination(rg.C.pos,  DC, uTangential);
         nspaste(rg.K.pos, K);
         //is this a numerical glitch in the Book?:
-        //nspaste( rg.K.pos, mat.dropLine(  2.13, rg.C.pos, rg.P.pos, null,
-        //                                  uTangential) );
+        //nspaste(rg.K.pos, mat.linearCombination(rg.C.pos, 2.13, uTangential));
 
         //conjugate diameters and tangents
         stdMod.customizePoints(rg, op, uTangential);
@@ -122,7 +109,7 @@
         //point I
         nspaste(rg.I.pos, mat.linesCross(
             DK, rg.H.pos, //direction, start
-            mat.sm(rg.S.pos, -1, rg.P.pos), rg.S.pos, //direction, start
+            mat.linearCombination(rg.S.pos, -1, rg.P.pos), rg.S.pos, //direction, start
         ));
         // latus rectum
         rg.L.pos[0]  = -sinAxis * op.latus;

@@ -218,7 +218,7 @@
             let q = step * ii;
             ///this is slow but unified ... keep it for a while
             arg.q = q;
-            var ell = mat.ellipse({
+            var ell = mat.pointOnEllipse({
                     t:q,
                     a,
                     b,
@@ -289,7 +289,7 @@
         var step = (t1 - t0) / stepsCount;
         cpivots.push([x0, y0]);
         for (var ii = 0; ii <= stepsCount; ii++) {
-            var ell = mat.ellipse({
+            var ell = mat.pointOnEllipse({
                 t: step * ii,
                 a,
                 b,

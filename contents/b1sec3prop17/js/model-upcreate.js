@@ -82,11 +82,10 @@
 
         // dragger R
         {
-            //dropLine(... = start + direction * t
             let udir = op.cosOmega * cosOmega + op.om * sinOmega;
             nspaste(
                 rg.R.pos,
-                mat.sm(op.Kepler_v*udir, uTangential, 1, rg.P.pos)
+                mat.linearCombination(op.Kepler_v*udir, uTangential, 1, rg.P.pos)
             );
         }
 
@@ -132,11 +131,10 @@
 
             //sample speed vector
             {
-                //dropLine(... = start + direction * t
                 let udir = sop.cosOmega * cosOmega + sop.om * sinOmega;
                 nspaste(
                     rg.point_r.pos,
-                    mat.sm(sop.Kepler_v*udir, uTangential, 1, rg.p.pos)
+                    mat.linearCombination(sop.Kepler_v*udir, uTangential, 1, rg.p.pos)
                 );
             }
             //sample's decorational dt arc
@@ -164,7 +162,7 @@
             ////force and gamma
             let relativeGamma = op.Kepler_g / sop.Kepler_gInitial;
             var newLen = relativeGamma * sop.forceHandleInitial;
-            nspaste(rg.f.pos, mat.sm(rg.p.pos, -1*newLen, r.unitVec));
+            nspaste(rg.f.pos, mat.linearCombination(rg.p.pos, -1*newLen, r.unitVec));
         }
 
         //perpendicular dropped from pr to S

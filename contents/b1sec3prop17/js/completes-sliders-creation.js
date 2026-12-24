@@ -22,7 +22,7 @@
             sData.Lpos0_g = rg.f.pos[0];
             sData.Lpos1_g = rg.f.pos[1];
             {
-                let dShift = mat.sm(1, rg.f.pos, -1, rg.p.pos);
+                let dShift = mat.linearCombination(1, rg.f.pos, -1, rg.p.pos);
                 sData.dShift_g = Math.sqrt(
                     dShift[0]*dShift[0] +
                     dShift[1]*dShift[1]
@@ -68,12 +68,11 @@
                 var newLatus = sData.stashedLatus_g / incr;
             }
 
-            var { e, fi } = conics.innerPars2innerPars({
+            var { e, fi } = conics.conicFromVelocity({
                 r: rg.p.abs,
                 lat: newLatus,
                 om: sData.stashedOmega_g,
                 signCosOmega: sData.stashedCosOmega_g,
-                Kepler_g,
             });
 
             // sample (green) conic should always be ellipse
@@ -105,7 +104,7 @@
             //--------------------------------
             let solvedLatus = sData.stashedLatus / incr;
             let p17c12 = (subessay === 'corollary1' || subessay === 'corollary2');
-            var { e, fi } = conics.innerPars2innerPars({
+            var { e, fi } = conics.conicFromVelocity({
                 r: (p17c12 ? rg.P.posInitialUnitVector.abs : rg.P.abs) *
                     1,  //We do enforce here only positive branch, no matter is this
                         //ellipse or hyperbola.
@@ -143,7 +142,7 @@
         rg.R.processOwnDownEvent = function () {
             const pp                    = rg.P.pos;
             sData.Rpos                 = nspaste([], rg.R.pos);
-            var dShift                  = mat.sm(1, rg.R.pos, -1, pp);
+            var dShift                  = mat.linearCombination(1, rg.R.pos, -1, pp);
             sData.dShift                = Math.sqrt(
                                             dShift[0]*dShift[0] +
                                             dShift[1]*dShift[1]
@@ -163,7 +162,7 @@
                 dragMove[0] + sData.Rpos[0],
                 -dragMove[1] + sData.Rpos[1]
             ]);
-            var dShift = mat.sm(1, np, -1, pp);
+            var dShift = mat.linearCombination(1, np, -1, pp);
             var dS = Math.sqrt(dShift[0]*dShift[0] + dShift[1]*dShift[1]);
             var increase = dS / sData.dShift;
             op.Kepler_v = sData.Kepler_v_stashed * increase;
@@ -178,7 +177,7 @@
                 let omega = mat.angleBetweenLines([
                     [[0, 0], pp],
                     [[0, 0], sl.vector],
-                ]).angle;
+                ]);
 
                 //--------------------------------
                 // //\\ corrects extreme values
@@ -207,7 +206,7 @@
             var momentumIncrease = increase * Math.abs(newSinOmega / sData.stashedOmega);
 
             op.latus = sData.stashedLatus4slider * momentumIncrease * momentumIncrease;
-            var { e, fi, } = conics.innerPars2innerPars({
+            var { e, fi, } = conics.conicFromVelocity({
                 r: sData.stashedR, //rg.P.abs
                 om: newSinOmega,
                 lat: op.latus,
@@ -235,7 +234,7 @@
         rg.point_r.processOwnDownEvent = function () {
             const pp                    = rg.p.pos;
             sData.pos_r                 = nspaste([], rg.point_r.pos);
-            var dShift                  = mat.sm(1, rg.point_r.pos, -1, pp);
+            var dShift                  = mat.linearCombination(1, rg.point_r.pos, -1, pp);
             sData.dShift_r              = Math.sqrt(
                                             dShift[0]*dShift[0] +
                                             dShift[1]*dShift[1]
@@ -254,7 +253,7 @@
                 dragMove[0] + sData.pos_r[0],
                 -dragMove[1] + sData.pos_r[1]
             ]);
-            var dShift = mat.sm(1, np, -1, pp);
+            var dShift = mat.linearCombination(1, np, -1, pp);
             var dS = Math.sqrt(dShift[0]*dShift[0] + dShift[1]*dShift[1]);
             var increase = dS / sData.dShift_r;
 
@@ -268,7 +267,7 @@
                 var omega = mat.angleBetweenLines([
                     [[0, 0], pp],
                     [[0, 0], sl.vector],
-                ]).angle;
+                ]);
 
                 //--------------------------------
                 // //\\ corrects extreme values
@@ -293,7 +292,7 @@
             }
 
             let latus = sData.stashedLatus4slider_r * momentumIncrease * momentumIncrease;
-            var { e, fi, } = conics.innerPars2innerPars({
+            var { e, fi, } = conics.conicFromVelocity({
                 r: sData.stashedR_r,
                 om: newSinOmega,
                 lat: latus,

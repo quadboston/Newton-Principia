@@ -216,7 +216,7 @@
         var TIP_FRACTION = Math.abs(tipFraction) ||  0.2;
         var vectEnd = pivots[vectorTipIx].medpos;
         var vectStart = pivots[(vectorTipIx+1)%2].medpos;
-        var { abs, norm, unit } = mat.vector2normalOrts(
+        var { abs, unit, normal } = mat.unitAndNormal(
                 [vectEnd[0]-vectStart[0], vectEnd[1]-vectStart[1]]);
         let tF = (TIP_FRACTION * abs) || 1; //vector can be 0
         var tipLength =
@@ -233,11 +233,11 @@
             line.finalStrokeWidth * 1.5 / tipLength;
         var tipHeight = Math.max(sconf.thickness*1.5, tipLength * ARROW_TANGENT);
         var pivots = [
-            [vecTipStart[0] + norm[0]*tipHeight, vecTipStart[1] + norm[1]*tipHeight],
-            [vecTipStart[0] - norm[0]*tipHeight, vecTipStart[1] - norm[1]*tipHeight],
+            [vecTipStart[0] + normal[0]*tipHeight, vecTipStart[1] + normal[1]*tipHeight],
+            [vecTipStart[0] - normal[0]*tipHeight, vecTipStart[1] - normal[1]*tipHeight],
               vectEnd,
             //this point closes poly.
-            [vecTipStart[0] + norm[0]*tipHeight, vecTipStart[1] + norm[1]*tipHeight],
+            [vecTipStart[0] + normal[0]*tipHeight, vecTipStart[1] + normal[1]*tipHeight],
         ];
         line.vectorArrowSvg = sv.polyline({
             svgel: ns.haz(line, 'vectorArrowSvg'),

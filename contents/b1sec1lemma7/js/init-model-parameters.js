@@ -93,7 +93,7 @@
 
         //getting original gap tangent
         const orTan = rg.originalGapTangent = {};
-        orTan.tangent = mat.calculate_divided_differences(
+        orTan.tangent = mat.newtonPolynomial(
             sconf.givenCurve_pivots_inModel
         ).derivativeAtZero();
         orTan.angle = Math.atan(rg.originalGapTangent.tangent);
@@ -165,7 +165,6 @@
             fun: ssD.repoConf[0].fun,
             curveStartParam: rg.A.pos[0],
             curveEndParam: rg.B.pos[0],
-            funIsAVector: true,
             calculationAccuracy: 1e-4*rg.AB.abs,
         });
 

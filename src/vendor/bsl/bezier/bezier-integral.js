@@ -22,7 +22,7 @@
         var bxs = 2*ax;
         var cxs = bx;
 
-        var S = integral.polynomial(ay*bxs, ay*cxs + bxs*by, by*cxs, 0, t);
+        var S = integral.ofCubic(ay*bxs, ay*cxs + bxs*by, by*cxs, 0, t);
         return S;
     }
 
