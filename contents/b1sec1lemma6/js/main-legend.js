@@ -46,7 +46,7 @@
         var rowsCount = legendScriptParsed.length;
         var clustersCount = legendScriptParsed[0].length;
 
-        // function defined in /src/base/lemma/media-model/main-legend.js
+        // function defined in /src/base/lemma/media-model/legend-tables.js
         ssF.createLogic_phaseLegend({
             logic_phase: key,
             rowsCount,
@@ -55,7 +55,7 @@
             updatesDataInCell,
         });
 
-        // called once per clustersCount from /media-model/main-legend.js
+        // called once per clustersCount from /media-model/legend-tables.js
         function makesBodyCluster({ rowIx, clusterIx, }) {
             return ssF.dataSourceParsed1__2__makesBodyCluster({
                 rowIx,

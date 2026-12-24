@@ -273,8 +273,8 @@ const {
         //       d8d creation and decorational points
         //       before first resize set these pars
         //       appar. needed for:
-        //              dom2model-scales.js::out2inn() and
-        //              dom2model-scales.js::inn2outparent()
+        //              coordinates.js::out2inn() and
+        //              coordinates.js::inn2outparent()
         stdMod.bgImgOffset = 0;
         stdMod.bgImgW = 1000;
         //======================================================

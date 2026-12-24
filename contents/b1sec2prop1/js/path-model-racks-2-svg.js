@@ -58,7 +58,7 @@
 
                 //sets up model vertices for triangle
                 // paints Kepler's triangles rg[pkey] along the path:
-                // /media-model/linears.js::ssF.paintTriangle()
+                // /media-model/polygons.js::ssF.paintTriangle()
                 // based on "triang = rg[ pkey ]"
                 paintTriangle(
                     pkey,       //triangleId
