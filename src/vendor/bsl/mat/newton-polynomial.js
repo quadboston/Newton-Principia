@@ -2,12 +2,12 @@
     const ns	    = window.b$l;
     const mat     = ns.sn('mat');
 
-    mat.calculate_divided_differences = calculate_divided_differences;
+    mat.newtonPolynomial = newtonPolynomial;
     return;
 
 
     ///constructs Newton's polynomial
-    function calculate_divided_differences(
+    function newtonPolynomial(
         pointsXY, //array function y(x) points in format: [ [x1,y1], [x2,y2], ... ]
     ) {
         const n = pointsXY.length;
@@ -31,7 +31,7 @@
             P[level]  = PP;
         }
         // **api-outputs---divided-diff
-        return { calculate_polynomial, derivativeAtZero };
+        return { valueAt, derivativeAtZero };
 
 
         function Flow_2_Ftop(Flow) {
@@ -55,7 +55,7 @@
 
         //calculates Newton's polynomial at point x:
         // f : x |-> p(x), p(x) in |R
-        function calculate_polynomial(x) {
+        function valueAt(x) {
             const nn      = n;
             const zz      = z;
             const PP      = P;

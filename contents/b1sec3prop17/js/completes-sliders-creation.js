@@ -22,7 +22,7 @@
             sData.Lpos0_g = rg.f.pos[0];
             sData.Lpos1_g = rg.f.pos[1];
             {
-                let dShift = mat.sm(1, rg.f.pos, -1, rg.p.pos);
+                let dShift = mat.linearCombination(1, rg.f.pos, -1, rg.p.pos);
                 sData.dShift_g = Math.sqrt(
                     dShift[0]*dShift[0] +
                     dShift[1]*dShift[1]
@@ -143,7 +143,7 @@
         rg.R.processOwnDownEvent = function () {
             const pp                    = rg.P.pos;
             sData.Rpos                 = nspaste([], rg.R.pos);
-            var dShift                  = mat.sm(1, rg.R.pos, -1, pp);
+            var dShift                  = mat.linearCombination(1, rg.R.pos, -1, pp);
             sData.dShift                = Math.sqrt(
                                             dShift[0]*dShift[0] +
                                             dShift[1]*dShift[1]
@@ -163,7 +163,7 @@
                 dragMove[0] + sData.Rpos[0],
                 -dragMove[1] + sData.Rpos[1]
             ]);
-            var dShift = mat.sm(1, np, -1, pp);
+            var dShift = mat.linearCombination(1, np, -1, pp);
             var dS = Math.sqrt(dShift[0]*dShift[0] + dShift[1]*dShift[1]);
             var increase = dS / sData.dShift;
             op.Kepler_v = sData.Kepler_v_stashed * increase;
@@ -235,7 +235,7 @@
         rg.point_r.processOwnDownEvent = function () {
             const pp                    = rg.p.pos;
             sData.pos_r                 = nspaste([], rg.point_r.pos);
-            var dShift                  = mat.sm(1, rg.point_r.pos, -1, pp);
+            var dShift                  = mat.linearCombination(1, rg.point_r.pos, -1, pp);
             sData.dShift_r              = Math.sqrt(
                                             dShift[0]*dShift[0] +
                                             dShift[1]*dShift[1]
@@ -254,7 +254,7 @@
                 dragMove[0] + sData.pos_r[0],
                 -dragMove[1] + sData.pos_r[1]
             ]);
-            var dShift = mat.sm(1, np, -1, pp);
+            var dShift = mat.linearCombination(1, np, -1, pp);
             var dS = Math.sqrt(dShift[0]*dShift[0] + dShift[1]*dShift[1]);
             var increase = dS / sData.dShift_r;
 

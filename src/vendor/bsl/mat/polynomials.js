@@ -2,15 +2,15 @@
     const mat     = window.b$l.sn('mat');
     const integral    = window.b$l.sn('integral', mat);
 
-    mat.poly = poly;
-    mat.squarePolyRoot = squarePolyRoot;
-    integral.polynomial = polynomial;
+    mat.polynomialAt = polynomialAt;
+    mat.quadraticRoots = quadraticRoots;
+    integral.ofCubic = ofCubic;
     return;
 
 
     ///Calculates polynomial.
     ///Loops from low-coefficients to high which gives inaccurate accuracy for long polynomials.
-    function poly(x, coefficients) {
+    function polynomialAt(x, coefficients) {
         let fun = coefficients[0];
         let power = 1;
         const length = coefficients.length;
@@ -31,7 +31,7 @@
     ///
     ///Version history: similar to used in .../square/...
     ///                 /march18-98-bezier-threads-predelivey/js/paint-bubbles-and-threads.js
-    function squarePolyRoot(aa, bb, cc) {
+    function quadraticRoots(aa, bb, cc) {
         if (aa === 0) {
             if (bb === 0) {
                 return cc === 0 ? [1, 2, 3] : [];
@@ -55,7 +55,7 @@
 
 
     ///calculates integral from 0 to x of dx^3+ax^2+bx+c
-    function polynomial(d, a, b, c, x) {
+    function ofCubic(d, a, b, c, x) {
         return (((d/4*x + a/3) * x + b/2) * x + c) * x;
     }
 })();

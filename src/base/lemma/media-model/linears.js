@@ -216,7 +216,7 @@
         var TIP_FRACTION = Math.abs(tipFraction) ||  0.2;
         var vectEnd = pivots[vectorTipIx].medpos;
         var vectStart = pivots[(vectorTipIx+1)%2].medpos;
-        var { abs, norm, unit } = mat.vector2normalOrts(
+        var { abs, norm, unit } = mat.unitAndNormal(
                 [vectEnd[0]-vectStart[0], vectEnd[1]-vectStart[1]]);
         let tF = (TIP_FRACTION * abs) || 1; //vector can be 0
         var tipLength =

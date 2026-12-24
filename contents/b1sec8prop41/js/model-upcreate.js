@@ -166,7 +166,7 @@
             let ro = rg.I.pos;
             let Mfactor = M / (ro[0]*ro[0] + ro[1]*ro[1]);
             let norm = [-ro[1]*Mfactor, ro[0]*Mfactor];
-            nspaste(rg.Z.pos, mat.sm(rg.I.pos, norm));
+            nspaste(rg.Z.pos, mat.linearCombination(rg.I.pos, norm));
         }
         //---------------------------
         // \\// v and momentum

@@ -1,9 +1,9 @@
 (function () {
     const mat     = window.b$l.sn('mat');
 
-    mat.ellipse = ellipse;
-    mat.polar_ellipse = polar_ellipse;
-    mat.circumscribeCircleOverChordAndBothNormals = circumscribeCircleOverChordAndBothNormals;
+    mat.pointOnEllipse = pointOnEllipse;
+    mat.pointOnConic = pointOnConic;
+    mat.verticalDiameter = verticalDiameter;
     return;
 
 
@@ -11,7 +11,7 @@
     ///input:       ellipse = r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
     //              if given, rotationRads rotates around position x0,y0;
     ///returns:     point x,y at parameter t
-    function ellipse(args) {
+    function pointOnEllipse(args) {
         const { t, a, b, x0, y0 } = args;
         const t0 = args.t0 || 0;
         const rotationRads = args.rotationRads || 0;
@@ -29,7 +29,7 @@
     }
 
 
-    function polar_ellipse({
+    function pointOnConic({
         q,      //angle
         q0,     //starting angle
         e,      //excentricity
@@ -59,7 +59,7 @@
     ///     diameter is paralell to axis x=0,
     ///Returns:
     ///     vector relative to point A.
-    function circumscribeCircleOverChordAndBothNormals(
+    function verticalDiameter(
         chord,  //alternative-A-from-AB
         A,      //alternative-A-from-AB
         B,      //alternative-A-from-AB

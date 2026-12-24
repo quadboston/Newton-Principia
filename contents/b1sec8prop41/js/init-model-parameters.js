@@ -34,7 +34,7 @@
                     op.Kepler_v * Math.cos(op.angleOmega)];
 
         //initial speed
-        nspaste(rg.v.pos,         mat.sm(rg.V.pos, vv));
-        nspaste(rg.Vangle.pos,     mat.sm(1, rg.V.pos, 2, vv));
+        nspaste(rg.v.pos,         mat.linearCombination(rg.V.pos, vv));
+        nspaste(rg.Vangle.pos,     mat.linearCombination(1, rg.V.pos, 2, vv));
     }
 })();

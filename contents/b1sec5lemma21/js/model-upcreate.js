@@ -35,7 +35,7 @@
 
         if (amode.subessay === 'converse-proof') {
             let np = rg.n.pos;
-            nspaste(np, mat.dropLine(1.4, rg.N.pos, rg.M.pos,));
+            nspaste(np, mat.pointAlongLine(1.4, rg.N.pos, rg.M.pos,));
             {
                 //point p
                 let alpha = rg.alpha.value;

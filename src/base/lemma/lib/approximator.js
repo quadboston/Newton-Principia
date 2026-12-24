@@ -77,10 +77,10 @@
         //sets the function:
         // **api-outputs---divided-diff
         if (separateXYforParamT) {
-            var axt = rg[approxCurveName].xt = mat.calculate_divided_differences(xt);
-            var ayt = rg[approxCurveName].yt = mat.calculate_divided_differences(yt);
+            var axt = rg[approxCurveName].xt = mat.newtonPolynomial(xt);
+            var ayt = rg[approxCurveName].yt = mat.newtonPolynomial(yt);
         } else {
-            var axy = rg[approxCurveName].xy =  mat.calculate_divided_differences(xy);
+            var axy = rg[approxCurveName].xy =  mat.newtonPolynomial(xy);
         }
         var result = {
             t2xy: q2xy, //transition from former notations
@@ -101,10 +101,10 @@
         function q2xy(q) {
             return separateXYforParamT ?
                 [
-                    axt.calculate_polynomial(q),
-                    ayt.calculate_polynomial(q),
+                    axt.valueAt(q),
+                    ayt.valueAt(q),
                 ] :
-                [q, axy.calculate_polynomial(q)];
+                [q, axy.valueAt(q)];
         }
 
         ///generates array of xy where x is par. "t" and is from

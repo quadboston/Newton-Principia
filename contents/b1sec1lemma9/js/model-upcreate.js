@@ -103,9 +103,9 @@
         var modB        = topos('B', bezier.parT2point(tB, modCurvPivots));
         // \\// looking for pointB
 
-        var mod_b       = topos('b', mat.sm(remoteRatio, modB));
-        var mod_c       = topos('c', mat.sm(remoteRatio, modC));
-        var mod_d       = topos('d', mat.sm(remoteRatio, modD));
+        var mod_b       = topos('b', mat.linearCombination(remoteRatio, modB));
+        var mod_c       = topos('c', mat.linearCombination(remoteRatio, modC));
+        var mod_d       = topos('d', mat.linearCombination(remoteRatio, modD));
 
         // //\\ making areas
         toreg('AGE')('vertices', make_points_AGE(modC, modE, tanA));
@@ -119,7 +119,7 @@
         ns.paste(rg.F.pos, rg.AFD.vertices[1]);
         var mod_g = rg['Age'].vertices[1];
         topos('g', mod_g);
-        var mod_f = mat.sm(claimRatio, mod_g);
+        var mod_f = mat.linearCombination(claimRatio, mod_g);
         topos('f', mod_f);
 
 
@@ -255,7 +255,7 @@
         var aa = modCurvPivots[0][x0yIx] - 2 * modCurvPivots[1][x0yIx] + modCurvPivots[2][x0yIx];
         var bb = -2*modCurvPivots[0][x0yIx] + 2 * modCurvPivots[1][x0yIx];
         var cc = modCurvPivots[0][x0yIx] - x0y;
-        var roots = mat.squarePolyRoot(aa, bb, cc);
+        var roots = mat.quadraticRoots(aa, bb, cc);
         if (roots.length === 0) {
             throw "Unexpected no-solution case: do better coding: todm";
         } else if (roots.length === 1) {
@@ -288,7 +288,7 @@
     ///====================================================================
     function const2positions(con, positions) {
         return positions.map(function (pos) {
-            return mat.sm(con, pos);
+            return mat.linearCombination(con, pos);
         });
     }
     //====================================================================

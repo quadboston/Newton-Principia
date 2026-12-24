@@ -31,13 +31,13 @@
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         if (Porb) {
             var {
-                RC, R, curvatureChordSecondPoint, projectionOfCenterOnTangent,
+                centerOfCurvature, radiusOfCurvature, curvatureChordSecondPoint, projectionOfCenterOnTangent,
                 uTangential,
                 posBody, //rg.P.pos
             } = Porb;
             rg.P.q = Porb.q;
             rg.P.pos = posBody;
-            const Rc = R; //curvature radius
+            const Rc = radiusOfCurvature;
 
             if (solvable) {
                 const rrplus = Porb.rrplus; // Q
@@ -80,8 +80,8 @@
             //large would be written in exponent form, which SVG rejects
             const isStraight = stdMod.isStraightAt(Porb);
             if (!isStraight) {
-                rg.C.pos[0] = RC[0];
-                rg.C.pos[1] = RC[1];
+                rg.C.pos[0] = centerOfCurvature[0];
+                rg.C.pos[1] = centerOfCurvature[1];
                 rg.V.pos[0] = curvatureChordSecondPoint[0];
                 rg.V.pos[1] = curvatureChordSecondPoint[1];
             }
@@ -96,7 +96,7 @@
                 const CCName = 'curvatureCircle';
                 var rgCC = toreg(CCName)();
                 if (!isStraight) {
-                    const RCmedpos = ssF.mod2inn(RC,);
+                    const RCmedpos = ssF.mod2inn(centerOfCurvature,);
                     const RRmedpos = sconf.mod2inn_scale * Rc;
                     rgCC.svgel = nssvg.u({
                         svgel: rgCC.svgel,
@@ -177,7 +177,7 @@
         //------------------------------------------------
         // //\\ PZ
         //------------------------------------------------
-        var wwZ = mat.dropLine(
+        var wwZ = mat.pointAlongLine(
             -0.6,     //q
             rg.P.pos, //A
             rg.Y.pos, //B

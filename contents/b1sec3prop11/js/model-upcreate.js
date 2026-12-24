@@ -57,7 +57,7 @@
         rg.T.pos[0] = wwT[0];
         rg.T.pos[1] = wwT[1];
 
-        var Z = mat.dropLine(
+        var Z = mat.pointAlongLine(
                 0.7,
                 rg.P.pos,
                 null,
@@ -70,7 +70,7 @@
         // \\// arc, sagittae and related
         //================================================
 
-        var wwZ = mat.dropLine(
+        var wwZ = mat.pointAlongLine(
             -sconf.extendZ,
             rg.P.pos,
             null,
@@ -119,8 +119,8 @@
         ));
         //point I
         nspaste(rg.I.pos, mat.linesCross(
-            mat.sm(rg.K.pos, -1, rg.D.pos), rg.H.pos, //direction, start
-            mat.sm(rg.S.pos, -1, rg.P.pos), rg.S.pos, //direction, start
+            mat.linearCombination(rg.K.pos, -1, rg.D.pos), rg.H.pos, //direction, start
+            mat.linearCombination(rg.S.pos, -1, rg.P.pos), rg.S.pos, //direction, start
         ));
 
         // graph

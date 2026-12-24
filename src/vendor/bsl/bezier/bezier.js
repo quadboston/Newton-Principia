@@ -290,7 +290,7 @@
         var b = Gsx - Gsy;
         var c = Qsy - Qsx;
 
-        var solution = mat.squarePolyRoot(a, b, c);
+        var solution = mat.quadraticRoots(a, b, c);
         if (solution.length === 1) {
             var t = solution[0];
             if (t < 0 || t > 1) { solution = []; }
@@ -330,11 +330,11 @@
                 does prove (*).
     */
     function zeroBezier2zeroSubbezier(B, C, tS) {
-        var sm = mat.sm;
+        const linearCombination = mat.linearCombination;
         var u = tS;
         return [
-            sm(tS, B),
-            sm(u*u, sm(C, -2, B), 2*u, B)
+            linearCombination(tS, B),
+            linearCombination(u*u, linearCombination(C, -2, B), 2*u, B)
         ];
 
         /*
@@ -365,10 +365,10 @@
     /*
     function zeroBezier2upperSubbezier( B, C, T )
     {
-        var sm = mat.sm;
+        const linearCombination = mat.linearCombination;
         //:converts to coordinate system with origin in C
-        var Cq = sm(-1,C);
-        var Bq = sm(B,Cq);
+        var Cq = linearCombination(-1,C);
+        var Bq = linearCombination(B,Cq);
 
         var Q  = 1-T;
         var newPivots = zeroBezier2zeroSubbezier( Bq, Cq, Q );
@@ -378,8 +378,8 @@
 
         ////but we add the following sugar
         ////converts pivots to original coordinate system
-        var As = sm(newPivots[1],C);
-        var Bs = sm(newPivots[0],C);
+        var As = linearCombination(newPivots[1],C);
+        var Bs = linearCombination(newPivots[0],C);
         var Cs = C;
         return [As,Bs,Cs];
     }
@@ -392,14 +392,14 @@
     ///The same as zeroBezier2upperSubbezier( B, C, T ), but
     ///with 3 input pivots with A in an orbitrary position
     function bezier2upper(pivots, T) {
-        var sm = mat.sm;
+        const linearCombination = mat.linearCombination;
         var A = pivots[0];
         var B = pivots[1];
         var C = pivots[2];
 
         //:converts to coordinate system with origin in C
-        var Cq = sm(A, -1, C);
-        var Bq = sm(B, -1, C);
+        var Cq = linearCombination(A, -1, C);
+        var Bq = linearCombination(B, -1, C);
         var Q  = 1-T;
         var newPivots = zeroBezier2zeroSubbezier(Bq, Cq, Q);
         ////now we have the solution with param u with starting point
@@ -408,8 +408,8 @@
 
         ////but we add the following sugar
         ////converts pivots to original coordinate system
-        var As = sm(newPivots[1], C);
-        var Bs = sm(newPivots[0], C);
+        var As = linearCombination(newPivots[1], C);
+        var Bs = linearCombination(newPivots[0], C);
         var Cs = C;
         return [As, Bs, Cs];
     }
@@ -418,14 +418,14 @@
     ///The same as zeroBezier2zeroSubbezier( B, C, T ), but
     ///with 3 input pivots with A in an orbitrary position
     function bezier2lower(pivots, T) {
-        var sm = mat.sm;
+        const linearCombination = mat.linearCombination;
         var A = pivots[0];
         var B = pivots[1];
         var C = pivots[2];
 
         //:converts to coordinate system with origin in C
-        var Cq = sm(C, -1, A);
-        var Bq = sm(B, -1, A);
+        var Cq = linearCombination(C, -1, A);
+        var Bq = linearCombination(B, -1, A);
         var newPivots = zeroBezier2zeroSubbezier(Bq, Cq, T);
         ////now we have the solution with param u with starting point
         ////at C, middle point Bs, and ending point mapped to Q.
@@ -433,8 +433,8 @@
 
         ////but we add the following sugar
         ////converts pivots to original coordinate system
-        var Bs = sm(newPivots[0], A);
-        var Cs = sm(newPivots[1], A);
+        var Bs = linearCombination(newPivots[0], A);
+        var Cs = linearCombination(newPivots[1], A);
         return [A, Bs, Cs];
     }
     // //\\// helpers

@@ -45,7 +45,7 @@
         rg.T.pos[0] = wwT[0];
         rg.T.pos[1] = wwT[1];
 
-        var Z = mat.dropLine(
+        var Z = mat.pointAlongLine(
             0.7,
             rg.P.pos,
             null,
@@ -127,7 +127,7 @@
 
         //getting V
         var DCsq_PCsq = mat.unitVector(DK).v2 / mat.unitVector(PG).v2;
-        var wwu = mat.pointPlusTVector(
+        var wwu = mat.pointAlongLine(
             DCsq_PCsq, //t,
             rg.v.pos, //A,
             rg.G.pos, //B,

@@ -9,15 +9,14 @@
 
     mat.rotatesVect         = rotatesVect;
     mat.unitVector          = unitVector;
-    mat.vector2normalOrts   = vector2normalOrts;
+    mat.unitAndNormal   = unitAndNormal;
     mat.p1_to_p2            = p1_to_p2;
     mat.linesCross          = linesCross;
     mat.dropPerpendicular   = dropPerpendicular;
-    mat.dropLine            = dropLine;
-    mat.pointPlusTVector    = dropLine;
+    mat.pointAlongLine            = pointAlongLine;
     mat.lineSegmentsCross   = lineSegmentsCross;
     mat.angleBetweenLines   = angleBetweenLines;
-    mat.sm                  = sm;
+    mat.linearCombination                  = linearCombination;
     mat.scalarProduct       = scalarProduct;
     mat.squaredDistance     = squaredDistance;
     mat.lengthOf            = lengthOf;
@@ -35,7 +34,7 @@
                 A,b,B   - comb A+bB
                 a,A,b,B - comb aA+bB
     */
-    function sm(arg) {
+    function linearCombination(arg) {
         let a = 1;
         let b = 1;
         let B = [0, 0];
@@ -101,7 +100,7 @@
     ///Given 2d-vector in input, returns unit normal to it.
     ///Normal = anticlockwise-PI/2-turned-given-vector.
     ///If abs < 1e-100, then norm and unit are constructed arbitrarily,
-    function vector2normalOrts(vector) {
+    function unitAndNormal(vector) {
         const v2 = vector[0]*vector[0] + vector[1]*vector[1];
         const abs = Math.sqrt(v2);
         const unit = abs < 1e-100 ? [1, 0] : [vector[0]/abs, vector[1]/abs,];
@@ -185,19 +184,19 @@
     ///*****************************************
     /// possible mess:
     /// compare: this may replace this sub:
-    ///         mat.dropLine( 1, null, null, rg.p.pos, uu, udir * sop.Kepler_v )
-    ///         mat.sm( sop.Kepler_v*udir, uu, 1, rg.p.pos )
+    ///         mat.pointAlongLine( 1, null, null, rg.p.pos, uu, udir * sop.Kepler_v )
+    ///         mat.linearCombination( sop.Kepler_v*udir, uu, 1, rg.p.pos )
     ///*****************************************
     ///adds t*vector to point start
     ///inputs:    A,B,start - 2-dim. vectors,
     ///           t - distance parameter,
     ///returns:   u = start + (B-A)*t
     ///
-    ///variant: canonical: res = dropLine(... = A + (B-A)t,
-    ///variant: res = dropLine(... = A + direction * directionLength
-    ///variant: res = dropLine(... = start + direction * directionLength
-    ///variant: res = dropLine(... = start + direction * t
-    function dropLine(
+    ///variant: canonical: res = pointAlongLine(... = A + (B-A)t,
+    ///variant: res = pointAlongLine(... = A + direction * directionLength
+    ///variant: res = pointAlongLine(... = start + direction * directionLength
+    ///variant: res = pointAlongLine(... = start + direction * t
+    function pointAlongLine(
         t,      //t - distance parameter,
         A,
         B,

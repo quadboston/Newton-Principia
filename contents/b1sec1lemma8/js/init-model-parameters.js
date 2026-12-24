@@ -140,7 +140,7 @@
         const orTan = rg.originalGapTangent = {};
         orTan.tangent = 0;
         orTan.angle = 0;
-        mat.calculate_divided_differences(
+        mat.newtonPolynomial(
             sconf.givenCurve_pivots_inModel
         );
 

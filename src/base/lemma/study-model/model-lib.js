@@ -104,7 +104,7 @@
         var points = XY.split('');
         var A = rg[points[0]].pos;
         var B = rg[points[1]].pos;
-        return mat.circumscribeCircleOverChordAndBothNormals(null, A, B);
+        return mat.verticalDiameter(null, A, B);
     }
 
     //===============================================================
@@ -127,7 +127,7 @@
     }
 
     ///Assigns: "A=scale,C,D,S"
-    ///         Arguments are similar to mat.dropLine()
+    ///         Arguments are similar to mat.pointAlongLine()
     ///         [,S] is optional
     ///         Draws line segment parallel line CD from point C [or S ]
     ///         and assigns pos to A.
@@ -138,7 +138,7 @@
         var operands = assigmentPoints[1].split(',');
         nspaste(
             rg[assigmentPoints[0]].pos,
-            mat.dropLine(
+            mat.pointAlongLine(
                 parseFloat(operands[0]),
                 rg[operands[1]].pos,
                 rg[operands[2]].pos,

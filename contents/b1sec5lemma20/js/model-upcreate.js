@@ -79,7 +79,7 @@
     function q2rg(parQ, pname) {
         const pem = sData.polar_ell_model;
         pem.q = parQ;
-        var { point, tangent } = mat.polar_ellipse(pem);
+        var { point, tangent } = mat.pointOnConic(pem);
         pos8tg_2_rg(pname, point, tangent);
         return rg[pname];
     }
@@ -209,7 +209,7 @@
         brsObj.BRANCH_COMPLETER = 3;
         brsObj.formula = function (q) {
             brsObj.q = q;
-            const orb = mat.polar_ellipse(brsObj);
+            const orb = mat.pointOnConic(brsObj);
             return {
                 point: orb.point,
                 pointPar: orb.ro,

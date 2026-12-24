@@ -207,7 +207,7 @@
         const pp = rg.V.pos;
         const up = mat.unitVector( pp ).unitVec;
         const rv = mat.rotatesVect( up, angleOmega );
-        const np = mat.sm( pp, sliderAbs, rv ); //A,b,B
+        const np = mat.linearCombination( pp, sliderAbs, rv ); //A,b,B
         nspaste( rg.omegaHandle.pos, np );
     }
     */

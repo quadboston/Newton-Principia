@@ -145,7 +145,7 @@
                 {
                     //now, makes force impulsesAracc[ pi-1 ]
                     //normal to original force
-                    let orts = mat.vector2normalOrts(impulses[pi-1]);
+                    let orts = mat.unitAndNormal(impulses[pi-1]);
                     let df = -forceAbs * //pure forses timeStep *
                              rg.forceAracc.tangentialForcePerCentripetal_fraction;
                     var fAracc = [df * orts.norm[0], df * orts.norm[1]];

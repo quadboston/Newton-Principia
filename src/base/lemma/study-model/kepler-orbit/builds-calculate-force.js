@@ -18,7 +18,7 @@
     ///true where the curve is straight at orbit point bP: no force acts
     ///there, and the center of curvature has no finite position
     function isStraightAt(bP) {
-        return !(Math.abs(bP.R) < STRAIGHT_CURVATURE_RADIUS);
+        return !(Math.abs(bP.radiusOfCurvature) < STRAIGHT_CURVATURE_RADIUS);
     }
 
 

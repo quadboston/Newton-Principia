@@ -99,12 +99,12 @@
         const uNormal = bk < 0 ?
             [uTangential[1], -uTangential[0],] : //clockwise
             [-uTangential[1], uTangential[0],];  //counter-clockwise;
-        const R = c < INFINITY_PROTECTOR ? 1/INFINITY_PROTECTOR : 1/c;
+        const radiusOfCurvature = c < INFINITY_PROTECTOR ? 1/INFINITY_PROTECTOR : 1/c;
 
         //vector from body to curvature circle center
-        const RR = [uNormal[0]*R, uNormal[1]*R];
+        const RR = [uNormal[0]*radiusOfCurvature, uNormal[1]*radiusOfCurvature];
         //curvature circle center
-        const RC = [RR[0]+posBody[0], RR[1]+posBody[1],];
+        const centerOfCurvature = [RR[0]+posBody[0], RR[1]+posBody[1],];
 
 
         //Calculate r (position of body relative to center of forces), includes
@@ -156,8 +156,8 @@
             uTangential,
 
             uNormal, //unit curvature vector
-            R,  //curvature radius
-            RC,
+            radiusOfCurvature,
+            centerOfCurvature,
             curvatureChordSecondPoint,
             projectionOfCenterOnTangent,
 

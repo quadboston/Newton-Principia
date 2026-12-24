@@ -5,7 +5,7 @@
 
 
     function customizePoints(rg, op, uTangential) {
-        nspaste(rg.G.pos, mat.dropLine(
+        nspaste(rg.G.pos, mat.pointAlongLine(
             null, rg.P.pos, rg.C.pos, null, null, 0.4 * op.latus));
         nspaste(rg.M.pos, mat.linesCross(
                 uTangential,

@@ -16,7 +16,7 @@
         const solvable = ssD.solvable;
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         var {
-            RC, R, curvatureChordSecondPoint, projectionOfCenterOnTangent,
+            centerOfCurvature, radiusOfCurvature, curvatureChordSecondPoint, projectionOfCenterOnTangent,
             uTangential,
             posBody,
         } = Porb;
@@ -25,7 +25,7 @@
         rg.P.pos[1] = posBody[1];
         const rr0 = rg.P.pos;
         const posCenterOfForces = rg.S.pos;
-        const Rc = R; //curvature radius
+        const Rc = radiusOfCurvature;
 
         if (solvable) {
             const rrplus = Porb.rrplus;
@@ -80,15 +80,15 @@
         //================================================
         // //\\ curvature circle
         //================================================
-        rg.C.pos[0] = RC[0];
-        rg.C.pos[1] = RC[1];
+        rg.C.pos[0] = centerOfCurvature[0];
+        rg.C.pos[1] = centerOfCurvature[1];
         rg.V.pos[0] = curvatureChordSecondPoint[0];
         rg.V.pos[1] = curvatureChordSecondPoint[1];
         rg.Y.pos[0] = projectionOfCenterOnTangent[0];
         rg.Y.pos[1] = projectionOfCenterOnTangent[1];
 
         {
-            const RCmedpos = ssF.mod2inn(RC,);
+            const RCmedpos = ssF.mod2inn(centerOfCurvature,);
             const RRmedpos = sconf.mod2inn_scale * Rc;
 
             //todo nearly bug: why create svg and set cls every time?
@@ -180,7 +180,7 @@
         //------------------------------------------------
         // //\\ PZminus
         //------------------------------------------------
-        var wwZ = mat.dropLine(
+        var wwZ = mat.pointAlongLine(
             -0.6,
             rg.P.pos,
             null,
