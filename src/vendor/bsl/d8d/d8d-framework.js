@@ -15,7 +15,7 @@
     /// //\\ inits common framework for the set of  point-draggees
     ///      There can be as many frameworks as one wishes.
     ///this function is never called outside of createsFW__8__executes_dragWr_gens_list
-    ///(except workplace-dividor.js),
+    ///(except pane-divider.js),
     ///
     ///making finalizes-custDraggers8toolsSliders.js::findDraggee() an effective
     ///default finder instead of d8d-framework.js::findDraggee_default()

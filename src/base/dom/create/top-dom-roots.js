@@ -42,7 +42,7 @@
         //==============================================================
 
         sDomF.build_menu_top_leafs_placeholders();
-        wrkwin.createDividorResizer();
+        wrkwin.createsDivider();
     }
 
 
