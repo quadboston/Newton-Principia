@@ -1,26 +1,7 @@
 (function () {
-    var { ns,  fmethods, haff, haz, has, nspaste, wrkwin, fconf,
+    var { ns, fmethods, haff, nspaste, wrkwin, fconf,
         sconf, ssF, sDomN, dividorFractions, stdMod, }
-        = window.b$l.apptree({ sDomNExportList: {
-            bgImgOffset: 0,    //fake initial value before resize ran
-            bgImgW: 1000,      //fake initial value before resize ran
-        },
-    });
-    //allowed to be overriden
-    ssF.gets_LEGEND_FIXED_FRACTION = gets_LEGEND_FIXED_FRACTION;
-
-    /// chain-dispatches callback "resizeHappened"
-    (function () {
-        var hazR = haz(fmethods, 'resizeHappened');
-        fmethods.resizeHappened  = hazR ?
-                () => {
-                    hazR();
-                }
-            :
-                ()=>{}
-            ;
-    })();
-
+        = window.b$l.apptree({});
     wrkwin.start8finish_media8Ess8Legend_resize__upcreate =
            start8finish_media8Ess8Legend_resize__upcreate;
     return;
@@ -35,18 +16,6 @@
              draggerMove,
              doDividorSynch,
     ) {
-        //-------------------------------------------------------------
-        // todm: do we ever need this?
-        // asp
-        //     NOTE: stdMod.bgImgAsp thing is irrelevant to maintaining
-        //           veritcal offsets hierarchy,
-        //           the hierarchy id defined by "inner..." or
-        //           "picture..." dims,
-        //           ??? see // **api innerMediaHeight
-        //var bgImg       = stdMod.imgRk.dom$();
-        //stdMod.bgImgAsp = haz( sconf, 'bgImgAsp' ) ||
-        //                  bgImg.naturalHeight / bgImg.naturalWidth;
-        //-------------------------------------------------------------
         // legend tables shown only in some subessays must be shown or
         // hidden for the current one before the legend is measured
         haff(ssF, 'updatesLegendTablesDisplay');
@@ -61,7 +30,6 @@
                 doDividorSynch,
             });
         }
-        fmethods.resizeHappened();
         haff(stdMod, 'model8media_upcreate');
     }
     ///========================================================
@@ -81,7 +49,6 @@
         // partition on page load.
         // note: will need to be adjusted if nav bar layout changes
         let navBarHeight = 76;
-        //let navBarHeight = sDomN.pageNavTopBar$.box().height;
 
         var SSceneH     = window.innerHeight -
                           (fconf.doDisplayPageTopNavigatMenu ?
@@ -101,35 +68,24 @@
         //-------------------------------------------
         // //\\ calculates legend
         //-------------------------------------------
-        const STATIC_LEGEND = ssF.gets_LEGEND_FIXED_FRACTION();
         let legendWidth = 0, legendHeight = 0;
-        if (STATIC_LEGEND) {
-            console.log('static legend');
-            //todo: this doesn't ever seem to be true
 
-            ////makes synch with babylon and custom svg easier,
-            ////takes "legend" as a reminder after LEGEND_FIXED_FRACTION,
-            legendHeight = SSceneH * STATIC_LEGEND;
-            //for start, simply takes remainder from txt
-            legendWidth = winW - fconf.ESSAY_MIN_WIDTH;
-        } else {
-            //measures container legend box children
-            stdMod.legendRoot$.children(child => {
-                var boxChild = child.getBoundingClientRect();
-                legendWidth = Math.max(legendWidth, boxChild.width);
-                legendHeight = Math.max(legendHeight, boxChild.height);
-            });
+        //measures container legend box children
+        stdMod.legendRoot$.children(child => {
+            var boxChild = child.getBoundingClientRect();
+            legendWidth = Math.max(legendWidth, boxChild.width);
+            legendHeight = Math.max(legendHeight, boxChild.height);
+        });
 
-            //measures container legend box itself
-            const boxLegend = stdMod.legendRoot$().getBoundingClientRect();
-            legendWidth = Math.max(legendWidth, boxLegend.width);
+        //measures container legend box itself
+        const boxLegend = stdMod.legendRoot$().getBoundingClientRect();
+        legendWidth = Math.max(legendWidth, boxLegend.width);
 
-            legendHeight += 60;
-            //adds gap at bottom page so data doesn't
-            //overlap version number
+        legendHeight += 60;
+        //adds gap at bottom page so data doesn't
+        //overlap version number
 
-            legendHeight = Math.max(legendHeight, boxLegend.height);
-        }
+        legendHeight = Math.max(legendHeight, boxLegend.height);
         const consideredLegendWidth = Math.min(legendWidth, winW - fconf.ESSAY_MIN_WIDTH);
         //-------------------------------------------
         // \\// calculates legend
@@ -158,7 +114,7 @@
             proposedRightW = frac[1] / (frac[0] + frac[1]) * winW - draggerMove;
         }
         proposedRightW = Math.max(
-            STATIC_LEGEND ? 0 : consideredLegendWidth,
+            consideredLegendWidth,
             fconf.MODEL_MIN_WIDTH,
             proposedRightW
         );
@@ -221,11 +177,10 @@
         //but, really available width can be smaller:
 
         //***************************************************************************
-        //svgW_min and svgH_min are narrowestASP-synched narrowest dimensions
+        //svgW_min is narrowestASP-synched narrowest width
         var svgW_min = Math.min(
             proposedRightW - sconf.main_horizontal_dividor_width_px,
             svgW_Leg);
-        var svgH_min = svgW_min * stdMod.simSceSvg_narrowestAsp;
         //***************************************************************************
 
         //a lemma can prefer its legend below the media, as an orbit lemma
@@ -243,10 +198,7 @@
         //      legend stays on the right from model
         //-------------------------------------------------------------
         if (
-            //never wide if ...FIXED...
-            !STATIC_LEGEND
-            &&
-            (stdMod.prefersLegendBelowMedia ?
+            stdMod.prefersLegendBelowMedia ?
                 mediaW_legendRight > mediaW_legendBelow :
                 (
                 svgW_Leg + consideredLegendWidth < proposedRightW &&
@@ -255,9 +207,7 @@
                 //doesn't give right side space to legend: will look silly,
                 simSceneH/proposedRightW < 3*legendHeight/consideredLegendWidth
                 )
-            )
         ) {
-            //console.log('wide screen');
             ////wide screen
             var wideScreen_flag = true;
             simSceneH -= 50; // margin at bottom of page (give version # space)
@@ -269,10 +219,9 @@
                                         - bases_slidersH),
                                     svgW);
             var legendMargin    = 7;
-            //var bgImgOffset     = Math.max( 0, ( svgW - bgImgW - 20 ) / 2 );
             var bgImgOffset     = Math.max(0, (svgW - bgImgW) / 2);
             var simSceneW       = svgW + 20; // so tool tip and sliderGroup$ line up to svg canvas
-            var svgSceneW       = svgW; //proposedRightW - legendWidth;
+            var svgSceneW       = svgW;
             var svgSceneH       = simSceneH;
         //-------------------------------------------------------------
         // \\// wide screen,
@@ -293,19 +242,11 @@
             //:does set setting legendMarginr
             //-------------------------------------------------
             //does centering legend below the media
-            if (STATIC_LEGEND) {
-                ////for STATIC_LEGEND, legend dom is ignored
-                var legendMargin = 0;
-            } else {
-                var legendMargin = Math.max(0,
-                    ((proposedRightW - consideredLegendWidth
-                    )) / 2);
-            }
+            var legendMargin = Math.max(0,
+                (proposedRightW - consideredLegendWidth) / 2);
             var bgImgOffset = Math.max(0,
-                ((proposedRightW - bgImgW
-                    //- 20    //todm:
-                )) / 2);
-            var simSceneW = proposedRightW + 20; // bgImgOffset * 2 + bgImgW;
+                (proposedRightW - bgImgW) / 2);
+            var simSceneW = proposedRightW + 20;
             var svgSceneW = simSceneW;
         }
         //===============================================
@@ -334,13 +275,11 @@
         var picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
         //apparently "basic svg width( bgPictureWidth ) + margins(due widening screen)
         stdMod.svgVB_W        = stdMod.svgSceneW * picCSS_2_svgmodel;
-        stdMod.svgVB_H        = stdMod.svgSceneH * picCSS_2_svgmodel;//sconf.innerMediaHeight;
+        stdMod.svgVB_H        = stdMod.svgSceneH * picCSS_2_svgmodel;
         stdMod.svgVB_offsX    = -stdMod.bgImgOffset * picCSS_2_svgmodel;
         //--------------------------------------------------------------------
         // \\// exports sizes
         //--------------------------------------------------------------------
-
-        //console.log(stdMod.simSceneH);
 
         //===============================================
         // //\\ phase 5. finalizes widths and heights
@@ -375,13 +314,8 @@
             bgImgW,
             bgImgOffset,
 
-            svgSceneH,
             svgSceneW,
-
-            legendWidth,
-            legendHeight,
             legendMargin,
-            bases_slidersH,
         });
         //===============================================
         // \\// phase 5. finalizes widths and heights
@@ -432,7 +366,6 @@
                 .css('top', '-80px')
                 .css('left', '0px')
                 .css('width', `${sliderWidth}px`);
-                ;
                 stdMod.simSceneH = stdMod.svgVB_H + 750;
         } else {
             const legendHeight = stdMod.legendRoot$().getBoundingClientRect().height;
@@ -477,7 +410,7 @@
 
         makes_svgViewBox();
         doesTopContainersSizing();
-        wrkwin.buildsMobile({});
+        wrkwin.buildsMobile();
     }
 
 
@@ -514,10 +447,6 @@
         stdMod.mmedia.setAttributeNS(
             null, 'viewBox', viewBox,
         );
-    }
-
-    function gets_LEGEND_FIXED_FRACTION() {
-        return false;
     }
 
     function calculateSliderWidth() {

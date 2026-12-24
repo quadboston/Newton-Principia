@@ -299,17 +299,16 @@ const {
         //       appar. needed for:
         //              dom2model-scales.js::out2inn() and
         //              dom2model-scales.js::inn2outparent()
-        stdMod.bgImgOffset = sDomN.bgImgOffset;
-        stdMod.bgImgW = sDomN.bgImgW;
+        stdMod.bgImgOffset = 0;
+        stdMod.bgImgW = 1000;
         //======================================================
 
         //================================================================
         // **api simSceSvg_narrowestAsp
         //Asp when scene svg is shrinked to minimal possible value,
         //when svg-width fits bg image width:
-        //todo rename with simSceSvg_narrowestAsp
-        stdMod.sceBgAspR = stdMod.simSceSvg_narrowestAsp =
-        sconf.innerMediaHeight/sconf.innerMediaWidth;
+        stdMod.simSceSvg_narrowestAsp =
+            sconf.innerMediaHeight/sconf.innerMediaWidth;
         //======================================================
         // \\// stdModPatch
         //======================================================

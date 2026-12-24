@@ -1,12 +1,11 @@
 (function () {
-    var { sn, $$, haz, has, fmethods, eachprop, fconf, sconf, sDomN, wrkwin,
-        stdMod, } = window.b$l.apptree({ ssFExportList: { }, });
+    var { haz, sDomN, wrkwin, stdMod, } = window.b$l.apptree({});
     wrkwin.buildsMobile     = buildsMobile;
     wrkwin.buildsNonMobile  = buildsNonMobile;
     return;
 
 
-    function buildsMobile({}) {
+    function buildsMobile() {
         //------------------------------------------------------------------
         // //\\ essays css
         // //\\ very tedious way to get the necessary height of visible text
@@ -42,8 +41,6 @@
         // //\\ medias spatial css
         //----------------------------------------------------------------
         stdMod.svgScene.style.width = '100%';
-        //amends desktop setting
-        //sDomN.simSScene$.css( 'height', 'auto' );
         var imgDom$ = haz(stdMod.imgRk, 'dom$');
         imgDom$ && imgDom$  //if image exists
             .css('width', '100%')
@@ -89,37 +86,17 @@
         bgImgW,
         bgImgOffset,
 
-        svgSceneH,
         svgSceneW,
-
-        legendWidth,
-        legendHeight,
         legendMargin,
-        bases_slidersH,
     }) {
         //-------------------------------------------------------------
         // //\\ essay
         //      width is a scapegoat for failing width adjustment
         //-------------------------------------------------------------
-        //this patch is against breakage when tool-sliders are on
-        var l6patch =
-                (
-                    fconf.sappId === 'b3lemma5' ||
-                    fconf.sappId === 'b1sec1lemma6' ||
-                    fconf.sappId === 'b1sec1lemma7'
-                )
-                ?
-                essayWidth * 160 / 800
-                :
-                0
-        ;
         var essW_str  = (essayWidth
             // manual safety patch
             // decrease essay to give more space for fluind media and legend
-            //- 20    //fails, todm
-            - 40       //works
-            //- l6patch
-
+            - 40
             ).toFixed()+'px';
         var essH_str = (SSceneH
                             - 20  //todm
@@ -162,12 +139,8 @@
 
         //---------------------------------------------------------
         // //\\ legend css
-        //      note: for STATIC_LEGEND, legend dom is ignored
         //---------------------------------------------------------
         if (wideScreen_flag) {
-            //todo ???
-            //var ww = fconf.sappId.indexOf('lemma2') === 0 ||
-            //         fconf.sappId === 'lemma3' ? 20 : 0;
             stdMod.legendRoot$
                 .css('left', (svgSceneW + legendMargin).toFixed() + 'px')
                 .css('top', '0px')
@@ -190,9 +163,7 @@
         ///this only modifies a whole CSS for this element
         ///the whole CSS in in file fapp.css.js
         // //\\ video preparations
-        //.todm why 0.8? box-sizing model?
-        //var videoW    = textPaneW_perc / 100 * bgImgW * 0.8;
-        var videoW      = essayWidth; // * 0.8;
+        var videoW      = essayWidth;
         var videoH      = videoW*10/16;
         var videoW_px   = videoW.toFixed(2) + 'px';
         var videoH_px   = videoH.toFixed(2) + 'px';

@@ -1,6 +1,5 @@
 (function () {
     var {
-        //nsd, //vital-for-mobile
         $$, nspaste, cssp, d8dp,
         fapp, fmethods, fconf, sDomN, wrkwin, dividorFractions,
         amode,
@@ -103,8 +102,6 @@
         //.........................................
         var D8D_fw = fmethods.panesD8D = d8dp.crePointFW_BSLd8d1CHAMBER({
             dragSurface: fapp.fappRoot$(),
-            //todM : do this:
-            //DRAG_POINTS_THROTTLE_TIME : fconf.DRAG_POINTS_THROTTLE_TIME
         });
 
         ///============================================================
@@ -137,8 +134,6 @@
                     wrkwin.storePosPartitionHandle();
                     break;
                 case 'move':
-                    //vital-for-mobile
-                    //nsd('mv: res and sl');
                     //Move the partition handle, and adjust the width
                     //of the text and model areas.
                     const xOffset = arg.surfMove[0];
