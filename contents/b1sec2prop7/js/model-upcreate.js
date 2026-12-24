@@ -1,6 +1,6 @@
 (function () {
     var { $$, nsmethods, nssvg, mat, has, ssF, ssF, ssD, stdMod, amode, sconf,
-        rg, toreg, mcurve, } = window.b$l.apptree({ stdModExportList: {
+        rg, toreg, mcurve, nspaste, } = window.b$l.apptree({ stdModExportList: {
             model_upcreate, }, });
     //the graph's y range when the orbit was last solvable
     let lastSolvableGraphYRange = null;
@@ -16,7 +16,8 @@
         const solvable = ssD.solvable;
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         var {
-            centerOfCurvature, radiusOfCurvature, curvatureChordSecondPoint, projectionOfCenterOnTangent,
+            centerOfCurvature, radiusOfCurvature,
+            curvatureChordSecondPoint, projectionOfCenterOnTangent,
             uTangential,
             posBody,
         } = Porb;
@@ -25,7 +26,6 @@
         rg.P.pos[1] = posBody[1];
         const rr0 = rg.P.pos;
         const posCenterOfForces = rg.S.pos;
-        const Rc = radiusOfCurvature;
 
         if (solvable) {
             const rrplus = Porb.rrplus;
@@ -89,7 +89,7 @@
 
         {
             const RCmedpos = ssF.mod2inn(centerOfCurvature,);
-            const RRmedpos = sconf.mod2inn_scale * Rc;
+            const RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
 
             //todo nearly bug: why create svg and set cls every time?
             const CCName = 'curvatureCircle';
@@ -120,10 +120,10 @@
         //================================================
         // //\\ decorations
         //================================================
-        //Sets dynamic point A, this point is not angle reference,
-        //Assigns: "A=scale,C,D,S"
+        //Sets dynamic point A, this point is not angle reference:
+        //line VC extended to twice its length from V
         if (amode.subessay !== 'corollary2' && amode.subessay !== 'corollary3') {
-            ssF.dropLine('A=2,V,C');
+            nspaste(rg.A.pos, mat.pointAlongLine(2, rg.V.pos, rg.C.pos));
         }
         //for graph
         rg.SP.vector = mat.p1_to_p2(rg.S.pos, rg.P.pos,);
@@ -180,13 +180,7 @@
         //------------------------------------------------
         // //\\ PZminus
         //------------------------------------------------
-        var wwZ = mat.pointAlongLine(
-            -0.6,
-            rg.P.pos,
-            null,
-            null,
-            uTangential,
-        );
+        var wwZ = mat.linearCombination(rg.P.pos, -0.6, uTangential);
         rg.Zminus.pos[0] = wwZ[0];
         rg.Zminus.pos[1] = wwZ[1];
         //------------------------------------------------

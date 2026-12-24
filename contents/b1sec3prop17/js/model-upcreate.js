@@ -82,7 +82,6 @@
 
         // dragger R
         {
-            //pointAlongLine(... = start + direction * t
             let udir = op.cosOmega * cosOmega + op.om * sinOmega;
             nspaste(
                 rg.R.pos,
@@ -132,7 +131,6 @@
 
             //sample speed vector
             {
-                //pointAlongLine(... = start + direction * t
                 let udir = sop.cosOmega * cosOmega + sop.om * sinOmega;
                 nspaste(
                     rg.point_r.pos,

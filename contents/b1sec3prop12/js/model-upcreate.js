@@ -47,13 +47,7 @@
         nspaste(rg.T.pos, mat.dropPerpendicular(rg.Q.pos, rg.S.pos, rg.P.pos));
 
         nspaste(rg.Z.pos,
-            mat.pointAlongLine(
-                1.3,
-                rg.P.pos,
-                null,
-                null,
-                uTangential,
-            )
+            mat.linearCombination(rg.P.pos, 1.3, uTangential)
         );
         //================================================
         // \\// arc, sagittae and related
@@ -61,13 +55,7 @@
 
         // Zminus
         nspaste(rg.Zminus.pos,
-            mat.pointAlongLine(
-                -1.3,
-                rg.P.pos,
-                null,
-                null,
-                uTangential,
-            )
+            mat.linearCombination(rg.P.pos, -1.3, uTangential)
         );
         nspaste(rg.A.pos, q2xy(Math.PI));
         nspaste(rg.AA.pos, q2xy(0));
@@ -92,8 +80,7 @@
         let K = mat.linearCombination(rg.C.pos,  DC, uTangential);
         nspaste(rg.K.pos, K);
         //is this a numerical glitch in the Book?:
-        //nspaste( rg.K.pos, mat.pointAlongLine(  2.13, rg.C.pos, rg.P.pos, null,
-        //                                  uTangential) );
+        //nspaste(rg.K.pos, mat.linearCombination(rg.C.pos, 2.13, uTangential));
 
         //conjugate diameters and tangents
         stdMod.customizePoints(rg, op, uTangential);

@@ -94,7 +94,7 @@
             sop.sagittaDelta_q_initial = 0.4; //decoration
         }
         // speed
-        var { Kepler_v, cosOmega, om } = mat.conics.innerPars2innerPars({
+        var { Kepler_v, cosOmega, om } = mat.conics.velocityOnConic({
                 lat: sop.latusInitial,
                 fi: sop.PparQ_initial,
                 e: sop.initialEccentricity,
@@ -124,7 +124,7 @@
             stdMod.establishesEccentricity(op.initialEccentricity);
         }
         // speed
-        var { Kepler_v, cosOmega, om } = mat.conics.innerPars2innerPars({
+        var { Kepler_v, cosOmega, om } = mat.conics.velocityOnConic({
                 lat: op.latusInitial,
                 fi: PparQ,
                 e: op.initialEccentricity,

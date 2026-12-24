@@ -31,13 +31,13 @@
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         if (Porb) {
             var {
-                centerOfCurvature, radiusOfCurvature, curvatureChordSecondPoint, projectionOfCenterOnTangent,
+                centerOfCurvature, radiusOfCurvature,
+                curvatureChordSecondPoint, projectionOfCenterOnTangent,
                 uTangential,
                 posBody, //rg.P.pos
             } = Porb;
             rg.P.q = Porb.q;
             rg.P.pos = posBody;
-            const Rc = radiusOfCurvature;
 
             if (solvable) {
                 const rrplus = Porb.rrplus; // Q
@@ -97,7 +97,7 @@
                 var rgCC = toreg(CCName)();
                 if (!isStraight) {
                     const RCmedpos = ssF.mod2inn(centerOfCurvature,);
-                    const RRmedpos = sconf.mod2inn_scale * Rc;
+                    const RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
                     rgCC.svgel = nssvg.u({
                         svgel: rgCC.svgel,
                         parent: stdMod.mmedia,
@@ -177,11 +177,7 @@
         //------------------------------------------------
         // //\\ PZ
         //------------------------------------------------
-        var wwZ = mat.pointAlongLine(
-            -0.6,     //q
-            rg.P.pos, //A
-            rg.Y.pos, //B
-        );
+        var wwZ = mat.pointAlongLine(-0.6, rg.P.pos, rg.Y.pos);
         rg.Z.pos[0] = wwZ[0];
         rg.Z.pos[1] = wwZ[1];
         //------------------------------------------------

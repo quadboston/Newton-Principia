@@ -148,7 +148,7 @@
                     let orts = mat.unitAndNormal(impulses[pi-1]);
                     let df = -forceAbs * //pure forses timeStep *
                              rg.forceAracc.tangentialForcePerCentripetal_fraction;
-                    var fAracc = [df * orts.norm[0], df * orts.norm[1]];
+                    var fAracc = [df * orts.normal[0], df * orts.normal[1]];
 
                     //adds normal accelerating component to "legacy impulse"
                     impulsesAracc[pi-1] = [fx+fAracc[0], fy+fAracc[1]];

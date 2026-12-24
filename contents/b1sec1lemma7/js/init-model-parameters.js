@@ -165,7 +165,6 @@
             fun: ssD.repoConf[0].fun,
             curveStartParam: rg.A.pos[0],
             curveEndParam: rg.B.pos[0],
-            funIsAVector: true,
             calculationAccuracy: 1e-4*rg.AB.abs,
         });
 

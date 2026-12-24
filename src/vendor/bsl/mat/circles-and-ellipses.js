@@ -1,78 +1,63 @@
 (function () {
-    const mat     = window.b$l.sn('mat');
-
+    const mat = window.b$l.sn('mat');
     mat.pointOnEllipse = pointOnEllipse;
     mat.pointOnConic = pointOnConic;
     mat.verticalDiameter = verticalDiameter;
     return;
 
 
-    ///definition:  ellipse = ((x-x0)/a)^2 + (y-y0)/b)^2 = 1;
-    ///input:       ellipse = r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
-    //              if given, rotationRads rotates around position x0,y0;
-    ///returns:     point x,y at parameter t
-    function pointOnEllipse(args) {
-        const { t, a, b, x0, y0 } = args;
-        const t0 = args.t0 || 0;
-        const rotationRads = args.rotationRads || 0;
-        const rC = Math.cos(rotationRads);
-        const rS = Math.sin(rotationRads);
-
-        const cos = Math.cos(t+t0);
-        const sin = Math.sin(t+t0);
-        const xx = a*cos; //real coordinate
-        const yy = b*sin;
-
-        const x = xx * rC - yy * rS + x0;
-        const y = xx * rS + yy * rC + y0;
-        return { x, y };
+    //returns the point { x, y } at parameter t of the ellipse
+    //  [a*cos(t+t0), b*sin(t+t0)],
+    //rotated by rotationRads and then moved to center x0, y0
+    function pointOnEllipse({ t, a, b, x0, y0, t0, rotationRads }) {
+        const angle = t + (t0 || 0);
+        const [x, y] = mat.rotatesVect(
+            [a*Math.cos(angle), b*Math.sin(angle)],
+            rotationRads || 0,
+        );
+        return { x: x + x0, y: y + y0 };
     }
 
 
+    //returns, for the conic r = latus2 / (1 - e*cos(q - q0)) around its focus:
+    //  point    the position at angle q
+    //  tangent  the unit tangent vector there
+    //  ro       the distance r from the focus, negative on the second branch
+    //           of a hyperbola
     function pointOnConic({
-        q,      //angle
-        q0,     //starting angle
-        e,      //excentricity
+        q,
+        q0,     //angle of the conic's axis
+        e,      //eccentricity
         latus2, //half of the latus rectum
-        focus,
+        focus,  //position of the focus
     }) {
-        const fi = q-q0;
-        const cosFi = Math.cos(fi);
-        const sinFi = Math.sin(fi);
         const cosQ = Math.cos(q);
         const sinQ = Math.sin(q);
 
-        const e1 = 1-e*cosFi;
-        const inve = Math.abs(e1) < 1e-30 ? 1e+30 : 1/e1;
-        const ro = latus2 * inve;
-        const point = [ro*cosQ+focus[0], ro*sinQ+focus[1]];
-        const drodq = -e*sinFi*inve*inve;
-        const drdqX = drodq * cosQ - inve * sinQ;
-        const drdqY = drodq * sinQ + inve * cosQ;
-        const a = 1/Math.sqrt(drdqX*drdqX + drdqY*drdqY);
-        const tangent = [drdqX * a, drdqY * a]; //=unit tangent
+        const denominator = 1 - e*Math.cos(q-q0);
+        const inverse = Math.abs(denominator) < 1e-30 ? 1e+30 : 1/denominator;
+        const ro = latus2 * inverse;
+        const point = [ro*cosQ + focus[0], ro*sinQ + focus[1]];
+
+        //derivatives with respect to q, divided by latus2, which has no
+        //effect on the unit tangent
+        const dr_dq = -e*Math.sin(q-q0)*inverse*inverse;
+        const dx_dq = dr_dq*cosQ - inverse*sinQ;
+        const dy_dq = dr_dq*sinQ + inverse*cosQ;
+        const scale = 1/Math.sqrt(dx_dq*dx_dq + dy_dq*dy_dq);
+        const tangent = [dx_dq*scale, dy_dq*scale];
         return { point, tangent, ro };
     }
 
 
-    ///Assumptions:
-    ///     diameter is paralell to axis x=0,
-    ///Returns:
-    ///     vector relative to point A.
-    function verticalDiameter(
-        chord,  //alternative-A-from-AB
-        A,      //alternative-A-from-AB
-        B,      //alternative-A-from-AB
-    ) {
-        ///if par. chord is missed, chord is set by points A, B
-        if (!chord) {
-            chord = [B[0] - A[0], B[1] - A[1]];
-        }
-        //this is a norm to chord:
-        const norm2 = [-chord[1], chord[0]];
-        //sum of two vectors gives: norm2*l+chord=AG=[0,G]
-        const l = -chord[0]/norm2[0];
-        const G = norm2[1]*l + chord[1];
-        return [0, G];
+    //A circle passes through A and B, and its diameter from A is vertical.
+    //Returns the height of the diameter's other end above A, negative if it's
+    //below A.
+    function verticalDiameter(A, B) {
+        const dx = B[0] - A[0];
+        const dy = B[1] - A[1];
+        //an angle inscribed in a semicircle is right, so the line from B to
+        //the diameter's other end is perpendicular to AB
+        return dx*(dx/dy) + dy;
     }
 })();

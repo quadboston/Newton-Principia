@@ -38,7 +38,6 @@
             projectionOfCenterOnTangent,
             uTangential,
         } = Porb;
-        var Rc = radiusOfCurvature;
 
         //================================================
         // //\\ arc, sagittae and related (both Solutions tabs)
@@ -69,7 +68,7 @@
         rg.Y.pos[1] = projectionOfCenterOnTangent[1];
 
         var RCmedpos = ssF.mod2inn(centerOfCurvature, stdMod);
-        var RRmedpos = sconf.mod2inn_scale * Rc;
+        var RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
 
         //todo nearly bug: why create svg and set cls every time?
         var curvatureCircleName = 'curvatureCircle';

@@ -75,12 +75,11 @@
         rgX.polylineSvg = haz(rgX, 'polylineSvg');
 
         //sets the function:
-        // **api-outputs---divided-diff
         if (separateXYforParamT) {
             var axt = rg[approxCurveName].xt = mat.newtonPolynomial(xt);
             var ayt = rg[approxCurveName].yt = mat.newtonPolynomial(yt);
         } else {
-            var axy = rg[approxCurveName].xy =  mat.newtonPolynomial(xy);
+            var axy = rg[approxCurveName].xy = mat.newtonPolynomial(xy);
         }
         var result = {
             t2xy: q2xy, //transition from former notations

@@ -11,9 +11,7 @@
         ssFExportList: {
             line2abs,
             linePoints2abs,
-            circumscribeCircleOverChordAndBothNormals_XY,
             dropPerpend,
-            dropLine,
             dropPoint,
             gets_orbit_closest_point,
         },
@@ -93,20 +91,6 @@
         return AB;
     }
 
-    ///given a string XY and registry of points,
-    ///returns function which calculates circum... on points in the string XY,
-    function circumscribeCircleOverChordAndBothNormals_XY(
-        rg, //registry which holds shape of keyName XY,
-        XY, //string which names line segment aka "AB" or "pointA,pointB",
-    ) {
-        var splitToken = XY.indexOf(',') > -1 ? ',' : '';
-        var points = XY.split(splitToken);
-        var points = XY.split('');
-        var A = rg[points[0]].pos;
-        var B = rg[points[1]].pos;
-        return mat.verticalDiameter(null, A, B);
-    }
-
     //===============================================================
     // //\\ scriptable arguments in string
     //===============================================================
@@ -122,27 +106,6 @@
                 rg[points[0]].pos,
                 rg[points[1]].pos,
                 rg[points[2]].pos,
-            )
-        );
-    }
-
-    ///Assigns: "A=scale,C,D,S"
-    ///         Arguments are similar to mat.pointAlongLine()
-    ///         [,S] is optional
-    ///         Draws line segment parallel line CD from point C [or S ]
-    ///         and assigns pos to A.
-    ///         Line segment length = scale * length_CD
-    ///         A,C,D,S are registry names.
-    function dropLine(assigneeScalePoint1Point2_str) {
-        var assigmentPoints = assigneeScalePoint1Point2_str.split('=');
-        var operands = assigmentPoints[1].split(',');
-        nspaste(
-            rg[assigmentPoints[0]].pos,
-            mat.pointAlongLine(
-                parseFloat(operands[0]),
-                rg[operands[1]].pos,
-                rg[operands[2]].pos,
-                operands[3] && rg[operands[3]].pos,
             )
         );
     }

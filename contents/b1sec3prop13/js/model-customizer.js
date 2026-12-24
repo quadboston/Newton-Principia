@@ -5,8 +5,10 @@
 
 
     function customizePoints(rg, op, uTangential) {
-        nspaste(rg.G.pos, mat.pointAlongLine(
-            null, rg.P.pos, rg.C.pos, null, null, 0.4 * op.latus));
+        //G is on line PC, at a set distance from P
+        const directionPC = mat.p1_to_p2(rg.P.pos, rg.C.pos).unitVec;
+        nspaste(rg.G.pos,
+            mat.linearCombination(rg.P.pos, 0.4 * op.latus, directionPC));
         nspaste(rg.M.pos, mat.linesCross(
                 uTangential,
                 rg.P.pos,

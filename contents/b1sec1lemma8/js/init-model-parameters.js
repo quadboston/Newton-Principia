@@ -140,9 +140,6 @@
         const orTan = rg.originalGapTangent = {};
         orTan.tangent = 0;
         orTan.angle = 0;
-        mat.newtonPolynomial(
-            sconf.givenCurve_pivots_inModel
-        );
 
         //sets angle as it is in original picture in lemma
         toreg('curveRotationAngle')('angle', 0);
@@ -266,7 +263,6 @@
             fun: ssD.repoConf[0].fun,
             curveStartParam: rg.A.pos[0],
             curveEndParam: rg.B.pos[0],
-            funIsAVector: true,
             calculationAccuracy: 1e-4*rg.AB.abs,
         });
 

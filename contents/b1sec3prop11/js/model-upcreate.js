@@ -57,26 +57,14 @@
         rg.T.pos[0] = wwT[0];
         rg.T.pos[1] = wwT[1];
 
-        var Z = mat.pointAlongLine(
-                0.7,
-                rg.P.pos,
-                null,
-                null,
-                uTangential,
-        );
+        var Z = mat.linearCombination(rg.P.pos, 0.7, uTangential);
         rg.Zminus.pos[0] = Z[0];
         rg.Zminus.pos[1] = Z[1];
         //================================================
         // \\// arc, sagittae and related
         //================================================
 
-        var wwZ = mat.pointAlongLine(
-            -sconf.extendZ,
-            rg.P.pos,
-            null,
-            null,
-            uTangential,
-        );
+        var wwZ = mat.linearCombination(rg.P.pos, -sconf.extendZ, uTangential);
         rg.Z.pos[0] = wwZ[0];
         rg.Z.pos[1] = wwZ[1];
 

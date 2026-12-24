@@ -1,61 +1,52 @@
 (function () {
-    const mat     = window.b$l.sn('mat');
-    const integral    = window.b$l.sn('integral', mat);
-
+    const sn = window.b$l.sn;
+    const mat = sn('mat');
+    const integral = sn('integral', mat);
     mat.polynomialAt = polynomialAt;
     mat.quadraticRoots = quadraticRoots;
     integral.ofCubic = ofCubic;
     return;
 
 
-    ///Calculates polynomial.
-    ///Loops from low-coefficients to high which gives inaccurate accuracy for long polynomials.
+    //value at x of the polynomial c₀ + c₁x + c₂x² + ...,
+    //where coefficients = [c₀, c₁, c₂, ...]
     function polynomialAt(x, coefficients) {
-        let fun = coefficients[0];
+        let sum = coefficients[0];
         let power = 1;
-        const length = coefficients.length;
-        for (let ix = 1; ix < length; ix++) {
+        for (let i = 1; i < coefficients.length; i++) {
             power *= x;
-            const coef = coefficients[ix];
-            if (coef === 0) continue;
-            fun += power * coef;
+            if (coefficients[i] === 0) continue;
+            sum += power * coefficients[i];
         }
-        return fun;
+        return sum;
     }
 
 
-    ///Returns:  [] if no solutions
-    ///          [ number ] if one solution
-    ///          [ number, number ] if real solutions
-    ///          [ [...], [...] ] if complex solutions
-    ///
-    ///Version history: similar to used in .../square/...
-    ///                 /march18-98-bezier-threads-predelivey/js/paint-bubbles-and-threads.js
-    function quadraticRoots(aa, bb, cc) {
-        if (aa === 0) {
-            if (bb === 0) {
-                return cc === 0 ? [1, 2, 3] : [];
-            } else {
-                return [-cc/bb];
+    //solves ax² + bx + c = 0; returns:
+    //  []                      no solution
+    //  [x]                     one solution, when a = 0
+    //  [x1, x2]                two real solutions, equal if they coincide
+    //  [[re, im], [re, -im]]   two complex solutions
+    //  [1, 2, 3]               every x is a solution, when a = b = c = 0
+    function quadraticRoots(a, b, c) {
+        if (a === 0) {
+            if (b === 0) {
+                return c === 0 ? [1, 2, 3] : [];
             }
-        } else {
-            const scale = 1 / (2 * aa);
-            const center = -bb * scale;
-            let discr = bb*bb - 4*aa*cc;
-            const complex = discr < 0;
-            if (complex) {
-                discr = -discr;
-            }
-            const main = Math.sqrt(discr) * scale;
-            return complex ?
-                [[center, main], [center, -main]] :
-                [center+main, center-main];
+            return [-c/b];
         }
+        const scale = 1 / (2*a);
+        const center = -b * scale;
+        const discriminant = b*b - 4*a*c;
+        const offset = Math.sqrt(Math.abs(discriminant)) * scale;
+        return discriminant < 0 ?
+            [[center, offset], [center, -offset]] :
+            [center + offset, center - offset];
     }
 
 
-    ///calculates integral from 0 to x of dx^3+ax^2+bx+c
-    function ofCubic(d, a, b, c, x) {
-        return (((d/4*x + a/3) * x + b/2) * x + c) * x;
+    //integral of ax³ + bx² + cx + d from 0 to x
+    function ofCubic(a, b, c, d, x) {
+        return (((a/4*x + b/3) * x + c/2) * x + d) * x;
     }
 })();

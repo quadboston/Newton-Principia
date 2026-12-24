@@ -82,7 +82,7 @@
                 const angleBAM = mat.angleBetweenLines([
                   [rg.A.pos, cpos],
                   [rg.A.pos, rg.L.pos],
-                ]).angle
+                ]);
 
                 if (fconf.sappId === "b1sec1lemma6" &&
                     //core essays:

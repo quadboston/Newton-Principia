@@ -124,7 +124,7 @@
             //// var { stepsCount, a, b, x0, y0,
             ////        rotationRads - apparently rotation fig. as whole
             //// ,t0, t1 } = arg;
-            //// see: function ellipse( args )
+            //// see: mat.pointOnEllipse
             stepsCount: stepsCount || 20, //todm: too granular .. fix but don't make slow
 
 

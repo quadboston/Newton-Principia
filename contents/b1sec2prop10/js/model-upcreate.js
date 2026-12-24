@@ -45,13 +45,7 @@
         rg.T.pos[0] = wwT[0];
         rg.T.pos[1] = wwT[1];
 
-        var Z = mat.pointAlongLine(
-            0.7,
-            rg.P.pos,
-            null,
-            null,
-            uTangential,
-        );
+        var Z = mat.linearCombination(rg.P.pos, 0.7, uTangential);
         rg.Z.pos[0] = Z[0];
         rg.Z.pos[1] = Z[1];
         //================================================
@@ -127,12 +121,7 @@
 
         //getting V
         var DCsq_PCsq = mat.unitVector(DK).v2 / mat.unitVector(PG).v2;
-        var wwu = mat.pointAlongLine(
-            DCsq_PCsq, //t,
-            rg.v.pos, //A,
-            rg.G.pos, //B,
-            rg.u.pos, //start, //optional
-        );
+        var wwu = mat.pointAlongLine(DCsq_PCsq, rg.v.pos, rg.G.pos, rg.u.pos);
         rg.V.pos[0] = wwu[0];
         rg.V.pos[1] = wwu[1];
 

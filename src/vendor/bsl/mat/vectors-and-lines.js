@@ -1,236 +1,112 @@
-// //\\// Simple matrix operations.
+// //\\// Operations on vectors, points and lines.
 //        (c) 2017 Konstantin Kirillov. License MIT.
-//        Origin taken from: /var/www/html/bids/done/SMALL/ww/calibrator/now/vendor/btb/matrix.js. Nov. 2014.
+//
+//        A vector or a point is an array [x, y].
 
 
-(function (window) {
-    const ns	    = window.b$l;
-    const mat     = ns.sn('mat');
-
+(function () {
+    const mat = window.b$l.sn('mat');
+    mat.addV                = addV;
+    mat.subV                = subV;
+    mat.scaleV              = scaleV;
+    mat.linearCombination   = linearCombination;
+    mat.scalarProduct       = scalarProduct;
     mat.rotatesVect         = rotatesVect;
     mat.unitVector          = unitVector;
-    mat.unitAndNormal   = unitAndNormal;
+    mat.unitAndNormal       = unitAndNormal;
     mat.p1_to_p2            = p1_to_p2;
-    mat.linesCross          = linesCross;
-    mat.dropPerpendicular   = dropPerpendicular;
-    mat.pointAlongLine            = pointAlongLine;
-    mat.lineSegmentsCross   = lineSegmentsCross;
-    mat.angleBetweenLines   = angleBetweenLines;
-    mat.linearCombination                  = linearCombination;
-    mat.scalarProduct       = scalarProduct;
     mat.squaredDistance     = squaredDistance;
     mat.lengthOf            = lengthOf;
+    mat.angleBetweenLines   = angleBetweenLines;
+    mat.linesCross          = linesCross;
+    mat.lineSegmentsCross   = lineSegmentsCross;
+    mat.dropPerpendicular   = dropPerpendicular;
+    mat.pointAlongLine      = pointAlongLine;
     return;
 
 
-    /*
-        Purpose:    to get aA+bB,  combination of vectors A and B,
-        Action:     returns vectors linear combination aA+bB
-        Condition:  for 2 dimensional vectors
-        Input:
-            arguments signature options:
-                A,B     - sum of A,B
-                a,A     - product aA
-                A,b,B   - comb A+bB
-                a,A,b,B - comb aA+bB
-    */
-    function linearCombination(arg) {
-        let a = 1;
-        let b = 1;
-        let B = [0, 0];
-        let A;
-        const ar = arguments;
-
-        if (typeof ar[0] === 'number') {
-            a = ar[0]; A = ar[1];
-            if (ar.length === 4) { b = ar[2]; B = ar[3]; }
-        } else {
-            A = ar[0];
-            if (ar.length === 3) {
-                b = ar[1];
-                B = ar[2];
-            } else {
-                B = ar[1];
-            }
-        }
-        return [
-                    a*A[0]+b*B[0],
-                    a*A[1]+b*B[1]
-               ];
+    // //\\ vectors
+    function addV(v1, v2) {
+        return v1.map((coordinate, i) => coordinate + v2[i]);
     }
 
 
-    ///gets vector's abs value and its direction
-    function unitVector(vector) {
-        const v2 = vector[0]*vector[0] + vector[1]*vector[1];
-        const abs = Math.sqrt(v2);
-        const unitVec = abs < 1e-40 ? [0, 0] : [vector[0]/abs, vector[1]/abs];
-        return {
-            abs,
-            v2, //square of vector, todo minor discrepancy: must be abs*abs
-            unitVec,
-        };
+    function subV(v1, v2) {
+        return v1.map((coordinate, i) => coordinate - v2[i]);
     }
 
 
-    ///gets scalar product of two vectors,
-    ///mostly for shortening names of variables
-    function scalarProduct(
-        v1,
-        v2,
-    ) {
+    function scaleV(scale, v) {
+        return v.map(coordinate => scale * coordinate);
+    }
+
+
+    //returns aA + bB, where a and b are numbers, and A and B are vectors;
+    //the arguments can be:
+    //  A, B        for  A + B
+    //  A, b, B     for  A + bB
+    //  a, A        for  aA
+    //  a, A, b, B  for  aA + bB
+    function linearCombination(...args) {
+        const a = typeof args[0] === 'number' ? args.shift() : 1;
+        const A = args.shift();
+        const b = typeof args[0] === 'number' ? args.shift() : 1;
+        const B = args.length ? args[0] : [0, 0];
+        return [a*A[0] + b*B[0], a*A[1] + b*B[1]];
+    }
+
+
+    function scalarProduct(v1, v2) {
         return v1[0]*v2[0] + v1[1]*v2[1];
     }
 
-    ///rotates two-dimenstional vector anti-clockwidse
-    function rotatesVect(v, angle,
-        sn, cs // sin or cos - alternative arguments
-    ) {
-        if (typeof angle !== 'undefined') {
-            sn = Math.sin(angle);
-            cs = Math.cos(angle);
-        }
+
+    //rotates a vector counterclockwise
+    function rotatesVect(v, angle) {
+        const sin = Math.sin(angle);
+        const cos = Math.cos(angle);
         return [
-            v[0] * cs - v[1] * sn,
-            v[0] * sn + v[1] * cs,
+            v[0]*cos - v[1]*sin,
+            v[0]*sin + v[1]*cos,
         ];
     }
 
 
-    ///Given 2d-vector in input, returns unit normal to it.
-    ///Normal = anticlockwise-PI/2-turned-given-vector.
-    ///If abs < 1e-100, then norm and unit are constructed arbitrarily,
-    function unitAndNormal(vector) {
-        const v2 = vector[0]*vector[0] + vector[1]*vector[1];
+    //returns:
+    //  abs      the vector's length
+    //  v2       the length squared
+    //  unitVec  the vector's direction, [0, 0] if its length is 0
+    function unitVector(vector) {
+        const v2 = scalarProduct(vector, vector);
         const abs = Math.sqrt(v2);
-        const unit = abs < 1e-100 ? [1, 0] : [vector[0]/abs, vector[1]/abs,];
-        const norm = [-unit[1], unit[0]];
-        return { abs, norm, unit };
+        const unitVec = abs < 1e-40 ? [0, 0] : [vector[0]/abs, vector[1]/abs];
+        return { abs, v2, unitVec };
     }
 
 
-    ///gets vector's abs value and it's direction for vector p2-p1
-    function p1_to_p2(
-        p1,
-        p2,
-    ) {
+    //returns:
+    //  abs     the vector's length
+    //  unit    the vector's direction, [1, 0] if its length is 0
+    //  normal  the direction 90° counterclockwise from unit
+    function unitAndNormal(vector) {
+        const abs = Math.sqrt(scalarProduct(vector, vector));
+        const unit = abs < 1e-100 ? [1, 0] : [vector[0]/abs, vector[1]/abs];
+        const normal = [-unit[1], unit[0]];
+        return { abs, unit, normal };
+    }
+    // \\// vectors
+
+
+    // //\\ points
+    //returns the vector from p1 to p2, together with what unitVector
+    //returns for it
+    function p1_to_p2(p1, p2) {
         const vector = [p2[0]-p1[0], p2[1]-p1[1]];
-        const res = unitVector(vector);
-        res.vector = vector;
-        return res;
+        return { ...unitVector(vector), vector };
     }
 
 
-    //intersection of two lines to be found:
-    //u,u' are (non necessarily unit) vectors, v,v' initial positions,
-    //q,q' line parameters:
-    //q*u + v = q'*u' + v' needs to be solved against q,q' to find the cross
-    //or xu - yus = vs - v = z, when q,q' are renamed with x,y
-    function linesCross(
-        u,  //direction-1
-        v,  //start-1
-        us, //direction-2'
-        vs  //start-2'
-    ) {
-        const inverse = mat.inverse2x2([
-            [u[0], -us[0]],
-            [u[1], -us[1]]]);
-        const A = inverse[0][0];
-        const B = inverse[0][1];
-
-        //var free members
-        const z0 = vs[0] - v[0];
-        const z1 = vs[1] - v[1];
-        //finds parameters x,y
-        const x = A*z0 + B*z1;
-        //var y = C*z0 + D*z1;
-        const r = [x*u[0]+v[0], x*u[1]+v[1]];
-
-        //to check the job, compare r and rs, they must be equal
-        //var rs = [y*us[0]+vs[0], y*us[1]+vs[1]];
-
-        return r;
-    }
-
-
-    ///returns intersection of two lines built upon line segments
-    ///(A,B) and (AS,BS)
-    function lineSegmentsCross(A, B, AS, BS) {
-        const u = [B[0] - A[0], B[1] - A[1]];
-        const us = [BS[0] - AS[0], BS[1] - AS[1]];
-        return linesCross(u, A, us, AS);
-    }
-
-
-    ///drops perpendicular which starts at point S and is
-    ///a perpendicular to line segment AB,
-    ///input:   point S and two points A,B
-    ///returns: endPoint of perpendicular which is a point at cross of perpendicular and line AB
-    function dropPerpendicular(S, A, B) {
-        //direction of line AB = line segment from start point A to end point B
-        const u = [B[0] - A[0], B[1] - A[1]];
-        //start point of line AB
-        const v = [A[0],        A[1]];
-
-        //direction of the perpendicular to line AB
-        const us = [u[1], -u[0]];
-        //start point of the perpendicular
-        const vs = S;
-
-        return linesCross(u, v, us, vs);
-    }
-
-
-    ///*****************************************
-    /// possible mess:
-    /// compare: this may replace this sub:
-    ///         mat.pointAlongLine( 1, null, null, rg.p.pos, uu, udir * sop.Kepler_v )
-    ///         mat.linearCombination( sop.Kepler_v*udir, uu, 1, rg.p.pos )
-    ///*****************************************
-    ///adds t*vector to point start
-    ///inputs:    A,B,start - 2-dim. vectors,
-    ///           t - distance parameter,
-    ///returns:   u = start + (B-A)*t
-    ///
-    ///variant: canonical: res = pointAlongLine(... = A + (B-A)t,
-    ///variant: res = pointAlongLine(... = A + direction * directionLength
-    ///variant: res = pointAlongLine(... = start + direction * directionLength
-    ///variant: res = pointAlongLine(... = start + direction * t
-    function pointAlongLine(
-        t,      //t - distance parameter,
-        A,
-        B,
-        start, //optional
-        direction, //direction with scale instead of A, B
-        directionLength, //superceedes t, "direction" and "B-A": sets distance
-                         //from point A
-    ) {
-        start = start || A;
-        let u = direction || [B[0] - A[0], B[1] - A[1]];
-        if (directionLength) {
-            u = unitVector(u).unitVec;
-            t = directionLength;
-        }
-        return [start[0] + u[0]*t, start[1] + u[1]*t];
-    }
-
-    ///partially tested
-    ///inputs:  vector1=[ startPoint, endPoint ],
-    ///         vector2=[ startPoint, endPoint ],
-    ///outputs: angele from vector1 to vector2 in range (-PI,PI],
-    ///         counterclockwise direction is positive,
-    function angleBetweenLines([
-        vector1,
-        vector2,
-    ]) {
-        const unitVector1 = p1_to_p2(vector1[0], vector1[1]).unitVec;
-        const unitVector2 = p1_to_p2(vector2[0], vector2[1]).unitVec;
-        const cos = unitVector1[0]*unitVector2[0] + unitVector1[1]*unitVector2[1];
-        const sin = unitVector1[0]*unitVector2[1] - unitVector1[1]*unitVector2[0];
-        return { cos, sin, angle: Math.atan2(sin, cos) };
-    }
-
-
+    //p1 and p2 are registry points, with their positions in "pos"
     function squaredDistance(p1, p2) {
         const dx = p1.pos[0] - p2.pos[0];
         const dy = p1.pos[1] - p2.pos[1];
@@ -238,7 +114,65 @@
     }
 
 
-    function lengthOf(pt1, pt2) {
-        return Math.sqrt(mat.squaredDistance(pt1, pt2)); ;
+    //distance between registry points p1 and p2
+    function lengthOf(p1, p2) {
+        return Math.sqrt(squaredDistance(p1, p2));
     }
-})(window);
+    // \\// points
+
+
+    // //\\ lines
+    //angle from the direction of line 1 to the direction of line 2, from -π
+    //to π, positive counterclockwise; a line is [startPoint, endPoint]
+    function angleBetweenLines([line1, line2]) {
+        const u1 = p1_to_p2(line1[0], line1[1]).unitVec;
+        const u2 = p1_to_p2(line2[0], line2[1]).unitVec;
+        const cos = scalarProduct(u1, u2);
+        const sin = u1[0]*u2[1] - u1[1]*u2[0];
+        return Math.atan2(sin, cos);
+    }
+
+
+    //returns the point where two lines cross; each line is given by a
+    //direction, of any length, and a point on the line
+    function linesCross(direction1, point1, direction2, point2) {
+        //The crossing point is
+        //  point1 + t1*direction1 = point2 + t2*direction2,
+        //which is a pair of equations, for x and y, in the unknowns t1, t2:
+        //  t1*direction1 - t2*direction2 = point2 - point1
+        const [t1_row] = mat.inverse2x2([
+            [direction1[0], -direction2[0]],
+            [direction1[1], -direction2[1]],
+        ]);
+        const dx = point2[0] - point1[0];
+        const dy = point2[1] - point1[1];
+        const t1 = t1_row[0]*dx + t1_row[1]*dy;
+        return [t1*direction1[0] + point1[0], t1*direction1[1] + point1[1]];
+    }
+
+
+    //returns the point where lines AB and CD cross
+    function lineSegmentsCross(A, B, C, D) {
+        const AB = [B[0] - A[0], B[1] - A[1]];
+        const CD = [D[0] - C[0], D[1] - C[1]];
+        return linesCross(AB, A, CD, C);
+    }
+
+
+    //returns the foot of the perpendicular from point P to line AB
+    function dropPerpendicular(P, A, B) {
+        const AB = [B[0] - A[0], B[1] - A[1]];
+        const perpendicular = [AB[1], -AB[0]];
+        return linesCross(AB, A, perpendicular, P);
+    }
+
+
+    //returns start + fraction*(B - A), which is on line AB when start is A
+    function pointAlongLine(fraction, A, B, start = A) {
+        return [
+            start[0] + (B[0] - A[0])*fraction,
+            start[1] + (B[1] - A[1])*fraction,
+        ];
+    }
+    // \\// lines
+})();

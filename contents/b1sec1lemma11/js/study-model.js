@@ -123,16 +123,15 @@
         //:"limit point" and J
         var Lx = 0.0000001;
         var Ly = ssD.repoConf[0].fun(Lx)[1];
-        rg.J.pos[1] = mat.verticalDiameter(
-                      null, rg.A.pos, [Lx, Ly])[1];
+        rg.J.pos[1] = mat.verticalDiameter(rg.A.pos, [Lx, Ly]);
 
         //one of the reasons for these two lines is that
         //in initial config manually set ordinates can misfit model
         rg.B.pos[1] = ssD.repoConf[0].fun(rg.B.pos[0])[1];
         rg.b.pos[1] = ssD.repoConf[0].fun(rg.b.pos[0])[1];
 
-        rg.G.pos[1] = ssF.circumscribeCircleOverChordAndBothNormals_XY(rg, 'AB')[1];
-        rg.g.pos[1] = ssF.circumscribeCircleOverChordAndBothNormals_XY(rg, 'Ab')[1];
+        rg.G.pos[1] = mat.verticalDiameter(rg.A.pos, rg.B.pos);
+        rg.g.pos[1] = mat.verticalDiameter(rg.A.pos, rg.b.pos);
 
         rg.C.pos[1] = rg.B.pos[1];
         rg.c.pos[1] = rg.b.pos[1];

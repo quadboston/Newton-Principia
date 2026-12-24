@@ -151,7 +151,7 @@
                 let angleOmega = mat.angleBetweenLines([
                     [[0, 0], pp],
                     [[0, 0], sl.vector],
-                ]).angle;
+                ]);
                 if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
                     ///restricst speed to single quadrant
                     angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
