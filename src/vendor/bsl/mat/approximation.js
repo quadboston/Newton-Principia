@@ -31,7 +31,7 @@
             P[level]  = PP;
         }
         // **api-outputs---divided-diff
-        return { coefficients: F, calculate_polynomial, derivativeAtZero };
+        return { calculate_polynomial, derivativeAtZero };
 
 
         function Flow_2_Ftop(Flow) {
@@ -67,27 +67,6 @@
             }
             return poly;
         }
-        //was:
-        /*
-        function calculate_polynomial( x )
-        {
-            var factors = 1;
-            var poly = F[0][0][1];
-            for( var i=1; i<n; i++ ) {
-                factors *= ( x - F[i-1][0][0] );
-                poly += F[i][0][1]*factors;
-            }
-            return poly;
-        }
-        */
-
-
-        //checks the job;
-        //var dd = mat.calculate_divided_differences( xy ).calculate_polynomial;
-        //var Sx = sconf.p name2point.S.pos[0];
-        //var rr = dd( Sx );
-
-
         ///calculates_derivative_at_point_zero
         function derivativeAtZero() {
             var der = 0;

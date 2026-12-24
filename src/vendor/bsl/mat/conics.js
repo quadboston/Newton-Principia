@@ -3,17 +3,6 @@
     var mat         = sn('mat');
     var conics      = sn('conics', mat);
 
-    //----------------------------------------------------
-    // //\\ test,
-    //
-    //----------------------------------------------------
-    //var der = innerPars2innerPars({
-    //    //circle
-    //    fun             : (x) => Math.sqrt( Math.abs( 1 - x*x ) ),
-    //});
-    //----------------------------------------------------
-    // \\// test
-    //----------------------------------------------------
     conics.innerPars2innerPars = innerPars2innerPars;
     return;
 

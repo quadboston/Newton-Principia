@@ -85,8 +85,6 @@
         const sagittaX2 = [(posPlus[0]-posBody[0])+(posMinus[0]-posBody[0]),
                            (posPlus[1]-posBody[1])+(posMinus[1]-posBody[1])];
         const d2r_dq2 = [sagittaX2[0]/(delta_q**2), sagittaX2[1]/(delta_q**2)];
-        const d2s_dq2_squared = d2r_dq2[0]**2 + d2r_dq2[1]**2;
-        const d2s_dq2         = Math.sqrt(d2s_dq2_squared);
 
 
         //projection of [dr_dq*d2r_dq2] on ort kk,
@@ -101,8 +99,6 @@
         var uNormal = bk < 0 ?
             [uTangential[1], -uTangential[0],] : //clockwise
             [-uTangential[1], uTangential[0],];  //counter-clockwise;
-        //curvature vector
-        var cc = [uNormal[0]*c, uNormal[1]*c];
         var R = c < INFINITY_PROTECTOR ? 1/INFINITY_PROTECTOR : 1/c;
 
         //vector from body to curvature circle center
@@ -116,25 +112,9 @@
         const r = mat.p1_to_p2(posCenterOfForces, posBody);
 
 
-        //the same:
-        //var sinOmega = -(r.unitVec[0]*uNormal[0] + r.unitVec[1]*uNormal[1])*bk;
         var sinOmega = r.unitVec[0]*uTangential[1] - r.unitVec[1]*uTangential[0];
         var cosOmega = r.unitVec[0]*uTangential[0] + r.unitVec[1]*uTangential[1];
 
-
-        ///todo slow code, do work around,
-        ///fixing extreme cases:
-        ///is this bug in JS?
-        if (Math.abs(sinOmega - 1) < 1e-15) {
-            angleRV = Math.PI/2;
-        } else if (Math.abs(sinOmega + 1) < 1e-15) {
-            angleRV = -Math.PI/2;
-        } else {
-            var angleRV = Math.asin(sinOmega);
-        }
-
-        angleRV = cosOmega > 0 ? angleRV :
-            angleRV > 0 ? Math.PI-angleRV : -Math.PI-angleRV;
 
         //:gets "chord second point V", which is
         //a point V in Newton's Prop6, Theor 5,
@@ -164,10 +144,6 @@
         const hPerSpeed = r.vector[0]*uTangential[1] - r.vector[1]*uTangential[0];
 
 
-        //****************************************************
-        //excellent debug trick
-        //if( mat.doPrint ) { c cc( 'm a t: ' + matt.do Print +
-        //****************************************************
         return {
             q,
             posCenterOfForces,
@@ -176,28 +152,17 @@
 
             r,
 
-            dr_dq,
-            ds_dq_squared,
             ds_dq,
             uTangential,
 
-            d2r_dq2,
-            d2s_dq2_squared,
-            d2s_dq2,
-
-            c,
             uNormal, //unit curvature vector
-            bk, //=[uTangential,uNormal]
-            cc, //curvature vector
             R,  //curvature radius
-            RR,
             RC,
             curvatureChordSecondPoint,
             projectionOfCenterOnTangent,
 
             hPerSpeed,
 
-            angleRV,    //in respect to posCenterOfForces
             sinOmega,   //in respect to posCenterOfForces
             cosOmega,   //in respect to posCenterOfForces
 

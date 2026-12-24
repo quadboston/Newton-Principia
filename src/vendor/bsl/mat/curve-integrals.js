@@ -3,26 +3,6 @@
     var mat         = sn('mat');
     var integral    = sn('integral', mat);
 
-    //----------------------------------------------------
-    // //\\ test,
-    //      calculates PI
-    //----------------------------------------------------
-    /*
-    var len = curveLength({
-
-        //circle
-        fun             : (x) => Math.sqrt( Math.abs( 1 - x*x ) ),
-
-        curveStartParam : -1,
-        curveEndParam   : 1,
-        calculationAccuracy : 1e-19, //practical? is 1e-10
-    });
-    ccc( len )
-    */
-    //----------------------------------------------------
-    // \\// test
-    //----------------------------------------------------
-
     integral.curveLength = curveLength;
     return;
 
@@ -36,7 +16,6 @@
 
         //optionals:
         funIsAVector,           //true for t |-> [x,y], false for y=f(x)
-        INTEGRATION_POINTS_LIM,
         calculationAccuracy,
         STARTING_EXPONENT_FOR_2,
         SAFETY_INTERACTIONS_LIM,
@@ -46,7 +25,6 @@
         //SAFETY_INTERACTIONS_LIM = 23; //23 must be safe, 30 - danger
         SAFETY_INTERACTIONS_LIM = SAFETY_INTERACTIONS_LIM || 20;   //30 - danger
 
-        INTEGRATION_POINTS_LIM  = INTEGRATION_POINTS_LIM    || 1000;
         calculationAccuracy     = calculationAccuracy        || 0.000000001;
         STARTING_EXPONENT_FOR_2 = STARTING_EXPONENT_FOR_2   || 4;
 
@@ -112,21 +90,10 @@
 
             var reachedAccuracy = Math.abs(prevLen - newLen);
             if (calculationAccuracy > reachedAccuracy) {
-                /*
-                ccc( 'reached accuracy=' + reachedAccuracy +
-                     'value=', newLen, 'expo=', expo, 'memory~' + funP.length
-                );
-                */
                 return newLen;
             }
             prevLen = newLen;
         }
-
-        /*
-        ccc( 'missed accuracy: reached only this =' + reachedAccuracy +
-             'value=', newLen, 'expo=', expo, 'memory~' + funP.length
-        );
-        */
 
         //we did not reach preset accuracy, so do return
         //what we have:

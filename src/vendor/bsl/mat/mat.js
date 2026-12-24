@@ -12,7 +12,6 @@
             powersOf2[i] = p;
         }
         mat.powersOf2 = powersOf2;
-        mat.atan2PI = atan2PI;
         mat.degToRad = degToRad;
         mat.radToDeg = radToDeg;
         mat.polar_ellipse = polar_ellipse;
@@ -88,7 +87,7 @@
     ///definition:  ellipse = ((x-x0)/a)^2 + (y-y0)/b)^2 = 1;
     ///input:       ellipse = r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
     //              if given, rotationRads rotates around position x0,y0;
-    ///returns:     point x,y at parameter t and other data
+    ///returns:     point x,y at parameter t
     function ellipse(args) {
         var { t, a, b, x0, y0, t0, rotationRads } = args;
         rotationRads = rotationRads || 0;
@@ -101,26 +100,10 @@
         var xx = a*cos; //real coordinate
         var yy = b*sin;
 
-        var tan = [-sin*a, cos*b]; //=dr/dt, r is a real coordinate,
-        var wwt = Math.sqrt(tan[0]*tan[0] + tan[1]*tan[1]);
-        tan = [tan[0]/wwt, tan[1]/wwt]; //=unit tangent
-
-        // //\\ rotates r and tan if rotationRads is  given,
-        var tanX = tan[0] * rC - tan[1] * rS;
-        var tanY = tan[0] * rS + tan[1] * rC;
-
         var x = xx * rC - yy * rS + x0;
         var y = xx * rS + yy * rC + y0;
-        // \\// rotates r and tan if rotationRads is  given,
-        return { x, y, cos, sin, tangent: [tanX, tanY], args };
+        return { x, y };
     }
-
-    ///Returns atan between 0 and 2PI
-    function atan2PI(vector) {
-        let angle = Math.atan2(vector[1], vector[0]);
-        return angle < 0 ?  2 * Math.PI + angle : angle;
-    }
-
 
     //converts angle from degrees to radians
     function degToRad(angle) {
