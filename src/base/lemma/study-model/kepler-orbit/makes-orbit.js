@@ -124,7 +124,7 @@
                 start: op.qStart,
                 end: op.qEnd
             });
-            var medpoints = curvePoints.map(cp => ssF.mod2inn(cp, stdMod)); // scales up conic
+            var medpoints = curvePoints.map(cp => ssF.mod2inn(cp)); // scales up conic
 
             // defines segment of conic
             if (op.highlightSeg) {
@@ -133,7 +133,7 @@
                     start: op.segStart,
                     end: op.segEnd
                 });
-                segPoints = segPoints.map(sp => ssF.mod2inn(sp, stdMod));
+                segPoints = segPoints.map(sp => ssF.mod2inn(sp));
             }
 
             if (-1 === op.conicSignum) {

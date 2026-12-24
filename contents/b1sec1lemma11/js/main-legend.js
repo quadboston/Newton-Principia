@@ -43,11 +43,9 @@
         //--------------------------
 
         ssF.createLogic_phaseLegend({
-            stdMod_given: stdMod,
             logic_phase,
             rowsCount,
             clustersCount,
-            noTableTitle: true,
             makesBodyCluster,
             updatesDataInCell,
         });

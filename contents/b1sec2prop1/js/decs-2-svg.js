@@ -7,13 +7,11 @@
         },
         setModule,
     });
-    var pivots_2_svgLineInRg;
     var rgPos2rgMedia;
     return;
 
 
     function setModule() {
-        pivots_2_svgLineInRg = ssF.pivots_2_svgLineInRg;
         rgPos2rgMedia = ssF.rgPos2rgMedia;
     }
 

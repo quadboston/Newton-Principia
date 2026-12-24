@@ -271,17 +271,11 @@
             rotationRads,
             t0,                 //start angle
             t1,                 //end angle
-            drawExternalSector, //sets to draw a complimentary sector
         } = arg;
         var cpivots = arg.pivots = [];
         if (!t0 && t0 !== 0) {
             t0 = 0;
             t1 = Math.PI*2;
-        }
-        if (drawExternalSector) {
-            ////sets to draw a complimentary sector
-            var dt = t1 - t0;
-            t1 = dt >= 0 ? t0 - Math.PI*2 + dt : t0 + Math.PI*2 + dt;
         }
         stepsCount = stepsCount || 100;
         a = a || 1;

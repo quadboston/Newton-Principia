@@ -1,16 +1,13 @@
 (function () {
     var {
-        ns, sn, $$, sv, haz,
+        ns, $$, sv, haz,
         sconf, ssF, sDomF, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
-            drawAngle,
             drawAngleFrom_rayAB2rayCD_at_medpos,
-            angleVisib,
         },
     });
-    var ownProp = Object.prototype.hasOwnProperty;
     return;
 
 
@@ -18,20 +15,6 @@
         return Math.atan2(segm[1][1] - segm[0][1], segm[1][0] - segm[0][0])
     }
 
-
-    ///shows/hides angle if its caption if any
-    ///inputs:  pname - name of master element
-    function angleVisib({ pname }) {
-        var anglePname      = 'rays-angle-' + pname;
-        var rgAngle         = haz(rg, anglePname);
-        if (!rgAngle)      return;
-        var doUndisplay     = ns.haz(rgAngle, 'undisplay');
-
-        var svgel$          = haz(rgAngle, 'svgel$');
-        var pnameLabelsvg$  = haz(rgAngle, 'pnameLabelsvg$');
-        svgel$              && svgel$.toggleClass('undisplay', doUndisplay);
-        pnameLabelsvg$      && pnameLabelsvg$.toggleClass('undisplay', doUndisplay);
-    }
 
     ///paints angle from "start" to "end" by placing result in the range (-PI,+PI) counting
     ///from start ray
@@ -45,10 +28,6 @@
                     //see the usage below at "var pname",
         ANGLE_SIZE,
         caption,
-        fill,
-        drawExternalSector,
-        tpclassName,
-        stepsCount,
         captionRadiusIncrease,
     }) {
         var medPosPivotsAB = [  //=[ medposA, medposB ]
@@ -74,22 +53,15 @@
         rgAngle.pcolor      = rgSample.pcolor;
         rgAngle.undisplay   = rgSample.undisplay;
 
-        return ssF.drawAngle({
+        return drawAngle({
             angleStart,
             angleEnd,
-            ANGLE_SIZE: ANGLE_SIZE || 1,
+            ANGLE_SIZE,
             captionRadiusIncrease,
-            tpClassName: tpclassName === '' ? '' :
-                              tpclassName || sDomF.toCssIdentifier(rgSample.pname),
-            fill: fill || rgAngle.pcolor,
-
-            //commenting this line does fix non-nice tp-highlighting of angle border
-            //stroke          : rgAngle.pcolor,
-
+            tpClassName: sDomF.toCssIdentifier(rgSample.pname),
+            fill: rgAngle.pcolor,
             rgX: rgAngle,
             caption: caption,
-            drawExternalSector,
-            stepsCount,
         });
     }
 
@@ -101,18 +73,13 @@
         angleEnd,
         ANGLE_SIZE,
         captionRadiusIncrease,
-        tpClassName,    //optional aka: angle-beta
-        stroke,         //color string, optional
-        fill,           //color string, optional
+        tpClassName,
+        fill,           //color string
         //rgX.medpos,   //vertex of an angle: aka rg.B.medpos
         //rgX.svgel,    //optional, aka: rg.beta.angleSvg
         rgX,
         caption,
-        fontSize,
-        drawExternalSector,
-        stepsCount,
     }) {
-        ANGLE_SIZE = ANGLE_SIZE || 0.1;
         ///"manually" created polyline which formes ellipse's sector,
         ///input: ellipse = (x-x0)^2/a^2 + (y-y0)^2/b^2 = 1;
         ///                 or: r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
@@ -125,7 +92,7 @@
             ////        rotationRads - apparently rotation fig. as whole
             //// ,t0, t1 } = arg;
             //// see: mat.pointOnEllipse
-            stepsCount: stepsCount || 20, //todm: too granular .. fix but don't make slow
+            stepsCount: 20, //todm: too granular .. fix but don't make slow
 
 
             // //\\ todm ... mod2inn_scale must be incapsulated in model
@@ -145,42 +112,31 @@
 
             svgel: rgX.svgel,
             parent: ns.sapp.stdMod.mmedia,
-            //fill : 'rgba( 255, 0, 0, 0.1 )',
-            fill: fill || 'transparent',
-            stroke: stroke || 'transparent',
+            fill,
+            stroke: 'transparent',
             'stroke-width': 1,
-            drawExternalSector,
         });
 
         var svgel$ = rgX.svgel$ = haz(rgX, 'svgel$') || $$.$(rgX.svgel);
-        svgel$.cls(
-            !tpClassName ?  '' :
-                            (
-                                'tp-' + tpClassName +
-                                (stroke ? ' tostroke' : '') +
-                                (fill ? ' tofill' : '')
-                            )
-        );
+        svgel$.cls('tp-' + tpClassName + ' tofill');
         svgel$.toggleClass('undisplay', ns.haz(rgX, 'undisplay'));
 
 
         ///draws caption
         if (caption) {
-            var fontSize = fontSize || 20;
+            var fontSize = 20;
             var wwAngle = (angleStart + angleEnd) / 2;
 
             var lposXSugar = Math.abs(Math.sin(wwAngle)) > 0.7 ? 0.5 : 0;
-            let rad = ANGLE_SIZE * 0.5 * sn('captionRadiusIncrease', arguments[0], 1.1);
+            let rad = ANGLE_SIZE * 0.5 * captionRadiusIncrease;
             var lposX = rad * sconf.mod2inn_scale * Math.cos(wwAngle)+rgX.medpos[0] +
                         -fontSize * lposXSugar;
             var lposY = rad * sconf.mod2inn_scale * Math.sin(wwAngle)+rgX.medpos[1] +
                         -fontSize * 0.2;
-            var tpcls = tpClassName ? ' tostroke tobold tofill tp-' + tpClassName : '';
+            var tpcls = ' tostroke tobold tofill tp-' + tpClassName;
             rgX.pnameLabelsvg = ns.svg.printText({
-                //tpclass         : tpcls,
                 text: caption,
                 stroke: rgX.pcolor,
-                //fill            : rgX.pcolor,
                 "stroke-width": 1,
                 svgel: rgX.pnameLabelsvg,
                 parent: stdMod.mmedia,

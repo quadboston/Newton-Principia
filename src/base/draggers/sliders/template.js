@@ -98,7 +98,6 @@
                 tpclass: magnit,
                 cssClass: 'tofill tostroke',
              },
-            stdMod,
         );
         $$.$(slider_rg.svgel).cls('tp-' + magnit);
         //----------------------------------------------------------------------------

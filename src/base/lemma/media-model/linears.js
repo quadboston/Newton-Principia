@@ -1,7 +1,7 @@
 (function () {
     var {
-        ns, sn, $$, sv, nsmethods, han, haz, has, mat,
-        sconf, ssF, sDomF, topicStyles, rg, toreg,
+        ns, $$, sv, han, haz, has, mat,
+        sconf, ssF, sDomF, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
@@ -9,7 +9,6 @@
             str2line,
             namesArr_2_svgpoly,
             paintTriangle,
-            poly_2_updatedPolyPos8undisplay,
         },
     });
     var ownProp = Object.prototype.hasOwnProperty;
@@ -67,10 +66,6 @@
         }
         var pivotsMedPos = [pv0.medpos, pv1.medpos];
 
-        //this is a wrong place for changing a model of a
-        //line interval, so removing from media manager:
-        //line.vector = mat.p1_to_p2(pv0,pv1);
-
         ///this property helps to optimize svg painting
         var dressed = haz(line, 'pointIsAlreadyDressed');
         if (!dressed) {
@@ -83,37 +78,17 @@
             var cssClass    = ns.h(lineAttr, 'cssClass') ?
                               lineAttr['cssClass'] + ' ' :  '';
             //adds params to line:
-            var finalTp         = haz(line, 'notp') ? 'notp-' : 'tp-';
-            line.finalCssClass  = cssClass + finalTp + tpclass;
+            line.finalCssClass  = cssClass + 'tp-' + tpclass;
             line.pname          = pName;
-
-            ///patch for lemma 4 for lines aka
-            //leftbar-1-left-bottom,leftbar-1-right-bottom pivotNames
-            if (has(pv0, 'pname') && has(pv1, 'pname')) {
-            line.pivotNames     = [pv0.pname, pv1.pname];
-            } else {
-                //patch for lemma 4
-                sn('pivotNames', line.null);
-            }
 
             var argsvg = {
                 svgel: ns.haz(line, 'svgel'),
 
                 parent: stdMod.mmedia,
-                //todm everywhere in this module:
-                //parent  : stdMod.mmedia,
-
                 pivots: pivotsMedPos,
                 'stroke-width': line.finalStrokeWidth.toFixed(4),
                 'stroke-linecap': 'round'
             }
-            ///shapes without pName presribed in Topics do
-            ///paint colors in own atributes
-            var topicId = nsmethods.toCssIdentifier(pName);
-            var tpactive = haz(topicStyles, topicId);
-            if (!tpactive) {
-                argsvg.stroke = line.stroke;
-            };
             line.svgel = sv.polyline(argsvg);
             var svgel$ = line.svgel$ = $$.$(line.svgel);
 
@@ -123,12 +98,6 @@
             sv.updatePolyline({
                 pivots: pivotsMedPos,
                 svgel: line.svgel,
-
-                //todm apparent bug: rid of this line
-                //'stroke-width' : line.finalStrokeWidth,
-
-                //todm: this line is added to fix a bug: do
-                //proofcheck does it break the legacy code:
                 strokeWidth: line.finalStrokeWidth.toFixed(4),
             });
         }
@@ -146,11 +115,11 @@
         //hard to package-search
         var caption = ns.haz(lineAttr, 'caption') ||
                       ns.haz(line, 'caption') || '';
-            var fontSize = ns.haz(lineAttr, 'fontSize') || 20;
+            var fontSize = 20;
 
             var lposXSugar = 0.5;
             var lposYSugar = haz(lineAttr, 'lposYSugar');
-            var lposYSugar = lposYSugar || lposYSugar === 0 ? lposYSugar : -0.3; //1.5;
+            var lposYSugar = lposYSugar || lposYSugar === 0 ? lposYSugar : -0.3;
             var pvs = pivotsMedPos,
             lposX = (pvs[0][0] + pvs[1][0]) / 2;
             lposY = (pvs[0][1] + pvs[1][1]) / 2;
@@ -173,15 +142,13 @@
             if (!line.pointIsAlreadyDressed) {
                 line.pnameLabelsvg = ns.svg.printText({
                 text: caption,
-                    stroke: stroke, //line.pcolor,
-                    fill: stroke, //line.pcolor,
+                    stroke: stroke,
+                    fill: stroke,
                     "stroke-width": haz(lineAttr, "stroke-width") || 1,
-                    svgel: line.pnameLabelsvg,
                     parent: stdMod.mmedia,
                     style: {
-                        'font-size': fontSize.toFixed() + 'px',
-                        'line-height': '1',
                         'font-size': line.fontSize + 'px',
+                        'line-height': '1',
                     },
                 });
                 line.pnameLabelsvg$ = $$.$(line.pnameLabelsvg)
@@ -194,15 +161,10 @@
             line.pnameLabelsvg$
                 .aNS('x', finalPosX.toFixed()+'px')
                 .aNS('y', finalPosY.toFixed()+'px')
-                .toggleClass('undisplay', ns.haz(rg[line.pname], 'undisplay'))
                 ;
             line.pnameLabelsvg$.toggleClass(
                 'undisplay',
-                haz(line, 'hideCaption') ||
-                (
-                    !haz(line, 'displayAlways') &&
-                    (haz(rg, 'allLettersAreHidden') || haz(line, 'undisplay'))
-                )
+                haz(rg, 'allLettersAreHidden') || haz(line, 'undisplay')
             );
         //=================================================
         // \\// draws line caption
@@ -243,7 +205,6 @@
             svgel: ns.haz(line, 'vectorArrowSvg'),
             parent: stdMod.mmedia,
             pivots,
-            //'stroke-width' : strokeWidth * sconf.thickness,
         });
         let tipFill = haz(line, 'tipFill');
         if (tipFill) {
@@ -258,7 +219,7 @@
 
     ///makes short line name: AB from A and B
     ///returns: rg element
-    function str2line(str, cssClass, lineAttr, caption,) {
+    function str2line(str, lineAttr) {
         //all this fuss with pivotNames is for Prop1,2 non-standard
         //line names without comma,
         //there is no pivotNames param. in "normal lemma",
@@ -278,7 +239,7 @@
         }
         const pivots = [rg[pns[0]], rg[pns[1]]];
 
-        cssClass = haz(lineAttr, 'cssClass') || cssClass;
+        var cssClass = haz(lineAttr, 'cssClass');
         let strokeWidth = 2;
         if (sconf.sappId === "b1sec1lemma2" || sconf.sappId === "b1sec1lemma3") {
             strokeWidth = 1;
@@ -287,7 +248,7 @@
             cssClass: 'tostroke thickable' +
                                (cssClass ? ' ' + cssClass : ''),
             'stroke-width': ns.sn('stroke-width', lineAttr, strokeWidth),
-            caption: caption || haz(lineAttr, 'caption'),
+            caption: haz(lineAttr, 'caption'),
         };
         ///todm: this code is extremely non-automated:
         if (has(lineAttr, 'captionShiftNorm')) {
@@ -309,16 +270,12 @@
     function namesArr_2_svgpoly(
         pNames,
         cssClass,
-        correctJoin, //fix all lemmas and remove this par. then
         undisplay,   //optional
         tostroke,
     ) {
-        var CLOSED_POLYLINE = true;
-        var pName = pNames.join(correctJoin ? '--' : '');
+        var pName = pNames.join('');
         var pivots = pNames.map(pname => rg[pname].medpos);
-        if (CLOSED_POLYLINE) {
-            pivots.push(pivots[0]);
-        }
+        pivots.push(pivots[0]);
 
         //todm ... this is so complex bs. we have to modify legacy code
         tostroke = typeof tostroke === 'undefined' ?
@@ -331,17 +288,16 @@
            'stroke-width': 2,
         };
         var tpclass = sDomF.toCssIdentifier(
-                      (ns.haz(attr, 'tpclass')) || pName
+                      pName
         );
-        var cssClass    = ns.h(attr, 'cssClass') ? attr['cssClass'] + ' ' :  '';
-        var stroke      = han(attr, 'stroke', sDomF.getFixedColor(tpclass));
-        var strokeWidth = han(attr, 'stroke-width', 1);
+        var cssClass    = attr['cssClass'] + ' ';
+        var stroke      = sDomF.getFixedColor(tpclass);
+        var strokeWidth = attr['stroke-width'];
         var poly        = toreg(pName)();
         if (typeof undisplay !== 'undefined' && undisplay !== null) { //was a bug
             poly.undisplay = undisplay;
         }
         poly.pname      = pName;
-        //c cc( 'master function for polygons, pNames=', pNames );
         poly.pivotNames = pNames.concat(); //clones array
         poly.pNames     = pNames;
         poly.poly_2_updatedPolyPos8undisplay = poly_2_updatedPolyPos8undisplay;
@@ -367,21 +323,13 @@
     ///had to be called after media_upcreate_basic to refresh
     ///these triangles after media rescaled,
     ///
-    ///api: if poly is not supplied, then it must be "this",
+    ///api: poly is "this",
     ///does update "undisplay",
-    ///switch poly.UPDATE_MPOS_BEFORE_POLY does update mpos before pivots
-    function poly_2_updatedPolyPos8undisplay(poly,) {
-        poly = poly || this;
-        var CLOSED_POLYLINE = true;
+    function poly_2_updatedPolyPos8undisplay() {
+        var poly = this;
         var pNames = poly.pNames;
-        if (poly.UPDATE_MPOS_BEFORE_POLY) {
-            let mod2inn = ssF.mod2inn;
-            pNames.forEach(pname => { rg[pname].medpos = mod2inn(rg[pname].pos) });
-        }
         var pivots = pNames.map(pname => rg[pname].medpos);
-        if (CLOSED_POLYLINE) {
-            pivots.push(pivots[0]);
-        }
+        pivots.push(pivots[0]);
         poly.svgel = sv.polyline({
             svgel: poly.svgel,
             pivots,
@@ -395,7 +343,7 @@
     ///Input:   triang = rg[ triangleId ]
     ///         triang.vertices
     ///         cssCls can be for 'logic_phase--proof'
-    function paintTriangle(triangleId, cssCls, tpclass, defaultFill,) {
+    function paintTriangle(triangleId, cssCls, tpclass) {
         var triang = rg[triangleId];
         var mod2inn = ssF.mod2inn;
         var vertices = triang.vertices.map(pos => {
@@ -403,30 +351,23 @@
         });
         var dressed = ownProp.call(triang, 'shapeIsAlreadyDressed');
         if (!dressed) {
-            triang.mmedia = stdMod.mmedia;
             var svgarg = {
                 pivots: vertices,
-                svgel: triang.svgel,
-                parent: triang.mmedia,
+                parent: stdMod.mmedia,
             };
-            if (defaultFill) {
-                svgarg.fill = defaultFill;
-            }
 
             //important: use triang.svgel = ...
             //           not like triang.mediael = ...
             triang.svgel = sv.polyline(svgarg);
             triang.svgel$ = $$.$(triang.svgel);
 
-            var tpclass = sDomF.toCssIdentifier(tpclass || triangleId);
+            var tpclass = sDomF.toCssIdentifier(tpclass);
             cssCls = cssCls ? ' ' + cssCls + ' ' : ' ';
             $$.$(triang.svgel).cls('tofill' + cssCls + 'tp-' + tpclass);
         } else {
             sv.updatePolyline({
                     pivots: vertices,
                     svgel: triang.svgel,
-                    fill: defaultFill,
-                    //strokeWidth, //stroke-width
             });
         }
         triang.shapeIsAlreadyDressed = true;

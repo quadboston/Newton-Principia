@@ -34,7 +34,7 @@
 
         function createOrUpdateOrbitPolyline(svgel, curve_points) {
             const output = nssvg.polyline({
-                pivots: curve_points.map(cp => ssF.mod2inn(cp, stdMod)),
+                pivots: curve_points.map(cp => ssF.mod2inn(cp)),
                 svgel: svgel,
                 parent: stdMod.svgScene,
 

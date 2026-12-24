@@ -9,19 +9,9 @@
             media_upcreate___part_of_medupcr_basic,
             media_upcreate___before_basic,
         },
-        setModule,
     });
-    var pivots_2_svgLineInRg;
-    var pos2pointy;
-    var paintTriangle;
     return;
 
-
-    function setModule() {
-        pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
-        pos2pointy      = ssF.pos2pointy;
-        paintTriangle   = ssF.paintTriangle;
-    }
 
     function media_upcreate___before_basic() {
         //this is a "policy" ... should be in the state manager if any ...
@@ -90,29 +80,6 @@
         });
         //static angle
         $$.$(rg.beta.angleSvg).cls('tp-angle-beta tofill');
-
-        /*
-        //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        // //\\ working alternative
-        //      needs prooftest
-        //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        sn( 'medpos', rg.beta, [] );
-        paste( rg.beta.medpos, rg.B.medpos );
-        rg.beta.svgel = rg.beta.angleSvg;
-        ssF.drawAngle({
-            angleStart  : rg.beta.value * sconf.MONITOR_Y_FLIP - Math.PI,
-            angleEnd : -Math.PI,
-            ANGLE_SIZE : 1,
-            tpClassName     : 'angle-beta',
-            stroke    : 'black',
-            //fill    : 'black',
-            rgX             : rg.beta,
-        });
-        rg.beta.angleSvg = rg.beta.svgel;
-        //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        // \\// working alternative
-        //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        */
 
         // //\\ applied angles
         //      , algorithm core-angles

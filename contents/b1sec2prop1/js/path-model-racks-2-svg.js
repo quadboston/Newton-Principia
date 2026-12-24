@@ -64,7 +64,6 @@
                     pkey,       //triangleId
                     cssCls,
                     tpclass,
-                    '', //rgba( 100,100,255,0.2)'    //for svgarg.fill = defaultFill
                 );
             }
             //---------------------------------------------------------

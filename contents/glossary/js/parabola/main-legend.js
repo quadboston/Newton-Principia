@@ -14,7 +14,6 @@
         var rowsCount       = legendScriptParsed.length;
         var clustersCount   = legendScriptParsed[0].length;
         ssF.createLogic_phaseLegend({
-            noTableTitle: true,
             logic_phase: 'claim',
             tableVisibilityCondition: () => amode.subessay === 'latus-rectum-parabola',
             rowsCount,

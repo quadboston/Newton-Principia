@@ -30,9 +30,6 @@
         var rowsCount       = legendScriptParsed.length;
         var clustersCount   = legendScriptParsed[0].length;
         ssF.createLogic_phaseLegend({
-            tableCaption: 'Δt',
-            noTableTitle: true,
-            stdMod_given: stdMod,
             logic_phase,
             rowsCount,
             clustersCount,

@@ -97,7 +97,6 @@
             rgElem.initArgs = [
                 pNames,
                 'tostroke hidee '+theor1corollary,
-                null,
                 !!'undisplay',
             ];
             decor[pName] = rgElem;
@@ -130,7 +129,6 @@
                 //adding "hidee" is a trick because of these triangles
                 //do not pass though expands-conf.jz machine,
                 'tofill hidee logic_phase--proof ' + theor2corollary,
-                null,
                 !!'undisplay',
                 !'tostroke',
             ];
@@ -150,7 +148,6 @@
             rgElem.initArgs = [
                 pNames,
                 'tofill hidee ' + theor2corollary,
-                null,
                 !!'undisplay',
                 !'tostroke',
             ];

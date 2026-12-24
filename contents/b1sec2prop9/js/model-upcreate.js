@@ -67,7 +67,7 @@
         rg.Y.pos[0] = projectionOfCenterOnTangent[0];
         rg.Y.pos[1] = projectionOfCenterOnTangent[1];
 
-        var RCmedpos = ssF.mod2inn(centerOfCurvature, stdMod);
+        var RCmedpos = ssF.mod2inn(centerOfCurvature);
         var RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
 
         //todo nearly bug: why create svg and set cls every time?

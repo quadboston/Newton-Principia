@@ -17,8 +17,6 @@ function doExpandConfig() {
     var {
         topicColors_elected,
         originalPoints,
-        lines,
-        linesArray,
 
         //required, part of sf api,
         //done in picture-system y-coord:
@@ -64,7 +62,6 @@ function doExpandConfig() {
     modorInPicY = originY_onPicture;
 
     //allocates missed placeholders
-    lines = lines || sn('lines', sf, []);
     originalPoints = originalPoints || sn('originalPoints', sf);
     Object.assign(sf.originalPoints, originalPoints);
 
@@ -179,15 +176,11 @@ function doExpandConfig() {
         //----------------------------------
         // //\\ expands lines placeholders
         //----------------------------------
-        linesArray = haz(sf, 'linesArray');
-        ///equalizes lines and linesArray from linesArray into lines:
-        if (linesArray) {
-            lines = {};
-            linesArray.forEach((lineConf) => {
-                var lname = Object.keys(lineConf)[0];
-                lines[lname] = lineConf[lname];
-            });
-        }
+        const lines = {};
+        sf.linesArray.forEach((lineConf) => {
+            var lname = Object.keys(lineConf)[0];
+            lines[lname] = lineConf[lname];
+        });
 
         ///apparently non-unified with shapes-points, points have more properties
         eachprop(lines, (gshape, pname) => {
@@ -203,8 +196,6 @@ function doExpandConfig() {
                 'caption',
                 'captionShiftNorm',
                 'undisplay',
-                'zOrderAfter',
-                'notp',
                 'vectorTipIx',
                 'tipFraction',
                 'tipFill',
@@ -369,11 +360,8 @@ function doExpandConfig() {
 
                 'fill',
                 'individual_zindex',
-                //an extra "fake" disk over dragger,
-                'noKernel',
                 // \\// dragging
 
-                'notp',
                 'undisplayAlways',
                 'displayAlways',
                 'showsWhileLettersHidden',
@@ -387,10 +375,8 @@ function doExpandConfig() {
             [
                 'caption', //todm conflict with declare Geometric?
                 'title',
-                'hideCaption',
                 'conditionalDrag',
                 'style',
-                'textLineTurn',
             ].forEach(propname => {
                 rgX[propname] = haz(op, propname);
             });

@@ -6,13 +6,11 @@
     } = window.b$l.apptree({
         setModule,
     });
-    var pivots_2_svgLineInRg;
     return;
 
 
     function setModule() {
         stdMod.media_upcreate___part_of_medupcr_basic = media_upcreate___part_of_medupcr_basic;
-        pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
     }
 
     //=========================================================
@@ -30,10 +28,10 @@
         //var medCurvPivots      = modCurvPivots.map( mod2innCustom );
         //var medRemoteCurPivots = ssD.modRemoteCurPivots.map( mod2innCustom );
         var medCurvPivots      = modCurvPivots.map(pos => {
-            return ssF.mod2inn(pos, stdMod);
+            return ssF.mod2inn(pos);
         });
         var medRemoteCurPivots = ssD.modRemoteCurPivots.map(pos => {
-            return ssF.mod2inn(pos, stdMod);
+            return ssF.mod2inn(pos);
         });
 
         var pointA     = rg.A;
@@ -226,7 +224,7 @@
         function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized, stroke0fill) {
             var area = rg[areaId];
             var vertices = area.vertices.map(pos => {
-                return ssF.mod2inn(pos, stdMod);
+                return ssF.mod2inn(pos);
             });
             area.mediael = nssvg.polyline({
                 pivots: vertices,

@@ -1,6 +1,6 @@
 (function () {
-const { ns, sn, haz, haff, $$, eachprop,
-        sconf, ssF, ssD, sDomN, sDomF, amode, stdMod, rg, essays, } =
+const { ns, haz, haff, eachprop,
+        sconf, ssF, ssD, sDomF, amode, stdMod, rg, essays, } =
       window.b$l.apptree({ ssFExportList: {
             media_upcreate_generic,
         },
@@ -19,7 +19,6 @@ const { ns, sn, haz, haff, $$, eachprop,
     function media_upcreate_generic() {
         // called 3x on page load (more in L2, L3, L4...?)
 
-        if (haz(stdMod, 'media_update_is_forbidden')) return;
         // letters stay hidden while the book's diagram is shown;
         // a lemma's media_upcreate___before_basic may override this
         rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
@@ -67,50 +66,24 @@ const { ns, sn, haz, haff, $$, eachprop,
             ssF.paintsCurve({
                     mmedia: stdMod.mmedia,
                     fun: ssD.repoConf[0].fun,
-                    pointsName: ns.haz(ssD.repoConf[0], 'pointsName') || 'AB',
-                    rgName: ns.haz(ssD.repoConf[0], 'rgName'),
-                    addedCssClass: ns.haz(ssD.repoConf[0], 'addedCssClass'),
-                    pointA: ns.haz(ssD.repoConf[0], 'pointA'),
-                    pointB: ns.haz(ssD.repoConf[0], 'pointB'),
+                    pointsName: 'AB',
                     addToStepCount: 1,
             });
         }
 
         //=============================================
         // //\\ upcreates lines
-        var linesArray = ns.haz(sconf, 'linesArray');
-
-        ///*********************************************
-        ///don't do both lines and linesArray in config
-        ///if this is done, lines will be ignored
-        ///*********************************************
-        if (linesArray) {
-            linesArray.forEach((lineConf) => {
-                    var lname   = Object.keys(lineConf)[0];
-                    lineAttr    = lineConf[lname];
-                    if (!lineAttr.zOrderAfter) {
-                        ssF.str2line(lname, null, lineAttr);
-                    }
-            });
-        } else {
-            ns.eachprop(sconf.lines, (lineAttr, lname) => {
-                if (!lineAttr.zOrderAfter) {
-                    ssF.str2line(lname, null, lineAttr);
-                }
-            });
-        }
+        sconf.linesArray.forEach((lineConf) => {
+            var lname   = Object.keys(lineConf)[0];
+            ssF.str2line(lname, lineConf[lname]);
+        });
         // \\// upcreates lines
         //=============================================
 
         haff(stdMod, 'media_upcreate___part_of_medupcr_basic');
-        //sunday service: start here:
-
-        //appar. for preemptive svg-position. and z-order,
-        //if( !p2p ) return;
         ssF.doPaintPoints();
 
         if (ssF.mediaModelInitialized) {
-            //dragWraps.forEach
             stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
         }
 
@@ -127,8 +100,6 @@ const { ns, sn, haz, haff, $$, eachprop,
                 stdMod.upcreate_mainLegend();
             } else if (tlegend) {
                 tlegend.upcreate_mainLegend();
-            } else {
-                ns.haf(ssF, 'upcreate_mainLegend');
             }
         }
         //**************************************************

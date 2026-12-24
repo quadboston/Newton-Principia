@@ -1,8 +1,6 @@
 (function () {
     var {
-        sn,
-        fconf, sDomF,
-        stdMod, amode, sconf,
+        sDomF, stdMod, sconf,
     } = window.b$l.apptree({
         ssFExportList: {
             scaleValue2app,
@@ -30,7 +28,6 @@
     ///transforms model-coordinates to media-coordinates
     function mod2inn(pos) {
         const m2i = sconf.mod2inn_scale;
-        pos = pos || this;
         return [
             pos[0] * m2i + sconf.modorInPicX,
             pos[1] * m2i *
@@ -40,7 +37,6 @@
     }
     ///transforms media-coordinates to model-coordinates
     function inn2mod(medpos) {
-        medpos = medpos || this;
         const i2m = sconf.inn2mod_scale;
         return [
             (medpos[0]-sconf.modorInPicX) * i2m,
@@ -51,7 +47,6 @@
     ///         user controls,
     function mod2inn_original(pos,) {
         const m2oi = sconf.originalMod2inn_scale;
-        pos = pos || this;
         return [
             pos[0] * m2oi + sconf.originX_onPicture,
             pos[1] * m2oi * sconf.MONITOR_Y_FLIP +
