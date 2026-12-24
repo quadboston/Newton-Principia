@@ -1,40 +1,10 @@
 (function () {
-    var { ns, fmethods, haff, nspaste, wrkwin, fconf,
-        sconf, ssF, sDomN, dividorFractions, stdMod, }
+    var { fmethods, haz, nspaste, wrkwin, fconf,
+        sconf, sDomN, dividorFractions, stdMod, }
         = window.b$l.apptree({});
-    wrkwin.start8finish_media8Ess8Legend_resize__upcreate =
-           start8finish_media8Ess8Legend_resize__upcreate;
+    wrkwin.preparesDesktop = preparesDesktop;
     return;
 
-
-    ///=============================================================================
-    /// //\\ restricts and sets super root and text pane sizes,
-    //       main resize engine manager,
-    ///      used in resize and in master-dividor-slider
-    ///=============================================================================
-    function start8finish_media8Ess8Legend_resize__upcreate(
-             draggerMove,
-             doDividorSynch,
-    ) {
-        // legend tables shown only in some subessays must be shown or
-        // hidden for the current one before the legend is measured
-        haff(ssF, 'updatesLegendTablesDisplay');
-        if (
-            //isMobile
-            ns.widthThresholds[fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD]()
-        ) {
-            preparesMobile();
-        } else {
-            preparesDesktop({
-                draggerMove,
-                doDividorSynch,
-            });
-        }
-        haff(stdMod, 'model8media_upcreate');
-    }
-    ///========================================================
-    /// \\// restricts and sets super root and text pane sizes,
-    ///========================================================
 
     function preparesDesktop({
         draggerMove,
@@ -288,7 +258,7 @@
         //calculation has updated values.
 
         if (sliderGroup$ && sconf.BASES_SLIDER_WIDTH_FACTOR != null) {
-            const sliderWidth = calculateSliderWidth();
+            const sliderWidth = wrkwin.calculateSliderWidth();
             let sliderTop; // offset slider so it appears within canvas
             if (sconf.sappId === 'b1sec1lemma4') {
                 sliderTop = stdMod.bgImgH - 25;
@@ -303,10 +273,10 @@
         }
 
 
-        makes_svgViewBox();
-        doesTopContainersSizing();
+        wrkwin.makes_svgViewBox();
+        wrkwin.doesTopContainersSizing();
 
-        wrkwin.buildsNonMobile({
+        buildsNonMobile({
             wideScreen_flag,
             SSceneH,
             essayWidth,
@@ -321,140 +291,106 @@
         // \\// phase 5. finalizes widths and heights
         //===============================================
     }
-    ///=============================================================================
-    /// \\// restricts and sets super root and text pane sizes
-    ///=============================================================================
 
 
-    ///========================================
-    ///
-    ///========================================
-    function preparesMobile() {
-        var wid             = window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN) - 50;
-        stdMod.bgImgW       = wid;
-        stdMod.bgImgH       = wid * stdMod.simSceSvg_narrowestAsp;
-        stdMod.bgImgOffset  = 0;
-        var picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
+    function buildsNonMobile({
+        wideScreen_flag,
+        SSceneH,
+        essayWidth,
 
-        stdMod.simSceneW    = wid;
-        stdMod.svgSceneW    = stdMod.simSceneW;
-        stdMod.svgSceneH    = stdMod.bgImgH;
+        bgImgW,
+        bgImgOffset,
 
-        stdMod.svgVB_W        = stdMod.svgSceneW * picCSS_2_svgmodel;
-        stdMod.svgVB_H        = stdMod.svgSceneH * picCSS_2_svgmodel;
-        stdMod.svgVB_offsX  = 0;
+        svgSceneW,
+        legendMargin,
+    }) {
+        //-------------------------------------------------------------
+        // //\\ essay
+        //      width is a scapegoat for failing width adjustment
+        //-------------------------------------------------------------
+        var essW_str  = (essayWidth
+            // manual safety patch
+            // decrease essay to give more space for fluind media and legend
+            - 40
+            ).toFixed()+'px';
+        var essH_str = (SSceneH
+                            - 20  //todm
+                       ).toFixed()+'px';
+        sDomN.essaionsRoot$
+            .css('width',  essW_str)
+            .css('height',  essH_str)
+            ;
+        //-------------------------------------------------------------
+        // \\// essay
+        //-------------------------------------------------------------
 
-        const sliderGroup$ = sDomN.sliderGroup$;
-        if (sliderGroup$ && sconf.BASES_SLIDER_WIDTH_FACTOR != null) {
-            //Ensure the width gets updated as the window changes size
-            const sliderWidth = calculateSliderWidth();
-            let extendCanvas = stdMod.svgVB_H * 0.1;
-            if (sconf.sappId === 'b1sec1lemma4') {
-                extendCanvas = stdMod.svgVB_H * 0.25;
-            }
-            stdMod.svgVB_H += extendCanvas;
-            sliderGroup$
-                .css('display', 'inline-block')
-                //'relative' rather than 'static' so the z-index is enabled for
-                //slider-group in mobile mode.  Otherwise an issue can occur
-                //where the slider can't be dragged in mobile mode, eg. for L4.
-                //When "overlay original diagrams" mode is disabled (the
-                //default), and an empty image gets displayed instead of
-                //the background image, and it's position and dimensions are
-                //such that it can be on top of the slider.
-                .css('position', 'relative')
-                .css('top', '-80px')
-                .css('left', '0px')
-                .css('width', `${sliderWidth}px`);
-                stdMod.simSceneH = stdMod.svgVB_H + 750;
-        } else {
-            const legendHeight = stdMod.legendRoot$().getBoundingClientRect().height;
-            stdMod.simSceneH = stdMod.svgVB_H + legendHeight;
-
-            // todo: these conditionals aren't ideal but do the trick
-            // note: the narrower the window, the greater the space at bottom of page...
-            switch (fconf.sappId) {
-                case 'b1sec1lemma9': case 'b1sec1lemma10':
-                    stdMod.simSceneH += 320;
-                    break;
-                case 'b1sec1lemma11':
-                    stdMod.simSceneH += 570;
-                    break;
-                case 'b1sec2prop1': case 'b1sec2prop2':
-                    stdMod.simSceneH += 100;
-                    break;
-                case 'b1sec2prop6':
-                    stdMod.simSceneH += 150;
-                    break;
-                case 'b1sec2prop7': case 'b1sec2prop9': case 'b1sec2prop10':
-                case 'b1sec3prop13':
-                    stdMod.simSceneH -= 100;
-                    break;
-                case 'b1sec3prop12':
-                    stdMod.simSceneH += 100;
-                    break;
-                case 'b1sec3prop17':
-                    stdMod.simSceneH -= 170;
-                    break;
-                case 'b1sec5lemma20':
-                    stdMod.simSceneH -= 1150;
-                    break;
-                case 'b1sec5lemma21':
-                    stdMod.simSceneH -= 1100;
-                    break;
-                default:
-                    //the rest are fine as is
-                    break;
-            }
-        }
-
-        makes_svgViewBox();
-        doesTopContainersSizing();
-        wrkwin.buildsMobile();
-    }
-
-
-    function doesTopContainersSizing() {
+        //---------------------------------------------------------
+        // //\\ super scene csss
+        //---------------------------------------------------------
         sDomN.simSScene$
-            .css('width', stdMod.simSceneW.toFixed(1) + 'px')
-            .css('height', stdMod.simSceneH.toFixed(1) + 'px')
+            //needed for horizontal dividor setting of 100%
+            .css('height', SSceneH.toFixed() + 'px')
             ;
-        stdMod.simScene$
-            .css('width', stdMod.simSceneW.toFixed(1) + 'px')
-            .css('height', stdMod.simSceneH.toFixed(1) + 'px')
+        //---------------------------------------------------------
+        // \\// super scene csss
+        //---------------------------------------------------------
+
+        //---------------------------------------------------------
+        // //\\ medias spatial css
+        //---------------------------------------------------------
+        //compares with initial landing config:
+        stdMod.svgScene.style.width =
+            stdMod.svgSceneW.toFixed() + 'px';
+
+        var imgDom$ = haz(stdMod.imgRk, 'dom$');
+        imgDom$ && imgDom$  //if image exists
+            .css('width', bgImgW.toFixed() + 'px')
+            .css('left', bgImgOffset.toFixed() + 'px')
             ;
-    }
+        //---------------------------------------------------------
+        // \\// medias spatial css
+        //---------------------------------------------------------
 
 
-    ///=============================================================================
-    /// expands media playable area to margins
-    /// be aware: this can damage shrink to mobile: do cleanup in mobile,
-    ///=============================================================================
-    function makes_svgViewBox() {
-        var offset_x    = stdMod.svgVB_offsX.toFixed(4);
-        var offset_y    = '0';
-        var width       = stdMod.svgVB_W.toFixed(4);
-        var height      = stdMod.svgVB_H.toFixed(4);
-        // **api svg viewable area horizontal legend
-        // |x=offset_x < 0 ------------------- |x=0---------------x=width-1|
-        // |<-------------- offset_x -------- >|<----narrow width -------->|
-        // |<--------------------- width --------------------------------->|
-        // |<---beginning-of-view-----------------------------end-of-view->|
+        //---------------------------------------------------------
+        // //\\ legend css
+        //---------------------------------------------------------
+        if (wideScreen_flag) {
+            stdMod.legendRoot$
+                .css('left', (svgSceneW + legendMargin).toFixed() + 'px')
+                .css('top', '0px')
+                ;
+        } else {
+            stdMod.legendRoot$
+                .css('top', (stdMod.svgSceneH + 10).toFixed()+'px')
+                .css('left', legendMargin.toFixed(2) + 'px')
+                ;
+        }
+        //---------------------------------------------------------
+        // \\// legend css
+        //---------------------------------------------------------
 
-        var viewBox =
-            offset_x + ' ' + offset_y + ' ' +
-            width +    ' ' + height;
-        stdMod.mmedia.setAttributeNS(
-            null, 'viewBox', viewBox,
-        );
-    }
 
-    function calculateSliderWidth() {
-        //Uses bgImgW rather than eg. simSceneW.  This ensures the slider
-        //always lines up with the same parts of the figures.  If simSceneW is
-        //used, it doesn't take into account additional padding that's added
-        //to the model area sometimes.  This leads to the width being wrong
-        //sometimes.
-        return stdMod.bgImgW * sconf.BASES_SLIDER_WIDTH_FACTOR;
+        //--------------------
+        // //\\ video css
+        //--------------------
+        ///this is a part of essaion text pane,
+        ///this only modifies a whole CSS for this element
+        ///the whole CSS in in file fapp.css.js
+        // //\\ video preparations
+        var videoW      = essayWidth;
+        var videoH      = videoW*10/16;
+        var videoW_px   = videoW.toFixed(2) + 'px';
+        var videoH_px   = videoH.toFixed(2) + 'px';
+        // \\// video preparations
+        sDomN.mediaHorizontalHandlerCSS$.html(`
+            .bsl-showreel-video-wrap {
+                width   : ${videoW_px};
+                height  : ${videoH_px};
+            }
+        `);
+        //--------------------
+        // \\// video css
+        //--------------------
     }
 })();
