@@ -24,11 +24,10 @@ They result in css-property of the shape "opacity". (This is a separate property
 Topic shapes visibilities controlled via their css-class with "tofill" and/or "tostroke" classes. These classes do trigger corresponding fill/stroke opacities with values 1 or 0.
 
 The idea of resulted css can be taken from the small file:
-tp-glocss-v2.js (for tpversion 2), or from the file
-topics-media-glocss.js (for previos versions).
+src/base/parser/topic-css.js
 
 Color management of anchors which trigger topic-shapes is a bit different than for shapes and coded in
-topics-anchor-glocss.js
+src/base/parser/topic-link-css.js
 
 
 

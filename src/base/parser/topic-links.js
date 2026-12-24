@@ -1,13 +1,12 @@
 (function () {
     var {
-        sn, $$, cssp, nsmethods, globalCss, nspaste, haz, has, eachprop,
+        sn, nsmethods, nspaste, haz, has, eachprop,
         ssD, topics, topicColors_repo, lowtpid_2_glocss8anchorRack,
         anid2anrack, anix2anrack, sconf,
     } = window.b$l.apptree({
         ssFExportList: {
             fragment__collectsRawTpLinks,
             rawFragments2htmlText,
-            builtFrags_2_dom8mj,
         },
     });
     var collectedDelayedLinks = sn('collectedDelayedLinks', ssD);
@@ -386,90 +385,6 @@
         //--------------------------------------------------------
         // \\// html conversion of body fragments
         //--------------------------------------------------------
-    }
-
-
-    ///Frag. step III. Html and global-css-visib-of-active-category.
-    ///main sub. placing prof-script-fragments-txt into html-dom$
-    function builtFrags_2_dom8mj(
-        parentDomEl,
-
-        //rack for placeholder dom$, rack must already contain text
-        bFrag,
-
-        fid,    //fragment category:
-                //"static" or any custom key: "left", "right", ...
-    ) {
-        //*******************************************************
-        //.here page content injects into html for the first time
-        //*******************************************************
-        var domId = 'active-' + fid;
-        var styleId = domId + '-style';
-        bFrag.dom$ = $$.c('div')
-            .cls(domId + ' exeg-frag')
-            .html(bFrag.fragBody)
-            .to(parentDomEl)
-            ;
-
-        //-------------------------------------------------------
-        // //\\ sets global css-machinery for reverse-user-action
-        //      ===from-media---to---text
-        //      ===user-action-in-media ---> to book-text
-        //-------------------------------------------------------
-        globalCss.updateIfKeyDifferent(`
-                .${cssp}-text-widget.active-${fid} .active-${fid} {
-                    display : inline;
-                }
-            `,
-            styleId,
-        );
-        //-------------------------------------------------------
-        // \\// sets css-machinery for reverse-action
-        //-------------------------------------------------------
-
-        //-------------------------------------------------------
-        // //\\ sets global css for real-link topic-anchors
-        //      (anchors that also carry *href*URL, marked with
-        //      the "has-href" class in replWithAnchor above).
-        //      no underline at rest, underline on hover/focus,
-        //      so readers can tell which highlighted terms are
-        //      also clickable links, vs. highlight-only ones.
-        //      fixed (non-fid) key: only needs to be set once.
-        //-------------------------------------------------------
-        globalCss.updateIfKeyDifferent(`
-                .${cssp}-text-widget a.has-href {
-                    text-decoration : none;
-                }
-                .${cssp}-text-widget a.has-href:hover,
-                .${cssp}-text-widget a.has-href:focus-visible {
-                    text-decoration : underline;
-                }
-            `,
-            'has-href-style',
-        );
-        //-------------------------------------------------------
-        // \\// sets global css for real-link topic-anchors
-        //-------------------------------------------------------
-
-        //-----------------------------------------------------------------------
-        // //\\ inserts book-references in DOM if professor did specify in text,
-        //      ... by html-attribute "book-reference-id"
-        //-----------------------------------------------------------------------
-        var breferences = bFrag.dom$().querySelectorAll('[book-reference-id]');
-        breferences.forEach(sel => {
-            var skey = sel.getAttribute('book-reference-id');
-            var ref = haz(ssD.bookReferences, skey);
-            if (ref) {
-                sel.innerHTML = ref + sel.innerHTML;
-                var cssText = haz(ssD.bookReferences, skey + '---inline-style');
-                if (cssText) {
-                    sel.style.cssText = cssText;
-                }
-            }
-        });
-        //-----------------------------------------------------------------------
-        // \\// inserts book-references in DOM
-        //-----------------------------------------------------------------------
     }
 
 

@@ -1,13 +1,14 @@
 (function () {
     const {
         ns, nsmethods, haz, eachprop,
-        fconf, sconf, rg, sDomF, lowtpid_2_glocss8anchorRack,
+        fconf, sconf, rg, sDomF, topicColors_repo, lowtpid_2_glocss8anchorRack,
     } = window.b$l.apptree({
         ssFExportList: {
             lowtpid__2__glocss8anchorRack,
         },
     });
     sDomF.toCssIdentifier = nsmethods.toCssIdentifier;
+    sDomF.getFixedColor = getFixedColor;
     return;
 
 
@@ -103,5 +104,33 @@
     // kludge
     function hasHigherOpacity(gcssRack) {
         return typeof gcssRack['tpcolarr'][3] === 'number';
+    }
+
+
+    /**
+     * Gets a fixed color as an rgba string. Topic names are looked up in the
+     * fixed color palette. Arrays are converted to rgba format.
+     *
+     * @param {string | number[]} topicOrArray - Topic name (e.g., 'given',
+     * 		'proof') or rgba array [r, g, b, a]. Returns black if falsy.
+     * @param {boolean} [makeOpacity1] - If true, sets opacity to 1
+     * @returns {string} rgba color string like 'rgba(44,150,120,1)'
+     */
+    function getFixedColor(topicOrArray, makeOpacity1) {
+        if (typeof topicOrArray === 'string') {
+            var cleared = nsmethods.toCssIdentifier(topicOrArray);
+            var colorArray = haz(topicColors_repo, cleared);
+        } else {
+            var colorArray = topicOrArray;
+        }
+        ///returns "rgba(0,0,0,1)" if color is falsy
+        if (colorArray && makeOpacity1) {
+            var rgba = ns.arr2rgba(
+                [colorArray[0], colorArray[1], colorArray[2], 1]
+            );
+        } else {
+            var rgba = ns.arr2rgba(colorArray);
+        }
+        return rgba;
     }
 })();

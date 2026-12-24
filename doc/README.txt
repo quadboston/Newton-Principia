@@ -148,7 +148,7 @@ Lemma can have few study-models (submodels),
     default submodel is "common"
 
 topic-engine-css
-    <script src="src/base/parser/topics-media-glocss.js"></script>
+    <script src="src/base/parser/topic-css.js"></script>
 
 
 ********************************************

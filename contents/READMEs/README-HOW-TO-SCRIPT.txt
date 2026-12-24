@@ -103,7 +103,7 @@ More details if active-fragment implementation is of interest.
         The key 'static' is reserved ( for non-JSON content ).
     For above example, the active area in final text in running program has class like:
     "active-right exeg-frag".
-    Example in app source code: frags-2-dom8topiccss-core.js::builtFrags_2_dom8mj()
+    Example in app source code: src/base/parser/essay-html.js::builtFrags_2_dom8mj()
         //-------------------------------------------------------
         // //\\ sets css-machinery for reverse-action
         //      ===from-media---to---text
