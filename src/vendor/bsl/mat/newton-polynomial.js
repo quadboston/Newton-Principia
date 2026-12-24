@@ -43,12 +43,10 @@
         //At x = 0, the derivative of (x - x₀)(x - x₁)...(x - xₖ) is
         //  ±(x₀x₁...xₖ)(1/x₀ + 1/x₁ + ... + 1/xₖ),
         //with + for an odd number of factors.
-        //todo: reciprocalsSum must start from 0 to match this formula, so
-        //the result is somewhat off
         function derivativeAtZero() {
             let derivative = 0;
             let product = 1;
-            let reciprocalsSum = 1;
+            let reciprocalsSum = 0;
             let sign = -1;
             for (let i = 1; i < coefficients.length; i++) {
                 product *= xs[i-1];

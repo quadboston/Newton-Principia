@@ -7,8 +7,10 @@
         },
     });
 
-    // curve rotation at which the differential and Euclid tangents are equal
-    const EQUAL_TANGENTS_ANGLE = 0.10579977792284677;
+    // curve rotation at which the differential and Euclid tangents are equal;
+    // must match -rg.originalGapTangent.angle, which is not set yet when this
+    // module runs
+    const EQUAL_TANGENTS_ANGLE = 0.10204712145354884;
 
     ///diff and Euclid tangents are equal
     var ANGLE_EQUALS = ssD["L-equal-d curveRotationAngle"] = {
