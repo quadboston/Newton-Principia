@@ -19,7 +19,8 @@
     function lowtpid__2__glocss8anchorRack() {
         eachprop(lowtpid_2_glocss8anchorRack,
                   (gcssRack, low_tpID, tcount, allTopicsCount) => {
-            var fc = haz(gcssRack, 'tpcolarr');
+            const fc = haz(gcssRack, 'tpcolarr');
+            let lh;
             if (fc) {
                 colArray_2_flags(gcssRack);
                 return;
@@ -30,12 +31,12 @@
                 ////***********************************************
                 ////with TP_OPACITY_LOW
                 // TODO: only used for Prop 7? why?
-                var rem = tcount%2;
-                var zebra = rem ? (tcount-rem)/2 :
+                const rem = tcount%2;
+                const zebra = rem ? (tcount-rem)/2 :
                             tcount/2 + Math.floor(allTopicsCount / 2);
-                var hue = 359 / allTopicsCount * zebra;
+                const hue = 359 / allTopicsCount * zebra;
 
-                var lh = ns.hslo_2_rgba_low8high(
+                lh = ns.hslo_2_rgba_low8high(
                     hue,
                     sconf.DEFAULT_TP_SATUR,
                     sconf.default_tp_lightness,
@@ -50,10 +51,10 @@
     }
 
     function colArray_2_flags(gcssRack) {
-        var colorArray = haz(gcssRack, 'tpcolarr');
-        var { rgb, rgba } = ns.arr2rgb_rgba(colorArray);
-        var ownHighOp = colorArray[4];
-        var ownFlag = !!(ownHighOp || ownHighOp === 0);
+        const colorArray = haz(gcssRack, 'tpcolarr');
+        const { rgb, rgba } = ns.arr2rgb_rgba(colorArray);
+        const ownHighOp = colorArray[4];
+        const ownFlag = !!(ownHighOp || ownHighOp === 0);
         gcssRack.forAnchor = rgba; //patch
         if (ownFlag) {
             ////low and high opacity do exist,
@@ -82,15 +83,15 @@
             gcssRack.rgba_own = rgba;
         };
 
-        var rgX = haz(rg, gcssRack.camelId);
+        const rgX = haz(rg, gcssRack.camelId);
         gcssRack.strokeOpacity = 1;
         gcssRack.fillOpacity = 1;
 
-        var classmark = haz(rgX, 'classmark');
+        const classmark = haz(rgX, 'classmark');
         if (classmark) {
             //legacy rubbish, rid
-            let tofill = !!classmark.match(/(\s+|^)tofill(\s+|$)/);
-            let tostroke = !!classmark.match(/(\s+|^)tostroke(\s+|$)/);
+            const tofill = !!classmark.match(/(\s+|^)tofill(\s+|$)/);
+            const tostroke = !!classmark.match(/(\s+|^)tostroke(\s+|$)/);
 
             if (tofill && !tostroke) {
                 gcssRack.strokeOpacity = 0;
@@ -117,19 +118,20 @@
      * @returns {string} rgba color string like 'rgba(44,150,120,1)'
      */
     function getFixedColor(topicOrArray, makeOpacity1) {
+        let colorArray, rgba;
         if (typeof topicOrArray === 'string') {
-            var cleared = nsmethods.toCssIdentifier(topicOrArray);
-            var colorArray = haz(topicColors_repo, cleared);
+            const cleared = nsmethods.toCssIdentifier(topicOrArray);
+            colorArray = haz(topicColors_repo, cleared);
         } else {
-            var colorArray = topicOrArray;
+            colorArray = topicOrArray;
         }
         ///returns "rgba(0,0,0,1)" if color is falsy
         if (colorArray && makeOpacity1) {
-            var rgba = ns.arr2rgba(
+            rgba = ns.arr2rgba(
                 [colorArray[0], colorArray[1], colorArray[2], 1]
             );
         } else {
-            var rgba = ns.arr2rgba(colorArray);
+            rgba = ns.arr2rgba(colorArray);
         }
         return rgba;
     }

@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$, cssp, globalCss, eachprop, haz,
         sDomN, sDomF, ssD, ssF, exegs,
         amode, userOptions
@@ -14,9 +14,9 @@
     //*************************************************
     //todm: buggy
     //      1.Spanish forbidden, 2.non-reliable parsing
-    var ACTION_SPLITTER = /¿/g;
+    const ACTION_SPLITTER = /¿/g;
 
-    var ACTION_INDICATOR = '?';
+    const ACTION_INDICATOR = '?';
     //*************************************************
     return;
 
@@ -37,9 +37,9 @@
     ///===================================================================
     function exegs_2_frags() {
         //will collect unique keys for aspect, logical_phase, and subessay keynames:
-        let allTkeys = {};
-        let allAkeys = {};
-        let allSkeys = {};
+        const allTkeys = {};
+        const allAkeys = {};
+        const allSkeys = {};
 
         //==============================================
         // //\\ sapwns script-embedded-in-text to html
@@ -60,7 +60,7 @@
                     //-----------------------------------------------------
                     // //\\ preliminary prepasing to extract active content
                     //-----------------------------------------------------
-                    var bodySplit = subexeg.bodyscript.split(ACTION_SPLITTER);
+                    const bodySplit = subexeg.bodyscript.split(ACTION_SPLITTER);
 
                     //Creates array of subexeg.activeFrags.
                     //Elements of this array are atomic fragments which are either text or
@@ -68,7 +68,7 @@
                     //The action defines what fragment displays:
                     //the action looks for application state and by this state
                     //displays fragment's content.
-                    var activeFrags = bodySplit.map(function (splittee) {
+                    const activeFrags = bodySplit.map(function (splittee) {
                         if (splittee.indexOf(ACTION_INDICATOR) === 0) {
                             return JSON.parse(splittee.substring(1));
                         } else {
@@ -141,7 +141,7 @@
         //-----------------------------------------------------------
 
         ///Frag. step IV. Text anchors.
-        var { styleAnchors, nextTplinks } = ssF.topics_anchor_css();
+        const { styleAnchors, nextTplinks } = ssF.topics_anchor_css();
 
         ///Frag. step V. Unhighlighted global CSS.
         ssF.v2_topics_2_unhighCss();
@@ -186,8 +186,8 @@
                           .cls('subessay-toggler highlight-text-disabled' +
                                subexeg.cssCls)
                           .e('click', () => {
-                                var url = window.location.href;
-                                var subessayId = subexeg.essayHeader.subessay;
+                                let url = window.location.href;
+                                const subessayId = subexeg.essayHeader.subessay;
                                 const needsReload = isReloadNeeded(url, subessayId);
                                 if (!needsReload) {
                                     virtualSubessayClick(subexeg);
@@ -252,7 +252,7 @@
                 ///puts togglers on top
                 if (userOptions.shouldShowSubessayMenu(exAspect)
                 ) {
-                    var subessayMenuContainer$ = exAspect.subessayMenuContainer$ = $$
+                    const subessayMenuContainer$ = exAspect.subessayMenuContainer$ = $$
                         .c('div')
                         .cls('subessay-menu-container highlight-text-disabled')
                         .to(sDomN.essaionsRoot$)
@@ -348,8 +348,8 @@
         //*******************************************************
         //.here page content injects into html for the first time
         //*******************************************************
-        var domId = 'active-' + fid;
-        var styleId = domId + '-style';
+        const domId = 'active-' + fid;
+        const styleId = domId + '-style';
         bFrag.dom$ = $$.c('div')
             .cls(domId + ' exeg-frag')
             .html(bFrag.fragBody)
@@ -400,13 +400,13 @@
         // //\\ inserts book-references in DOM if professor did specify in text,
         //      ... by html-attribute "book-reference-id"
         //-----------------------------------------------------------------------
-        var breferences = bFrag.dom$().querySelectorAll('[book-reference-id]');
+        const breferences = bFrag.dom$().querySelectorAll('[book-reference-id]');
         breferences.forEach(sel => {
-            var skey = sel.getAttribute('book-reference-id');
-            var ref = haz(ssD.bookReferences, skey);
+            const skey = sel.getAttribute('book-reference-id');
+            const ref = haz(ssD.bookReferences, skey);
             if (ref) {
                 sel.innerHTML = ref + sel.innerHTML;
-                var cssText = haz(ssD.bookReferences, skey + '---inline-style');
+                const cssText = haz(ssD.bookReferences, skey + '---inline-style');
                 if (cssText) {
                     sel.style.cssText = cssText;
                 }

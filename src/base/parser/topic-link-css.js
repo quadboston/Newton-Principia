@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, haz, fapp, sconf, topics, topicColors_repo
     } = window.b$l.apptree({
         ssFExportList: {
@@ -10,23 +10,23 @@
 
 
     function topics_anchor_css() {
-        var styleStr = '';
-        var nextTplinks = [];
+        let styleStr = '';
+        const nextTplinks = [];
 
-        var allAnchors = fapp.fappRoot$().querySelectorAll('a');
+        const allAnchors = fapp.fappRoot$().querySelectorAll('a');
         if (allAnchors) {
-            var anchors__cssHighlighter = { value: '' };
+            const anchors__cssHighlighter = { value: '' };
 
             ///at this point, anchors should be completely prepared
             ///with given design, we cannot index anchors before,
             ///because they are introduced as part of the text and
             ///we have to find them again by flag "tl-DDDD" in className,
             allAnchors.forEach(anchor => {
-                var cls = anchor.className;
-                var match = cls.match(/tl-(\S*)/);
+                const cls = anchor.className;
+                const match = cls.match(/tl-(\S*)/);
                 if (!match) return;
-                var tplink_ix = parseInt(match[1]);
-                var anrack    = topics.anix2anrack[tplink_ix];
+                const tplink_ix = parseInt(match[1]);
+                const anrack    = topics.anix2anrack[tplink_ix];
                 assigns_color_to_anchor({ anrack, anchors__cssHighlighter, });
                 setsAnchor_mouseHighlightEvents(anchor, tplink_ix);
                 nextTplinks[tplink_ix] = anrack;
@@ -45,33 +45,34 @@
         anrack,
         anchors__cssHighlighter,
     }) {
-        var tplink_ix = anrack.tplink_ix;
-        var tpIDs = Object.keys(anrack.tpid2true);
+        const tplink_ix = anrack.tplink_ix;
+        const tpIDs = Object.keys(anrack.tpid2true);
 
-        var notfocusOp_str = sconf.ANCHOR_TOPIC_OPACITY_NOT_IN_FOCUS.toFixed(3);
-        var focusOp_str = sconf.ANCHOR_TOPIC__OPACITY_IN_FOCUS.toFixed(3)
-        var fixedCol = haz(anrack, 'tpcolarr');
+        const notfocusOp_str = sconf.ANCHOR_TOPIC_OPACITY_NOT_IN_FOCUS.toFixed(3);
+        const focusOp_str = sconf.ANCHOR_TOPIC__OPACITY_IN_FOCUS.toFixed(3)
+        const fixedCol = haz(anrack, 'tpcolarr');
         //selects the very first color-operand from anchor
-        var gcssRack = topics.lowtpid_2_glocss8anchorRack[tpIDs[0]];
+        const gcssRack = topics.lowtpid_2_glocss8anchorRack[tpIDs[0]];
+        let rgba_high;
         if (fixedCol) {
-            var rgba_high = ns.arr2rgb_a(fixedCol[0], fixedCol[1], fixedCol[2], 1);
+            rgba_high = ns.arr2rgb_a(fixedCol[0], fixedCol[1], fixedCol[2], 1);
         } else if (tpIDs.length === 0) {
             ////safety case: no topics exist in collection,
             ////setting default anchor color
-            var rgba_high = sconf.ANCHOR_DEFAULT_COLOR;
+            rgba_high = sconf.ANCHOR_DEFAULT_COLOR;
         } else {
             ////anrack which comprised of more than one topics,
             //.gets color of the first topic in link's topics collection
-            var rgba_high = gcssRack.rgba_high;
+            rgba_high = gcssRack.rgba_high;
         }
-        var forAnchor = (gcssRack && gcssRack.forAnchor) || rgba_high; //patch
+        const forAnchor = (gcssRack && gcssRack.forAnchor) || rgba_high; //patch
 
-        var rgba_high = forAnchor.replace(/,[^,]+$/, ',' +
+        rgba_high = forAnchor.replace(/,[^,]+$/, ',' +
                         sconf.ANCHOR_OPACITY_HIGH + ')');
 
         //  apparently padding highlighted anchor does bloat MathJax font,
         //  so, padding is disabled
-        let tplink_str = 'a.tl-'+tplink_ix;
+        const tplink_str = 'a.tl-'+tplink_ix;
 
         const baseColor = adjustRGBA(rgba_high);
 

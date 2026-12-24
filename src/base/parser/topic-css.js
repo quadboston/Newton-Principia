@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         cssp, eachprop, globalCss, sconf, topics, topicColors_repo
     } = window.b$l.apptree({
         ssFExportList: {
@@ -7,7 +7,7 @@
             v2_topics_2_unhighCss,
         },
     });
-    var ROOT = '.' + cssp + '-approot';
+    const ROOT = '.' + cssp + '-approot';
     return;
 
 
@@ -19,10 +19,10 @@
     ///*************************************************
     function v2_topics_2_unhighCss() {
         eachprop(topics.lowtpid_2_glocss8anchorRack, (gcssRack, low_tpID) => {
-            var { fillOpacity, strokeOpacity, rgba_own } = gcssRack;
-            var Rtp = ROOT + ' .tp-' + low_tpID;
-            var tpOpacityLow_str = gcssRack.lowOpacity.toFixed(3);
-            var ts = '';
+            const { fillOpacity, strokeOpacity, rgba_own } = gcssRack;
+            const Rtp = ROOT + ' .tp-' + low_tpID;
+            const tpOpacityLow_str = gcssRack.lowOpacity.toFixed(3);
+            let ts = '';
             ts += `
 ${Rtp} {
     opacity: ${tpOpacityLow_str};
@@ -66,12 +66,12 @@ ${ROOT} svg .tp-${low_tpID}.hover-width {
     function v2_tplinks_2_highlightCss(nextTplinks) {
         nextTplinks.forEach((anrack, tplink_ix) => {
             Object.keys(anrack.tpid2true).forEach(low_tpID => {
-                var Rtp = ROOT + ' .tp-' + low_tpID;
-                var Rix = ROOT + '.tp-' + tplink_ix;
-                var gcssRack = topics.lowtpid_2_glocss8anchorRack[low_tpID];
-                var ts = '';
-                var { highOpacity, rgba_own } = gcssRack;
-                var tpOpacityHigh_str = highOpacity.toFixed(3);
+                const Rtp = ROOT + ' .tp-' + low_tpID;
+                const Rix = ROOT + '.tp-' + tplink_ix;
+                const gcssRack = topics.lowtpid_2_glocss8anchorRack[low_tpID];
+                let ts = '';
+                const { highOpacity, rgba_own } = gcssRack;
+                const tpOpacityHigh_str = highOpacity.toFixed(3);
                 ts += `
 ${Rix} .tp-${low_tpID} {
     opacity: ${tpOpacityHigh_str};

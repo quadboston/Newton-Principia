@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, sn, nsmethods, has, haz, eachprop,
         fconf, sconf, ssD, sapp, sDomN, capture, rg,
         topicColors_repo, topicColors_repo_camel2col, exegs,
@@ -19,21 +19,21 @@
     function LANDING_V___loads_professorList8cont_8_buildsSubexegs(
         prepare8do_LANDING_VI_and_beyond___cb
     ) {
-        var allEssays__str = "";
-        var lemmaConfig = fconf.sappId2lemmaDef[fconf.sappId];
+        let allEssays__str = "";
+        const lemmaConfig = fconf.sappId2lemmaDef[fconf.sappId];
         contentsList_2_essaions_2_exegs(lemmaConfig);
         return;
 
         ///This ajax-load takes contents-files, concatenates them, and calls
         ///final subroutine, subessays2subexegs_8_doProcessSubexegs.
         function contentsList_2_essaions_2_exegs(lemmaConfig) {
-            var lemma_bookfiles_list = lemmaConfig['contents-list'];
+            const lemma_bookfiles_list = lemmaConfig['contents-list'];
             //=========================================================
             // //\\ ajax load
             //=========================================================
                 // //\\  making the list
                 //------------------------------------
-                var lbf_forAjax = [];
+                const lbf_forAjax = [];
 
                 lemma_bookfiles_list.forEach(function (listItem) {
                     if (!listItem.match(/^\s*$/)) {
@@ -70,8 +70,8 @@
         // //\\ on content Files Load Success
         //====================================================
         function subessays2subexegs_8_doProcessSubexegs(lemmaConfig) {
-            var SUBESSAYS_DIVIDOR = /\*::\*/g;
-            var subessays = allEssays__str.split(SUBESSAYS_DIVIDOR);
+            const SUBESSAYS_DIVIDOR = /\*::\*/g;
+            const subessays = allEssays__str.split(SUBESSAYS_DIVIDOR);
 
             //=========================================================
             // //\\ splits text to subessays
@@ -94,42 +94,43 @@
                 //             ess_instructions[3] = precontent
                 //https://stackoverflow.com/questions/2429146/
                 //      javascript-regular-expression-single-space-character
-                var ess_instructions =
+                const ess_instructions =
                         singleSubessay.match(/^([^\|]*)\|([^\s]*)\s*\n([\s\S]*)$/);
 
                 //ess_instructions[3] is text itself
                 if (ess_instructions && ess_instructions[3]) {
-                    var logic_phase_id = ess_instructions[1];
-                    var aspect_id   = ess_instructions[2];
-                    var precontent  = ess_instructions[3];
+                    const logic_phase_id = ess_instructions[1];
+                    const aspect_id   = ess_instructions[2];
+                    const precontent  = ess_instructions[3];
 
                     if (!aspectTurnedOn(aspect_id)) {
                         return;
                     }
-                    var wIx         = precontent.indexOf("*..*");
+                    const wIx         = precontent.indexOf("*..*");
+                    let wHeader, bodyscript;
                     if (wIx > -1) {
-                        var wHeader = precontent.substring(0, wIx-1);
-                        var bodyscript = precontent.substring(wIx+4);
+                        wHeader = precontent.substring(0, wIx-1);
+                        bodyscript = precontent.substring(wIx+4);
                     } else {
-                        var bodyscript  = ess_instructions[3];
+                        bodyscript  = ess_instructions[3];
                     }
 
                     //converts essayion's-header-script to header-js-object,
                     //will be attached to essay-section only at the very end of this loop,
                     //assumes if wHeader exists, it must be valid JSON,
-                    var essayHeader = wHeader ? JSON.parse(wHeader) : {};
+                    const essayHeader = wHeader ? JSON.parse(wHeader) : {};
 
                     //===============================================================
                     // //\\ sets initial amode
                     //===============================================================
                     sn(logic_phase_id, exegs);
-                    var aspExeg     = sn(aspect_id, exegs[logic_phase_id]);
+                    const aspExeg     = sn(aspect_id, exegs[logic_phase_id]);
 
                     //group of "objectivied"-subessays === group of subexegs,
                     //subexeg is to be further structured,
-                    var subexegs    = sn('subexegs', aspExeg, []);
+                    const subexegs    = sn('subexegs', aspExeg, []);
 
-                    var subexegsIx  = subexegs.length;
+                    const subexegsIx  = subexegs.length;
 
                     //..................................................
                     //normalizes subessay id:
@@ -141,13 +142,13 @@
                     //      to "default" or to the first essay if no "default"
                     //----------------------------------------------------------------
                     if (logic_phase_id === fconf.logic_phaseId) {
-                        var ami = haz(sapp, 'amodel_initial');
+                        let ami = haz(sapp, 'amodel_initial');
                         if (!ami) {
-                            var ami = sn('amodel_initial', sapp, {});
-                            var logic_phaseId  = haz(fconf, 'logic_phaseId');
-                            var aspectId    = haz(fconf, 'aspectId');
+                            ami = sn('amodel_initial', sapp, {});
+                            const logic_phaseId  = haz(fconf, 'logic_phaseId');
+                            const aspectId    = haz(fconf, 'aspectId');
                             if (logic_phaseId && aspectId) {
-                                var subessayId  = haz(fconf, 'subessayId');
+                                let subessayId  = haz(fconf, 'subessayId');
                                 if (!subessayId) {
                                     subessayId = ns.getSubessayIdFromURL(); // returns 0 if none
                                     if (!subessayId) {
@@ -176,10 +177,10 @@
                     //---------------------------------------------------------------
                     //      essayHeader, 'fixed-colors' to topicColors_repo
                     //      for entire lemma
-                    var wwfc = haz(essayHeader, 'fixed-colors');
+                    const wwfc = haz(essayHeader, 'fixed-colors');
                     if (wwfc) {
                         Object.keys(wwfc).forEach(topicKey => {
-                            var tk = nsmethods.toCssIdentifier(topicKey);
+                            const tk = nsmethods.toCssIdentifier(topicKey);
                             topicColors_repo[tk] = wwfc[topicKey];
                             topicColors_repo_camel2col[topicKey] = topicColors_repo[tk];
                         });
@@ -191,7 +192,7 @@
                     //---------------------------------------------------------
                     // //\\ digesting app-mode to lemma conditions
                     //---------------------------------------------------------
-                    var wwCond = haz(capture, "__amode2rgstate");
+                    const wwCond = haz(capture, "__amode2rgstate");
                     if (wwCond) {
                         ssD.__amode2rgstate = wwCond;
                         delete capture.__amode2rgstate;
@@ -205,11 +206,11 @@
                     //---------------------------------------------------------
                     // //\\ does index bodyscript and essayHeader
                     //---------------------------------------------------------
-                    var subexeg = {
+                    const subexeg = {
                         bodyscript,
                         essayHeader,
                     };
-                    var subessay2subexeg = sn('subessay2subexeg', aspExeg);
+                    const subessay2subexeg = sn('subessay2subexeg', aspExeg);
 
                     subessay2subexeg[essayHeader.subessay] = subexeg;
 
@@ -232,14 +233,14 @@
                 eachprop(exeg, (aspect, asp_id) => {
                     eachprop(exegs, (exegToFill, fill_id) => {
                         if (has(exegToFill, asp_id)) return;
-                        let aspExeg = exegToFill[asp_id] = {};
-                        var subexegsIx  = 0;
-                        var essayHeader = { subessay: subexegsIx + '' };
-                        var subexeg = {
+                        const aspExeg = exegToFill[asp_id] = {};
+                        const subexegsIx  = 0;
+                        const essayHeader = { subessay: subexegsIx + '' };
+                        const subexeg = {
                             bodyscript: '',
                             essayHeader,
                         };
-                        var subessay2subexeg = sn('subessay2subexeg', aspExeg);
+                        const subessay2subexeg = sn('subessay2subexeg', aspExeg);
                         subessay2subexeg[essayHeader.subessay] = subexeg;
                         aspExeg.subexegs = [subexeg];
                     });
@@ -261,7 +262,7 @@
             eachprop(exegs, (exAspects, logic_phase_id) => {
                 eachprop(exAspects, (exAspect, aspect_id) => {
                     exAspect.subexegs.forEach((subex, subexId) => {
-                        var essayHeader = subex.essayHeader;
+                        const essayHeader = subex.essayHeader;
                         doesAddStudyModelIfNew(essayHeader, subex);
 
                         ///we need menu and classes only once per theor-aspect pair
@@ -285,9 +286,9 @@
                             //
                             //used in: d8dp.createFramework({
                             //         decPoint_parentClasses : fconf.dragPointDecoratorClasses,
-                            var wDecArr = sn('dragPointDecoratorClasses', fconf, []);
+                            const wDecArr = sn('dragPointDecoratorClasses', fconf, []);
 
-                            var wDecorAspect = 'aspect--' + aspect_id;
+                            const wDecorAspect = 'aspect--' + aspect_id;
                             if (wDecArr.indexOf(wDecorAspect) < 0) {
                                 wDecArr.push(wDecorAspect);
                             }
@@ -351,12 +352,12 @@
                 //=======================================
                 // \\// how submenu built
                 //=======================================
-                var men = sconf.asp8theor_menus[mcat_id] = sconf.asp8theor_menus[mcat_id] ||
+                const men = sconf.asp8theor_menus[mcat_id] = sconf.asp8theor_menus[mcat_id] ||
                      {  list: [],
                         duplicates: {}  //todm: this repeats parts of "exegs" ... proliferation
                      };
                 if (!men.duplicates[leafId]) {
-                    var menuItem = { id: leafId };
+                    const menuItem = { id: leafId };
                     men.duplicates[leafId] = menuItem;
                     men.list.push(menuItem);
                     if (mcat_id === 'logic_phase') {
@@ -406,15 +407,16 @@
                 if (haz(stdMod.imgRk, 'imgFoundInText')) return;
 
                 // //\\ establishes image source file name
-                var headerHasImage = has(essayHeader, 'mediaBgImage');
-                var imgInSconf = haz(sconf, 'mediaBgImage');
+                const headerHasImage = has(essayHeader, 'mediaBgImage');
+                const imgInSconf = haz(sconf, 'mediaBgImage');
+                let imgId;
                 if (headerHasImage) {
-                    let imgInHeader = essayHeader.mediaBgImage;
-                    var imgId = imgInHeader === null || imgInHeader === '' ?
+                    const imgInHeader = essayHeader.mediaBgImage;
+                    imgId = imgInHeader === null || imgInHeader === '' ?
                                 '*empty*' : ''+imgInHeader;
                     stdMod.imgRk.imgFoundInText = true;
                 } else if (imgInSconf)  {
-                    var imgId = imgInSconf;
+                    imgId = imgInSconf;
                 } else {
                     imgId = '*empty*';
                 }
