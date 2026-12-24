@@ -15,18 +15,12 @@
     var ss          = sn('ss', fapp);   //todm remove ss later
     var ssF         = sn('ssFunctions', ss);
     var ssD         = sn('ssData', ss);
-    const ts        = sn('activityScenario', ss);
-    var actionsList_coded = sn('actionsList_coded', ts);
-    var actionsList_default = sn('actionsList_default', ts);
-    const ario      = sn('activityScenario', ss);
-    const arios     = sn('activityScenarios', ario, []);
 
     var rgtools     = sn('tools', ssD);
     var topicColors_repo = sn('fixed-colors', ssD);
     var topicColors_repo_camel2col = sn('fixed-colors-original-id', ssD);
     var wrkwin      = sn('wrkwin', ssD); //work window
     var exegs       = sn('exegs', ssD);
-    var references  = sn('references', ssD);
     var capture     = sn('capture', ssD);
     var topics      = sn('topics', ssD);
     var lowtpid_2_glocss8anchorRack = sn('lowtpid_2_glocss8anchorRack', topics);
@@ -149,16 +143,12 @@
             ss,
             ssF,
             ssD, topicColors_repo, topicColors_repo_camel2col,
-            actionsList_coded,
-            actionsList_default,
-            //ario,
-            arios,
             originalPoints,
             rg: sapp.rg,
             topos: sapp.topos,
             toreg: sapp.toreg,
 
-            rgtools, wrkwin, exegs, references,
+            rgtools, wrkwin, exegs,
 
             capture,
             topics,

@@ -1,16 +1,13 @@
 (function () {
     var {
-        sn, $$, eachprop, haz,
-        sconf,
-        sDomN, sDomF, ssF, ssD, exegs,
+        $$, eachprop, haz,
+        sDomN, sDomF, ssF, exegs,
         amode, userOptions
     } = window.b$l.apptree({
         ssFExportList: {
             exegs__2__dom_indexedLinks_indexedTopics,
-            virtualSubessayClick,
         },
     });
-    ssD.subessayClickDisabled = false;
     return;
 
 
@@ -45,18 +42,8 @@
                           //... wrong wording ... not "toggler" but
                           //    "subessay-selector" === "menu-item"
                           .cls('subessay-toggler highlight-text-disabled' +
-                            subexeg.cssCls +
-
-                            //adds blocker till the first click,
-                            //block is done via CSS,
-                            (haz(sconf,
-                                'DONT_HIGHLIGHT_UNTOUCHED_SELECTED_SUBESSAY_MENU_ITEM') ?
-                                ' user-untouched' : ''
-                            )
-                          )
+                               subexeg.cssCls)
                           .e('click', () => {
-                                if (ssD.subessayClickDisabled) return;
-                                //virtualSubessayClick( subexeg );<<<
                                 var url = window.location.href;
                                 var subessayId = subexeg.essayHeader.subessay;
                                 const needsReload = isReloadNeeded(url, subessayId);
@@ -160,24 +147,10 @@
         return !(atHyperbola && goingToHyperbola) &&
                !(atParabola && goingToParabola) &&
                !(atEllipse && goingToEllipse);
-        //return atHyperbola ^ goingToHyperbola; // XOR: true if only one is true
     }
 
-    ///emulates user-click and first-user-click
     function virtualSubessayClick(subexeg) {
         amode.subessay = subexeg.essayHeader.subessay;
-
-        //sets state === user had seen menu-item and clicked on it
-        subexeg.domEl$
-            //adding this class makes subessay visible if
-            //before this subessay had '.user-clicked-sensitive',
-            //note: '.user-clicked-sensitive' is set in text-script,
-            //the change is set in CSS
-            .addClass('subessay-had-user-clicked')
-            ;
-        //removes blocker at the first click or first
-        //virtual subessay click
-        subexeg.subessayMenuItem$.removeClass('user-untouched'); //vestige?
         sDomF.menu2lemma(!!'amodel2app_8_extraWork');
     }
 })();

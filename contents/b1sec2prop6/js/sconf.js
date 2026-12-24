@@ -27,7 +27,6 @@
         // //\\ decorational parameters
         //***************************************************************
 
-        sconf.TP_OPACITY_FROM_fixed_colors = true;
         //making size to better fit lemma's diagram
         fconf.LETTER_FONT_SIZE_PER_1000 = 30;
 

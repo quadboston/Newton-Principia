@@ -1,22 +1,19 @@
 (function () {
     var {
-        haz, fapp, sconf, ssF, topics, topicColors_repo
+        ns, haz, fapp, sconf, topics, topicColors_repo
     } = window.b$l.apptree({
         ssFExportList: {
             topics_anchor_css,
-            setsAnchor_mouseHighlightEvents,
         },
     });
     return;
 
 
-    ///Input:   domEl - anchors are collected in scope of this element
-    function topics_anchor_css(domEl) {
+    function topics_anchor_css() {
         var styleStr = '';
         var nextTplinks = [];
 
-        domEl = domEl || fapp.fappRoot$();
-        var allAnchors = domEl.querySelectorAll('a');
+        var allAnchors = fapp.fappRoot$().querySelectorAll('a');
         if (allAnchors) {
             var anchors__cssHighlighter = { value: '' };
 
@@ -57,27 +54,18 @@
         //selects the very first color-operand from anchor
         var gcssRack = topics.lowtpid_2_glocss8anchorRack[tpIDs[0]];
         if (fixedCol) {
-            //note: high opacity is taken as sconf.TP_OPACITY_HIGH in this ver
-            var { rgb, rgba_high, } = ssF.colorArray_2_rgba(
-                    [fixedCol[0], fixedCol[1], fixedCol[2], 0.7, 1],
-                    true,
-                    sconf.TP_OPACITY_FROM_fixed_colors
-            );
+            var rgba_high = ns.arr2rgb_a(fixedCol[0], fixedCol[1], fixedCol[2], 1);
         } else if (tpIDs.length === 0) {
             ////safety case: no topics exist in collection,
             ////setting default anchor color
             var rgba_high = sconf.ANCHOR_DEFAULT_COLOR;
         } else {
-            // see *gcssRack properties*
-            //var { rgb, rgba_high, } = gcssRack;
             ////anrack which comprised of more than one topics,
             //.gets color of the first topic in link's topics collection
             var rgba_high = gcssRack.rgba_high;
         }
         var forAnchor = (gcssRack && gcssRack.forAnchor) || rgba_high; //patch
 
-        var rgb_low = forAnchor.replace(/,[^,]+$/, ',' +
-                        sconf.ANCHOR_OPACITY_LOW + ')');
         var rgba_high = forAnchor.replace(/,[^,]+$/, ',' +
                         sconf.ANCHOR_OPACITY_HIGH + ')');
 
@@ -85,19 +73,14 @@
         //  so, padding is disabled
         let tplink_str = 'a.tl-'+tplink_ix;
 
-        //todm needs more work to proofcheck other texts:
-        let baseColor = sconf.ITEM_BASE_COLOR_TO_ANCHOR ? rgb_low : rgba_high;
-
-        // adjust darkness with second param
-        // decrease to make darker, increase to lighten
-        baseColor = adjustRGBA(baseColor, 1);
+        const baseColor = adjustRGBA(rgba_high);
 
         anchors__cssHighlighter.value += `
             ${tplink_str} {
                border-radius : 4px;
                color         : ${baseColor};
                opacity       : ${notfocusOp_str};
-               font-weight   : ${anrack.anchorIsBold ? 'bold' : 'normal'};
+               font-weight   : normal;
             }
             ${tplink_str}:hover {
                opacity          : ${focusOp_str};
@@ -112,16 +95,16 @@
         `;
     }
 
-    function adjustRGBA(rgbaString, factor) {
+    function adjustRGBA(rgbaString) {
         // Extract numbers from rgba(...) string
         const match = rgbaString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);
         if (!match) throw new Error("Invalid RGBA format");
 
         let [, r, g, b, a] = match;
-        r = Math.min(255, Math.max(0, parseInt(r) * factor));
-        g = Math.min(255, Math.max(0, parseInt(g) * factor));
-        b = Math.min(255, Math.max(0, parseInt(b) * factor));
-        a = parseFloat(a); // alpha unchanged
+        r = parseInt(r);
+        g = parseInt(g);
+        b = parseInt(b);
+        a = parseFloat(a);
 
         return `rgba(${r}, ${g}, ${b}, ${a})`;
     }

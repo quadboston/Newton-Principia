@@ -1,16 +1,13 @@
 (function () {
     var {
         sn, $$, cssp, nsmethods, globalCss, nspaste, haz, has, eachprop,
-        fconf, sDomN, ssD, sDomF, ssF, exegs, topics,
-        topicColors_repo, lowtpid_2_glocss8anchorRack,
-        anid2anrack, anix2anrack,
-        amode, sconf, rg, userOptions
+        ssD, topics, topicColors_repo, lowtpid_2_glocss8anchorRack,
+        anid2anrack, anix2anrack, sconf,
     } = window.b$l.apptree({
         ssFExportList: {
             fragment__collectsRawTpLinks,
             rawFragments2htmlText,
             builtFrags_2_dom8mj,
-            //updateFrameWorkAnchors_2_basicSiteFeatures,
         },
     });
     var collectedDelayedLinks = sn('collectedDelayedLinks', ssD);
@@ -21,10 +18,6 @@
     //---------------------------------------------
     var tplinkCount = 0;
 
-    //: lemma-wise constructs
-    //var topicsCount = 0; //indexes shapes lemma-wise
-
-    //var SPACE_reg = /(\s|\/)+/; //this version has a flaw: adds seps to split
     var SPACE_reg = /\s+|\//;
 
     //todo: these regexes do proliferate in two files
@@ -71,7 +64,6 @@
     ///Results in:
     ///     anchorRack.tpid2true                 [ low_tpID ] = true;
     ///     lowtpid_2_glocss8anchorRack[ low_tpID ]
-    ///Returns: collectedTpLinks
     ///*************************************************************
     function fragment__collectsRawTpLinks(
         ///rawActFrValue are obtained from Book
@@ -79,13 +71,10 @@
         rawActFrValue
     ) {
         var topicPreAnchors = rawActFrValue.match(TOP_ANCH_REG_gu);
-        var collectedTpLinks = {};
 
         if (topicPreAnchors) {
             topicPreAnchors.forEach(link => {
                 ////loops via all anchors having topic-link tl-TOPIC
-                if (!link) return;
-
                 //by RegExp( TOP_ANCH_REG, 'u' );
                 var parsedLink = link.match(TOP_ANCH_REG_u);
                 //=========================================
@@ -107,7 +96,6 @@
                                 //if is ¦IN¦¦¦, then makes ¦IN¦¦,
                                 parsedLink[0].length-1
                         ),
-                        anchorConfig: parsedLink[1],
                         replaceeKey: parsedLink[2],  //anchor caption = first match key
                     };
                     //todo: now do remove this tp-clause from rawActFrValue
@@ -162,13 +150,9 @@
                     anid2anrack[tplinkConf] = {
                         tplink_ix: tplink_ix,
                         tpid2true: {},
-                        //link:parsedLink[2], not-used
                     };
                 }
                 var anchorRack = anid2anrack[tplinkConf];
-                //why dubbing?:
-                collectedTpLinks[tplinkConf] = anchorRack;
-                var tplink_ix = anchorRack.tplink_ix;
                 //=========================================
                 // \\// indexes topic links and colors
                 //=========================================
@@ -201,8 +185,6 @@
                 // \\// extracts an optional *href*URL command
                 //-------------------------------------------------------
                 anchorRack.raw_tpIDs = tplinkConf.split(SPACE_reg).filter(Boolean);
-                //if( anchorRack.raw_tpIDs.length > 1 )
-                //    ccc(tplinkConf);
                 var ANCH_COLOR_CAT_rg = /\*anch-color\*(.+)/;
                 /// loops via separate anchor operators
                 /// collected in anchor's rack
@@ -210,17 +192,10 @@
                     anchorOperator => {
                     //..........................................................
                     // //\\ checks for reserved topic categories
-                    //      like '*anch-color', ...
+                    //      like '*anch-color*given', ...
                     //..........................................................
-                    if ('cssbold' === anchorOperator) {
-                        anchorRack.anchorIsBold = true;
-                        return;
-                    } else if ('*anch-color' === anchorOperator) {
-                        anchorRack.cssNoColorToShapes = true;
-                        return;
-                    } else if (anchorOperator.match(ANCH_COLOR_CAT_rg)) {
-                        var ww = anchorRack.colorCateg =
-                            anchorOperator.match(ANCH_COLOR_CAT_rg);
+                    if (anchorOperator.match(ANCH_COLOR_CAT_rg)) {
+                        var ww = anchorOperator.match(ANCH_COLOR_CAT_rg);
                         //.fixed set to tp-link
                         anchorRack['tpcolarr'] = haz(topicColors_repo, ww[1]);
                         return;
@@ -236,7 +211,6 @@
                     if (low_tpID  && low_tpID.replace(/ /g, '')) {
                         anchorRack.tpid2true[low_tpID] = true;
                         //if topicId keyName is missed, then an empty object created
-                        //ccc( 'FR II, set low_tpID into lowtpid_2_glocss8anchorRack' );
                         if (!has(lowtpid_2_glocss8anchorRack, low_tpID)) {
                             const href = window.location.href;
                             if (!href.includes('glossary') && !href.includes('conics')) {
@@ -258,7 +232,6 @@
                 //=========================================
             });
         }
-        //return { collectedTpLinks, collectedDelayedLinks };
     }
 
 
@@ -334,9 +307,6 @@
                 //text ready to be injected into html dom$
                 fragBody: fragBody_raw.replace(TOP_ANCH_REG_gu, replWithAnchor),
                               //normalizes scriptedAnchors to form <a ... tl-NNNNN dix ...
-                //placeholder to accept text to be injected into html dom$
-                dom$: 'to be defined later',
-                //...       : ...
             };
         });
         return norFrRack;
@@ -366,7 +336,6 @@
             }
 
             var rack = topics.anid2anrack[anchorConfig];
-            if (!rack) return;
             var dix = cflag ? ' delayed-anchor' : '';
             dix += farFlag ? ' delayed-far' : '';
 

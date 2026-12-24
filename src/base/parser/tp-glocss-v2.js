@@ -18,7 +18,6 @@
     //"hover-width" decreases gigantic bold
     ///*************************************************
     function v2_topics_2_unhighCss() {
-        //ccc( 'v2_topics_2_unhighCss' );
         eachprop(topics.lowtpid_2_glocss8anchorRack, (gcssRack, low_tpID) => {
             var { fillOpacity, strokeOpacity, rgba_own } = gcssRack;
             var Rtp = ROOT + ' .tp-' + low_tpID;
@@ -58,26 +57,13 @@ ${ROOT} svg .tp-${low_tpID}.hover-width {
     stroke-width:${sconf.nonhover_width}px;
 }
             `;
-            //todo experiment
-            ts += `
-${Rtp}.tocolor {
-    color : ${rgba_own};
-}
-${Rtp}.tobg {
-    background-color : ${rgba_own};
-}
-            `;
             globalCss.replace(ts, 'glocss-'+low_tpID);
         });
     }
 
 
-    ///this thing runs in LANDING VI and apparently in
-    ///tutor-platform's message
-    function v2_tplinks_2_highlightCss(
-        nextTplinks,
-        doReplace //optional, for prop1,2
-    ) {
+    ///this thing runs in LANDING VI
+    function v2_tplinks_2_highlightCss(nextTplinks) {
         nextTplinks.forEach((anrack, tplink_ix) => {
             Object.keys(anrack.tpid2true).forEach(low_tpID => {
                 var Rtp = ROOT + ' .tp-' + low_tpID;
@@ -120,7 +106,7 @@ ${Rix} .tohidden.tp-${low_tpID} {
     visibility:visible;
 }
                 `;
-                globalCss[doReplace ? 'replace' : 'update'](ts,
+                globalCss.update(ts,
                     'glocss-id-' + low_tpID + '-glocss-ix-'+tplink_ix);
             });
         });

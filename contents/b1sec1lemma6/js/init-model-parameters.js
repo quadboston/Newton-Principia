@@ -174,11 +174,9 @@
                 'AB cannot be diminished further while ' +
                 'containing the rectilinear angle.',
             buttonUniversalId: wwId,
-            //scenarioEventOnClick    : 'graph-is-plotted',
             clickCallback: () => {
                 sData[wwId].dom$.css('display', 'none');
             },
-            noTopicScenario: true,
             cssText: `
                 position            : absolute;
                 width               : 250px;

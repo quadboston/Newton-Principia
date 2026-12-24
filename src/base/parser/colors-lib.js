@@ -1,32 +1,9 @@
-/*
- "low8high" "interface signature"
-    { rgb, rgba_low, rgba_high, lowOpacity, highOpacity }
- following functions do return it:
-       ns.hslo_2_rgba_low8high
-       ssF.colorArray_2_rgba,
-       ns.builds_zebraNColors_array (returns array of signatures)
-
-       (lowtpid__2__glocss8anchorRack builds following:)
-                low_tpID //aka "circ-txt"
-
-                tpcolarr   //original raw color in array-format aka [x,x,x,...],
-                tpOpacityHigh //??? used in topic-media-glocss
-                              //by topics_2_unhighCss, ...
-                tpOpacityLow  //"
-
-                rgb,          //used in assigns_color_to_anchor
-                rgba_high     //used in assigns_color_to_anchor
-                rgba_low
-                highOpacity
-                lowOpacity
-*/
 (function () {
     const {
-        ns, sn, $$, nsmethods, haz, has, eachprop,
-        fconf, sconf, rg, sDomF, topics, lowtpid_2_glocss8anchorRack,
+        ns, nsmethods, haz, eachprop,
+        fconf, sconf, rg, sDomF, lowtpid_2_glocss8anchorRack,
     } = window.b$l.apptree({
         ssFExportList: {
-            colorArray_2_rgba,
             lowtpid__2__glocss8anchorRack,
         },
     });
@@ -42,7 +19,6 @@
         eachprop(lowtpid_2_glocss8anchorRack,
                   (gcssRack, low_tpID, tcount, allTopicsCount) => {
             var fc = haz(gcssRack, 'tpcolarr');
-            gcssRack.tcount = tcount;
             if (fc) {
                 colArray_2_flags(gcssRack);
                 return;
@@ -56,7 +32,7 @@
                 var rem = tcount%2;
                 var zebra = rem ? (tcount-rem)/2 :
                             tcount/2 + Math.floor(allTopicsCount / 2);
-                var hue = 359 / allTopicsCount * zebra; // topicsCount * zebra;
+                var hue = 359 / allTopicsCount * zebra;
 
                 var lh = ns.hslo_2_rgba_low8high(
                     hue,
@@ -67,9 +43,7 @@
                 );
             }
             //lh==={ rgba_low, rgba_high, lowOpacity, highOpacity }
-            Object.assign(gcssRack, lh,);
-
-            //to coexist with version2, rid later
+            Object.assign(gcssRack, lh);
             gcssRack.rgba_own = gcssRack.rgba_low;
         });
     }
@@ -91,14 +65,11 @@
             ////high opacity does not exist,
             ////preserves own color and takes
             ////opacities from global setting
-            let fc = gcssRack['tpcolarr'];
-
             if (fconf.sappId === 'b1sec2prop1' ||
                 fconf.sappId === 'b1sec2prop2'
             ) {
                 gcssRack.highOpacity = sconf.TP_OPACITY_HIGH;
                 gcssRack.lowOpacity = sconf.TP_OPACITY_LOW;
-                gcssRack.rgba_own = rgba;
             } else {
                 if (hasHigherOpacity(gcssRack)) {
                     gcssRack.highOpacity = sconf.AREA_HIGHLIGHT_OPACITY;
@@ -132,44 +103,5 @@
     // kludge
     function hasHigherOpacity(gcssRack) {
         return typeof gcssRack['tpcolarr'][3] === 'number';
-    }
-
-    ///returns JS-object { rgba_low, rgba_high, lowOpacity, highOpacity }
-    ///works only for anchors in text
-    function colorArray_2_rgba(
-        colorArray, //== [r,g,b,opacityLow,opacityHigh]
-        saturFromColorArray,
-        opacityFromColorArray,
-    ) {
-        const sconfOPACITY_LOW = sconf.TP_OPACITY_LOW;
-        if (opacityFromColorArray && colorArray) {
-            if (colorArray[3] || colorArray[3] === 0) {
-                var lowOpacity = colorArray[3];
-            } else {
-                var lowOpacity = sconfOPACITY_LOW;
-            }
-            if (colorArray[4] || colorArray[4] === 0) {
-                var highOpacity = colorArray[4];
-            } else {
-                var highOpacity = sconf.TP_OPACITY_HIGH;
-            }
-        } else {
-            var lowOpacity = sconfOPACITY_LOW;
-            var highOpacity = sconf.TP_OPACITY_HIGH;
-            //c cc( lowOpacity, highOpacity );
-        }
-        if (saturFromColorArray && colorArray) {
-            let rgb = ns.arr2rgb_a(
-                colorArray[0], colorArray[1], colorArray[2]
-            );
-            let rgba_low = ns.arr2rgb_a(
-                colorArray[0], colorArray[1], colorArray[2], lowOpacity
-            );
-            let rgba_high = ns.arr2rgb_a(
-                colorArray[0], colorArray[1], colorArray[2], highOpacity
-            );
-            var result = { rgb, rgba_low, rgba_high, lowOpacity, highOpacity };
-        }
-        return result;
     }
 })();

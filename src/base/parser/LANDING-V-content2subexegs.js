@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, sn, nsmethods, has, haz, nspaste, eachprop,
+        ns, sn, nsmethods, has, haz, eachprop,
         fconf, sconf, ssD, sapp, sDomF, sDomN, capture, rg,
         topicColors_repo, topicColors_repo_camel2col, exegs,
         stdMod, amode, userOptions
@@ -10,8 +10,6 @@
         },
     });
     sDomF.getFixedColor = getFixedColor;
-    var dataFiles = sn('dataFiles', ssD, []);
-    var dataFiles_id2content = sn('dataFiles_id2content', ssD);
     return;
 
 
@@ -38,17 +36,10 @@
                 //------------------------------------
                 var lbf_forAjax = [];
 
-                ///does two things: sets responseType and
-                ///                 later on extracts "data-id"=match[1]
-                var matchRe = /^data\/([^\.]+)./;
-                var res_matchRe = /\/resources\/([^\/]+)$/;  // ends with /resources/<file-name>
                 lemma_bookfiles_list.forEach(function (listItem) {
                     if (!listItem.match(/^\s*$/)) {
-                        var match = listItem.match(matchRe);
-                        var responseType = match ? 'arraybuffer' : 'text';
                         lbf_forAjax.push({
                               id: listItem,
-                              responseType,
                               link: fconf.pathToContentSite + '/contents/' +
                                      fconf.sappId + '/' + listItem
                         });
@@ -63,19 +54,7 @@
                 //------------------------------------
                 nsmethods.loadAjaxFiles(lbf_forAjax, function (loadedFilesById_II) {
                         lbf_forAjax.forEach(function (listItem) {
-                            //do collect resources somewhere elese, like for PIXI plugin ...
-                            if (listItem.id.match(res_matchRe)) return;
-                            //patch
-                            //todm ... does double job, load resources only once ...
-
-                            var match = listItem.id.match(matchRe);
-                            if (match) {
-                                dataFiles.push(loadedFilesById_II[listItem.id]);
-                                dataFiles_id2content[match[1]] =
-                                    loadedFilesById_II[listItem.id];
-                            } else {
-                                allEssays__str += loadedFilesById_II[listItem.id].text;
-                            }
+                            allEssays__str += loadedFilesById_II[listItem.id].text;
                         });
                         subessays2subexegs_8_doProcessSubexegs(lemmaConfig);
                     }
@@ -156,8 +135,6 @@
                     //..................................................
                     //normalizes subessay id:
                     sn('subessay', essayHeader, subexegsIx + '');
-                    //todom migrate app to this improvement:
-                    //essayHeader.subessayId = essayHeader.subessay;
                     //..................................................
 
                     //----------------------------------------------------------------
@@ -213,20 +190,6 @@
                     //---------------------------------------------------------------
 
                     //---------------------------------------------------------
-                    // //\\ captured states
-                    //      we are ready to take body of text ...
-                    //      but, before this, we extract captured states
-                    //---------------------------------------------------------
-                    var CAPTURE_POSITION_INDICATOR = '*:::*:::*';
-                    var capturePos = bodyscript.indexOf(CAPTURE_POSITION_INDICATOR);
-                    if (capturePos > -1) {
-                        ////captures do exist ... split them from text
-                        var captureTxt = bodyscript.substring(
-                            capturePos + CAPTURE_POSITION_INDICATOR.length);
-                        bodyscript = bodyscript.substring(0, capturePos);
-                        nspaste(capture, JSON.parse(captureTxt));
-                    }
-                    //---------------------------------------------------------
                     // //\\ digesting app-mode to lemma conditions
                     //---------------------------------------------------------
                     var wwCond = haz(capture, "__amode2rgstate");
@@ -238,7 +201,6 @@
                     }
                     //---------------------------------------------------------
                     // \\// digesting app-mode to lemma conditions
-                    // \\// captured states
                     //---------------------------------------------------------
 
                     //---------------------------------------------------------
@@ -247,15 +209,10 @@
                     var subexeg = {
                         bodyscript,
                         essayHeader,
-                        //subexegsIx,
                     };
                     var subessay2subexeg = sn('subessay2subexeg', aspExeg);
 
                     subessay2subexeg[essayHeader.subessay] = subexeg;
-
-                    //good patch ... should be legalized
-                    var subessayName2subexegIx = sn('subessayName2subexegIx', aspExeg);
-                    subessayName2subexegIx[essayHeader.subessay] = subexegsIx;
 
                     subexegs.push(subexeg);
                     //---------------------------------------------------------
@@ -285,8 +242,6 @@
                         };
                         var subessay2subexeg = sn('subessay2subexeg', aspExeg);
                         subessay2subexeg[essayHeader.subessay] = subexeg;
-                        var subessayName2subexegIx = sn('subessayName2subexegIx', aspExeg);
-                        subessayName2subexegIx[essayHeader.subessay] = subexegsIx;
                         aspExeg.subexegs = [subexeg];
                     });
                 });
@@ -350,11 +305,6 @@
                         ///parent is an effective default
                         ///remembers default for easy access
                         if (haz(essayHeader, "default") === '1') {
-                            //this is an alternative "if" which must work too
-                            //if(
-                            //    sapp.amodel_initial.logic_phase === logic_phase_id &&
-                            //    sapp.amodel_initial.aspect === aspect_id
-                            //){
                             //todm ... name "default" is very unlucky, do change it ...
                             exAspect["default"] = subex;
                         }
@@ -363,13 +313,6 @@
             });
 
 
-            //-----------
-            //this function prepare8do_LANDING_VI_and_beyond___cb
-            //is predefined as an argument in code-fragment
-            ///loads Book
-            //ssF.LANDING_V___loads_professorList8cont_8_buildsSubexegs(
-            //    function() {
-            //-----------
             prepare8do_LANDING_VI_and_beyond___cb();
             //todo do resolve this construct in CSS ... it may be make
             //extra specifity and removing this set will change this specifity and
@@ -392,8 +335,7 @@
                             [
                                 { id:'claim' },
                                 { id:'proof' }
-                            ],
-                            'default' : 'claim'
+                            ]
                         },
                         aspect: {
                             list:
@@ -412,8 +354,6 @@
                 //=======================================
                 var men = sconf.asp8theor_menus[mcat_id] = sconf.asp8theor_menus[mcat_id] ||
                      {  list: [],
-                        //.will be overriden if aspect-default is preset in script
-                        "default": leafId,
                         duplicates: {}  //todm: this repeats parts of "exegs" ... proliferation
                      };
                 if (!men.duplicates[leafId]) {
@@ -428,23 +368,6 @@
                             (sDomN.aspectionMenuMembersCount || 0) + 1;
                     }
                 }
-
-
-                //------------------------------------------------------------
-                // //\\ this thing does breed two mcat_ids with "default"
-                //------------------------------------------------------------
-                //     for example for claim/english header with default === "1"
-                //         sconf.asp8theor_menus[ 'aspect' ].default='english';
-                //         sconf.asp8theor_menus[ 'logic_phase' ].default='claim';
-                if (has(sapp, 'amodel_initial')) {
-                    var ww = sapp.amodel_initial;
-                    if (ww.logic_phase === leafId || ww.aspect === leafId) {
-                        men["default"] = leafId;
-                    }
-                }
-                //------------------------------------------------------------
-                // \\// this thing does breed two mcat_ids with "default"
-                //------------------------------------------------------------
 
 
                 ///at least one caption should exist among twin aspects
@@ -476,9 +399,7 @@
                 //      bg image is per s ubmodel
                 //*************************************************************
                 if (!userOptions.usingBackgroundImage()) {
-                    //essayHeader.mediaBgImage = null; //disables it for definitness
                     rg.detected_user_interaction_effect_DONE = true;
-                    //ccc( 'Remodel: Landing V: ' + rg.detected_user_interaction_effect_DONE );
                     stdMod.imgRk.srcParsed = fconf.engineImg + '/empty.png';
                     stdMod.imgRk.hasImage = false;
                     return;
@@ -517,9 +438,6 @@
 
 
         function aspectTurnedOn(aspect_id) {
-            if (aspect_id === 'model') {
-                return false;
-            }
             if (aspect_id === 'latin') {
                 return userOptions.showingLatin();
             }
@@ -539,10 +457,7 @@
      */
     function getFixedColor(topicOrArray, makeOpacity1) {
         if (typeof topicOrArray === 'string') {
-            //returns blank, ' ' if topicOrArray is falsy
-            var cleared = nsmethods.toCssIdentifier(topicOrArray || ' ');
-
-            //returns false if cleared === ' ' and not a key in fixed-colors ...
+            var cleared = nsmethods.toCssIdentifier(topicOrArray);
             var colorArray = haz(topicColors_repo, cleared);
         } else {
             var colorArray = topicOrArray;

@@ -1,5 +1,5 @@
 (function () {
-const { ns, eachprop, exegs, topics, fconf, references } = window.b$l.apptree({
+const { ns, eachprop, exegs } = window.b$l.apptree({
         ssFExportList: {
             exegs_2_frags,
         },
@@ -12,11 +12,7 @@ const { ns, eachprop, exegs, topics, fconf, references } = window.b$l.apptree({
     var ACTION_SPLITTER = /¿/g;
 
     var ACTION_INDICATOR = '?';
-    //still buggy: var ACTION_INDICATOR = /¡/;
     //*************************************************
-
-    //possible alternative:
-    //var ACTION_SPLITTER = /[\u00BF-\u00BF]/g;
     return;
 
 
@@ -48,12 +44,10 @@ const { ns, eachprop, exegs, topics, fconf, references } = window.b$l.apptree({
             eachprop(logic_phaseAspects, (exAspect, aspect_id) => {
                 allAkeys[aspect_id] = true;
                 exAspect.subexegs.forEach((subexeg, exegId) => {
-                    //dirt: subexeg.domComponents  = [];
                     const subessay = subexeg.essayHeader.subessay;
                     subexeg.classStr = 'original-text ' +
                         logic_phase_id + ' ' + aspect_id +
                         ' subessay-' + subessay;
-                    //c cc( exegId, subexeg.classStr );
                     //we do assume that exegId are already
                     //converted to subessay "human names" where possible:
                     allSkeys[subessay] = true;
