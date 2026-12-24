@@ -1,6 +1,16 @@
+// Lines: draws them as svg polylines, with labels and arrowheads.
+//
+// Some of the properties of a registered line, rg[name]:
+//   'stroke-width'  comes before the width given to drawsLine
+//   undisplay       hides the line, its label and its arrowhead
+//   vectorTipIx     draws an arrowhead at pivots[vectorTipIx]
+//   tipFraction     length of the arrowhead as a fraction of the line's;
+//                   a negative fraction makes its width follow its length
+//   tipFill         color of the arrowhead
+// expands-conf.js fills them in from the page's settings.
 (function () {
     const {
-        ns, $$, sv, han, haz, has, mat,
+        $$, sv, haz, mat,
         sconf, ssF, sDomF, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
@@ -12,196 +22,128 @@
     return;
 
 
-    //==============================================
-    // //\\ creates svg-line or updates it if exists
-    //==============================================
-    ///
-    ///API
-    /// Returns: line with line.svgel,
-    /// Sets:
-    ///     line.svgel).cls( cssClass + 'tp-' + tpclass
-    ///     line.svgel
-    /// Input:
-    ///     required:
-    ///         pName - kname of line in rg,
-    ///         pivots - as in args or in rg[ pName ], specifically:
-    ///                     pivots[0].medpos, pv1.medpos
-    ///
-    ///     optional:
-    ///         line as toreg( pName )
-    ///         lineAttr.stroke
-    ///         lineAttr[ 'stroke-width' ]
-    ///         lineAttr.cssClass
-    ///         lineAttr.tpclass
-    ///
-    ///     used external:
-    ///         sconf.thickness
-    ///
-    /// Output: adds pivots-media-positions to line
-    function drawsLine(pName, pivots, lineAttr) {
-        lineAttr        = lineAttr || {};
-        const line        = toreg(pName)();
-        pivots          = pivots || haz(line, 'pivots');
-        const vectorTipIx = haz(line, 'vectorTipIx');
-        if (has(line, 'stroke-width')) {
-            line.strokeWidth = line['stroke-width'];
-        } else {
-        const strokeWidth = han(lineAttr, 'stroke-width', 1);
-        line.strokeWidth = strokeWidth * (sconf.thickness || 1);
-        }
-        const pv0 = pivots[0];
-        const pv1 = pivots[1];
-        if (haz(pv0, 'unscalable')) {
-            pv0.medpos = ssF.modelToUnzoomedMedia(pv0.pos);
-        } else if (!has(pv0, 'medpos')) {
-            pv0.medpos = ssF.modelToMedia(pv0.pos);
-        }
-        if (haz(pv1, 'unscalable')) {
-            pv1.medpos = ssF.modelToUnzoomedMedia(pv1.pos);
-        } else if (!has(pv1, 'medpos')) {
-            pv1.medpos = ssF.modelToMedia(pv1.pos);
-        }
-        const pivotsMedPos = [pv0.medpos, pv1.medpos];
-
-        ///this property helps to optimize svg painting
-        const dressed = haz(line, 'isDrawn');
-        let stroke;
-        if (!dressed) {
-            ////longer part of optimization: creates svg
-            const tpclass = sDomF.toCssIdentifier(
-                          (ns.haz(lineAttr, 'tpclass')) || pName
-            );
-            const ww          = sDomF.getFixedColor(tpclass);
-            stroke          = ns.haz(line, 'pcolor') || han(lineAttr, 'stroke', ww);
-            const cssClass    = ns.h(lineAttr, 'cssClass') ?
-                              lineAttr['cssClass'] + ' ' :  '';
-            //adds params to line:
-            line.svgClass  = cssClass + 'tp-' + tpclass;
-            line.pname          = pName;
-
-            const argsvg = {
-                svgel: ns.haz(line, 'svgel'),
-
-                parent: stdMod.mmedia,
-                pivots: pivotsMedPos,
-                'stroke-width': line.strokeWidth.toFixed(4),
-                'stroke-linecap': 'round'
+    // Draws a line listed in the page's settings, sconf.linesArray.
+    // Its name tells the points it joins, "AB" or "A,sagitta",
+    // unless rg[name].pivotNames does.
+    function drawsConfiguredLine(name, lineConf) {
+        const pivots = pivotNamesOfLine(name).map(pname => {
+            if (!haz(rg, pname)) {
+                throw new Error(`line "${name}" has no point "${pname}"`);
             }
-            line.svgel = sv.polyline(argsvg);
-            const svgel$ = line.svgel$ = $$.$(line.svgel);
+            return rg[pname];
+        });
+        const isThin = ['b1sec1lemma2', 'b1sec1lemma3'].includes(sconf.sappId);
+        const cssClass = haz(lineConf, 'cssClass');
+        return drawsLine(name, pivots, {
+            'stroke-width': isThin ? 1 : 2,
+            ...lineConf,
+            cssClass: 'tostroke thickable' + (cssClass ? ' ' + cssClass : ''),
+        });
+    }
 
-            svgel$.cls(line.svgClass);
+    function pivotNamesOfLine(name) {
+        const pivotNames = haz(rg[name], 'pivotNames');
+        if (pivotNames) return pivotNames;
+        if (name.includes(',')) return name.split(',');
+        if (name.length === 2) return name.split('');
+        throw new Error(`can't tell the end points of line "${name}"`);
+    }
+
+
+    // Draws the line between the points pivots[0] and pivots[1], or updates it.
+    // options, all optional:
+    //   cssClass
+    //   tpclass           topic the line is highlighted with; by default, name
+    //   stroke            color of the label; the line's own pcolor comes first
+    //   'stroke-width'
+    //   caption           text of the label
+    //   captionShiftNorm  distance of the label from the line, to its left
+    //                     when looking from pivots[0] to pivots[1]
+    //   lposYSugar        moves the label up, in font sizes
+    function drawsLine(name, pivots, options = {}) {
+        const line = toreg(name)();
+        const strokeWidth = haz(line, 'stroke-width') ?? options['stroke-width'] ?? 1;
+        const topicId = sDomF.toCssIdentifier(options.tpclass || name);
+        const cssClass = (options.cssClass ? options.cssClass + ' ' : '') +
+            'tp-' + topicId;
+        const isHidden = haz(line, 'undisplay');
+
+        pivots.forEach(setsMedpos);
+        line.pivots = [pivots[0], pivots[1]];
+        const ends = line.pivots.map(pivot => pivot.medpos);
+
+        const isNew = !haz(line, 'svgel$');
+        if (isNew) {
+            line.pname = name;
+            line.svgel = sv.polyline({
+                parent: stdMod.mmedia,
+                pivots: ends,
+                'stroke-width': strokeWidth.toFixed(4),
+            });
+            line.svgel$ = $$.$(line.svgel).cls(cssClass);
         } else {
-            ////shorter part of optimization
             sv.updatePolyline({
-                pivots: pivotsMedPos,
+                pivots: ends,
                 svgel: line.svgel,
-                strokeWidth: line.strokeWidth.toFixed(4),
+                strokeWidth: strokeWidth.toFixed(4),
             });
         }
-        if (vectorTipIx || vectorTipIx === 0) {
-            paintsVectorTips({ vectorTipIx, pivots, line, });
+        line.svgel$.toggleClass('undisplay', isHidden);
+
+        const tipIx = haz(line, 'vectorTipIx');
+        if (tipIx === 0 || tipIx === 1) {
+            drawsArrowhead({
+                line, cssClass, strokeWidth, isHidden,
+                start: ends[1 - tipIx],
+                tip: ends[tipIx],
+            });
         }
-        line.svgel$.toggleClass('undisplay', ns.haz(line, 'undisplay'));
-        //updates pivots in line:
-        line.pivots = [pv0, pv1];
 
-        //=================================================
-        // //\\ draws line caption
-        //=================================================
-        //todm bad name: caption is too generic
-        //hard to package-search
-        const caption = ns.haz(lineAttr, 'caption') ||
-                      ns.haz(line, 'caption') || '';
-            const fontSize = 20;
-
-            const lposXSugar = 0.5;
-            const lposYSugar = han(lineAttr, 'lposYSugar', -0.3);
-            const pvs = pivotsMedPos;
-            const lposX = (pvs[0][0] + pvs[1][0]) / 2;
-            const lposY = (pvs[0][1] + pvs[1][1]) / 2;
-            const dir = [pvs[1][0] - pvs[0][0], pvs[1][1] - pvs[0][1]];
-            const segAngle = Math.atan2(
-                    dir[1] * sconf.MONITOR_Y_FLIP, //y, screen to model angle
-                    dir[0]
-            );
-            const leftNormAngle = segAngle + Math.PI/2;
-            const SHIFT = has(lineAttr, 'captionShiftNorm') ?
-                            lineAttr.captionShiftNorm : 18;
-
-            const finalPosX = lposX + SHIFT * Math.cos(leftNormAngle)
-                            - fontSize * lposXSugar;
-            const finalPosY = lposY
-                            //eye to screen view
-                            + sconf.MONITOR_Y_FLIP * SHIFT * Math.sin(leftNormAngle)
-                            - fontSize * lposYSugar;
-
-            if (!line.isDrawn) {
-                line.pnameLabelsvg = ns.svg.printText({
-                text: caption,
-                    stroke: stroke,
-                    fill: stroke,
-                    "stroke-width": haz(lineAttr, "stroke-width") || 1,
-                    parent: stdMod.mmedia,
-                    style: {
-                        'font-size': line.fontSize + 'px',
-                        'line-height': '1',
-                    },
-                });
-                line.pnameLabelsvg$ = $$.$(line.pnameLabelsvg)
-                    .cls(line.svgClass)
-                    //"tobold" makes all "line-labels" "tp - boldable"
-                    .addClass('tofill tobold hover-width')
-                    ;
-            }
-
-            line.pnameLabelsvg$
-                .aNS('x', finalPosX.toFixed()+'px')
-                .aNS('y', finalPosY.toFixed()+'px')
-                ;
-            line.pnameLabelsvg$.toggleClass(
-                'undisplay',
-                haz(rg, 'allLettersAreHidden') || haz(line, 'undisplay')
-            );
-        //=================================================
-        // \\// draws line caption
-        //=================================================
-        line.isDrawn = true;
+        if (isNew) {
+            const color = haz(line, 'pcolor') || options.stroke ||
+                sDomF.getFixedColor(topicId);
+            createsLabel({ line, cssClass, strokeWidth, color, caption: options.caption });
+        }
+        updatesLabel({
+            line, ends, isHidden,
+            shift: options.captionShiftNorm,
+            liftInFontSizes: options.lposYSugar,
+        });
         return line;
     }
 
-    function paintsVectorTips({ vectorTipIx, pivots, line, }) {
-        const tipFraction = haz(line, 'tipFraction');
-        const TIP_FRACTION = Math.abs(tipFraction) ||  0.2;
-        const vectEnd = pivots[vectorTipIx].medpos;
-        const vectStart = pivots[(vectorTipIx+1)%2].medpos;
+    function setsMedpos(point) {
+        if (haz(point, 'unscalable')) {
+            point.medpos = ssF.modelToUnzoomedMedia(point.pos);
+        } else if (!haz(point, 'medpos')) {
+            point.medpos = ssF.modelToMedia(point.pos);
+        }
+    }
+
+
+    // draws the arrowhead, or updates it; start and tip are media positions
+    function drawsArrowhead({ line, cssClass, strokeWidth, isHidden, start, tip }) {
         const { abs, unit, normal } = mat.unitAndNormal(
-                [vectEnd[0]-vectStart[0], vectEnd[1]-vectStart[1]]);
-        const tF = (TIP_FRACTION * abs) || 1; //vector can be 0
-        const tipLength =
-                tipFraction ? tF :
-                Math.min(
-                    //min is sensetive to diagram scale
-                    10 * sconf.pictureWidth * 0.0025, tF
-                );
-        const tipStart = abs-tipLength;
-        const vecTipStart = [vectStart[0] + unit[0] * tipStart,
-                            vectStart[1] + unit[1] * tipStart];
-        const ARROW_TANGENT = tipFraction < 0 ?
-            0.15 :
-            line.strokeWidth * 1.5 / tipLength;
-        const tipHeight = Math.max(sconf.thickness*1.5, tipLength * ARROW_TANGENT);
-        const tipPivots = [
-            [vecTipStart[0] + normal[0]*tipHeight, vecTipStart[1] + normal[1]*tipHeight],
-            [vecTipStart[0] - normal[0]*tipHeight, vecTipStart[1] - normal[1]*tipHeight],
-              vectEnd,
-            //this point closes poly.
-            [vecTipStart[0] + normal[0]*tipHeight, vecTipStart[1] + normal[1]*tipHeight],
-        ];
+            [tip[0] - start[0], tip[1] - start[1]]);
+        const tipFraction = haz(line, 'tipFraction');
+
+        // the 1 is for lines of zero length
+        let length = (Math.abs(tipFraction) || 0.2) * abs || 1;
+        if (!tipFraction) {
+            length = Math.min(sconf.pictureWidth * 0.025, length);
+        }
+        const halfWidth = Math.max(
+            1.5,
+            tipFraction < 0 ? length * 0.15 : strokeWidth * 1.5
+        );
+
+        const base = [tip[0] - unit[0] * length, tip[1] - unit[1] * length];
+        const corner1 = [base[0] + normal[0] * halfWidth, base[1] + normal[1] * halfWidth];
+        const corner2 = [base[0] - normal[0] * halfWidth, base[1] - normal[1] * halfWidth];
         line.vectorArrowSvg = sv.polyline({
-            svgel: ns.haz(line, 'vectorArrowSvg'),
+            svgel: haz(line, 'vectorArrowSvg'),
             parent: stdMod.mmedia,
-            pivots: tipPivots,
+            pivots: [corner1, corner2, tip, corner1],
         });
         const tipFill = haz(line, 'tipFill');
         if (tipFill) {
@@ -209,57 +151,46 @@
             line.vectorArrowSvg.style.stroke = tipFill;
         }
         line.vectorArrowSvg$ = $$.$(line.vectorArrowSvg)
-            .toggleClass('undisplay', ns.haz(line, 'undisplay'))
-            .cls(line.svgClass + ' tofill')
-            ;
+            .toggleClass('undisplay', isHidden)
+            .cls(cssClass + ' tofill');
     }
 
-    ///makes short line name: AB from A and B
-    ///returns: rg element
-    function drawsConfiguredLine(str, lineAttr) {
-        //all this fuss with pivotNames is for Prop1,2 non-standard
-        //line names without comma,
-        //there is no pivotNames param. in "normal lemma",
-        let pns = haz(rg[str], 'pivotNames');
-        if (!pns) {
-            let splitToken;
-            if (str.indexOf(',') > -1) {
-                ////legally built line name
-                splitToken = ',';
-            } else if (str.length === 2) {
-                splitToken = '';
-            } else {
-                throw new Error('ambiguous line pivots name = ' + str);
-            }
-            pns = str.split(splitToken);
-        } else if (!haz(rg, pns[0])) {
-            throw Error('Missed pivot name = ' + pns[0]);
-        }
-        const pivots = [rg[pns[0]], rg[pns[1]]];
 
-        const cssClass = haz(lineAttr, 'cssClass');
-        let strokeWidth = 2;
-        if (sconf.sappId === "b1sec1lemma2" || sconf.sappId === "b1sec1lemma3") {
-            strokeWidth = 1;
-        }
-        const lineAttrPassed = {
-            cssClass: 'tostroke thickable' +
-                               (cssClass ? ' ' + cssClass : ''),
-            'stroke-width': ns.sn('stroke-width', lineAttr, strokeWidth),
-            caption: haz(lineAttr, 'caption'),
-        };
-        ///todm: this code is extremely non-automated:
-        if (has(lineAttr, 'captionShiftNorm')) {
-            lineAttrPassed.captionShiftNorm = lineAttr.captionShiftNorm;
-        }
-        lineAttrPassed.lposYSugar = haz(lineAttr, 'lposYSugar');
-        return drawsLine(
-            str,
-            pivots,
-            lineAttrPassed,
-        );
+    //==============================================
+    // //\\ label
+    //==============================================
+    function createsLabel({ line, cssClass, strokeWidth, color, caption }) {
+        line.pnameLabelsvg = sv.printText({
+            text: caption,
+            stroke: color,
+            fill: color,
+            'stroke-width': strokeWidth,
+            parent: stdMod.mmedia,
+            style: {
+                'font-size': line.fontSize + 'px',
+                'line-height': '1',
+            },
+        });
+        line.pnameLabelsvg$ = $$.$(line.pnameLabelsvg)
+            .cls(cssClass)
+            .addClass('tofill tobold hover-width');
+    }
+
+    // places the label beside the middle of the line
+    function updatesLabel({ line, ends, isHidden, shift = 18, liftInFontSizes = -0.3 }) {
+        const NOMINAL_FONT_SIZE = 20;
+        const [start, end] = ends;
+        // media y points down, so the normal points to the line's right
+        const { normal } = mat.unitAndNormal([end[0] - start[0], end[1] - start[1]]);
+        const x = (start[0] + end[0]) / 2 - normal[0] * shift - NOMINAL_FONT_SIZE / 2;
+        const y = (start[1] + end[1]) / 2 - normal[1] * shift -
+            NOMINAL_FONT_SIZE * liftInFontSizes;
+        line.pnameLabelsvg$
+            .aNS('x', x.toFixed() + 'px')
+            .aNS('y', y.toFixed() + 'px')
+            .toggleClass('undisplay', haz(rg, 'allLettersAreHidden') || isHidden);
     }
     //==============================================
-    // \\// creates svg-line or updates it if exists
+    // \\// label
     //==============================================
 })();

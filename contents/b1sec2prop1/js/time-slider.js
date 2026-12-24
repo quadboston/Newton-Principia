@@ -15,7 +15,7 @@ return;
 //      app model creation;
 //----------------------------------------
 function creates_sliderDomModel__4__time() {
-    var drawsPoint    = ssF.drawsPoint;
+    var drawsPoint = ssF.drawsPoint;
     var drawsLine = ssF.drawsLine;
 
     //=========================================

@@ -2,9 +2,10 @@
     var {
         $$, nsmethods, rg,
         ssF, ssD, sconf,
-        amode, stdMod, toreg, nssvg
+        stdMod, toreg, nssvg
     } = window.b$l.apptree({
         stdModExportList: {
+            media_upcreate___before_basic,
             media_upcreate___part_of_medupcr_basic,
         },
     });
@@ -14,6 +15,17 @@
     //=========================================================
     // //\\ lemma custom addons
     //=========================================================
+    // the whole curve, below everything else in the diagram
+    function media_upcreate___before_basic() {
+        ssF.drawsCurve({
+            name: 'curve-AB',
+            fun: ssD.repoConf[0].fun,
+            pointA: rg.A,
+            pointB: rg.B,
+            addToStepCount: 1,
+        });
+    }
+
     function media_upcreate___part_of_medupcr_basic() {
         paintCurveFromAto(rg.b);
         paintCurveFromAto(rg.B);
@@ -22,7 +34,6 @@
         function paintCurveFromAto(endPoint) {
             ssF.drawsCurve({
                 fun: ssD.repoConf[0].fun,
-                mmedia: stdMod.mmedia,
                 pointA: rg.A,
                 pointB: endPoint,
                 addToStepCount: 1,

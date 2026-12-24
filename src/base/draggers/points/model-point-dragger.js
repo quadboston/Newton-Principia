@@ -2,8 +2,8 @@
 
 (function () {
     var {
-        ns, $$, haz, haff,
-        ssF, sconf,
+        ns, sn, $$, haz, haff,
+        sconf, toreg,
         stdMod, sDomF,
     } = window.b$l.apptree({
         setModule,
@@ -43,7 +43,8 @@
     }) {
         //ccc( pname + ' adds to list in common' );
         pos                     = pos || ns.haz(sconf.pname2point, pname) || [];
-        var rgX                 = ssF.registersDraggablePoint({ pname, pos, })
+        var rgX                 = toreg(pname)('pname', pname)('pos', pos)();
+        sn('pname2point', sconf)[pname] = pos;
         rgX.acceptPos           = acceptPos || (_=>true);
         rgX.move_2_updates      = sDomF.move_2_updates;
         //premature?: rgX.processDownEvent    = processDownEvent ||

@@ -109,7 +109,6 @@
                 fun: cfun,
                 pointA: Qrev,
                 pointB: Prev,
-                mmedia: stdMod.mmedia,
         });
         //================================================
         // \\// highlightable arc PQ

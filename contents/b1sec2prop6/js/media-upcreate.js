@@ -18,10 +18,9 @@
         //todm this is a redundant step, graphArray is already
         //built and can be used
         let rgX = ssF.drawsCurve({
-            mmedia: stdMod.svgScene,
             fun: stdMod.q2xy,
             name: 'orbitcurve',
-            start: 0,      //existence is a flag
+            start: 0,
             step: 0.0125,
             stepsCount: 81,
         });
@@ -29,7 +28,6 @@
 
         // curve from P to Q
         ssF.drawsCurve({
-            mmedia: stdMod.svgScene,
             fun: stdMod.q2xy,
             name: 'QP',
             stepsCount: 101,
@@ -42,7 +40,6 @@
         //built and can be used
         //arc updates
         ssF.drawsCurve({
-            mmedia: stdMod.svgScene,
             fun: stdMod.q2xy,
             name: 'timearc',
             stepsCount: 101,
@@ -54,7 +51,6 @@
         //todm this is a redundant step, graphArray is already
         //built and can be used
         ssF.drawsCurve({
-            mmedia: stdMod.svgScene,
             fun: stdMod.q2xy,
             name: 'APQ',
             stepsCount: 101,

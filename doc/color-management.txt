@@ -4,7 +4,7 @@ Notes.
 
 Mess with pcolor
     noted only for letters and kernels
-    has precedens in linears, ?but not in points at all
+    has precedence in lines, ?but not in points at all
 
 expands-conf.js::
     redundant, but does not hurt: 
@@ -23,18 +23,6 @@ Letter and kerel
     why colors are not set directly and omitted here?:
                 //stroke          : strokeCol,
                 //fill            : fillCol,
-
-
-In drawsPoint
-  there is a mess:
-            pt.stroke               = han( attrs, 'stroke', sDomF.getFixedColor( tpclass ) );
-            pt.fill                 = haz( pt, 'fill' ) ||
-                                      han( attrs, 'fill', sDomF.getFixedColor( tpclass ) );
-  tpClass can be complex, which may make it corrupt for letter and kernel
-  pt.fill where it gets?
-  good part is that attrs are consistent
-        but why 
-            pt.stroke is not added same way as pt.fill ?
 
 
 why mess for sliders?: template.js
@@ -60,14 +48,3 @@ why mess for sliders?: template.js
                     r               : 5,
                     tpclass         : magnit,
                 },
-
-
-double mess with wrap and colors in /media-model/common.js
-        'pointWrap',
-            {
-                pos : pos,
-                pcolor : sDomF.getFixedColor( pname ), //todm remove
-
-unclear usage in angular.js::
-        rgAngle.pcolor      = vertex.pcolor;
-

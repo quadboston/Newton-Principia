@@ -1,6 +1,6 @@
 (function () {
     var {
-        $$, haz, fconf, ssF, ssD, amode, stdMod, rg, toreg, nssvg
+        $$, haz, ssF, ssD, amode, stdMod, rg, toreg, nssvg
     } = window.b$l.apptree({
         stdModExportList: {
             media_upcreate___part_of_medupcr_basic,
@@ -60,7 +60,6 @@
                 // \\// apparently this fixes
                 //-----------------------------------------
 
-                mmedia: stdMod.mmedia,
                 addToStepCount: 1,
         });
 
@@ -74,7 +73,6 @@
                 pointA: rg.A,
 
                 pointB: rg.curveEnd,
-                mmedia: stdMod.mmedia,
                 addToStepCount: 1,
         });
 
@@ -85,7 +83,6 @@
 
                 pointA: rg.A,
                 pointB: rg.curveLeftEnd,
-                mmedia: stdMod.mmedia,
                 addToStepCount: 1,
         });
         //-------------------------------------------------
@@ -104,12 +101,11 @@
                 fun: cfun.fun, //for l8, cust fun = 0 = rotated fun
                 pointA: rg.A,
                 pointB: rg.derotated_b,
-                mmedia: stdMod.mmedia,
                 magnitude,
                 //cssClass: 'tp-arc-Ab tp-both-curves',
                 cssClass: 'tp-arc-Ab',
                 addToStepCount: 1,
-                stepsCount: fconf.sappId === "b1sec1lemma8" ? 200 : null,
+                stepsCount: 200,
         });
         //-------------------------------------------------
         // \\// paints magnified curve

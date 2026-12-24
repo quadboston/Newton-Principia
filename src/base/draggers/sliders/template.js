@@ -19,8 +19,8 @@
             toogle_detectablilitySliderPoints4Tools;
 
         ssF.sliderTemplate = sliderTemplate;
-        drawsPoint      = ssF.drawsPoint;
-        drawsLine   = ssF.drawsLine;
+        drawsPoint = ssF.drawsPoint;
+        drawsLine = ssF.drawsLine;
     }
 
     ///to inject slider near bottom of svgScene, below svgDiagram,

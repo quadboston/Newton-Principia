@@ -220,7 +220,7 @@ function media_upcreate___after_basic() {
     ///when media scales,
     eachprop(stdMod.decor, (dec, pname) => {
         if (!dec.isPoint && dec.pivotNames.length !== 2) {
-            dec.updatesPolygon();
+            ssF.updatesPolygon(dec);
         }
     });
 

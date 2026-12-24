@@ -1,127 +1,68 @@
+// Polygons and triangles: draws them as svg polylines.
 (function () {
     const {
-        ns, $$, sv,
-        sconf, ssF, sDomF, rg, toreg,
+        $$, sv, haz,
+        ssF, sDomF, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
             drawsPolygon,
+            updatesPolygon,
             drawsTriangle,
         },
     });
-    const ownProp = Object.prototype.hasOwnProperty;
     return;
 
 
-    ///master function for polygons
-    function drawsPolygon(
-        pNames,
-        cssClass,
-        undisplay,   //optional
-        tostroke,
-    ) {
-        const pName = pNames.join('');
-        const pivots = pNames.map(pname => rg[pname].medpos);
-        pivots.push(pivots[0]);
-
-        //todm ... this is so complex bs. we have to modify legacy code
-        tostroke = typeof tostroke === 'undefined' ?
-                        'tostroke ' : (
-                            tostroke ? 'tostroke ' : ''
-                        );
-        const attr = {
-            cssClass: tostroke + 'thickable' +
-                              (cssClass ? ' ' + cssClass : ''),
-           'stroke-width': 2,
-        };
-        const tpclass = sDomF.toCssIdentifier(
-                      pName
-        );
-        cssClass        = attr['cssClass'] + ' ';
-        const stroke      = sDomF.getFixedColor(tpclass);
-        const strokeWidth = attr['stroke-width'];
-        const poly        = toreg(pName)();
-        if (typeof undisplay !== 'undefined' && undisplay !== null) { //was a bug
-            poly.undisplay = undisplay;
-        }
-        poly.pname      = pName;
-        poly.pivotNames = pNames.concat(); //clones array
-        poly.pNames     = pNames;
-        poly.updatesPolygon = updatesPolygon;
-        poly.svgClass = cssClass + 'tp-' + tpclass;
-        poly.svgel = sv.polyline({
-            svgel: ns.haz(poly, 'svgel'),
-            stroke,
+    // Draws the polygon with corners at the points pivotNames and registers
+    // it under their joined names, "ABCV". Its undisplay property hides it.
+    function drawsPolygon(pivotNames, cssClass) {
+        const name = pivotNames.join('');
+        const topicId = sDomF.toCssIdentifier(name);
+        const polygon = toreg(name)();
+        polygon.pname = name;
+        polygon.pivotNames = pivotNames;
+        polygon.svgel = sv.polyline({
+            stroke: sDomF.getFixedColor(topicId),
             parent: stdMod.mmedia,
-            pivots,
-            'stroke-width': strokeWidth * sconf.thickness,
+            pivots: closedOutline(polygon),
+            'stroke-width': 2,
         });
-        poly.svgel$ = $$.$(poly.svgel)
-            .toggleClass('undisplay', ns.haz(poly, 'undisplay'))
-            .cls(poly.svgClass)
-            ;
-        return poly;
-    }
-    //==============================================
-    // \\// Adds DOM and decorations to pointRack
-    //==============================================
-
-    ///this paints green free Kepler triangles, and
-    ///had to be called after media_upcreate_basic to refresh
-    ///these triangles after media rescaled,
-    ///
-    ///api: poly is "this",
-    ///does update "undisplay",
-    function updatesPolygon() {
-        const poly = this;
-        const pNames = poly.pNames;
-        const pivots = pNames.map(pname => rg[pname].medpos);
-        pivots.push(pivots[0]);
-        poly.svgel = sv.polyline({
-            svgel: poly.svgel,
-            pivots,
-        });
-        poly.svgel$.toggleClass('undisplay', ns.haz(poly, 'undisplay'));
+        polygon.svgel$ = $$.$(polygon.svgel)
+            .toggleClass('undisplay', haz(polygon, 'undisplay'))
+            .cls(cssClass + ' tp-' + topicId);
+        return polygon;
     }
 
-    //==========================================
-    // //\\ paints svg triangles
-    //==========================================
-    ///Input:   triang = rg[ triangleId ]
-    ///         triang.vertices
-    ///         cssCls can be for 'logic_phase--proof'
-    function drawsTriangle(triangleId, cssCls, tpclass) {
-        const triang = rg[triangleId];
-        const modelToMedia = ssF.modelToMedia;
-        const vertices = triang.vertices.map(pos => {
-            return modelToMedia(pos,);
+    // moves the polygon to the current positions of its corners
+    function updatesPolygon(polygon) {
+        sv.polyline({
+            svgel: polygon.svgel,
+            pivots: closedOutline(polygon),
         });
-        const dressed = ownProp.call(triang, 'isDrawn');
-        if (!dressed) {
-            const svgarg = {
-                pivots: vertices,
-                parent: stdMod.mmedia,
-            };
+        polygon.svgel$.toggleClass('undisplay', haz(polygon, 'undisplay'));
+    }
 
-            //important: use triang.svgel = ...
-            //           not like triang.mediael = ...
-            triang.svgel = sv.polyline(svgarg);
-            triang.svgel$ = $$.$(triang.svgel);
+    function closedOutline({ pivotNames }) {
+        const corners = pivotNames.map(pname => rg[pname].medpos);
+        return [...corners, corners[0]];
+    }
 
-            tpclass = sDomF.toCssIdentifier(tpclass);
-            cssCls = cssCls ? ' ' + cssCls + ' ' : ' ';
-            $$.$(triang.svgel).cls('tofill' + cssCls + 'tp-' + tpclass);
+
+    // Draws the triangle rg[name], or updates it.
+    // Its corners are the model positions rg[name].vertices.
+    // topicId: the topic the triangle is highlighted with.
+    function drawsTriangle(name, cssClass, topicId) {
+        const triangle = rg[name];
+        const pivots = triangle.vertices.map(ssF.modelToMedia);
+        if (haz(triangle, 'svgel')) {
+            sv.updatePolyline({ pivots, svgel: triangle.svgel });
         } else {
-            sv.updatePolyline({
-                    pivots: vertices,
-                    svgel: triang.svgel,
-            });
+            triangle.svgel = sv.polyline({ pivots, parent: stdMod.mmedia });
+            triangle.svgel$ = $$.$(triangle.svgel)
+                .cls(`tofill ${cssClass} tp-${sDomF.toCssIdentifier(topicId)}`);
         }
-        triang.isDrawn = true;
-        triang.svgel$.toggleClass('undisplay', ns.haz(triang, 'undisplay'));
-        return triang;
+        triangle.svgel$.toggleClass('undisplay', haz(triangle, 'undisplay'));
+        return triangle;
     }
-    //==========================================
-    // \\// paints svg triangles
-    //==========================================
 })();

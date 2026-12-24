@@ -15,7 +15,7 @@
     //      app model creation;
     //----------------------------------------
     function creates_delta_time_slider() {
-        var drawsPoint    = ssF.drawsPoint;
+        var drawsPoint = ssF.drawsPoint;
         var drawsLine = ssF.drawsLine;
 
         //=========================================

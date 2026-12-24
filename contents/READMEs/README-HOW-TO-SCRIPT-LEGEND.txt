@@ -1,11 +1,8 @@
 # DATA TABLE FRAMEWORK AND STYLES
 
-Diagram legend data table usually is scripted in file main-legend.js.
+A page's data tables are usually defined in its file js/main-legend.js.
 
-The tables are constructed by calling the appropriate functions defined in 
-src/base/lemma/media-model/main-legend-template.js
-
-The data is processed and updated in src/base/lemma/media-model/main-legend.js
+They are created and updated by src/base/lemma/media-model/legend-tables.js
 
 * Note: this does not apply to the tables in the following pages,
 * which have their own unique table constructors:
@@ -23,57 +20,54 @@ to link text, model elements, and the data.
 
 # DEFINING TABLE DATA
 
-Data is defined as a three-dimensional array that must be named legendScriptParsed. 
-(This variable name is a misleading relic of the original implementation.
- If we want to change it to something clearer, like 'tableData' we would 
- have to update main-legend-template.js as well as each page's main-lengend file)
+The page's stdMod.createsLegend runs once, when the page loads. It calls
+ssF.createsLegendTable for each logic phase ("claim", "proof", ...) that has a table.
 
-////**********************************************************************************
-//// legendScriptParsed format:
-////
-//// 3D array encompassing all data to be displayed and regularly updated in each tab
-////    tableData = [
-////        [[cluster 1], [cluster 2], ...] //defines one whole row
-////    ]
-////
-////    Each cluster array has 3 elements: [class-attribute-of-td, caption, value]
-////
-////    1. class-attribute-of-td will be converted to class attribute and be added to each cell in the cluster,
-////       "td-" will be prepended to the string, this class is also used in txt links to specify mouseover styling.
-////       Additional classes may be added here as needed. Example "ab fancy" will apply classes .td-ab and .fancy
-////       to both cells in the "cluster"
-////       * Caution: <_> will be replaced with space
-////  
-////    2. Caption is defined as a string and will populate the first cell in the "cluster".
-////       This content is added as html, so if special styling is needed within the caption,
-////       it be added using html markup such as "Data is <span style='color:red'>special</span>"
-////        * Caution: '_' is replaced with ' ' in caption,
-////
-////    3. Data must be a string; eval() will be used to parse value
-////
-////**********************************************************************************
+Example (Lemma 6):
 
+    function createsLegend() {
+        const angleBAD = [
+            'angleBAD',
+            'angle BAD',
+            () => -rg.AB.angleGrad.toFixed() + 'ᵒ',
+        ];
+        const rectilinearAngle = [
+            'L',
+            'rectilinear angle',
+            () => {
+                const radians = -(rg.curveRotationAngle.angle + rg.originalGapTangent.angle);
+                return (radians * 180 / Math.PI).toFixed() + 'ᵒ';
+            },
+        ];
+        ssF.createsLegendTable({
+            logic_phase: 'claim',
+            rows: [[angleBAD]],
+        });
+        ssF.createsLegendTable({
+            logic_phase: 'proof',
+            rows: [[angleBAD], [rectilinearAngle]],
+        });
+    }
 
-Example (using Lemma 6):
+"rows" is a list of rows, and each row is a list of cells. All rows of a table should have
+the same number of cells. Each cell has up to three elements, [topic, caption, value]:
 
-var legendScriptParsed = {
-    claim : [
-        [[ 'angleBAD', 'angle BAD', '-rg.AB.angleGrad.toFixed()+"ᵒ"' ]]
-    ],
-    proof : [
-        [[ 'angleBAD',  'angle BAD', '-rg.AB.angleGrad.toFixed()+"ᵒ"' ]],
-        [[ 'L', 'rectilinear angle', '(-(rg.curveRotationAngle.angle+rg.originalGapTangent.angle)*180/Math.PI).toFixed()+"ᵒ"' ]]
-    ]
-};
+1. topic
+   Gives the cell its color, and highlights it along with the text links and the shapes of
+   the same topic. 'angleBAD' becomes the css class tp-angle_b_a_d: capital letters turn into
+   lowercase letters with an underscore prefix.
+   Other css classes may follow after a space: 'ab fancy' adds the classes tp-ab and fancy.
 
-In above,
-    -rg.AB.angleGrad.toFixed()+"ᵒ"
-    is a JS-expression which will be evaluated in "local-JS-context" and placed as a value
-    of td html-element.
+2. caption
+   Html, so special styling can be added with markup such as
+   "Data is <span style='color:red'>special</span>"
 
-    angleBAD is converted to tp-angleBAD and, for CSS, to tp-angle_b_a_d and defines color
-    of td triad and its behavior through css classes machinery.
+3. value
+   A function which returns the current value, as html or as a number. Numbers are shown
+   with three decimals. Leave it out in cells without a value, such as ['spacer', ''].
 
-* Note that for some reason capital letters in the class attribute are converted to lowercase 
-  letters with an underscore prefix.
+Options of ssF.createsLegendTable:
+- isVisible: a function; the table hides while it returns false (see the glossary's parabola)
+- isMonospace: true shows the values in a monospace font
+
 

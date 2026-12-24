@@ -570,7 +570,6 @@
             pictureHeight,
             pictureWidth,
 
-            thickness: 2,
             //----------------------------------
             // \\// model-view parameters
             //----------------------------------

@@ -1,87 +1,35 @@
 (function () {
     var {
-        ssF, stdMod
+        ssF, sconf
     } = window.b$l.apptree({
         stdModExportList: {
             createsLegend,
         },
     });
+    // the orbit counts as a circle when its eccentricity is below this
+    const MAX_CIRCLE_ECCENTRICITY = 0.004;
     return;
 
 
     function createsLegend() {
-        createsTable('proof');
-        createsTable('corollary');
-    }
-
-    function createsTable(logic_phase) {
-        //called once per phase, all on page load
-        //console.log('createsLegend');
-
-        ////********************************************************************
-        ////legendScript-format:
-        ////[topic, caption, JS-expression-of-value-in-local-JS-context]
-        ////
-        ////see: function makesCell({
-        ////
-        ////********************************************************************
-
-        var rows = [
-            [['e', 'eccentricity', 'op.eccentricity']],
-            [['conic', 'conic', getEqn()]],
+        const rows = [
+            [['e', 'eccentricity', eccentricity]],
+            [['conic', 'conic', nameOfConic]],
         ];
-
-        function getEqn() {
-            return `
-                let e = op.eccentricity;
-
-                if(e > 1.0001) 'hyperbola'
-				else if(e < 0.004) 'circle'
-                else if(e < 0.9999) 'ellipse'
-                else 'parabola'
-            `;
-        }
-
-        var rowsCount       = rows.length;
-        var columnsCount   = rows[0].length;
-
-        ssF.createsLegendTable({
-            logic_phase,
-            rowsCount,
-            columnsCount,
-            makesCellData,
-            updatesCell,
-        });
-
-        function reportEccentricityAs0WhenNearlyCircle() {
-            // threshold should match getEqn()
-            rows[0][0][2] = op.eccentricity < 0.004 ?
-                 0 : 'op.eccentricity';
-        }
-
-        function makesCellData({ rowIx, columnIx, }) {
-            //called 4x on page load, once per "cluster"
-            //console.log('makesCellData');
-            return ssF.makesCell({
-                rowIx,
-                columnIx,
-                rows,
-            })
-        }
-
-        function updatesCell({ rowIx, columnIx, }) {
-            //called 4x when switching to tab with table
-            //console.log('updates table');
-
-            reportEccentricityAs0WhenNearlyCircle();
-            return ssF.makesValue({
-                rowIx,
-                columnIx,
-                rows,
-            })
-        }
+        ssF.createsLegendTable({ logic_phase: 'proof', rows });
+        ssF.createsLegendTable({ logic_phase: 'corollary', rows });
     }
-    //=========================================
-    // \\// creates logic_phase table
-    //=========================================
+
+    function eccentricity() {
+        const e = sconf.orbitParameters.eccentricity;
+        return e < MAX_CIRCLE_ECCENTRICITY ? 0 : e;
+    }
+
+    function nameOfConic() {
+        const e = sconf.orbitParameters.eccentricity;
+        if (e > 1.0001) return 'hyperbola';
+        if (e < MAX_CIRCLE_ECCENTRICITY) return 'circle';
+        if (e < 0.9999) return 'ellipse';
+        return 'parabola';
+    }
 })();

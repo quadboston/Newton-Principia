@@ -47,9 +47,8 @@
             ssF.drawsAngle({
                 startRay: rg['CV'].pivots,
                 endRay: rg['CX'].pivots,
-                vertex: fi, //pname used for tp...
+                vertex: fi,
                 diameter: 2*rg.V.pos[1],
-                captionRadiusFactor: 1.02,
                 caption: 'φ',
             });
         }
@@ -64,10 +63,8 @@
             ssF.drawsAngle({
                 startRay: rg['CX'].pivots,
                 endRay: rg['CY'].pivots,
-                vertex: XCY, //pname used for tp...
+                vertex: XCY,
                 diameter: 2*rg.V.pos[1],
-                //captionRadiusFactor : 1.02,
-                caption: '',
             });
         }
 

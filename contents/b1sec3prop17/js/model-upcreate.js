@@ -184,7 +184,7 @@
     function deltaT_2_arc() {
         const INTEGRATION_STEPS = 1000;
 
-        op = sconf.orbitParameters;
+        const op = sconf.orbitParameters;
         const posCenterOfForces = rg.S.pos;
         const pointOnCurve = rg['approximated-curve'].t2xy;
         var q = rg.P.q;

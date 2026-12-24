@@ -25,8 +25,6 @@
         //:run-time-pars
         var tB              = ssF.tB;
 
-        //var medCurvPivots      = modCurvPivots.map( mod2innCustom );
-        //var medRemoteCurPivots = ssD.modRemoteCurPivots.map( mod2innCustom );
         var medCurvPivots      = modCurvPivots.map(pos => {
             return ssF.modelToMedia(pos);
         });
@@ -62,16 +60,16 @@
             parentSVG: stdMod.mmedia,
             pivots: medCurvPivots,
             bcurve: {
-                'stroke-width': 1 * sconf.thickness
+                'stroke-width': 1
             },
             //Ensure second paint pivot is hidden.  Otherwise a small dot will be in its location for the claim tab, since the point that would
             //cover it for other tabs is hidden.
             paintPivots: {
                 topaint: [null, null, true],
                 attrs: {
-                    'stroke-width': 1 * sconf.thickness,
-                    //r : 4 * sconf.thickness
-                    r: 0.7 * sconf.thickness
+                    'stroke-width': 1,
+                    //r : 4
+                    r: 0.7
                 }
             }
         });
@@ -105,7 +103,7 @@
             pivots: medRemoteCurPivots,
             bcurve: {
                 stroke: 'transparent', //todm add to bsl core
-                'stroke-width': 1 * sconf.thickness
+                'stroke-width': 1
             }
         });
         $$.$(remoteCurve.mediael.paintedCurve)

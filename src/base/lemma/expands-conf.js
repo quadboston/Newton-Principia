@@ -211,12 +211,8 @@ function doExpandConfig() {
                 }
             });
 
-            //todm: mess: lines array elements attributes go into
-            //line-maker in lemma-linerars-machine lineAttr
-            //, but this is done via "drawsConfiguredLine" which ignores "everything" except
-            //stroke, 'stroke-width', and 'caption'
-            //here we create even more mess because adding alternative stream for
-            //pcolor
+            //drawsConfiguredLine() passes these settings to drawsLine(), too;
+            //pcolor is converted to a css color here
             if (has(gshape, 'pcolor')) {
                 var tk = sDomF.toCssIdentifier(pname);
                 //concat() separates generic color-arrays from
@@ -274,9 +270,7 @@ function doExpandConfig() {
                     (pictureP[1] - originY_onPicture) * factor,
                 ];
             //creates rgX or reuses existing one
-            var rgX = op.rgX = ssF.registersPoint({
-                pname, pos, caption: haz(op, 'caption'),
-            });
+            var rgX = op.rgX = ssF.registersPoint({ pname, pos });
 
             //in some weird lemmas, rgX.draggableX is defined
             //in sf.js, don't erase it:
@@ -365,15 +359,14 @@ function doExpandConfig() {
                 'undisplayAlways',
                 'displayAlways',
                 'showsWhileLettersHidden',
-                //initialR is simply a point-disk radius
-                //before multiplication by initialR * sf.thickness,
+                //radius of the point's circle
                 'initialR',
                 'unscalable',
             ].forEach(propname => {
                 has(op, propname) && (rgX[propname] = op[propname]);
             });
             [
-                'caption', //todm conflict with declare Geometric?
+                'caption',
                 'title',
                 'conditionalDrag',
                 'style',
@@ -391,8 +384,6 @@ function doExpandConfig() {
     //----------------------------------------------------
     sn('hideProofSlider', sf, true);
     Object.assign(sf, {
-        //model-view parameter
-        thickness: 1,
         //:scenario
         hideProofSlider: true,
         enableCapture: true,

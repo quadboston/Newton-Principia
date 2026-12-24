@@ -1,76 +1,36 @@
 (function () {
     var {
-        eachprop, rg, ssF, stdMod,
+        rg, ssF,
     } = window.b$l.apptree({
         stdModExportList: {
             createsLegend,
         },
     });
+    return;
 
-    ////**********************************************************************************
-    //// legendScript-format:
-    ////
-    //// 3D array encompassing all data to be displayed and regularly updated in each tab
-    ////    tableData = [
-    ////        [[cluster 1], [cluster 2], ...] //defines one whole row
-    ////    ]
-    ////
-    ////    each cluster array has 3 elements: [class-attribute-of-td, caption, value]
-    ////    - each element must be a string; eval() will be used to parse value as rg is not yet defined here
-    ////
-    ////    * class-attribute-of-td will be converted to class attribute of table's cell,
-    ////    the "td-" will be prepend, <_> will be replaced with space
-    ////
-    //// Caution: '_' is replaced with ' ' in caption,
-    ////**********************************************************************************
-
-    var lemma6Data = {
-        claim: [
-            [['angleBAD', 'angle BAD', '-rg.AB.angleGrad.toFixed()+"ᵒ"']]
-        ],
-        proof: [
-            [['angleBAD',  'angle BAD', '-rg.AB.angleGrad.toFixed()+"ᵒ"']],
-            [['L', 'rectilinear angle', '(-(rg.curveRotationAngle.angle+rg.originalGapTangent.angle)*180/Math.PI).toFixed()+"ᵒ"']]
-        ]
-    };
 
     // called once per page load
     function createsLegend() {
-        eachprop(lemma6Data, (tableData, key) => {
-            createTable(key, tableData); // key = "claim", "proof", etc
-        });
-    }
-
-    function createTable(key, tableData) {
-        var rows = tableData;
-        var rowsCount = rows.length;
-        var columnsCount = rows[0].length;
-
-        // function defined in /src/base/lemma/media-model/legend-tables.js
+        const angleBAD = [
+            'angleBAD',
+            'angle BAD',
+            () => -rg.AB.angleGrad.toFixed() + 'ᵒ',
+        ];
+        const rectilinearAngle = [
+            'L',
+            'rectilinear angle',
+            () => {
+                const radians = -(rg.curveRotationAngle.angle + rg.originalGapTangent.angle);
+                return (radians * 180 / Math.PI).toFixed() + 'ᵒ';
+            },
+        ];
         ssF.createsLegendTable({
-            logic_phase: key,
-            rowsCount,
-            columnsCount,
-            makesCellData,
-            updatesCell,
+            logic_phase: 'claim',
+            rows: [[angleBAD]],
         });
-
-        // called once per columnsCount from /media-model/legend-tables.js
-        function makesCellData({ rowIx, columnIx, }) {
-            return ssF.makesCell({
-                rowIx,
-                columnIx,
-                rows,
-            })
-        }
-
-        // called whenever data changes (user moves point B)
-        function updatesCell({ rowIx, columnIx, }) {
-            return ssF.makesValue({
-                rowIx,
-                columnIx,
-                rows,
-            })
-        }
+        ssF.createsLegendTable({
+            logic_phase: 'proof',
+            rows: [[angleBAD], [rectilinearAngle]],
+        });
     }
 })();

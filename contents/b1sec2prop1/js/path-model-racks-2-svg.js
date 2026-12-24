@@ -6,9 +6,9 @@
 
     ///this fun. completes the split model and media code,
     function allPathRacks_2_unseenSVGs() {
-        var drawsLine   = ssF.drawsLine;
-        var drawsPoint    = ssF.drawsPoint;
-        var drawsTriangle   = ssF.drawsTriangle;
+        var drawsLine = ssF.drawsLine;
+        var drawsPoint = ssF.drawsPoint;
+        var drawsTriangle = ssF.drawsTriangle;
 
         var path            = rg.path.pos;
         var pathRacks       = rg.pathRacks.pathRacks;
@@ -61,7 +61,7 @@
                 // /media-model/polygons.js::ssF.drawsTriangle()
                 // based on "triang = rg[ pkey ]"
                 drawsTriangle(
-                    pkey,       //triangleId
+                    pkey,
                     cssCls,
                     tpclass,
                 );
@@ -144,10 +144,10 @@
         pathRacks.forEach((prack, pix) => {
             if (pix === pathRacks.length - 1) return;
             var wwpname = 'pathSegment-' + pix;
-            toreg(wwpname)({ undisplay: true })();
+            const segment = toreg(wwpname)({ undisplay: true })();
             drawsLine(
                 wwpname,
-                false,
+                segment.pivots,
                 {
                     cssClass: 'tostroke',
                     tpclass: 'bodyColor',
