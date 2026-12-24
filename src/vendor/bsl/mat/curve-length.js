@@ -1,13 +1,13 @@
 (function () {
-    var sn	        = window.b$l.sn;
-    var mat         = sn('mat');
-    var integral    = sn('integral', mat);
+    const sn	        = window.b$l.sn;
+    const mat         = sn('mat');
+    const integral    = sn('integral', mat);
 
     //todm: need a generic math module, put this
     //there:
-    var p = 1;
-    var powersOf2 = [p];
-    for (var i = 1; i < 61; i++) {
+    let p = 1;
+    const powersOf2 = [p];
+    for (let i = 1; i < 61; i++) {
         p *= 2;
         powersOf2[i] = p;
     }
@@ -38,66 +38,66 @@
         STARTING_EXPONENT_FOR_2 = STARTING_EXPONENT_FOR_2   || 4;
 
 
-        var expo                = STARTING_EXPONENT_FOR_2;
-        var basePointsCount     = powersOf2[expo];
-        basePoints              = [];
-        funPoints               = [];
-        var currentBasePoints   = basePoints[expo] = [];
-        funPoints[expo]       = [];
-        var currentStep         = (curveEndParam - curveStartParam) / basePointsCount;
+        const startExpo                = STARTING_EXPONENT_FOR_2;
+        const basePointsCount     = powersOf2[startExpo];
+        const basePoints              = [];
+        const funPoints         = [];
+        const startBasePoints   = basePoints[startExpo] = [];
+        funPoints[startExpo]       = [];
+        const currentStep         = (curveEndParam - curveStartParam) / basePointsCount;
 
-        for (var it = 0; it <= basePointsCount; it++) {
-            currentBasePoints[it] = curveStartParam + currentStep * it;
-            var tt              = currentBasePoints[it];
-            var funPoint        = fun(currentBasePoints[it]);
+        for (let it = 0; it <= basePointsCount; it++) {
+            startBasePoints[it] = curveStartParam + currentStep * it;
+            const tt              = startBasePoints[it];
+            let funPoint        = fun(startBasePoints[it]);
             if (!funIsAVector) {
                 funPoint = [tt, funPoint];
             }
-            funPoints[expo][it] = funPoint;
+            funPoints[startExpo][it] = funPoint;
         }
-        var prevLen = calculates_curvePoints2chordsSum(funPoints[expo]);
+        let prevLen = calculates_curvePoints2chordsSum(funPoints[startExpo]);
 
 
         function calculates_curvePoints2chordsSum(curvePoints) {
-            var lenSum = 0;
-            var curPLen = curvePoints.length;
-            for (var it = 1; it < curPLen; it++) {
-                var prevP = curvePoints[it-1];
-                var curP  = curvePoints[it];
-                var dx    = curP[0]-prevP[0];
-                var dy    = curP[1]-prevP[1];
+            let lenSum = 0;
+            const curPLen = curvePoints.length;
+            for (let it = 1; it < curPLen; it++) {
+                const prevP = curvePoints[it-1];
+                const curP  = curvePoints[it];
+                const dx    = curP[0]-prevP[0];
+                const dy    = curP[1]-prevP[1];
                 lenSum   += Math.sqrt(dx*dx + dy*dy);
             }
             return lenSum;
         }
 
-        for (var expo = STARTING_EXPONENT_FOR_2 + 1;
+        for (let expo = STARTING_EXPONENT_FOR_2 + 1;
              expo < SAFETY_INTERACTIONS_LIM; expo++
         ) {
-            var prevPC              = powersOf2[expo-1];
-            var prevBP              = basePoints[expo-1];
-            var prevFP              = funPoints[expo-1];
-            var currentBasePoints   = basePoints[expo] = [];
-            var funP                = funPoints[expo] = [];
+            const prevPC              = powersOf2[expo-1];
+            const prevBP              = basePoints[expo-1];
+            const prevFP              = funPoints[expo-1];
+            const currentBasePoints   = basePoints[expo] = [];
+            const funP                = funPoints[expo] = [];
 
-            for (var ip = 0; ip <= prevPC; ip++) {
-                var it          = ip*2;
-                var fP          = funP[it] = prevFP[ip];
-                var tLeft       = currentBasePoints[it] = prevBP[ip];
-                var tRight      = prevBP[ip + 1];
+            for (let ip = 0; ip <= prevPC; ip++) {
+                const it          = ip*2;
+                funP[it] = prevFP[ip];
+                const tLeft       = currentBasePoints[it] = prevBP[ip];
+                const tRight      = prevBP[ip + 1];
 
                 if (ip === prevPC) break;
-                var tMiddle     = currentBasePoints[it + 1] =
+                const tMiddle     = currentBasePoints[it + 1] =
                                   (tLeft + tRight) * 0.5;
-                var funPoint    = fun(tMiddle);
+                let funPoint    = fun(tMiddle);
                 if (!funIsAVector) {
                     funPoint = [tMiddle, funPoint];
                 }
                 funP[it + 1] = funPoint;
             }
-            var newLen = calculates_curvePoints2chordsSum(funP);
+            const newLen = calculates_curvePoints2chordsSum(funP);
 
-            var reachedAccuracy = Math.abs(prevLen - newLen);
+            const reachedAccuracy = Math.abs(prevLen - newLen);
             if (calculationAccuracy > reachedAccuracy) {
                 return newLen;
             }

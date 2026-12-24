@@ -1,5 +1,5 @@
 (function () {
-    var { mat, mcurve, ssD, } = window.b$l.apptree({});
+    const { mat, mcurve, ssD, } = window.b$l.apptree({});
     mcurve.planeCurveDerivatives = planeCurveDerivatives;
 
     ssD.delta_q_finite_difference = 0.0001;
@@ -88,23 +88,23 @@
 
 
         //projection of [dr_dq*d2r_dq2] on ort kk,
-        var cv3     = dr_dq[0]*d2r_dq2[1]-dr_dq[1]*d2r_dq2[0];
+        const cv3     = dr_dq[0]*d2r_dq2[1]-dr_dq[1]*d2r_dq2[0];
         //curvature abs. value
-        var c       = Math.abs(cv3) / (ds_dq_squared*ds_dq);
-        var bk      = Math.sign(cv3); //=orientation = [𝘂𝗻]𝗸
+        const c       = Math.abs(cv3) / (ds_dq_squared*ds_dq);
+        const bk      = Math.sign(cv3); //=orientation = [𝘂𝗻]𝗸
 
         //normal vector, correctly oriented in respect to ort 𝗸,
         //if vector product is along 𝗸, then curvature is
         //rotated counter-clockwise from uTangential:
-        var uNormal = bk < 0 ?
+        const uNormal = bk < 0 ?
             [uTangential[1], -uTangential[0],] : //clockwise
             [-uTangential[1], uTangential[0],];  //counter-clockwise;
-        var R = c < INFINITY_PROTECTOR ? 1/INFINITY_PROTECTOR : 1/c;
+        const R = c < INFINITY_PROTECTOR ? 1/INFINITY_PROTECTOR : 1/c;
 
         //vector from body to curvature circle center
-        var RR = [uNormal[0]*R, uNormal[1]*R];
+        const RR = [uNormal[0]*R, uNormal[1]*R];
         //curvature circle center
-        var RC = [RR[0]+posBody[0], RR[1]+posBody[1],];
+        const RC = [RR[0]+posBody[0], RR[1]+posBody[1],];
 
 
         //Calculate r (position of body relative to center of forces), includes
@@ -112,27 +112,27 @@
         const r = mat.p1_to_p2(posCenterOfForces, posBody);
 
 
-        var sinOmega = r.unitVec[0]*uTangential[1] - r.unitVec[1]*uTangential[0];
-        var cosOmega = r.unitVec[0]*uTangential[0] + r.unitVec[1]*uTangential[1];
+        const sinOmega = r.unitVec[0]*uTangential[1] - r.unitVec[1]*uTangential[0];
+        const cosOmega = r.unitVec[0]*uTangential[0] + r.unitVec[1]*uTangential[1];
 
 
         //:gets "chord second point V", which is
         //a point V in Newton's Prop6, Theor 5,
         //      projection-of-radius-of-curvature-to-radius-vector
         //      = projection of RR on r.unitVec:
-        var ww = mat.scalarProduct(r.unitVec, RR);
+        const RR_on_r = mat.scalarProduct(r.unitVec, RR);
         //      projection-of-diameter-of-curvature-to-radius-vector,
-        var ww = mat.scaleV(ww*2, r.unitVec);
+        const PtoV = mat.scaleV(RR_on_r*2, r.unitVec);
         //      this is a point V:
-        var curvatureChordSecondPoint = [ww[0]+posBody[0], ww[1]+posBody[1]];
+        const curvatureChordSecondPoint = [PtoV[0]+posBody[0], PtoV[1]+posBody[1]];
 
 
         //Projection of radius vector on tangent:
-        var ww = mat.scalarProduct(r.vector, uTangential) * -1;
+        const PtoY_length = mat.scalarProduct(r.vector, uTangential) * -1;
         // radius vector component along tangent:
-        var ww = mat.scaleV(ww, uTangential);
+        const PtoY = mat.scaleV(PtoY_length, uTangential);
         //this is point V in Newton's Prop6, Theor 5:
-        var projectionOfCenterOnTangent = [ww[0]+posBody[0], ww[1]+posBody[1]];
+        const projectionOfCenterOnTangent = [PtoY[0]+posBody[0], PtoY[1]+posBody[1]];
 
 
         //Calculate specific angular momentum per speed

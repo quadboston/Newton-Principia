@@ -1,6 +1,6 @@
 (function () {
-    var mat     = window.b$l.sn('mat');
-    var integral    = window.b$l.sn('integral', mat);
+    const mat     = window.b$l.sn('mat');
+    const integral    = window.b$l.sn('integral', mat);
 
     mat.poly = poly;
     mat.squarePolyRoot = squarePolyRoot;
@@ -11,12 +11,12 @@
     ///Calculates polynomial.
     ///Loops from low-coefficients to high which gives inaccurate accuracy for long polynomials.
     function poly(x, coefficients) {
-        var fun = coefficients[0];
-        var power = 1;
-        var length = coefficients.length;
-        for (ix = 1; ix < length; ix++) {
+        let fun = coefficients[0];
+        let power = 1;
+        const length = coefficients.length;
+        for (let ix = 1; ix < length; ix++) {
             power *= x;
-            var coef = coefficients[ix];
+            const coef = coefficients[ix];
             if (coef === 0) continue;
             fun += power * coef;
         }
@@ -39,14 +39,14 @@
                 return [-cc/bb];
             }
         } else {
-            var scale = 1 / (2 * aa);
-            var center = -bb * scale;
-            var discr = bb*bb - 4*aa*cc;
-            if (discr < 0) {
-                var complex = 1;
+            const scale = 1 / (2 * aa);
+            const center = -bb * scale;
+            let discr = bb*bb - 4*aa*cc;
+            const complex = discr < 0;
+            if (complex) {
                 discr = -discr;
             }
-            var main = Math.sqrt(discr) * scale;
+            const main = Math.sqrt(discr) * scale;
             return complex ?
                 [[center, main], [center, -main]] :
                 [center+main, center-main];

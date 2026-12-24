@@ -4,8 +4,8 @@
 
 
 (function (window) {
-    var ns	    = window.b$l;
-    var mat     = ns.sn('mat');
+    const ns	    = window.b$l;
+    const mat     = ns.sn('mat');
 
     mat.rotatesVect         = rotatesVect;
     mat.unitVector          = unitVector;
@@ -36,11 +36,11 @@
                 a,A,b,B - comb aA+bB
     */
     function sm(arg) {
-        var a = 1;
-        var b = 1;
-        var B = [0, 0];
-        var A;
-        var ar = arguments;
+        let a = 1;
+        let b = 1;
+        let B = [0, 0];
+        let A;
+        const ar = arguments;
 
         if (typeof ar[0] === 'number') {
             a = ar[0]; A = ar[1];
@@ -63,9 +63,9 @@
 
     ///gets vector's abs value and its direction
     function unitVector(vector) {
-        var v2 = vector[0]*vector[0] + vector[1]*vector[1];
-        var abs = Math.sqrt(v2);
-        var unitVec = abs < 1e-40 ? [0, 0] : [vector[0]/abs, vector[1]/abs];
+        const v2 = vector[0]*vector[0] + vector[1]*vector[1];
+        const abs = Math.sqrt(v2);
+        const unitVec = abs < 1e-40 ? [0, 0] : [vector[0]/abs, vector[1]/abs];
         return {
             abs,
             v2, //square of vector, todo minor discrepancy: must be abs*abs
@@ -102,10 +102,10 @@
     ///Normal = anticlockwise-PI/2-turned-given-vector.
     ///If abs < 1e-100, then norm and unit are constructed arbitrarily,
     function vector2normalOrts(vector) {
-        var v2 = vector[0]*vector[0] + vector[1]*vector[1];
-        var abs = Math.sqrt(v2);
-        var unit = abs < 1e-100 ? [1, 0] : [vector[0]/abs, vector[1]/abs,];
-        var norm = [-unit[1], unit[0]];
+        const v2 = vector[0]*vector[0] + vector[1]*vector[1];
+        const abs = Math.sqrt(v2);
+        const unit = abs < 1e-100 ? [1, 0] : [vector[0]/abs, vector[1]/abs,];
+        const norm = [-unit[1], unit[0]];
         return { abs, norm, unit };
     }
 
@@ -136,16 +136,16 @@
         const inverse = mat.inverse2x2([
             [u[0], -us[0]],
             [u[1], -us[1]]]);
-        var A = inverse[0][0];
-        var B = inverse[0][1];
+        const A = inverse[0][0];
+        const B = inverse[0][1];
 
         //var free members
-        var z0 = vs[0] - v[0];
-        var z1 = vs[1] - v[1];
+        const z0 = vs[0] - v[0];
+        const z1 = vs[1] - v[1];
         //finds parameters x,y
-        var x = A*z0 + B*z1;
+        const x = A*z0 + B*z1;
         //var y = C*z0 + D*z1;
-        var r = [x*u[0]+v[0], x*u[1]+v[1]];
+        const r = [x*u[0]+v[0], x*u[1]+v[1]];
 
         //to check the job, compare r and rs, they must be equal
         //var rs = [y*us[0]+vs[0], y*us[1]+vs[1]];
@@ -157,8 +157,8 @@
     ///returns intersection of two lines built upon line segments
     ///(A,B) and (AS,BS)
     function lineSegmentsCross(A, B, AS, BS) {
-        var u = [B[0] - A[0], B[1] - A[1]];
-        var us = [BS[0] - AS[0], BS[1] - AS[1]];
+        const u = [B[0] - A[0], B[1] - A[1]];
+        const us = [BS[0] - AS[0], BS[1] - AS[1]];
         return linesCross(u, A, us, AS);
     }
 
@@ -169,14 +169,14 @@
     ///returns: endPoint of perpendicular which is a point at cross of perpendicular and line AB
     function dropPerpendicular(S, A, B) {
         //direction of line AB = line segment from start point A to end point B
-        var u = [B[0] - A[0], B[1] - A[1]];
+        const u = [B[0] - A[0], B[1] - A[1]];
         //start point of line AB
-        var v = [A[0],        A[1]];
+        const v = [A[0],        A[1]];
 
         //direction of the perpendicular to line AB
-        var us = [u[1], -u[0]];
+        const us = [u[1], -u[0]];
         //start point of the perpendicular
-        var vs = S;
+        const vs = S;
 
         return linesCross(u, v, us, vs);
     }
@@ -207,7 +207,7 @@
                          //from point A
     ) {
         start = start || A;
-        var u = direction || [B[0] - A[0], B[1] - A[1]];
+        let u = direction || [B[0] - A[0], B[1] - A[1]];
         if (directionLength) {
             u = unitVector(u).unitVec;
             t = directionLength;
@@ -224,10 +224,10 @@
         vector1,
         vector2,
     ]) {
-        var unitVector1 = p1_to_p2(vector1[0], vector1[1]).unitVec;
-        var unitVector2 = p1_to_p2(vector2[0], vector2[1]).unitVec;
-        var cos = unitVector1[0]*unitVector2[0] + unitVector1[1]*unitVector2[1];
-        var sin = unitVector1[0]*unitVector2[1] - unitVector1[1]*unitVector2[0];
+        const unitVector1 = p1_to_p2(vector1[0], vector1[1]).unitVec;
+        const unitVector2 = p1_to_p2(vector2[0], vector2[1]).unitVec;
+        const cos = unitVector1[0]*unitVector2[0] + unitVector1[1]*unitVector2[1];
+        const sin = unitVector1[0]*unitVector2[1] - unitVector1[1]*unitVector2[0];
         return { cos, sin, angle: Math.atan2(sin, cos) };
     }
 

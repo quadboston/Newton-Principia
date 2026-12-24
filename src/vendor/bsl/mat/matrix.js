@@ -4,21 +4,21 @@
 
 
 (function (window) {
-    var ns      = window.b$l;
-    var mat     = ns.mat         = ns.mat         || {};
+    const ns      = window.b$l;
+    const mat     = ns.mat         = ns.mat         || {};
 
 
     ///	calculates: c = a x v;
     ///	input:		aa is a matrix m x n, vv has lenght n;
     mat.MxV = function (aa, vv) {
-        var mm	= aa.length;
-        var nn	= vv.length;
+        const mm	= aa.length;
+        const nn	= vv.length;
 
-        var res	= [];
-        for (var yy = 0; yy < mm; yy++) {
-            var arow = aa[yy];
-            var sum = 0;
-            for (var zz = 0; zz < nn; zz++) {
+        const res	= [];
+        for (let yy = 0; yy < mm; yy++) {
+            const arow = aa[yy];
+            let sum = 0;
+            for (let zz = 0; zz < nn; zz++) {
                 sum += arow[zz] * vv[zz];
             }
             res[yy] = sum;
@@ -29,9 +29,9 @@
 
     ///returns aa + bb
     mat.addV = function (aa, bb) {
-        var nn	= aa.length;
-        var cc	= [];
-        for (var xx = 0; xx < nn; xx++) {
+        const nn	= aa.length;
+        const cc	= [];
+        for (let xx = 0; xx < nn; xx++) {
             cc[xx] = aa[xx] + bb[xx];
         }
         return cc;
@@ -39,9 +39,9 @@
 
     ///returns aa - bb
     mat.subV = function (aa, bb) {
-        var nn	= aa.length;
-        var cc	= [];
-        for (var xx = 0; xx < nn; xx++) {
+        const nn	= aa.length;
+        const cc	= [];
+        for (let xx = 0; xx < nn; xx++) {
             cc[xx] = aa[xx] - bb[xx];
         }
         return cc;
@@ -52,9 +52,9 @@
     //A is a scalar
     //aa is a vector
     mat.scaleV = function (A, aa) {
-        var nn	= aa.length;
-        var cc	= [];
-        for (var xx = 0; xx < nn; xx++) {
+        const nn	= aa.length;
+        const cc	= [];
+        for (let xx = 0; xx < nn; xx++) {
             cc[xx] = A *  aa[xx];
         }
         return cc;
@@ -81,5 +81,4 @@
         const D = a/det;
         return [[A, B], [C, D]];
     };
-
 })(window);
