@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$, sv, han, haz, has, mat,
         sconf, ssF, sDomF, rg, toreg,
         stdMod,
@@ -39,18 +39,18 @@
     ///
     /// Output: adds pivots-media-positions to line
     function pivots_2_svgLineInRg(pName, pivots, lineAttr) {
-        var lineAttr    = lineAttr || {};
-        var line        = toreg(pName)();
+        lineAttr        = lineAttr || {};
+        const line        = toreg(pName)();
         pivots          = pivots || haz(line, 'pivots');
-        var vectorTipIx = haz(line, 'vectorTipIx');
+        const vectorTipIx = haz(line, 'vectorTipIx');
         if (has(line, 'stroke-width')) {
             line.finalStrokeWidth = line['stroke-width'];
         } else {
-        var strokeWidth = han(lineAttr, 'stroke-width', 1);
+        const strokeWidth = han(lineAttr, 'stroke-width', 1);
         line.finalStrokeWidth = strokeWidth * (sconf.thickness || 1);
         }
-        let pv0 = pivots[0];
-        let pv1 = pivots[1];
+        const pv0 = pivots[0];
+        const pv1 = pivots[1];
         if (haz(pv0, 'unscalable')) {
             pv0.medpos = ssF.mod2inn_original(pv0.pos);
         } else if (!has(pv0, 'medpos')) {
@@ -61,24 +61,25 @@
         } else if (!has(pv1, 'medpos')) {
             pv1.medpos = ssF.mod2inn(pv1.pos);
         }
-        var pivotsMedPos = [pv0.medpos, pv1.medpos];
+        const pivotsMedPos = [pv0.medpos, pv1.medpos];
 
         ///this property helps to optimize svg painting
-        var dressed = haz(line, 'pointIsAlreadyDressed');
+        const dressed = haz(line, 'pointIsAlreadyDressed');
+        let stroke;
         if (!dressed) {
             ////longer part of optimization: creates svg
-            var tpclass = sDomF.toCssIdentifier(
+            const tpclass = sDomF.toCssIdentifier(
                           (ns.haz(lineAttr, 'tpclass')) || pName
             );
-            var ww          = sDomF.getFixedColor(tpclass);
-            var stroke      = ns.haz(line, 'pcolor') || han(lineAttr, 'stroke', ww);
-            var cssClass    = ns.h(lineAttr, 'cssClass') ?
+            const ww          = sDomF.getFixedColor(tpclass);
+            stroke          = ns.haz(line, 'pcolor') || han(lineAttr, 'stroke', ww);
+            const cssClass    = ns.h(lineAttr, 'cssClass') ?
                               lineAttr['cssClass'] + ' ' :  '';
             //adds params to line:
             line.finalCssClass  = cssClass + 'tp-' + tpclass;
             line.pname          = pName;
 
-            var argsvg = {
+            const argsvg = {
                 svgel: ns.haz(line, 'svgel'),
 
                 parent: stdMod.mmedia,
@@ -87,7 +88,7 @@
                 'stroke-linecap': 'round'
             }
             line.svgel = sv.polyline(argsvg);
-            var svgel$ = line.svgel$ = $$.$(line.svgel);
+            const svgel$ = line.svgel$ = $$.$(line.svgel);
 
             svgel$.cls(line.finalCssClass);
         } else {
@@ -110,28 +111,27 @@
         //=================================================
         //todm bad name: caption is too generic
         //hard to package-search
-        var caption = ns.haz(lineAttr, 'caption') ||
+        const caption = ns.haz(lineAttr, 'caption') ||
                       ns.haz(line, 'caption') || '';
-            var fontSize = 20;
+            const fontSize = 20;
 
-            var lposXSugar = 0.5;
-            var lposYSugar = haz(lineAttr, 'lposYSugar');
-            var lposYSugar = lposYSugar || lposYSugar === 0 ? lposYSugar : -0.3;
-            var pvs = pivotsMedPos,
-            lposX = (pvs[0][0] + pvs[1][0]) / 2;
-            lposY = (pvs[0][1] + pvs[1][1]) / 2;
-            var dir = [pvs[1][0] - pvs[0][0], pvs[1][1] - pvs[0][1]];
-            var segAngle = Math.atan2(
+            const lposXSugar = 0.5;
+            const lposYSugar = han(lineAttr, 'lposYSugar', -0.3);
+            const pvs = pivotsMedPos;
+            const lposX = (pvs[0][0] + pvs[1][0]) / 2;
+            const lposY = (pvs[0][1] + pvs[1][1]) / 2;
+            const dir = [pvs[1][0] - pvs[0][0], pvs[1][1] - pvs[0][1]];
+            const segAngle = Math.atan2(
                     dir[1] * sconf.MONITOR_Y_FLIP, //y, screen to model angle
                     dir[0]
             );
-            var leftNormAngle = segAngle + Math.PI/2;
-            var SHIFT = has(lineAttr, 'captionShiftNorm') ?
+            const leftNormAngle = segAngle + Math.PI/2;
+            const SHIFT = has(lineAttr, 'captionShiftNorm') ?
                             lineAttr.captionShiftNorm : 18;
 
-            var finalPosX = lposX + SHIFT * Math.cos(leftNormAngle)
+            const finalPosX = lposX + SHIFT * Math.cos(leftNormAngle)
                             - fontSize * lposXSugar;
-            var finalPosY = lposY
+            const finalPosY = lposY
                             //eye to screen view
                             + sconf.MONITOR_Y_FLIP * SHIFT * Math.sin(leftNormAngle)
                             - fontSize * lposYSugar;
@@ -171,27 +171,27 @@
     }
 
     function paintsVectorTips({ vectorTipIx, pivots, line, }) {
-        let tipFraction = haz(line, 'tipFraction');
-        var TIP_FRACTION = Math.abs(tipFraction) ||  0.2;
-        var vectEnd = pivots[vectorTipIx].medpos;
-        var vectStart = pivots[(vectorTipIx+1)%2].medpos;
-        var { abs, unit, normal } = mat.unitAndNormal(
+        const tipFraction = haz(line, 'tipFraction');
+        const TIP_FRACTION = Math.abs(tipFraction) ||  0.2;
+        const vectEnd = pivots[vectorTipIx].medpos;
+        const vectStart = pivots[(vectorTipIx+1)%2].medpos;
+        const { abs, unit, normal } = mat.unitAndNormal(
                 [vectEnd[0]-vectStart[0], vectEnd[1]-vectStart[1]]);
-        let tF = (TIP_FRACTION * abs) || 1; //vector can be 0
-        var tipLength =
+        const tF = (TIP_FRACTION * abs) || 1; //vector can be 0
+        const tipLength =
                 tipFraction ? tF :
                 Math.min(
                     //min is sensetive to diagram scale
                     10 * sconf.pictureWidth * 0.0025, tF
                 );
-        var tipStart = abs-tipLength;
-        var vecTipStart = [vectStart[0] + unit[0] * tipStart,
+        const tipStart = abs-tipLength;
+        const vecTipStart = [vectStart[0] + unit[0] * tipStart,
                             vectStart[1] + unit[1] * tipStart];
-        var ARROW_TANGENT = tipFraction < 0 ?
+        const ARROW_TANGENT = tipFraction < 0 ?
             0.15 :
             line.finalStrokeWidth * 1.5 / tipLength;
-        var tipHeight = Math.max(sconf.thickness*1.5, tipLength * ARROW_TANGENT);
-        var pivots = [
+        const tipHeight = Math.max(sconf.thickness*1.5, tipLength * ARROW_TANGENT);
+        const tipPivots = [
             [vecTipStart[0] + normal[0]*tipHeight, vecTipStart[1] + normal[1]*tipHeight],
             [vecTipStart[0] - normal[0]*tipHeight, vecTipStart[1] - normal[1]*tipHeight],
               vectEnd,
@@ -201,9 +201,9 @@
         line.vectorArrowSvg = sv.polyline({
             svgel: ns.haz(line, 'vectorArrowSvg'),
             parent: stdMod.mmedia,
-            pivots,
+            pivots: tipPivots,
         });
-        let tipFill = haz(line, 'tipFill');
+        const tipFill = haz(line, 'tipFill');
         if (tipFill) {
             line.vectorArrowSvg.style.fill = tipFill;
             line.vectorArrowSvg.style.stroke = tipFill;
@@ -220,28 +220,29 @@
         //all this fuss with pivotNames is for Prop1,2 non-standard
         //line names without comma,
         //there is no pivotNames param. in "normal lemma",
-        var pns = haz(rg[str], 'pivotNames');
+        let pns = haz(rg[str], 'pivotNames');
         if (!pns) {
+            let splitToken;
             if (str.indexOf(',') > -1) {
                 ////legally built line name
-                var splitToken = ',';
+                splitToken = ',';
             } else if (str.length === 2) {
-                var splitToken = '';
+                splitToken = '';
             } else {
                 throw new Error('ambiguous line pivots name = ' + str);
             }
-            var pns = str.split(splitToken);
+            pns = str.split(splitToken);
         } else if (!haz(rg, pns[0])) {
             throw Error('Missed pivot name = ' + pns[0]);
         }
         const pivots = [rg[pns[0]], rg[pns[1]]];
 
-        var cssClass = haz(lineAttr, 'cssClass');
+        const cssClass = haz(lineAttr, 'cssClass');
         let strokeWidth = 2;
         if (sconf.sappId === "b1sec1lemma2" || sconf.sappId === "b1sec1lemma3") {
             strokeWidth = 1;
         }
-        var lineAttrPassed = {
+        const lineAttrPassed = {
             cssClass: 'tostroke thickable' +
                                (cssClass ? ' ' + cssClass : ''),
             'stroke-width': ns.sn('stroke-width', lineAttr, strokeWidth),

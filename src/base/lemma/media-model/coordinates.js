@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         sDomF, stdMod, sconf,
     } = window.b$l.apptree({
         ssFExportList: {
@@ -18,7 +18,7 @@
 
 
     function scaleValue2app(svalue,) {
-        var sc = sconf;
+        const sc = sconf;
         sc.mod2inn_scale = sc.originalMod2inn_scale * svalue;
         sc.inn2mod_scale = 1 / sc.mod2inn_scale;
     }
@@ -65,9 +65,9 @@
     ///pos-in-dom-scope-related-to-media-dom-offset
     ///right?    .... to-media-parent-dom-offset
     function inn2outparent() {
-        var off     = sconf.mediaOffset;
-        var medpos  = this.medpos;
-        var i2o     = 1/sDomF.out2inn();
+        const off     = sconf.mediaOffset;
+        const medpos  = this.medpos;
+        const i2o     = 1/sDomF.out2inn();
         return [
             medpos[0] * i2o + off[0]
 
@@ -82,8 +82,8 @@
     ///converts dom-pos to media pos
     ///for lemma1, drag_surface = sDomN.medRoot
     function outparent2inn(outparent) { //css2media_converter (with offset)
-        var moffset = sconf.mediaOffset;
-        var c2m     = sDomF.out2inn();
+        const moffset = sconf.mediaOffset;
+        const c2m     = sDomF.out2inn();
         return [
             c2m * (outparent[0] - moffset[0]
                     - stdMod.bgImgOffset //very vital to use

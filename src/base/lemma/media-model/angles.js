@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$, sv, haz,
         sconf, ssF, sDomF, rg, toreg,
         stdMod,
@@ -30,24 +30,24 @@
         caption,
         captionRadiusIncrease,
     }) {
-        var medPosPivotsAB = [  //=[ medposA, medposB ]
+        const medPosPivotsAB = [  //=[ medposA, medposB ]
             [AB[0].medpos[0], AB[0].medpos[1]],
             [AB[1].medpos[0], AB[1].medpos[1]],
         ];
-        var medPosPivotsCD = [
+        const medPosPivotsCD = [
             [CD[0].medpos[0], CD[0].medpos[1]],
             [CD[1].medpos[0], CD[1].medpos[1]],
         ];
-        var angleStart      = segmentAngle(medPosPivotsAB)*sconf.MONITOR_Y_FLIP;
-        var angleEnd        = segmentAngle(medPosPivotsCD)*sconf.MONITOR_Y_FLIP;
+        const angleStart      = segmentAngle(medPosPivotsAB)*sconf.MONITOR_Y_FLIP;
+        let angleEnd        = segmentAngle(medPosPivotsCD)*sconf.MONITOR_Y_FLIP;
 
-        var angleDelta      = (angleEnd - angleStart + Math.PI*4) % (Math.PI*2);
+        let angleDelta      = (angleEnd - angleStart + Math.PI*4) % (Math.PI*2);
         if (angleDelta > Math.PI) {
             angleDelta -= Math.PI*2;
         }
         angleEnd = angleStart + angleDelta;
-        var pname           = 'rays-angle-' + rgSample.pname;
-        var rgAngle         = toreg(pname)();
+        const pname           = 'rays-angle-' + rgSample.pname;
+        const rgAngle         = toreg(pname)();
         rgAngle.pname       = pname;
         rgAngle.medpos      = rgSample.medpos;
         rgAngle.pcolor      = rgSample.pcolor;
@@ -84,8 +84,8 @@
         ///input: ellipse = (x-x0)^2/a^2 + (y-y0)^2/b^2 = 1;
         ///                 or: r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
 
-        var angleStart = angleStart * sconf.MONITOR_Y_FLIP;
-        var angleEnd = angleEnd * sconf.MONITOR_Y_FLIP;
+        angleStart = angleStart * sconf.MONITOR_Y_FLIP;
+        angleEnd = angleEnd * sconf.MONITOR_Y_FLIP;
         rgX.svgel = sv.ellipseSector({
             //// signature
             //// var { stepsCount, a, b, x0, y0,
@@ -117,23 +117,23 @@
             'stroke-width': 1,
         });
 
-        var svgel$ = rgX.svgel$ = haz(rgX, 'svgel$') || $$.$(rgX.svgel);
+        const svgel$ = rgX.svgel$ = haz(rgX, 'svgel$') || $$.$(rgX.svgel);
         svgel$.cls('tp-' + tpClassName + ' tofill');
         svgel$.toggleClass('undisplay', ns.haz(rgX, 'undisplay'));
 
 
         ///draws caption
         if (caption) {
-            var fontSize = 20;
-            var wwAngle = (angleStart + angleEnd) / 2;
+            const fontSize = 20;
+            const wwAngle = (angleStart + angleEnd) / 2;
 
-            var lposXSugar = Math.abs(Math.sin(wwAngle)) > 0.7 ? 0.5 : 0;
-            let rad = ANGLE_SIZE * 0.5 * captionRadiusIncrease;
-            var lposX = rad * sconf.mod2inn_scale * Math.cos(wwAngle)+rgX.medpos[0] +
+            const lposXSugar = Math.abs(Math.sin(wwAngle)) > 0.7 ? 0.5 : 0;
+            const rad = ANGLE_SIZE * 0.5 * captionRadiusIncrease;
+            const lposX = rad * sconf.mod2inn_scale * Math.cos(wwAngle)+rgX.medpos[0] +
                         -fontSize * lposXSugar;
-            var lposY = rad * sconf.mod2inn_scale * Math.sin(wwAngle)+rgX.medpos[1] +
+            const lposY = rad * sconf.mod2inn_scale * Math.sin(wwAngle)+rgX.medpos[1] +
                         -fontSize * 0.2;
-            var tpcls = ' tostroke tobold tofill tp-' + tpClassName;
+            const tpcls = ' tostroke tobold tofill tp-' + tpClassName;
             rgX.pnameLabelsvg = ns.svg.printText({
                 text: caption,
                 stroke: rgX.pcolor,
@@ -147,7 +147,7 @@
                     'line-height': '1',
                 },
             });
-            var pnameLabelsvg$ = rgX.pnameLabelsvg$ =
+            const pnameLabelsvg$ = rgX.pnameLabelsvg$ =
                 haz(rgX, 'pnameLabelsvg$') || $$.$(rgX.pnameLabelsvg);
             pnameLabelsvg$.toggleClass('undisplay', ns.haz(rg[rgX.pname], 'undisplay'));
             pnameLabelsvg$.addClass(tpcls);

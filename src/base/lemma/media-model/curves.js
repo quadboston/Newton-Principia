@@ -56,7 +56,7 @@
         //-----------------------------------------------------------------
         //todm: replace "magnitude || 1 " with "magnitude"
         //      bs already inside the fun ...
-        var mediaFunction   = modFun2innFun(fun, magnitude || 1);
+        const mediaFunction   = modFun2innFun(fun, magnitude || 1);
         //-----------------------------------------------------------------
         // \\// model-function to media-function conversion
         //-----------------------------------------------------------------
@@ -71,7 +71,7 @@
         } else {
             rgName              = rgName || 'curve-' + pointsName;
             if (pointsName) {
-                var splitted        = pointsName.split(pointsName.indexOf(',') > -1 ? ',' : '');
+                const splitted        = pointsName.split(pointsName.indexOf(',') > -1 ? ',' : '');
                 if (ns.h(rg, splitted[0]) && ns.h(rg, splitted[1])) {
                     pointA          = rg[splitted[0]];
                     pointB          = rg[splitted[1]];
@@ -79,8 +79,8 @@
             }
         }
         if (!start && start !== 0) {
-            var start           = pointA.pos[0];
-            var step            = (pointB.pos[0] - start) / stepsCount;
+            start           = pointA.pos[0];
+            step            = (pointB.pos[0] - start) / stepsCount;
         }
         addedCssClass = sDomF.toCssIdentifier(addedCssClass || 'tp-' + rgName);
         //-----------------------------------------------------------------
@@ -92,7 +92,7 @@
         // //\\ registers and paints to svg
         //====================================================
         //this curve registry item
-        var rgX = sn(rgName, rg);
+        const rgX = sn(rgName, rg);
         ns.svg.curve({
             rgX,
             stepsCount,
@@ -125,14 +125,9 @@
     ) {
         magnitude = magnitude || 1;
         return function (x) {
-            var point = fun(x);
-            if (typeof point === 'object') {
-                var [xx, yy] = point;
-            } else {
-                var xx = x;
-                var yy = point;
-            }
-            var res = ssF.mod2inn([xx*magnitude, yy*magnitude]);
+            const point = fun(x);
+            const [xx, yy] = typeof point === 'object' ? point : [x, point];
+            const res = ssF.mod2inn([xx*magnitude, yy*magnitude]);
             return res;
         }
     }

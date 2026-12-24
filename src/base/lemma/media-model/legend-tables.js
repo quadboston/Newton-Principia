@@ -7,7 +7,7 @@
 */
 
 (function () {
-    var {
+    const {
         ns, $$, sDomF, stdMod, toreg, rg,
         //used in the pages' value expressions
         mat, fapp, sconf, ssD,
@@ -52,9 +52,9 @@
                                 upcreate_mainLegend,
                             }
             );
-        var rgTeoTab = rg['main-legend'][logic_phase];
-        var tb;
-        var domModel$ = {
+        const rgTeoTab = rg['main-legend'][logic_phase];
+        let tb;
+        const domModel$ = {
             body$: [],
         };
 
@@ -86,14 +86,14 @@
             //================================================
             // //\\ creates rows below captions-row
             //================================================
-            for (var rowIx = 0; rowIx < rowsCount; rowIx++) {
-                var row = $$.c('tr').to(tb)();
-                var rowRack = domModel$.body$[rowIx] = [];
+            for (let rowIx = 0; rowIx < rowsCount; rowIx++) {
+                const row = $$.c('tr').to(tb)();
+                const rowRack = domModel$.body$[rowIx] = [];
                 ///================================================
                 /// creates cells for given row
                 ///================================================
-                for (var clusterIx = 0; clusterIx < clustersCount; clusterIx++) {
-                    var clusterPars = makesBodyCluster({
+                for (let clusterIx = 0; clusterIx < clustersCount; clusterIx++) {
+                    const clusterPars = makesBodyCluster({
                         rowIx,
                         clusterIx,
                     });
@@ -121,15 +121,15 @@
         }) {
             tpCssName = sDomF.toCssIdentifier(tpCssName || clusterKey);
             tpCssName = tpCssName.replace(/<_>/g, ' ');
-            var dataMonospace = tpCssName.indexOf('data-monospace') > -1;
+            const dataMonospace = tpCssName.indexOf('data-monospace') > -1;
             if (dataMonospace) {
                 tpCssName = tpCssName.replace(/(\s+data-monospace)/, '');
             }
-            var cells$ = [];
+            const cells$ = [];
             //========================================================
             // //\\ cell = value title
             //========================================================
-            var c$ = $$.c('td')
+            const c$ = $$.c('td')
                .html(clusterCaption)
                .addClass('tostroke tocolor tobold tp-' + tpCssName)
                .to(row);
@@ -143,7 +143,7 @@
             // //\\ cell = value placeholder
             //      , cell of data,
             //========================================================
-            var valuePlaceholder$ = $$.c('td')
+            const valuePlaceholder$ = $$.c('td')
                .cls('value')
                .cls('tostroke tocolor tobold tp-'+tpCssName + (dataMonospace ? ' monospace' : ''))
                .css('padding-right', '4px')
@@ -169,9 +169,9 @@
         //=========================================
         function upcreate_mainLegend() {
             // called 3x when should only be called once
-            for (var rowIx = 0; rowIx < rowsCount; rowIx++) {
-                for (var clusterIx = 0; clusterIx < clustersCount; clusterIx++) {
-                    var { clusterCellIx, htmlbody, } = updatesDataInCell({ rowIx, clusterIx, });
+            for (let rowIx = 0; rowIx < rowsCount; rowIx++) {
+                for (let clusterIx = 0; clusterIx < clustersCount; clusterIx++) {
+                    const { clusterCellIx, htmlbody, } = updatesDataInCell({ rowIx, clusterIx, });
                     domModel$.body$[rowIx][clusterIx][clusterCellIx].html(htmlbody);
                 }
             }
@@ -208,16 +208,16 @@
         clusterIx,
         legendScriptParsed,
     }) {
-        var ds              = legendScriptParsed[rowIx][clusterIx];
+        const ds              = legendScriptParsed[rowIx][clusterIx];
         //c cc( ds );
-        var indices         = '' + clusterIx;
+        let indices         = '' + clusterIx;
         rowIx && (indices += clusterIx+rowIx);
-        var id              = rowIx + '-' + clusterIx + '-cell';
+        const id              = rowIx + '-' + clusterIx + '-cell';
         //unfilteredYetCapsTopic-with-additional-tokens
         //tpCssName         = ds[0] + ' ' + id,
-        var tpCssName       = ds[0];
+        let tpCssName       = ds[0];
         tpCssName           = tpCssName && tpCssName.replace(/<>/g, ',');
-        let clusterCaption  = (ds[1].replace(/_/g, ' ') || ' ').replace(/<>/g, ',');
+        const clusterCaption  = (ds[1].replace(/_/g, ' ') || ' ').replace(/<>/g, ',');
 
         return {
             tpCssName,
@@ -231,14 +231,12 @@
         clusterIx,
         legendScriptParsed,
     }) {
-        var clusterCellIx = 1;
+        const clusterCellIx = 1;
 
-        var ds      = legendScriptParsed[rowIx][clusterIx];
-        //var res     = ds[2] ? eval( ds[2] ) : '';
-        var res     = eval(ds[2]);
+        const ds      = legendScriptParsed[rowIx][clusterIx];
+        let res     = eval(ds[2]);
         res         = typeof res === 'number' ? res.toFixed(3) : (res || '');
         res         = res.replace(/<_>/g, ' ').replace(/<>/g, ',');
-        htmlbody = res;
-        return { clusterCellIx, htmlbody, };
+        return { clusterCellIx, htmlbody: res, };
     }
 })();

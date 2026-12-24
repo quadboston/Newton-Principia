@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         sn, $$, nsmethods, haz, has, han, nssvg,
         sconf, sDomF, ssF, topicStyles, rg, toreg,
         stdMod,
@@ -13,7 +13,7 @@
     });
     //unlucky name: must be aka ssF.rgPos2svgPoint
     ssF.rgPos2rgMedia = pos2pointy; //modifies svg-dom, more sensible alias
-    var ownProp = Object.prototype.hasOwnProperty;
+    const ownProp = Object.prototype.hasOwnProperty;
     return;
 
 
@@ -37,19 +37,19 @@
     ///Returns: rg[ pName ]
     function pos2pointy(pName, attrs,) {
         attrs = attrs || {};
-        var pt = rg[pName];
+        const pt = rg[pName];
 
         //if points are flagged as 'unscalable', then
         //they are immune to scaling when user scales diagram with mouse
         pt.medpos = haz(pt, 'unscalable') ? ssF.mod2inn_original(pt.pos,) :
                                               ssF.mod2inn(pt.pos,);
-        var dressed = ownProp.call(pt, 'pointIsAlreadyDressed');
+        const dressed = ownProp.call(pt, 'pointIsAlreadyDressed');
         if (!dressed) {
             ////long, initial version of pos2pointy
-            var tpclass = nsmethods.toCssIdentifier(
+            const tpclass = nsmethods.toCssIdentifier(
                           (haz(attrs, 'tpclass')) || pName
             );
-            var cssClass = has(attrs, 'cssClass') ? attrs['cssClass'] + ' ' :  '';
+            let cssClass = has(attrs, 'cssClass') ? attrs['cssClass'] + ' ' :  '';
             if (has(pt, 'classmark')) {
                 cssClass += pt.classmark + ' ';
             }
@@ -62,7 +62,7 @@
             pt.initialStrokeWidth   = han(attrs, 'stroke-width', 0);
             pt.initialR             = han(pt, 'initialR', han(attrs, 'r', 4));
 
-            var argsvg = {
+            const argsvg = {
                 parent: stdMod.mmedia,
                 type: 'circle',
                 'stroke-width': pt.initialStrokeWidth * sconf.thickness,
@@ -74,23 +74,23 @@
 
             ///shapes without pName presribed in Topics do
             ///paint colors in own attributes
-            var topicId = nsmethods.toCssIdentifier(pName);
-            var tpactive = haz(topicStyles, topicId);
+            const topicId = nsmethods.toCssIdentifier(pName);
+            const tpactive = haz(topicStyles, topicId);
             if (!tpactive) {
                 argsvg.fill = pt.fill;
                 argsvg.stroke = pt.stroke;
             };
             pt.svgel = nssvg.u(argsvg);
-            var svgel$ = pt.svgel$ = $$.$(pt.svgel);
+            const svgel$ = pt.svgel$ = $$.$(pt.svgel);
 
             //todm patch which overrides tp-opacity model for points only,
             //but patches only for lemmas covered with this subroutine and this patch,
             svgel$().style['fill-opacity'] = '1';
-            var wwClass = cssClass + 'tp-' +  tpclass;
+            const wwClass = cssClass + 'tp-' +  tpclass;
             pt.svgel.setAttributeNS(null, 'class', wwClass);
         } else {
             ////optimized, updating version of pos2pointy
-            var svgel = pt.svgel;
+            const svgel = pt.svgel;
             svgel.setAttributeNS(null, 'stroke-width',
                                   pt.initialStrokeWidth * sconf.thickness);
             svgel.setAttributeNS(null, 'cx', pt.medpos[0]);
@@ -118,24 +118,24 @@
     /// paints latin letters for points
     ///-----------------------------------------------
     function doPaintLetter8kernel(pname,) {
-        var rgX = rg[pname];
+        const rgX = rg[pname];
         ///adds fake points over draggable points to
         ///make white kernels drawn above lines
         ///move_2_updates is a flag of point for being a draggee
         if (
             has(rgX, 'move_2_updates') || has(rgX, 'doWhiteKernel')
         ) {
-            var fakeName = pname+'-kernel';
-            var wp = rg[pname].pos;
-            var rgXX = rg[fakeName];
+            const fakeName = pname+'-kernel';
+            const wp = rg[pname].pos;
+            let rgXX = rg[fakeName];
 
             //removes kernel visully if requested
-            var undisplay = haz(rg[pname], 'hideD8Dpoint') ||
+            const undisplay = haz(rg[pname], 'hideD8Dpoint') ||
                             haz(rg[pname], 'undisplay');
 
             if (!has(rg, fakeName) || !has(rg[fakeName], 'pos')) {
                 ////...decorates for the first time and updates
-                var rgXX = toreg(fakeName)
+                rgXX = toreg(fakeName)
                     ('pos', [wp[0], wp[1]])
                     ('undisplay', undisplay)
                     ();
@@ -161,20 +161,20 @@
             }
         }
         if (rgX.doPaintPname && rgX.caption !== '') {
-            var lposX = rgX.letterOffsetX + rgX.medpos[0];
-            var lposY = rgX.letterOffsetY + rgX.medpos[1];
+            const lposX = rgX.letterOffsetX + rgX.medpos[0];
+            const lposY = rgX.letterOffsetY + rgX.medpos[1];
 
-            var strokeCol   = haz(rgX, 'letterColor') || rgX.pcolor || 'black';
-            var fillCol     = haz(rgX, 'letterColor') || rgX.pcolor || 'black';
+            const strokeCol   = haz(rgX, 'letterColor') || rgX.pcolor || 'black';
+            const fillCol     = haz(rgX, 'letterColor') || rgX.pcolor || 'black';
 
-            var txtstyle = {
+            const txtstyle = {
                     'font-size': rgX.fontSize.toFixed() + 'px',
                     'line-height': '1',
                     stroke: strokeCol, //fix
                     fill: fillCol,
             };
-            var lposX_rounded = lposX.toFixed();
-            var lposY_rounded = lposY.toFixed();
+            const lposX_rounded = lposX.toFixed();
+            const lposY_rounded = lposY.toFixed();
             rgX.pnameLabelsvg = nssvg.printText({
                 text: rgX.caption || pname,
                 "stroke-width": 1,
@@ -185,7 +185,7 @@
                 style: txtstyle,
             });
 
-            let $$$svg = $$.$(rgX.pnameLabelsvg);
+            const $$$svg = $$.$(rgX.pnameLabelsvg);
             $$$svg.toggleClass(
                 'undisplay',
                 !haz(rgX, 'displayAlways') &&
@@ -198,7 +198,7 @@
                 )
             );
 
-            let txtclass = haz(rgX, 'classmark');
+            const txtclass = haz(rgX, 'classmark');
             if (txtclass) {
                 $$$svg.addClass(txtclass);
             }
@@ -206,7 +206,7 @@
             $$$svg.addClass('tobold');
         } else {
             ////bug fix: June 3, 2021
-            var wwSvg = haz(rgX, 'pnameLabelsvg');
+            const wwSvg = haz(rgX, 'pnameLabelsvg');
             $$.$(wwSvg).toggleClass('undisplay', true);
         }
     }
@@ -234,7 +234,7 @@
     ///we don't want to call them "shape" because it collides with word "shape" in svg
     ///which is GUI-geometrical shape - visula representation thing;
     function upcreate__pars2rgShape({ pname, pos, }) {
-        var rgX = toreg(pname)
+        const rgX = toreg(pname)
             ('pname', pname)
             ('pos', pos)
             ();
@@ -254,10 +254,11 @@
         pos,
         caption,        //optional
     }) {
-        var rgX = haz(rg, pname);
+        let rgX = haz(rg, pname);
+        let rgpos;
         if (rgX) {
             ////rgX does already exist
-            var rgpos = haz(rgX, 'pos');
+            rgpos = haz(rgX, 'pos');
             if (rgpos && pos) {
                 rgX.pos[0] = pos[0];
                 rgX.pos[1] = pos[1];

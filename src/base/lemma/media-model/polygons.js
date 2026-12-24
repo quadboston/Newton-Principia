@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$, sv,
         sconf, ssF, sDomF, rg, toreg,
         stdMod,
@@ -9,7 +9,7 @@
             paintTriangle,
         },
     });
-    var ownProp = Object.prototype.hasOwnProperty;
+    const ownProp = Object.prototype.hasOwnProperty;
     return;
 
 
@@ -20,8 +20,8 @@
         undisplay,   //optional
         tostroke,
     ) {
-        var pName = pNames.join('');
-        var pivots = pNames.map(pname => rg[pname].medpos);
+        const pName = pNames.join('');
+        const pivots = pNames.map(pname => rg[pname].medpos);
         pivots.push(pivots[0]);
 
         //todm ... this is so complex bs. we have to modify legacy code
@@ -29,18 +29,18 @@
                         'tostroke ' : (
                             tostroke ? 'tostroke ' : ''
                         );
-        var attr = {
+        const attr = {
             cssClass: tostroke + 'thickable' +
                               (cssClass ? ' ' + cssClass : ''),
            'stroke-width': 2,
         };
-        var tpclass = sDomF.toCssIdentifier(
+        const tpclass = sDomF.toCssIdentifier(
                       pName
         );
-        var cssClass    = attr['cssClass'] + ' ';
-        var stroke      = sDomF.getFixedColor(tpclass);
-        var strokeWidth = attr['stroke-width'];
-        var poly        = toreg(pName)();
+        cssClass        = attr['cssClass'] + ' ';
+        const stroke      = sDomF.getFixedColor(tpclass);
+        const strokeWidth = attr['stroke-width'];
+        const poly        = toreg(pName)();
         if (typeof undisplay !== 'undefined' && undisplay !== null) { //was a bug
             poly.undisplay = undisplay;
         }
@@ -73,9 +73,9 @@
     ///api: poly is "this",
     ///does update "undisplay",
     function poly_2_updatedPolyPos8undisplay() {
-        var poly = this;
-        var pNames = poly.pNames;
-        var pivots = pNames.map(pname => rg[pname].medpos);
+        const poly = this;
+        const pNames = poly.pNames;
+        const pivots = pNames.map(pname => rg[pname].medpos);
         pivots.push(pivots[0]);
         poly.svgel = sv.polyline({
             svgel: poly.svgel,
@@ -91,14 +91,14 @@
     ///         triang.vertices
     ///         cssCls can be for 'logic_phase--proof'
     function paintTriangle(triangleId, cssCls, tpclass) {
-        var triang = rg[triangleId];
-        var mod2inn = ssF.mod2inn;
-        var vertices = triang.vertices.map(pos => {
+        const triang = rg[triangleId];
+        const mod2inn = ssF.mod2inn;
+        const vertices = triang.vertices.map(pos => {
             return mod2inn(pos,);
         });
-        var dressed = ownProp.call(triang, 'shapeIsAlreadyDressed');
+        const dressed = ownProp.call(triang, 'shapeIsAlreadyDressed');
         if (!dressed) {
-            var svgarg = {
+            const svgarg = {
                 pivots: vertices,
                 parent: stdMod.mmedia,
             };
@@ -108,7 +108,7 @@
             triang.svgel = sv.polyline(svgarg);
             triang.svgel$ = $$.$(triang.svgel);
 
-            var tpclass = sDomF.toCssIdentifier(tpclass);
+            tpclass = sDomF.toCssIdentifier(tpclass);
             cssCls = cssCls ? ' ' + cssCls + ' ' : ' ';
             $$.$(triang.svgel).cls('tofill' + cssCls + 'tp-' + tpclass);
         } else {

@@ -24,10 +24,10 @@ const { ns, haz, haff, eachprop,
         rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
         haff(stdMod, 'media_upcreate___before_basic');
 
-        var subessayId = ns.getSubessayIdFromURL(); // returns 0 if none
+        const subessayId = ns.getSubessayIdFromURL(); // returns 0 if none
 
         //:updates subessay menu
-        var essay = essays[amode.logic_phase][amode.aspect];
+        const essay = essays[amode.logic_phase][amode.aspect];
         if (subessayId && haz(essay.subessaysById, subessayId)) {
             // selected subessay persists when toggling tabs
             amode.subessay = subessayId;
@@ -35,7 +35,7 @@ const { ns, haz, haff, eachprop,
         // ensure url is correct and consist with amode
         if (subessayId !== amode.subessay) {
             const param = `subessayId=${amode.subessay}`;
-            var url = window.location.href;
+            let url = window.location.href;
             if (url.includes('subessayId=')) {
                 // Replace existing subessayId value (stop at next comma or end)
                 url = url.replace(/subessayId=[^,]*/g, param);
@@ -45,7 +45,7 @@ const { ns, haz, haff, eachprop,
             }
             window.history.replaceState({}, '', url);
         }
-        var subessay = essay.subessaysById[amode.subessay];
+        const subessay = essay.subessaysById[amode.subessay];
         sDomF.addsChosenCSSCls_to_subessay8menuSubitem({ essay, subessay })
 
         ssF.toogle_detectablilitySliderPoints4Tools();//"optional"
@@ -53,7 +53,7 @@ const { ns, haz, haff, eachprop,
             ////preliminary setting for painting lines,
             ////no points painting at this moment,
             eachprop(sconf.pname2point, (point, pname) => {
-                var pointRg = rg[pname];
+                const pointRg = rg[pname];
                 pointRg.medpos = ssF.mod2inn(pointRg.pos,);
             });
         }
@@ -74,7 +74,7 @@ const { ns, haz, haff, eachprop,
         //=============================================
         // //\\ upcreates lines
         sconf.linesArray.forEach((lineConf) => {
-            var lname   = Object.keys(lineConf)[0];
+            const lname   = Object.keys(lineConf)[0];
             ssF.str2line(lname, lineConf[lname]);
         });
         // \\// upcreates lines
@@ -93,7 +93,7 @@ const { ns, haz, haff, eachprop,
         // may have create_digital_legend
         //ini ssF, so thet skip this block
         if (ns.h(stdMod, 'create_digital_legend')) {
-            var tlegend = ns.haz(rg['main-legend'], amode.logic_phase);
+            const tlegend = ns.haz(rg['main-legend'], amode.logic_phase);
             if (ns.h(stdMod, 'upcreate_mainLegend')) {
                 ///above lines do create legend for all theoreons, this line
                 ///shows only for one:
