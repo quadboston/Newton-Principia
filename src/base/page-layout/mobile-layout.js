@@ -1,16 +1,16 @@
 (function () {
-    var { haz, wrkwin, fconf, sconf, sDomN, stdMod, }
+    const { haz, wrkwin, fconf, sconf, sDomN, stdMod, }
         = window.b$l.apptree({});
     wrkwin.preparesMobile = preparesMobile;
     return;
 
 
     function preparesMobile() {
-        var wid             = window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN) - 50;
+        const wid             = window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN) - 50;
         stdMod.bgImgW       = wid;
         stdMod.bgImgH       = wid * stdMod.simSceSvg_narrowestAsp;
         stdMod.bgImgOffset  = 0;
-        var picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
+        const picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
 
         stdMod.simSceneW    = wid;
         stdMod.svgSceneW    = stdMod.simSceneW;
@@ -98,9 +98,9 @@
         //------------------------------------------------------------------
         //makes at least part of vertical menu visible
         //todm: make all vertical menu visible:
-        var maxHeight = 250;
+        let maxHeight = 250;
         sDomN.essaionsRoot$.children(child => {
-            var wHeight = child.getBoundingClientRect().height;
+            const wHeight = child.getBoundingClientRect().height;
             if (maxHeight < wHeight) {
                 maxHeight = wHeight;
             }
@@ -110,9 +110,9 @@
         //------------------------------------------------------------------
 
         //todm: why 2 in window.innerHeight/2 ?
-        var essH_str = Math.min(maxHeight, window.innerHeight/2
+        const essH_str = Math.min(maxHeight, window.innerHeight/2
                        ).toFixed(2) + 'px';
-        var essW_str = "92%";
+        const essW_str = "92%";
         sDomN.essaionsRoot$
             .css('width',  essW_str)
             .css('height',  essH_str)
@@ -126,7 +126,7 @@
         // //\\ medias spatial css
         //----------------------------------------------------------------
         stdMod.svgScene.style.width = '100%';
-        var imgDom$ = haz(stdMod.imgRk, 'dom$');
+        const imgDom$ = haz(stdMod.imgRk, 'dom$');
         imgDom$ && imgDom$  //if image exists
             .css('width', '100%')
             .css('left', '0px')
@@ -148,9 +148,9 @@
         //------------------------------------------------------------------
         // //\\ video css
         //------------------------------------------------------------------
-        var bgImgW = stdMod.bgImgW;
-        var videoW_mobile_px = (0.94*bgImgW).toFixed(2) + 'px';
-        var videoH_mobile_px = (0.94*bgImgW*10/16).toFixed(2) + 'px';
+        const bgImgW = stdMod.bgImgW;
+        const videoW_mobile_px = (0.94*bgImgW).toFixed(2) + 'px';
+        const videoH_mobile_px = (0.94*bgImgW*10/16).toFixed(2) + 'px';
         sDomN.mediaHorizontalHandlerCSS$.html(`
             .bsl-showreel-video-wrap {
                 width   :${videoW_mobile_px};

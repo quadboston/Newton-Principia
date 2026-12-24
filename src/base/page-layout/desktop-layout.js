@@ -1,5 +1,5 @@
 (function () {
-    var { fmethods, haz, nspaste, wrkwin, fconf,
+    const { fmethods, haz, nspaste, wrkwin, fconf,
         sconf, sDomN, dividorFractions, stdMod, }
         = window.b$l.apptree({});
     wrkwin.preparesDesktop = preparesDesktop;
@@ -13,24 +13,24 @@
         //========================================
         // //\\ phase 1. detects parameters
         //========================================
-        var winW        = window.innerWidth * (1-fconf.RIGHT_WORKAREA_MARGIN);
+        const winW        = window.innerWidth * (1-fconf.RIGHT_WORKAREA_MARGIN);
 
         // patch: hard coding height so it doesn't shift causing gap below
         // partition on page load.
         // note: will need to be adjusted if nav bar layout changes
-        let navBarHeight = 76;
+        const navBarHeight = 76;
 
-        var SSceneH     = window.innerHeight -
+        const SSceneH     = window.innerHeight -
                           (fconf.doDisplayPageTopNavigatMenu ?
                             navBarHeight : 0
                           );
         ///-------------------------------------------
         ///slider group patch for lemmas 2, 3, 4
         ///-------------------------------------------
-        var bases_slidersH = 0;
-        var sliderGroup$ = sDomN.sliderGroup$;
+        let bases_slidersH = 0;
+        const sliderGroup$ = sDomN.sliderGroup$;
         if (sliderGroup$) {
-            var bases_slidersH = sliderGroup$() ?
+            bases_slidersH = sliderGroup$() ?
                 sliderGroup$.box().height : 0;
             sliderGroup$.css('position', 'absolute');
         }
@@ -42,7 +42,7 @@
 
         //measures container legend box children
         stdMod.legendRoot$.children(child => {
-            var boxChild = child.getBoundingClientRect();
+            const boxChild = child.getBoundingClientRect();
             legendWidth = Math.max(legendWidth, boxChild.width);
             legendHeight = Math.max(legendHeight, boxChild.height);
         });
@@ -138,17 +138,17 @@
         //===============================================
         // //\\ phase 4. allocates widths and heights
         //===============================================
-        var simSceneH = SSceneH
+        let simSceneH = SSceneH
 
             //todo make variable via fconf....
             - sDomN.helpBoxAboveMedia$.box().height; //=helpBoxHeight
 
-        var svgW_Leg = (simSceneH - legendHeight) / stdMod.simSceSvg_narrowestAsp;
+        const svgW_Leg = (simSceneH - legendHeight) / stdMod.simSceSvg_narrowestAsp;
         //but, really available width can be smaller:
 
         //***************************************************************************
         //svgW_min is narrowestASP-synched narrowest width
-        var svgW_min = Math.min(
+        const svgW_min = Math.min(
             proposedRightW - sconf.main_horizontal_dividor_width_px,
             svgW_Leg);
         //***************************************************************************
@@ -163,6 +163,8 @@
             proposedRightW - legendWidth + 20);
         const mediaW_legendBelow = svgW_min - bases_slidersH;
 
+        let wideScreen_flag, bgImgW, legendMargin, bgImgOffset,
+            simSceneW, svgSceneW, svgSceneH;
         //-------------------------------------------------------------
         // //\\ wide screen,
         //      legend stays on the right from model
@@ -179,45 +181,45 @@
                 )
         ) {
             ////wide screen
-            var wideScreen_flag = true;
+            wideScreen_flag = true;
             simSceneH -= 50; // margin at bottom of page (give version # space)
             //now we calculate H-restriction again
-            var svgW            = proposedRightW - legendWidth + 20;
+            const svgW            = proposedRightW - legendWidth + 20;
             // bases_slidersH to ensure svg sliders don't get cut off
-            var bgImgW          = Math.min(
+            bgImgW = Math.min(
                                     (simSceneH / stdMod.simSceSvg_narrowestAsp
                                         - bases_slidersH),
                                     svgW);
-            var legendMargin    = 7;
-            var bgImgOffset     = Math.max(0, (svgW - bgImgW) / 2);
-            var simSceneW       = svgW + 20; // so tool tip and sliderGroup$ line up to svg canvas
-            var svgSceneW       = svgW;
-            var svgSceneH       = simSceneH;
+            legendMargin = 7;
+            bgImgOffset = Math.max(0, (svgW - bgImgW) / 2);
+            simSceneW = svgW + 20; // so tool tip and sliderGroup$ line up to svg canvas
+            svgSceneW = svgW;
+            svgSceneH = simSceneH;
         //-------------------------------------------------------------
         // \\// wide screen,
         //-------------------------------------------------------------
         } else {
             ////narrow screen
-            var wideScreen_flag = false;
+            wideScreen_flag = false;
 
             //svg canvas height is dynamic to maximize use of space
-            var svgSceneH = simSceneH - legendHeight;
+            svgSceneH = simSceneH - legendHeight;
 
             //-------------------------------------------------
             //does set media width
             //-------------------------------------------------
             // if bases_slidersH (L2-4) shrink model so slider fits inside canvas too
-            var bgImgW = svgW_min - bases_slidersH;
+            bgImgW = svgW_min - bases_slidersH;
             //-------------------------------------------------
             //:does set setting legendMarginr
             //-------------------------------------------------
             //does centering legend below the media
-            var legendMargin = Math.max(0,
+            legendMargin = Math.max(0,
                 (proposedRightW - consideredLegendWidth) / 2);
-            var bgImgOffset = Math.max(0,
+            bgImgOffset = Math.max(0,
                 (proposedRightW - bgImgW) / 2);
-            var simSceneW = proposedRightW + 20;
-            var svgSceneW = simSceneW;
+            simSceneW = proposedRightW + 20;
+            svgSceneW = simSceneW;
         }
         //===============================================
         // \\// phase 4. allocates widths and heights
@@ -242,7 +244,7 @@
         //-------------------------------------------------------
 
         //see **api innerMediaHeight
-        var picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
+        const picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
         //apparently "basic svg width( bgPictureWidth ) + margins(due widening screen)
         stdMod.svgVB_W        = stdMod.svgSceneW * picCSS_2_svgmodel;
         stdMod.svgVB_H        = stdMod.svgSceneH * picCSS_2_svgmodel;
@@ -308,12 +310,12 @@
         // //\\ essay
         //      width is a scapegoat for failing width adjustment
         //-------------------------------------------------------------
-        var essW_str  = (essayWidth
+        const essW_str  = (essayWidth
             // manual safety patch
             // decrease essay to give more space for fluind media and legend
             - 40
             ).toFixed()+'px';
-        var essH_str = (SSceneH
+        const essH_str = (SSceneH
                             - 20  //todm
                        ).toFixed()+'px';
         sDomN.essaionsRoot$
@@ -342,7 +344,7 @@
         stdMod.svgScene.style.width =
             stdMod.svgSceneW.toFixed() + 'px';
 
-        var imgDom$ = haz(stdMod.imgRk, 'dom$');
+        const imgDom$ = haz(stdMod.imgRk, 'dom$');
         imgDom$ && imgDom$  //if image exists
             .css('width', bgImgW.toFixed() + 'px')
             .css('left', bgImgOffset.toFixed() + 'px')
@@ -378,10 +380,10 @@
         ///this only modifies a whole CSS for this element
         ///the whole CSS in in file fapp.css.js
         // //\\ video preparations
-        var videoW      = essayWidth;
-        var videoH      = videoW*10/16;
-        var videoW_px   = videoW.toFixed(2) + 'px';
-        var videoH_px   = videoH.toFixed(2) + 'px';
+        const videoW      = essayWidth;
+        const videoH      = videoW*10/16;
+        const videoW_px   = videoW.toFixed(2) + 'px';
+        const videoH_px   = videoH.toFixed(2) + 'px';
         // \\// video preparations
         sDomN.mediaHorizontalHandlerCSS$.html(`
             .bsl-showreel-video-wrap {

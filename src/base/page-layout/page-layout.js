@@ -1,5 +1,5 @@
 (function () {
-    var { ns, haff, wrkwin, fconf, sconf, ssF, sDomN, stdMod, }
+    const { ns, haff, wrkwin, fconf, sconf, ssF, sDomN, stdMod, }
         = window.b$l.apptree({});
     wrkwin.start8finish_media8Ess8Legend_resize__upcreate =
            start8finish_media8Ess8Legend_resize__upcreate;
@@ -56,17 +56,17 @@
     /// be aware: this can damage shrink to mobile: do cleanup in mobile,
     ///=============================================================================
     function makes_svgViewBox() {
-        var offset_x    = stdMod.svgVB_offsX.toFixed(4);
-        var offset_y    = '0';
-        var width       = stdMod.svgVB_W.toFixed(4);
-        var height      = stdMod.svgVB_H.toFixed(4);
+        const offset_x    = stdMod.svgVB_offsX.toFixed(4);
+        const offset_y    = '0';
+        const width       = stdMod.svgVB_W.toFixed(4);
+        const height      = stdMod.svgVB_H.toFixed(4);
         // **api svg viewable area horizontal legend
         // |x=offset_x < 0 ------------------- |x=0---------------x=width-1|
         // |<-------------- offset_x -------- >|<----narrow width -------->|
         // |<--------------------- width --------------------------------->|
         // |<---beginning-of-view-----------------------------end-of-view->|
 
-        var viewBox =
+        const viewBox =
             offset_x + ' ' + offset_y + ' ' +
             width +    ' ' + height;
         stdMod.mmedia.setAttributeNS(

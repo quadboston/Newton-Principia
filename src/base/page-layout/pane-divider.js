@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         $$, nspaste, cssp, d8dp,
         fapp, fmethods, fconf, sDomN, wrkwin, dividorFractions,
         amode,
@@ -79,13 +79,13 @@
         // //\\ dom roots
         //      root, handle, and css-placeholder
         //---------------------------
-        var wResizer = $$
+        const wResizer = $$
             .c('div')
             .a('class', cssp +'-resizable-handle')
             .a('id', cssp +'-resizable-handle')
             .to(sDomN.simSScene$)
             ();
-        var mediaHorizontalHandler = $$
+        const mediaHorizontalHandler = $$
             .c('img')
             .a('src', fconf.engineImg + '/vertical.png')
             .to(wResizer)
@@ -100,7 +100,7 @@
         //.........................................
         // creates lower-layer framework
         //.........................................
-        var D8D_fw = fmethods.panesD8D = d8dp.crePointFW_BSLd8d1CHAMBER({
+        const D8D_fw = fmethods.panesD8D = d8dp.crePointFW_BSLd8d1CHAMBER({
             dragSurface: fapp.fappRoot$(),
         });
 
