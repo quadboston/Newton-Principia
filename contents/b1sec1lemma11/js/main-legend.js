@@ -3,19 +3,19 @@
         ssF, stdMod, topicColors_repo
     } = window.b$l.apptree({
         stdModExportList: {
-            create_digital_legend,
+            createsLegend,
         },
     });
     return;
 
 
-    function create_digital_legend() {
-        create_digital_legend_for_logic_phase('claim');
-        create_digital_legend_for_logic_phase('proof');
-        create_digital_legend_for_logic_phase('corollary');
+    function createsLegend() {
+        createsTable('claim');
+        createsTable('proof');
+        createsTable('corollary');
     }
 
-    function create_digital_legend_for_logic_phase(logic_phase) {
+    function createsTable(logic_phase) {
         const {
             given,
             proof
@@ -26,7 +26,7 @@
         //--------------------------
         ////legendScript-format: 'topic,caption,JS-expression-of-value-in-local-JS-context'
 
-        var legendScriptParsed = [
+        var rows = [
             [['BD-bd', `<span style="color:rgb(${given})">BD</span> : <span style="color:rgb(${proof})">bd</span>`, 'rg.BD.abs/rg.bd.abs']],
             [['AB2-Ab2', `<span style="color:rgb(${given})">AB²</span> : <span style="color:rgb(${proof})">Ab²</span>`, 'rg.AB.abs2/rg.Ab.abs2']],
             [[
@@ -36,33 +36,33 @@
             ]]
         ];
 
-        var rowsCount       = legendScriptParsed.length;
-        var clustersCount   = legendScriptParsed[0].length;
+        var rowsCount       = rows.length;
+        var columnsCount   = rows[0].length;
         //--------------------------
         // \\// data source scenario
         //--------------------------
 
-        ssF.createLogic_phaseLegend({
+        ssF.createsLegendTable({
             logic_phase,
             rowsCount,
-            clustersCount,
-            makesBodyCluster,
-            updatesDataInCell,
+            columnsCount,
+            makesCellData,
+            updatesCell,
         });
 
-        function makesBodyCluster({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__makesBodyCluster({
+        function makesCellData({ rowIx, columnIx, }) {
+            return ssF.makesCell({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
 
-        function updatesDataInCell({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__updatesDataInCell({
+        function updatesCell({ rowIx, columnIx, }) {
+            return ssF.makesValue({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
     }

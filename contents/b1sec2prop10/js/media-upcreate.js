@@ -19,7 +19,7 @@
         var tCircleName = 'tangentCircle';
         var rgTCir = rg[tCircleName];
 
-        var RCmedpos = ssF.mod2inn(rg.tCircleCenter.pos);
+        var RCmedpos = ssF.modelToMedia(rg.tCircleCenter.pos);
         var RRmedpos = sconf.mod2inn_scale * rgTCir.tangentCircleRadius;
 
         //todo nearly bug: why create svg and set cls every time?

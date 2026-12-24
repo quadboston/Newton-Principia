@@ -117,7 +117,7 @@
             var pw = pointWrap;
             return (function (decPoint, dragSurface, pointWrap, nonenify) {
                 if (pw.x || pw.x === 0) {
-                    var dompos = sDomF.inn2outparent.call(
+                    var dompos = sDomF.mediaToCss.call(
                         { medpos: [pw.x, pw.y] }
                     );
                     decPoint.style.left = dompos[0] + 'px';
@@ -154,7 +154,7 @@
         function findDraggee(mousePoint, dragWraps) {
             //////////////////////////////////////////////////////////
             // //\\ todo. d8d points tmp patch.
-            mousePoint = sDomF.outparent2inn(mousePoint);
+            mousePoint = sDomF.cssToMedia(mousePoint);
             // \\// todo. d8d points tmp patch.
             //////////////////////////////////////////////////////////
 
@@ -197,7 +197,7 @@
         // //\\ event to js
         //======================================
         function move2js(pointWrap, move, ach) {
-            const scale = sDomF.out2inn();
+            const scale = sDomF.mediaUnitsPerCssPixel();
             const newX = ach.achieved.x + move[0]*scale;
             const newY = ach.achieved.y + move[1]*scale;
             const item = pointWrap;

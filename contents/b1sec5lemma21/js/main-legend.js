@@ -3,8 +3,8 @@
         $$, sDomF, stdMod, rg, toreg
     } = window.b$l.apptree({
         ssFExportList: {
-            upcreate_mainLegend,
-            create_digital_legend,
+            updatesLegend,
+            createsLegend,
         },
     });
     var clustersToUpdate = [];
@@ -13,7 +13,7 @@
 
     ///this function is called from common-application-library,
     ///from full-app/dom/...
-    function create_digital_legend() {
+    function createsLegend() {
         var mlegend = toreg('main-legend')();
         doCreateTable_proof(mlegend);
     }
@@ -23,7 +23,7 @@
     //      can be called from slider and from
     //      other places
     //=========================================
-    function upcreate_mainLegend() {
+    function updatesLegend() {
         var ww = clustersToUpdate;
 
         //todm this is a patch: do use Pr/Pt

@@ -1,28 +1,28 @@
 (function () {
     var { ssF, stdMod, fapp } = window.b$l.apptree({
-        stdModExportList: { create_digital_legend, }, });
+        stdModExportList: { createsLegend, }, });
     return;
 
 
-    function create_digital_legend() {
-        create_digital_legend_for_logic_phase('claim');
-        create_digital_legend_for_logic_phase('proof');
-        create_digital_legend_for_logic_phase('corollary');
+    function createsLegend() {
+        createsTable('claim');
+        createsTable('proof');
+        createsTable('corollary');
     }
 
-    function create_digital_legend_for_logic_phase(logic_phase) {
+    function createsTable(logic_phase) {
         //called once per phase, all on page load
-        //console.log('create_digital_legend');
+        //console.log('createsLegend');
 
         ////********************************************************************
         ////legendScript-format:
         ////[topic, caption, JS-expression-of-value-in-local-JS-context]
         ////
-        ////see: function dataSourceParsed1__2__makesBodyCluster({
+        ////see: function makesCell({
         ////
         ////********************************************************************
 
-        var legendScriptParsed = [
+        var rows = [
             [[
                 'figuresRatio',
                 'A𝑎𝑐E : P𝑝𝑟T',
@@ -45,33 +45,33 @@
         }
 
 
-        var rowsCount       = legendScriptParsed.length;
-        var clustersCount   = legendScriptParsed[0].length;
+        var rowsCount       = rows.length;
+        var columnsCount   = rows[0].length;
 
-        ssF.createLogic_phaseLegend({
+        ssF.createsLegendTable({
             logic_phase,
             rowsCount,
-            clustersCount,
-            makesBodyCluster,
-            updatesDataInCell,
+            columnsCount,
+            makesCellData,
+            updatesCell,
         });
 
-        function makesBodyCluster({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__makesBodyCluster({
+        function makesCellData({ rowIx, columnIx, }) {
+            return ssF.makesCell({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
 
-        function updatesDataInCell({ rowIx, clusterIx, }) {
+        function updatesCell({ rowIx, columnIx, }) {
             //called 12x when switching to tab with table, then 4x each time model moves
             //console.log('updates table');
 
-            return ssF.dataSourceParsed1__2__updatesDataInCell({
+            return ssF.makesValue({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
     }

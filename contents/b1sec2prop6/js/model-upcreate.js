@@ -96,7 +96,7 @@
                 const CCName = 'curvatureCircle';
                 var rgCC = toreg(CCName)();
                 if (!isStraight) {
-                    const RCmedpos = ssF.mod2inn(centerOfCurvature,);
+                    const RCmedpos = ssF.modelToMedia(centerOfCurvature,);
                     const RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
                     rgCC.svgel = nssvg.u({
                         svgel: rgCC.svgel,
@@ -321,8 +321,8 @@
         if (qFar !== null) {
             //the click area is a square, DRAGGER_TOLERANCE from the point
             //in media units, as the drag code measures it
-            const pMed = ssF.mod2inn(rg.P.pos);
-            const qMed = ssF.mod2inn(stdMod.q2xy(qFar));
+            const pMed = ssF.modelToMedia(rg.P.pos);
+            const qMed = ssF.modelToMedia(stdMod.q2xy(qFar));
             qCanClearP = fconf.DRAGGER_TOLERANCE < Math.max(
                 Math.abs(qMed[0] - pMed[0]), Math.abs(qMed[1] - pMed[1]));
         }

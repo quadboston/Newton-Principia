@@ -18,7 +18,7 @@
         study.setupEventsAreasLegend = setupEventsAreasLegend;
 
         Object.assign(ssF, {
-            create_digital_legend,
+            createsLegend,
         });
 
         Object.assign(guiup, {
@@ -100,8 +100,8 @@
 
 
     ///====================================================================
-    /// create_digital_legend
-    /// Don't mix this with stdMod.create_digital_legend.
+    /// createsLegend
+    /// Don't mix this with stdMod.createsLegend.
     /// Current function has specific to lemma construction,
     /// events, and updater.
     ///
@@ -111,7 +111,7 @@
     /// Object.keys( study.eventHandlers ).
     ///         forEach( function( methodName ) ....
     ///====================================================================
-    function create_digital_legend() {
+    function createsLegend() {
         sDomN.digitalLegend$ = $$.dict(
             "areadesk",
             "areas dull desc default-content main-legend",

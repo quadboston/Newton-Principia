@@ -5,14 +5,12 @@
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
-            upcreate__pars2rgShape,
-            declareGeomtric,
-            pos2pointy,
-            doPaintPoints,
+            registersDraggablePoint,
+            registersPoint,
+            drawsPoint,
+            drawsPoints,
         },
     });
-    //unlucky name: must be aka ssF.rgPos2svgPoint
-    ssF.rgPos2rgMedia = pos2pointy; //modifies svg-dom, more sensible alias
     const ownProp = Object.prototype.hasOwnProperty;
     return;
 
@@ -32,20 +30,20 @@
     ///Does:  main thing is adding coordinates converted
     ///       from model space to media-space
     ///       pt.medpos = //mod 2 inn//
-    ///Twins: doPaintLetter8kernel( pname )
+    ///Twins: drawsLetterAndKernel( pname )
     ///       which does more work for this function
     ///Returns: rg[ pName ]
-    function pos2pointy(pName, attrs,) {
+    function drawsPoint(pName, attrs,) {
         attrs = attrs || {};
         const pt = rg[pName];
 
         //if points are flagged as 'unscalable', then
         //they are immune to scaling when user scales diagram with mouse
-        pt.medpos = haz(pt, 'unscalable') ? ssF.mod2inn_original(pt.pos,) :
-                                              ssF.mod2inn(pt.pos,);
-        const dressed = ownProp.call(pt, 'pointIsAlreadyDressed');
+        pt.medpos = haz(pt, 'unscalable') ? ssF.modelToUnzoomedMedia(pt.pos,) :
+                                              ssF.modelToMedia(pt.pos,);
+        const dressed = ownProp.call(pt, 'isDrawn');
         if (!dressed) {
-            ////long, initial version of pos2pointy
+            ////long, initial version of drawsPoint
             const tpclass = nsmethods.toCssIdentifier(
                           (haz(attrs, 'tpclass')) || pName
             );
@@ -59,13 +57,13 @@
                                       han(attrs, 'stroke', sDomF.getFixedColor(tpclass));
             pt.fill                 = haz(pt, 'fill') ||
                                       han(attrs, 'fill', sDomF.getFixedColor(tpclass));
-            pt.initialStrokeWidth   = han(attrs, 'stroke-width', 0);
+            pt.strokeWidth   = han(attrs, 'stroke-width', 0);
             pt.initialR             = han(pt, 'initialR', han(attrs, 'r', 4));
 
             const argsvg = {
                 parent: stdMod.mmedia,
                 type: 'circle',
-                'stroke-width': pt.initialStrokeWidth * sconf.thickness,
+                'stroke-width': pt.strokeWidth * sconf.thickness,
                 cx: pt.medpos[0],
                 cy: pt.medpos[1],
                 r: pt.initialR * sconf.thickness,
@@ -89,10 +87,10 @@
             const wwClass = cssClass + 'tp-' +  tpclass;
             pt.svgel.setAttributeNS(null, 'class', wwClass);
         } else {
-            ////optimized, updating version of pos2pointy
+            ////optimized, updating version of drawsPoint
             const svgel = pt.svgel;
             svgel.setAttributeNS(null, 'stroke-width',
-                                  pt.initialStrokeWidth * sconf.thickness);
+                                  pt.strokeWidth * sconf.thickness);
             svgel.setAttributeNS(null, 'cx', pt.medpos[0]);
             svgel.setAttributeNS(null, 'cy', pt.medpos[1]);
             svgel.setAttributeNS(null, 'r', pt.initialR * sconf.thickness);
@@ -106,7 +104,7 @@
                              !haz(pt, 'displayAlways') && haz(pt, 'undisplay')
             );
         }
-        pt.pointIsAlreadyDressed = true;
+        pt.isDrawn = true;
         return pt;
     }
     //==============================================
@@ -117,7 +115,7 @@
     ///-----------------------------------------------
     /// paints latin letters for points
     ///-----------------------------------------------
-    function doPaintLetter8kernel(pname,) {
+    function drawsLetterAndKernel(pname,) {
         const rgX = rg[pname];
         ///adds fake points over draggable points to
         ///make white kernels drawn above lines
@@ -143,7 +141,7 @@
                 if (haz(rg[pname], 'unscalable')) {
                     rgXX.unscalable = rg[pname].unscalable;
                 }
-                pos2pointy(
+                drawsPoint(
                     fakeName,
                     {
                         'stroke': rgX.pcolor,
@@ -157,7 +155,7 @@
                 rgXX.pos[0] = wp[0];
                 rgXX.pos[1] = wp[1];
                 rgXX.undisplay = undisplay;
-                pos2pointy(fakeName, null,); //updates
+                drawsPoint(fakeName, null,); //updates
             }
         }
         if (rgX.doPaintPname && rgX.caption !== '') {
@@ -216,10 +214,10 @@
     // //\\ adds to points their media position
     //      and sets point's color
     //-------------------------------------------------
-    function doPaintPoints() {
+    function drawsPoints() {
         Object.keys(sconf.pname2point).forEach(pname => {
-            pos2pointy(pname, sconf.pointDecoration,);
-            doPaintLetter8kernel(pname,);
+            drawsPoint(pname, sconf.pointDecoration,);
+            drawsLetterAndKernel(pname,);
         });
     }
     //-------------------------------------------------
@@ -233,7 +231,7 @@
     ///whirl is geometrical-shape-in-model: point, line, ...
     ///we don't want to call them "shape" because it collides with word "shape" in svg
     ///which is GUI-geometrical shape - visula representation thing;
-    function upcreate__pars2rgShape({ pname, pos, }) {
+    function registersDraggablePoint({ pname, pos, }) {
         const rgX = toreg(pname)
             ('pname', pname)
             ('pos', pos)
@@ -249,7 +247,7 @@
     ///geometric is geometrical-shape-in-model: point, line, ...
     ///we don't want to call them "shape" because it collides with word "shape" in svg
     ///which is GUI-geometrical shape - visula representation thing;
-    function declareGeomtric({
+    function registersPoint({
         pname,
         pos,
         caption,        //optional
@@ -275,7 +273,7 @@
             ();
         //preserves pos reference if exists
         sn('pname2point', sconf)[pname] = pos;
-        rgX.medpos = ssF.mod2inn(pos,);
+        rgX.medpos = ssF.modelToMedia(pos,);
         rgX.caption = caption;
         return rgX;
     }

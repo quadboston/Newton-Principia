@@ -8,8 +8,8 @@
         setModule,
     });
 
-    var pos2pointy;
-    var pivots_2_svgLineInRg;
+    var drawsPoint;
+    var drawsLine;
     return;
 
 
@@ -19,8 +19,8 @@
             toogle_detectablilitySliderPoints4Tools;
 
         ssF.sliderTemplate = sliderTemplate;
-        pos2pointy      = ssF.pos2pointy;
-        pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
+        drawsPoint      = ssF.drawsPoint;
+        drawsLine   = ssF.drawsLine;
     }
 
     ///to inject slider near bottom of svgScene, below svgDiagram,
@@ -80,16 +80,16 @@
         topos('sliderStart_' + magnit, startPos);
         topos('sliderEnd_' + magnit, endPos);
 
-        var sliderStart_rg = pos2pointy(
+        var sliderStart_rg = drawsPoint(
                 'sliderStart_' + magnit,
                 { fill: '#9999dd', tpclass: magnit, cssClass: 'tofill tostroke', },
         );
-        var sliderEnd_rg = pos2pointy(
+        var sliderEnd_rg = drawsPoint(
                 'sliderEnd_' + magnit,
                 { fill: '#9999dd', tpclass: magnit, cssClass: 'tofill tostroke', },
         );
         ///draws rails
-        var slider_rg = pivots_2_svgLineInRg(
+        var slider_rg = drawsLine(
              'slider-' + magnit,
              [sliderStart_rg, sliderEnd_rg],
              {
@@ -119,7 +119,7 @@
         // //\\ pos to pointy
         //-------------------------------------------------
         value2validate2pos(magnit_api.value);
-        pos2pointy(
+        drawsPoint(
             magnit,
             {
                 cssClass: 'tostroke' + cssClsKey,
@@ -219,7 +219,7 @@
     function modPos_2_GUI(api) {
         api = api || this;
         var stdMod = api.stdMod;
-        api.medpos = ssF.mod2inn_original(api.pos,);
+        api.medpos = ssF.modelToUnzoomedMedia(api.pos,);
         sv.u({
             svgel: api.svgel,
             parent: stdMod.mmedia,

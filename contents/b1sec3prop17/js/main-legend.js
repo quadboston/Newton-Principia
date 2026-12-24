@@ -3,30 +3,30 @@
         ssF, stdMod
     } = window.b$l.apptree({
         stdModExportList: {
-            create_digital_legend,
+            createsLegend,
         },
     });
     return;
 
 
-    function create_digital_legend() {
-        create_digital_legend_for_logic_phase('proof');
-        create_digital_legend_for_logic_phase('corollary');
+    function createsLegend() {
+        createsTable('proof');
+        createsTable('corollary');
     }
 
-    function create_digital_legend_for_logic_phase(logic_phase) {
+    function createsTable(logic_phase) {
         //called once per phase, all on page load
-        //console.log('create_digital_legend');
+        //console.log('createsLegend');
 
         ////********************************************************************
         ////legendScript-format:
         ////[topic, caption, JS-expression-of-value-in-local-JS-context]
         ////
-        ////see: function dataSourceParsed1__2__makesBodyCluster({
+        ////see: function makesCell({
         ////
         ////********************************************************************
 
-        var legendScriptParsed = [
+        var rows = [
             [['e', 'eccentricity', 'op.eccentricity']],
             [['conic', 'conic', getEqn()]],
         ];
@@ -42,42 +42,42 @@
             `;
         }
 
-        var rowsCount       = legendScriptParsed.length;
-        var clustersCount   = legendScriptParsed[0].length;
+        var rowsCount       = rows.length;
+        var columnsCount   = rows[0].length;
 
-        ssF.createLogic_phaseLegend({
+        ssF.createsLegendTable({
             logic_phase,
             rowsCount,
-            clustersCount,
-            makesBodyCluster,
-            updatesDataInCell,
+            columnsCount,
+            makesCellData,
+            updatesCell,
         });
 
         function reportEccentricityAs0WhenNearlyCircle() {
             // threshold should match getEqn()
-            legendScriptParsed[0][0][2] = op.eccentricity < 0.004 ?
+            rows[0][0][2] = op.eccentricity < 0.004 ?
                  0 : 'op.eccentricity';
         }
 
-        function makesBodyCluster({ rowIx, clusterIx, }) {
+        function makesCellData({ rowIx, columnIx, }) {
             //called 4x on page load, once per "cluster"
-            //console.log('makesBodyCluster');
-            return ssF.dataSourceParsed1__2__makesBodyCluster({
+            //console.log('makesCellData');
+            return ssF.makesCell({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
 
-        function updatesDataInCell({ rowIx, clusterIx, }) {
+        function updatesCell({ rowIx, columnIx, }) {
             //called 4x when switching to tab with table
             //console.log('updates table');
 
             reportEccentricityAs0WhenNearlyCircle();
-            return ssF.dataSourceParsed1__2__updatesDataInCell({
+            return ssF.makesValue({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
     }

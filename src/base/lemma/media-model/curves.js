@@ -4,7 +4,7 @@
         ssF, sDomF, rg,
     } = window.b$l.apptree({
         ssFExportList: {
-            paintsCurve,
+            drawsCurve,
         },
     });
     return;
@@ -13,7 +13,7 @@
     ///********************************************************
     ///paints model-function on media
     ///********************************************************
-    function paintsCurve({
+    function drawsCurve({
         mmedia,     //where to attach: usually = stdMod.mmedia
 
 
@@ -28,13 +28,13 @@
         // //\\ optional args
         //--------------------------------------------------------------------------
         //interdependent
-        rgName,     //'curve-AB', optional
-        pointsName, //'AB', optional, used if rgName, pointA and pointB are omitted
+        name,     //'curve-AB', optional
+        pointsName, //'AB', optional, used if name, pointA and pointB are omitted
 
 
         //interdependent
         //todm      add tp-both-curves in call, don't make "tp-both-curves" automatic
-        addedCssClass,   //optional, overrides tp-..rgName
+        cssClass,   //optional, overrides tp-..name
 
         pointA,     //has pos[0] which is a start value for independent var t
         pointB,     //has pos[1] which infers an end value and step for var t
@@ -56,20 +56,20 @@
         //-----------------------------------------------------------------
         //todm: replace "magnitude || 1 " with "magnitude"
         //      bs already inside the fun ...
-        const mediaFunction   = modFun2innFun(fun, magnitude || 1);
+        const mediaFunction   = toMediaFunction(fun, magnitude || 1);
         //-----------------------------------------------------------------
         // \\// model-function to media-function conversion
         //-----------------------------------------------------------------
 
 
         //-----------------------------------------------------------------
-        // //\\ rgName, pointA,B, start, step, tp-class
+        // //\\ name, pointA,B, start, step, tp-class
         //-----------------------------------------------------------------
         stepsCount = stepsCount || 85;
         if (pointA && pointB) {
-            rgName              = rgName || 'arc-' + pointA.pname + pointB.pname;
+            name              = name || 'arc-' + pointA.pname + pointB.pname;
         } else {
-            rgName              = rgName || 'curve-' + pointsName;
+            name              = name || 'curve-' + pointsName;
             if (pointsName) {
                 const splitted        = pointsName.split(pointsName.indexOf(',') > -1 ? ',' : '');
                 if (ns.h(rg, splitted[0]) && ns.h(rg, splitted[1])) {
@@ -82,9 +82,9 @@
             start           = pointA.pos[0];
             step            = (pointB.pos[0] - start) / stepsCount;
         }
-        addedCssClass = sDomF.toCssIdentifier(addedCssClass || 'tp-' + rgName);
+        cssClass = sDomF.toCssIdentifier(cssClass || 'tp-' + name);
         //-----------------------------------------------------------------
-        // \\// rgName, pointA,B, start, step, tp-class
+        // \\// name, pointA,B, start, step, tp-class
         //-----------------------------------------------------------------
 
 
@@ -92,34 +92,34 @@
         // //\\ registers and paints to svg
         //====================================================
         //this curve registry item
-        const rgX = sn(rgName, rg);
+        const curve = sn(name, rg);
         ns.svg.curve({
-            rgX,
+            rgX: curve,
             stepsCount,
             addToStepCount,
             start,
             step,
             curve: mediaFunction,
-            stroke: sDomF.getFixedColor(rgName),
+            stroke: sDomF.getFixedColor(name),
             "stroke-width": 2,
-            svgel: rgX.svgel,
+            svgel: curve.svgel,
             dontClose: true,
             parent: mmedia,
         });
-        rgX.svgel$
-            .toggleClass('undisplay', ns.haz(rgX, 'undisplay'))
-            .addClass('tostroke thickable ' + addedCssClass);
+        curve.svgel$
+            .toggleClass('undisplay', ns.haz(curve, 'undisplay'))
+            .addClass('tostroke thickable ' + cssClass);
         //====================================================
         // \\// registers and paints to svg
         //====================================================
-        return rgX;
+        return curve;
     }
 
 
     ///converts model-function to media-function
     ///returns not a primitive value but
     ///"function: model-var-x |-> media-inner-point [x,y]"
-    function modFun2innFun(
+    function toMediaFunction(
         fun,        //model function: returns either value y(x) or point [x,y(x)]
         magnitude,  //scales graph [x,f(x)]
     ) {
@@ -127,7 +127,7 @@
         return function (x) {
             const point = fun(x);
             const [xx, yy] = typeof point === 'object' ? point : [x, point];
-            const res = ssF.mod2inn([xx*magnitude, yy*magnitude]);
+            const res = ssF.modelToMedia([xx*magnitude, yy*magnitude]);
             return res;
         }
     }

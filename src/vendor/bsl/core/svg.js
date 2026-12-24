@@ -250,7 +250,7 @@
         const points = arg.points;
         const len = points.length;
         for (var ii = 0; ii < len; ii++) {
-            pivots.push(ssF.mod2inn(points[ii]));
+            pivots.push(ssF.modelToMedia(points[ii]));
         }
         //makes branch closed:
         doClose && pivots.push(pivots[0]);

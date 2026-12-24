@@ -28,10 +28,10 @@
         //var medCurvPivots      = modCurvPivots.map( mod2innCustom );
         //var medRemoteCurPivots = ssD.modRemoteCurPivots.map( mod2innCustom );
         var medCurvPivots      = modCurvPivots.map(pos => {
-            return ssF.mod2inn(pos);
+            return ssF.modelToMedia(pos);
         });
         var medRemoteCurPivots = ssD.modRemoteCurPivots.map(pos => {
-            return ssF.mod2inn(pos);
+            return ssF.modelToMedia(pos);
         });
 
         var pointA     = rg.A;
@@ -154,7 +154,7 @@
         //==========================
         // //\\ prints areas values
         //==========================
-        ssF.upcreate_mainLegend();
+        ssF.updatesLegend();
         //==========================
         // \\// prints areas values
         //==========================
@@ -224,7 +224,7 @@
         function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized, stroke0fill) {
             var area = rg[areaId];
             var vertices = area.vertices.map(pos => {
-                return ssF.mod2inn(pos);
+                return ssF.modelToMedia(pos);
             });
             area.mediael = nssvg.polyline({
                 pivots: vertices,

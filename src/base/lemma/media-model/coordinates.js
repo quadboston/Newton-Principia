@@ -3,21 +3,21 @@
         sDomF, stdMod, sconf,
     } = window.b$l.apptree({
         ssFExportList: {
-            scaleValue2app,
-            mod2inn,
-            inn2mod,
-            mod2inn_original,
+            setsZoom,
+            modelToMedia,
+            mediaToModel,
+            modelToUnzoomedMedia,
         },
         sDomFExportList: {
-            out2inn,
-            outparent2inn,
-            inn2outparent,
+            mediaUnitsPerCssPixel,
+            cssToMedia,
+            mediaToCss,
         },
     });
     return;
 
 
-    function scaleValue2app(svalue,) {
+    function setsZoom(svalue,) {
         const sc = sconf;
         sc.mod2inn_scale = sc.originalMod2inn_scale * svalue;
         sc.inn2mod_scale = 1 / sc.mod2inn_scale;
@@ -26,7 +26,7 @@
     // //\\ pos to pos
     //==========================================
     ///transforms model-coordinates to media-coordinates
-    function mod2inn(pos) {
+    function modelToMedia(pos) {
         const m2i = sconf.mod2inn_scale;
         return [
             pos[0] * m2i + sconf.modorInPicX,
@@ -36,7 +36,7 @@
         ];
     }
     ///transforms media-coordinates to model-coordinates
-    function inn2mod(medpos) {
+    function mediaToModel(medpos) {
         const i2m = sconf.inn2mod_scale;
         return [
             (medpos[0]-sconf.modorInPicX) * i2m,
@@ -45,7 +45,7 @@
     }
     ///purpose: use for controls independent on model scale and origin
     ///         user controls,
-    function mod2inn_original(pos,) {
+    function modelToUnzoomedMedia(pos,) {
         const m2oi = sconf.originalMod2inn_scale;
         return [
             pos[0] * m2oi + sconf.originX_onPicture,
@@ -59,15 +59,15 @@
 
 
     //===============================
-    // //\\ inn2outparent and inverse
+    // //\\ mediaToCss and inverse
     //===============================
     ///wrong?: converts pos-in-media-scope to
     ///pos-in-dom-scope-related-to-media-dom-offset
     ///right?    .... to-media-parent-dom-offset
-    function inn2outparent() {
+    function mediaToCss() {
         const off     = sconf.mediaOffset;
         const medpos  = this.medpos;
-        const i2o     = 1/sDomF.out2inn();
+        const i2o     = 1/sDomF.mediaUnitsPerCssPixel();
         return [
             medpos[0] * i2o + off[0]
 
@@ -81,9 +81,9 @@
 
     ///converts dom-pos to media pos
     ///for lemma1, drag_surface = sDomN.medRoot
-    function outparent2inn(outparent) { //css2media_converter (with offset)
+    function cssToMedia(outparent) { //css2media_converter (with offset)
         const moffset = sconf.mediaOffset;
-        const c2m     = sDomF.out2inn();
+        const c2m     = sDomF.mediaUnitsPerCssPixel();
         return [
             c2m * (outparent[0] - moffset[0]
                     - stdMod.bgImgOffset //very vital to use
@@ -92,10 +92,10 @@
         ];
     };
     //===============================
-    // \\// inn2outparent and inverse
+    // \\// mediaToCss and inverse
     //===============================
 
-    function out2inn() { //css2media_scale
+    function mediaUnitsPerCssPixel() { //css2media_scale
         //returns fake scale for landing mode for draggers creation,
         //see "todm: patch: generates pars needed possibly for"
         return sconf.innerMediaWidth / stdMod.bgImgW;

@@ -13,22 +13,22 @@
         mat, fapp, sconf, ssD,
     } = window.b$l.apptree({
         ssFExportList: {
-            createLogic_phaseLegend,
+            createsLegendTable,
             updatesLegendTablesDisplay,
-            dataSourceParsed1__2__makesBodyCluster,
-            dataSourceParsed1__2__updatesDataInCell,
+            makesCell,
+            makesValue,
         },
     });
     return;
 
 
-    // shows or hides each legend table by its tableVisibilityCondition;
+    // shows or hides each legend table by its isVisible;
     // the resize pass calls this before it measures the legend, so a
     // hidden table takes no space
     function updatesLegendTablesDisplay() {
-        Object.values(ns.haz(rg, 'main-legend') || {}).forEach(rgTeoTab => {
-            if (rgTeoTab && typeof rgTeoTab.updatesTableDisplay === 'function') {
-                rgTeoTab.updatesTableDisplay();
+        Object.values(ns.haz(rg, 'main-legend') || {}).forEach(table => {
+            if (table && typeof table.updatesTableDisplay === 'function') {
+                table.updatesTableDisplay();
             }
         });
     }
@@ -38,21 +38,21 @@
     // //\\ creates logic_phase table
     //      does one time work of html creation
     //=========================================
-    function createLogic_phaseLegend({
+    function createsLegendTable({
         logic_phase,
         rowsCount,
-        clustersCount,
-        tableVisibilityCondition,
-        makesBodyCluster,
-        updatesDataInCell,
+        columnsCount,
+        isVisible,
+        makesCellData,
+        updatesCell,
     }) {
         // called once per table on page load (all tables, not just one first shown)
         toreg('main-legend')
             (logic_phase,     {
-                                upcreate_mainLegend,
+                                updatesLegend,
                             }
             );
-        const rgTeoTab = rg['main-legend'][logic_phase];
+        const table = rg['main-legend'][logic_phase];
         let tb;
         const domModel$ = {
             body$: [],
@@ -62,8 +62,8 @@
         creates_body_rows();
         updatesTableDisplay();
 
-        rgTeoTab.tableDom = tb;
-        rgTeoTab.updatesTableDisplay = updatesTableDisplay;
+        table.tableDom = tb;
+        table.updatesTableDisplay = updatesTableDisplay;
         return;
 
 
@@ -92,12 +92,12 @@
                 ///================================================
                 /// creates cells for given row
                 ///================================================
-                for (let clusterIx = 0; clusterIx < clustersCount; clusterIx++) {
-                    const clusterPars = makesBodyCluster({
+                for (let columnIx = 0; columnIx < columnsCount; columnIx++) {
+                    const cellData = makesCellData({
                         rowIx,
-                        clusterIx,
+                        columnIx,
                     });
-                    rowRack[clusterIx] = makesClusterCells({ row, ...clusterPars });
+                    rowRack[columnIx] = createsCell({ row, ...cellData });
                 }
             }
             //================================================
@@ -111,27 +111,27 @@
         //=========================================
         ///Makes:  magnitude's cluster in table,
         ///Effect: represents magnitude in html-table-row in
-        ///        form "clusterKey = mvalue",
-        ///Input:  clusterKey = magnitude name
-        function makesClusterCells({
+        ///        form "cellId = mvalue",
+        ///Input:  cellId = magnitude name
+        function createsCell({
                 row,
-                clusterKey,     //tp-aware
-                tpCssName,      //unfilteredYetCapsTopic-with-additional-tokens
-                clusterCaption,
+                cellId,     //tp-aware
+                topicId,      //unfilteredYetCapsTopic-with-additional-tokens
+                caption,
         }) {
-            tpCssName = sDomF.toCssIdentifier(tpCssName || clusterKey);
-            tpCssName = tpCssName.replace(/<_>/g, ' ');
-            const dataMonospace = tpCssName.indexOf('data-monospace') > -1;
-            if (dataMonospace) {
-                tpCssName = tpCssName.replace(/(\s+data-monospace)/, '');
+            topicId = sDomF.toCssIdentifier(topicId || cellId);
+            topicId = topicId.replace(/<_>/g, ' ');
+            const isMonospace = topicId.indexOf('data-monospace') > -1;
+            if (isMonospace) {
+                topicId = topicId.replace(/(\s+data-monospace)/, '');
             }
             const cells$ = [];
             //========================================================
             // //\\ cell = value title
             //========================================================
             const c$ = $$.c('td')
-               .html(clusterCaption)
-               .addClass('tostroke tocolor tobold tp-' + tpCssName)
+               .html(caption)
+               .addClass('tostroke tocolor tobold tp-' + topicId)
                .to(row);
             cells$.push(c$);
             //========================================================
@@ -143,13 +143,13 @@
             // //\\ cell = value placeholder
             //      , cell of data,
             //========================================================
-            const valuePlaceholder$ = $$.c('td')
+            const value$ = $$.c('td')
                .cls('value')
-               .cls('tostroke tocolor tobold tp-'+tpCssName + (dataMonospace ? ' monospace' : ''))
+               .cls('tostroke tocolor tobold tp-'+topicId + (isMonospace ? ' monospace' : ''))
                .css('padding-right', '4px')
                .css('padding-left', '0px')
                .to(row);
-            cells$.push(valuePlaceholder$);
+            cells$.push(value$);
             //========================================================
             // \\// cell = value placeholder
             //========================================================
@@ -167,12 +167,12 @@
         //             anything
         //      ************************************
         //=========================================
-        function upcreate_mainLegend() {
+        function updatesLegend() {
             // called 3x when should only be called once
             for (let rowIx = 0; rowIx < rowsCount; rowIx++) {
-                for (let clusterIx = 0; clusterIx < clustersCount; clusterIx++) {
-                    const { clusterCellIx, htmlbody, } = updatesDataInCell({ rowIx, clusterIx, });
-                    domModel$.body$[rowIx][clusterIx][clusterCellIx].html(htmlbody);
+                for (let columnIx = 0; columnIx < columnsCount; columnIx++) {
+                    const { tdIx, html, } = updatesCell({ rowIx, columnIx, });
+                    domModel$.body$[rowIx][columnIx][tdIx].html(html);
                 }
             }
             updatesTableDisplay();
@@ -189,10 +189,10 @@
         /// the legend, so the measurement follows the table
         ///================================================
         function updatesTableDisplay() {
-            if (tableVisibilityCondition) {
+            if (isVisible) {
                 // '' leaves display to CSS, which hides tables
                 // of other logic phases
-                tb.style.display = tableVisibilityCondition() ? '' : 'none';
+                tb.style.display = isVisible() ? '' : 'none';
             }
         }
     }
@@ -203,40 +203,40 @@
         in expession, "<_>" will be replaced as " "
         in caption and in expression, "<>" will be replaced as ","
     */
-    function dataSourceParsed1__2__makesBodyCluster({
+    function makesCell({
         rowIx,
-        clusterIx,
-        legendScriptParsed,
+        columnIx,
+        rows,
     }) {
-        const ds              = legendScriptParsed[rowIx][clusterIx];
+        const ds              = rows[rowIx][columnIx];
         //c cc( ds );
-        let indices         = '' + clusterIx;
-        rowIx && (indices += clusterIx+rowIx);
-        const id              = rowIx + '-' + clusterIx + '-cell';
+        let indices         = '' + columnIx;
+        rowIx && (indices += columnIx+rowIx);
+        const id              = rowIx + '-' + columnIx + '-cell';
         //unfilteredYetCapsTopic-with-additional-tokens
-        //tpCssName         = ds[0] + ' ' + id,
-        let tpCssName       = ds[0];
-        tpCssName           = tpCssName && tpCssName.replace(/<>/g, ',');
-        const clusterCaption  = (ds[1].replace(/_/g, ' ') || ' ').replace(/<>/g, ',');
+        //topicId         = ds[0] + ' ' + id,
+        let topicId       = ds[0];
+        topicId           = topicId && topicId.replace(/<>/g, ',');
+        const caption  = (ds[1].replace(/_/g, ' ') || ' ').replace(/<>/g, ',');
 
         return {
-            tpCssName,
-            clusterKey: id,
-            clusterCaption,
+            topicId,
+            cellId: id,
+            caption,
         };
     }
 
-    function dataSourceParsed1__2__updatesDataInCell({
+    function makesValue({
         rowIx,
-        clusterIx,
-        legendScriptParsed,
+        columnIx,
+        rows,
     }) {
-        const clusterCellIx = 1;
+        const tdIx = 1;
 
-        const ds      = legendScriptParsed[rowIx][clusterIx];
+        const ds      = rows[rowIx][columnIx];
         let res     = eval(ds[2]);
         res         = typeof res === 'number' ? res.toFixed(3) : (res || '');
         res         = res.replace(/<_>/g, ' ').replace(/<>/g, ',');
-        return { clusterCellIx, htmlbody: res, };
+        return { tdIx, html: res, };
     }
 })();

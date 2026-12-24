@@ -39,8 +39,8 @@
         //must be in synch with rotation of AL
         //pointB      : rg.B,
 
-        ssF.paintsCurve({
-                //rgName    : will become 'arc-AB',
+        ssF.drawsCurve({
+                //name    : will become 'arc-AB',
                 fun: cfun.fun,
                 pointA: rg.A,
                 pointB: rg.B,
@@ -60,8 +60,8 @@
                 addToStepCount: 1,
         });
 
-        ssF.paintsCurve({
-                rgName: 'curve-AB',
+        ssF.drawsCurve({
+                name: 'curve-AB',
                 fun: cfun.fun,
 
                 //this makes curve's beginning tail going up - not good
@@ -75,8 +75,8 @@
         });
 
         ///left branch of original curve is a reflection against axis y
-        ssF.paintsCurve({
-                rgName: 'left-curve-AB',
+        ssF.drawsCurve({
+                name: 'left-curve-AB',
                 fun: ssD.repoConf[2].fun,
 
                 pointA: rg.A,

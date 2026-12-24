@@ -25,7 +25,7 @@ Letter and kerel
                 //fill            : fillCol,
 
 
-In pos2pointy
+In drawsPoint
   there is a mess:
             pt.stroke               = han( attrs, 'stroke', sDomF.getFixedColor( tpclass ) );
             pt.fill                 = haz( pt, 'fill' ) ||
@@ -38,19 +38,19 @@ In pos2pointy
 
 
 why mess for sliders?: template.js
-        var sliderStart_rg = pos2pointy(
+        var sliderStart_rg = drawsPoint(
                 'sliderStart_' + magnit,
                 { fill : '#9999dd', tpclass:magnit, cssClass : 'tofill tostroke', },
                 stdMod,
         );
-        var sliderEnd_rg = pos2pointy(
+        var sliderEnd_rg = drawsPoint(
                 'sliderEnd_' + magnit,
                 { fill : '#9999dd', tpclass:magnit, cssClass : 'tofill tostroke', },
                 stdMod,
         );
         why stroke is ultimate here, but fill is not?
             fill comes from original pt.fill first?
-            pos2pointy(
+            drawsPoint(
                 magnit,
                 {
                     cssClass        : 'tostroke' + cssClsKey,
@@ -69,5 +69,5 @@ double mess with wrap and colors in /media-model/common.js
                 pcolor : sDomF.getFixedColor( pname ), //todm remove
 
 unclear usage in angular.js::
-        rgAngle.pcolor      = rgSample.pcolor;
+        rgAngle.pcolor      = vertex.pcolor;
 

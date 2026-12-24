@@ -102,7 +102,7 @@
             //the diagram's zoom and position return to their page-load
             //values, which zooming changes by scaling about the mouse
             rg.media_scale.value = 1;
-            ssF.scaleValue2app(1);
+            ssF.setsZoom(1);
             rg.media_scale.modPos_2_GUI();
             sDomF.resetModelPos();
 

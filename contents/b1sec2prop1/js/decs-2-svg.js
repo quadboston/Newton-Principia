@@ -7,12 +7,12 @@
         },
         setModule,
     });
-    var rgPos2rgMedia;
+    var drawsPoint;
     return;
 
 
     function setModule() {
-        rgPos2rgMedia = ssF.rgPos2rgMedia;
+        drawsPoint = ssF.drawsPoint;
     }
 
     function SAvV_model__2__svg() {
@@ -22,7 +22,7 @@
         //      definition.
         //==========================================
         ['S'].forEach(pname => {
-            ssF.rgPos2rgMedia(
+            ssF.drawsPoint(
                 pname,
                 {
                     cssClass: 'tofill tostroke',
@@ -39,7 +39,7 @@
         //      making them in arbitrary time position and not
         //      in point B,
         //-------------------------------------------------
-        rgPos2rgMedia(
+        drawsPoint(
             'V',
             {
                 //this possibly collides with white filling

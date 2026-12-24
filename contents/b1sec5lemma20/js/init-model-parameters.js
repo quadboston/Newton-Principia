@@ -21,7 +21,7 @@
             sData.polar_ell_model = {
                 q0: sconf.q0,
                 e: sconf.excentricity,
-                focus: ssF.inn2mod(sconf.focus),
+                focus: ssF.mediaToModel(sconf.focus),
                 latus2: sconf.latus2*i2m,
                 stepsCount: 1000,
             };

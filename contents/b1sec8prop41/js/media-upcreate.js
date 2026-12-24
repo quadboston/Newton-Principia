@@ -43,13 +43,13 @@
             var fi = toreg('fi')('pname', 'fi')('pos', rg.C.pos)
                 ('pcolor', 'rgba(0,0,0,0.05)') //rg.Fi.pcolor
                 ();
-            fi.medpos = ssF.mod2inn(fi.pos);
-            ssF.drawAngleFrom_rayAB2rayCD_at_medpos({
-                AB: rg['CV'].pivots,
-                CD: rg['CX'].pivots,
-                rgSample: fi, //pname used for tp...
-                ANGLE_SIZE: 2*rg.V.pos[1],
-                captionRadiusIncrease: 1.02,
+            fi.medpos = ssF.modelToMedia(fi.pos);
+            ssF.drawsAngle({
+                startRay: rg['CV'].pivots,
+                endRay: rg['CX'].pivots,
+                vertex: fi, //pname used for tp...
+                diameter: 2*rg.V.pos[1],
+                captionRadiusFactor: 1.02,
                 caption: 'φ',
             });
         }
@@ -60,13 +60,13 @@
             var XCY = toreg('XCY')('pname', 'XCY')('pos', rg.C.pos)
                 ('pcolor', 'rgba(0,0,0,0.05)') //rg.Fi.pcolor
                 ();
-            XCY.medpos = ssF.mod2inn(XCY.pos);
-            ssF.drawAngleFrom_rayAB2rayCD_at_medpos({
-                AB: rg['CX'].pivots,
-                CD: rg['CY'].pivots,
-                rgSample: XCY, //pname used for tp...
-                ANGLE_SIZE: 2*rg.V.pos[1],
-                //captionRadiusIncrease : 1.02,
+            XCY.medpos = ssF.modelToMedia(XCY.pos);
+            ssF.drawsAngle({
+                startRay: rg['CX'].pivots,
+                endRay: rg['CY'].pivots,
+                vertex: XCY, //pname used for tp...
+                diameter: 2*rg.V.pos[1],
+                //captionRadiusFactor : 1.02,
                 caption: '',
             });
         }

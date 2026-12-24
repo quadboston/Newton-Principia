@@ -3,7 +3,7 @@
         eachprop, rg, ssF, stdMod,
     } = window.b$l.apptree({
         stdModExportList: {
-            create_digital_legend,
+            createsLegend,
         },
     });
 
@@ -112,7 +112,7 @@
 
 
     // called once per page load
-    function create_digital_legend() {
+    function createsLegend() {
         //console.log(sconf);
         eachprop(lemma7Data, (tableData, key) => {
             createTable(key, tableData); // key = "claim", "proof", etc
@@ -120,34 +120,34 @@
     }
 
     function createTable(key, tableData) {
-        var legendScriptParsed = tableData;
-        var rowsCount = legendScriptParsed.length;
-        var clustersCount = legendScriptParsed[0].length;
+        var rows = tableData;
+        var rowsCount = rows.length;
+        var columnsCount = rows[0].length;
 
         // function defined in /src/base/lemma/media-model/legend-tables.js
-        ssF.createLogic_phaseLegend({
+        ssF.createsLegendTable({
             logic_phase: key,
             rowsCount,
-            clustersCount,
-            makesBodyCluster,
-            updatesDataInCell,
+            columnsCount,
+            makesCellData,
+            updatesCell,
         });
 
-        // called once per clustersCount from /media-model/legend-tables.js
-        function makesBodyCluster({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__makesBodyCluster({
+        // called once per columnsCount from /media-model/legend-tables.js
+        function makesCellData({ rowIx, columnIx, }) {
+            return ssF.makesCell({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
 
         // called whenever data changes (user moves point B)
-        function updatesDataInCell({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__updatesDataInCell({
+        function updatesCell({ rowIx, columnIx, }) {
+            return ssF.makesValue({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
     }

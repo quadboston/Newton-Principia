@@ -54,7 +54,7 @@ const { ns, haz, haff, eachprop,
             ////no points painting at this moment,
             eachprop(sconf.pname2point, (point, pname) => {
                 const pointRg = rg[pname];
-                pointRg.medpos = ssF.mod2inn(pointRg.pos,);
+                pointRg.medpos = ssF.modelToMedia(pointRg.pos,);
             });
         }
 
@@ -63,7 +63,7 @@ const { ns, haz, haff, eachprop,
             haz(ssD, 'repoConf') &&
             !ns.h(ssD.repoConf, 'customFunction')
         ) {
-            ssF.paintsCurve({
+            ssF.drawsCurve({
                     mmedia: stdMod.mmedia,
                     fun: ssD.repoConf[0].fun,
                     pointsName: 'AB',
@@ -75,13 +75,13 @@ const { ns, haz, haff, eachprop,
         // //\\ upcreates lines
         sconf.linesArray.forEach((lineConf) => {
             const lname   = Object.keys(lineConf)[0];
-            ssF.str2line(lname, lineConf[lname]);
+            ssF.drawsConfiguredLine(lname, lineConf[lname]);
         });
         // \\// upcreates lines
         //=============================================
 
         haff(stdMod, 'media_upcreate___part_of_medupcr_basic');
-        ssF.doPaintPoints();
+        ssF.drawsPoints();
 
         if (ssF.mediaModelInitialized) {
             stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
@@ -90,16 +90,16 @@ const { ns, haz, haff, eachprop,
         //**************************************************
         // //\\ note, former lemmas
         //**************************************************
-        // may have create_digital_legend
+        // may have createsLegend
         //ini ssF, so thet skip this block
-        if (ns.h(stdMod, 'create_digital_legend')) {
+        if (ns.h(stdMod, 'createsLegend')) {
             const tlegend = ns.haz(rg['main-legend'], amode.logic_phase);
-            if (ns.h(stdMod, 'upcreate_mainLegend')) {
+            if (ns.h(stdMod, 'updatesLegend')) {
                 ///above lines do create legend for all theoreons, this line
                 ///shows only for one:
-                stdMod.upcreate_mainLegend();
+                stdMod.updatesLegend();
             } else if (tlegend) {
-                tlegend.upcreate_mainLegend();
+                tlegend.updatesLegend();
             }
         }
         //**************************************************

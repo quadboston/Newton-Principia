@@ -1,40 +1,40 @@
 (function () {
     var { ssF, amode, } = window.b$l.apptree({ stdModExportList: {
-        create_digital_legend, }, });
+        createsLegend, }, });
     return;
 
 
-    function create_digital_legend() {
-        var legendScriptParsed = [
+    function createsLegend() {
+        var rows = [
             [['dtime<_>data-monospace', 'Qv', 'mat.lengthOf(rg.Q, rg.v).toFixed(2)'],
                 ['dtime<_>data-monospace', 'Qv²', 'mat.squaredDistance(rg.Q, rg.v).toFixed(2)']],
             [['dtime<_>data-monospace', 'Pv', 'mat.lengthOf(rg.P, rg.v).toFixed(2)'],
                 ['dtime<_>data-monospace', 'Qv²/Pv', '(mat.squaredDistance(rg.Q, rg.v) / mat.lengthOf(rg.P, rg.v)).toFixed(2)']]
         ];
-        var rowsCount       = legendScriptParsed.length;
-        var clustersCount   = legendScriptParsed[0].length;
-        ssF.createLogic_phaseLegend({
+        var rowsCount       = rows.length;
+        var columnsCount   = rows[0].length;
+        ssF.createsLegendTable({
             logic_phase: 'claim',
-            tableVisibilityCondition: () => amode.subessay === 'latus-rectum-parabola',
+            isVisible: () => amode.subessay === 'latus-rectum-parabola',
             rowsCount,
-            clustersCount,
-            makesBodyCluster,
-            updatesDataInCell,
+            columnsCount,
+            makesCellData,
+            updatesCell,
         });
 
-        function makesBodyCluster({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__makesBodyCluster({
+        function makesCellData({ rowIx, columnIx, }) {
+            return ssF.makesCell({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
 
-        function updatesDataInCell({ rowIx, clusterIx, }) {
-            return ssF.dataSourceParsed1__2__updatesDataInCell({
+        function updatesCell({ rowIx, columnIx, }) {
+            return ssF.makesValue({
                 rowIx,
-                clusterIx,
-                legendScriptParsed,
+                columnIx,
+                rows,
             })
         }
     }

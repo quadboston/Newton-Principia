@@ -5,8 +5,8 @@
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
-            namesArr_2_svgpoly,
-            paintTriangle,
+            drawsPolygon,
+            drawsTriangle,
         },
     });
     const ownProp = Object.prototype.hasOwnProperty;
@@ -14,7 +14,7 @@
 
 
     ///master function for polygons
-    function namesArr_2_svgpoly(
+    function drawsPolygon(
         pNames,
         cssClass,
         undisplay,   //optional
@@ -47,8 +47,8 @@
         poly.pname      = pName;
         poly.pivotNames = pNames.concat(); //clones array
         poly.pNames     = pNames;
-        poly.poly_2_updatedPolyPos8undisplay = poly_2_updatedPolyPos8undisplay;
-        poly.finalCssClass = cssClass + 'tp-' + tpclass;
+        poly.updatesPolygon = updatesPolygon;
+        poly.svgClass = cssClass + 'tp-' + tpclass;
         poly.svgel = sv.polyline({
             svgel: ns.haz(poly, 'svgel'),
             stroke,
@@ -58,7 +58,7 @@
         });
         poly.svgel$ = $$.$(poly.svgel)
             .toggleClass('undisplay', ns.haz(poly, 'undisplay'))
-            .cls(poly.finalCssClass)
+            .cls(poly.svgClass)
             ;
         return poly;
     }
@@ -72,7 +72,7 @@
     ///
     ///api: poly is "this",
     ///does update "undisplay",
-    function poly_2_updatedPolyPos8undisplay() {
+    function updatesPolygon() {
         const poly = this;
         const pNames = poly.pNames;
         const pivots = pNames.map(pname => rg[pname].medpos);
@@ -90,13 +90,13 @@
     ///Input:   triang = rg[ triangleId ]
     ///         triang.vertices
     ///         cssCls can be for 'logic_phase--proof'
-    function paintTriangle(triangleId, cssCls, tpclass) {
+    function drawsTriangle(triangleId, cssCls, tpclass) {
         const triang = rg[triangleId];
-        const mod2inn = ssF.mod2inn;
+        const modelToMedia = ssF.modelToMedia;
         const vertices = triang.vertices.map(pos => {
-            return mod2inn(pos,);
+            return modelToMedia(pos,);
         });
-        const dressed = ownProp.call(triang, 'shapeIsAlreadyDressed');
+        const dressed = ownProp.call(triang, 'isDrawn');
         if (!dressed) {
             const svgarg = {
                 pivots: vertices,
@@ -117,7 +117,7 @@
                     svgel: triang.svgel,
             });
         }
-        triang.shapeIsAlreadyDressed = true;
+        triang.isDrawn = true;
         triang.svgel$.toggleClass('undisplay', ns.haz(triang, 'undisplay'));
         return triang;
     }

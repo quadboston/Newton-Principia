@@ -39,7 +39,7 @@
         //magnit_api.value = newValue * fullLength;
 
         magnit_api.value = newValue;
-        ssF.scaleValue2app(magnit_api.value,);
+        ssF.setsZoom(magnit_api.value,);
         // \\// todm: fullLength patch
     }
 })();

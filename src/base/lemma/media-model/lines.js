@@ -5,8 +5,8 @@
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
-            pivots_2_svgLineInRg,
-            str2line,
+            drawsLine,
+            drawsConfiguredLine,
         },
     });
     return;
@@ -38,33 +38,33 @@
     ///         sconf.thickness
     ///
     /// Output: adds pivots-media-positions to line
-    function pivots_2_svgLineInRg(pName, pivots, lineAttr) {
+    function drawsLine(pName, pivots, lineAttr) {
         lineAttr        = lineAttr || {};
         const line        = toreg(pName)();
         pivots          = pivots || haz(line, 'pivots');
         const vectorTipIx = haz(line, 'vectorTipIx');
         if (has(line, 'stroke-width')) {
-            line.finalStrokeWidth = line['stroke-width'];
+            line.strokeWidth = line['stroke-width'];
         } else {
         const strokeWidth = han(lineAttr, 'stroke-width', 1);
-        line.finalStrokeWidth = strokeWidth * (sconf.thickness || 1);
+        line.strokeWidth = strokeWidth * (sconf.thickness || 1);
         }
         const pv0 = pivots[0];
         const pv1 = pivots[1];
         if (haz(pv0, 'unscalable')) {
-            pv0.medpos = ssF.mod2inn_original(pv0.pos);
+            pv0.medpos = ssF.modelToUnzoomedMedia(pv0.pos);
         } else if (!has(pv0, 'medpos')) {
-            pv0.medpos = ssF.mod2inn(pv0.pos);
+            pv0.medpos = ssF.modelToMedia(pv0.pos);
         }
         if (haz(pv1, 'unscalable')) {
-            pv1.medpos = ssF.mod2inn_original(pv1.pos);
+            pv1.medpos = ssF.modelToUnzoomedMedia(pv1.pos);
         } else if (!has(pv1, 'medpos')) {
-            pv1.medpos = ssF.mod2inn(pv1.pos);
+            pv1.medpos = ssF.modelToMedia(pv1.pos);
         }
         const pivotsMedPos = [pv0.medpos, pv1.medpos];
 
         ///this property helps to optimize svg painting
-        const dressed = haz(line, 'pointIsAlreadyDressed');
+        const dressed = haz(line, 'isDrawn');
         let stroke;
         if (!dressed) {
             ////longer part of optimization: creates svg
@@ -76,7 +76,7 @@
             const cssClass    = ns.h(lineAttr, 'cssClass') ?
                               lineAttr['cssClass'] + ' ' :  '';
             //adds params to line:
-            line.finalCssClass  = cssClass + 'tp-' + tpclass;
+            line.svgClass  = cssClass + 'tp-' + tpclass;
             line.pname          = pName;
 
             const argsvg = {
@@ -84,19 +84,19 @@
 
                 parent: stdMod.mmedia,
                 pivots: pivotsMedPos,
-                'stroke-width': line.finalStrokeWidth.toFixed(4),
+                'stroke-width': line.strokeWidth.toFixed(4),
                 'stroke-linecap': 'round'
             }
             line.svgel = sv.polyline(argsvg);
             const svgel$ = line.svgel$ = $$.$(line.svgel);
 
-            svgel$.cls(line.finalCssClass);
+            svgel$.cls(line.svgClass);
         } else {
             ////shorter part of optimization
             sv.updatePolyline({
                 pivots: pivotsMedPos,
                 svgel: line.svgel,
-                strokeWidth: line.finalStrokeWidth.toFixed(4),
+                strokeWidth: line.strokeWidth.toFixed(4),
             });
         }
         if (vectorTipIx || vectorTipIx === 0) {
@@ -136,7 +136,7 @@
                             + sconf.MONITOR_Y_FLIP * SHIFT * Math.sin(leftNormAngle)
                             - fontSize * lposYSugar;
 
-            if (!line.pointIsAlreadyDressed) {
+            if (!line.isDrawn) {
                 line.pnameLabelsvg = ns.svg.printText({
                 text: caption,
                     stroke: stroke,
@@ -149,7 +149,7 @@
                     },
                 });
                 line.pnameLabelsvg$ = $$.$(line.pnameLabelsvg)
-                    .cls(line.finalCssClass)
+                    .cls(line.svgClass)
                     //"tobold" makes all "line-labels" "tp - boldable"
                     .addClass('tofill tobold hover-width')
                     ;
@@ -166,7 +166,7 @@
         //=================================================
         // \\// draws line caption
         //=================================================
-        line.pointIsAlreadyDressed = true;
+        line.isDrawn = true;
         return line;
     }
 
@@ -189,7 +189,7 @@
                             vectStart[1] + unit[1] * tipStart];
         const ARROW_TANGENT = tipFraction < 0 ?
             0.15 :
-            line.finalStrokeWidth * 1.5 / tipLength;
+            line.strokeWidth * 1.5 / tipLength;
         const tipHeight = Math.max(sconf.thickness*1.5, tipLength * ARROW_TANGENT);
         const tipPivots = [
             [vecTipStart[0] + normal[0]*tipHeight, vecTipStart[1] + normal[1]*tipHeight],
@@ -210,13 +210,13 @@
         }
         line.vectorArrowSvg$ = $$.$(line.vectorArrowSvg)
             .toggleClass('undisplay', ns.haz(line, 'undisplay'))
-            .cls(line.finalCssClass + ' tofill')
+            .cls(line.svgClass + ' tofill')
             ;
     }
 
     ///makes short line name: AB from A and B
     ///returns: rg element
-    function str2line(str, lineAttr) {
+    function drawsConfiguredLine(str, lineAttr) {
         //all this fuss with pivotNames is for Prop1,2 non-standard
         //line names without comma,
         //there is no pivotNames param. in "normal lemma",
@@ -253,7 +253,7 @@
             lineAttrPassed.captionShiftNorm = lineAttr.captionShiftNorm;
         }
         lineAttrPassed.lposYSugar = haz(lineAttr, 'lposYSugar');
-        return pivots_2_svgLineInRg(
+        return drawsLine(
             str,
             pivots,
             lineAttrPassed,

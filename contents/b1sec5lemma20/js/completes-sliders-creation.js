@@ -70,7 +70,7 @@
         const change = Math.abs(eChange);
         {
             /*
-            const initialFocus = ssF.inn2mod(sconf.focus);
+            const initialFocus = ssF.mediaToModel(sconf.focus);
             c1 = Math.abs(change-1);
             const focusShift = eChange < 0 ?
                   1-change*0.5 : 1-(1-c1*c1);

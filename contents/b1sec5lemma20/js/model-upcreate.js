@@ -90,7 +90,7 @@
     function ellipsePar_create8paint( ePar )
     {
         q2rg( ePar, 'art' )
-        ssF.pos2pointy(
+        ssF.drawsPoint(
             'art',
             {
                 cssClass        : 'tofill tostroke',

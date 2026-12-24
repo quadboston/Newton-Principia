@@ -213,7 +213,7 @@ function doExpandConfig() {
 
             //todm: mess: lines array elements attributes go into
             //line-maker in lemma-linerars-machine lineAttr
-            //, but this is done via "str2line" which ignores "everything" except
+            //, but this is done via "drawsConfiguredLine" which ignores "everything" except
             //stroke, 'stroke-width', and 'caption'
             //here we create even more mess because adding alternative stream for
             //pcolor
@@ -274,7 +274,7 @@ function doExpandConfig() {
                     (pictureP[1] - originY_onPicture) * factor,
                 ];
             //creates rgX or reuses existing one
-            var rgX = op.rgX = ssF.declareGeomtric({
+            var rgX = op.rgX = ssF.registersPoint({
                 pname, pos, caption: haz(op, 'caption'),
             });
 

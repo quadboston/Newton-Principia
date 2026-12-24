@@ -263,8 +263,8 @@ const {
 
         // init legends here to ensure they are in DOM when layout it calculated
         // todo: some pages use stdMod, others ssF - should be same
-        ns.haff(stdMod, 'create_digital_legend');
-        ns.haff(ssF, 'create_digital_legend');
+        ns.haff(stdMod, 'createsLegend');
+        ns.haff(ssF, 'createsLegend');
 
         //======================================================
         // //\\ stdModPatch
@@ -273,8 +273,8 @@ const {
         //       d8d creation and decorational points
         //       before first resize set these pars
         //       appar. needed for:
-        //              coordinates.js::out2inn() and
-        //              coordinates.js::inn2outparent()
+        //              coordinates.js::mediaUnitsPerCssPixel() and
+        //              coordinates.js::mediaToCss()
         stdMod.bgImgOffset = 0;
         stdMod.bgImgW = 1000;
         //======================================================

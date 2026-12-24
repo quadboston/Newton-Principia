@@ -24,7 +24,7 @@
         toreg('path')('pos', [rg.A.pos]);
         toreg('pathAracc')('pos', [rg.A.pos]);
         Object.keys(shapesConf).forEach(key => {
-            ssF.namesArr_2_svgpoly.apply(
+            ssF.drawsPolygon.apply(
                 null, shapesConf[key].initArgs);
         });
     }
