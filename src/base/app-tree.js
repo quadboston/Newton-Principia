@@ -22,10 +22,9 @@
     var wrkwin      = sn('wrkwin', ssD); //work window
     var essays      = sn('essays', ssD);
     var capture     = sn('capture', ssD);
-    var topics      = sn('topics', ssD);
-    var topicStyles = sn('topicStyles', topics);
-    var topicLinksByConfig = sn('topicLinksByConfig', topics);
-    var topicLinks  = sn('topicLinks', topics, []);
+    var topicStyles = sn('topicStyles', ssD);
+    var topicLinksByConfig = sn('topicLinksByConfig', ssD);
+    var topicLinks  = sn('topicLinks', ssD, []);
 
     //lemma-dependent lemma-subapplication (aka lemma-class-instance functions in Java)
     var sapp        = sn('sapp');
@@ -151,7 +150,6 @@
             rgtools, wrkwin, essays,
 
             capture,
-            topics,
             topicStyles,
             topicLinksByConfig,
             topicLinks,

@@ -57,17 +57,7 @@
     }
 
     //decides whether an entire subessay-menu should be visible
-    function shouldShowSubessayMenu(...args) {
-        if (args.length > 1) {
-            let subessay = args[1];
-            if (subessay.menuItem$ === undefined) {
-                return false;
-            }
-        }
-        let essay = args[0];
-        if (essay.subessays.length > 1) {
-            return true;
-        }
-        return fconf.SHOW_EVEN_SINGLE_SUBESSAY_MENU_ITEM;
+    function shouldShowSubessayMenu(essay) {
+        return essay.subessays.length > 1 || fconf.SHOW_EVEN_SINGLE_SUBESSAY_MENU_ITEM;
     }
 })();

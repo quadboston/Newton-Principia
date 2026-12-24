@@ -103,22 +103,14 @@ More details if active-fragment implementation is of interest.
         The key 'static' is reserved ( for non-JSON content ).
     For above example, the active area in final text in running program has class like:
     "active-right exeg-frag".
-    Example in app source code: src/base/parser/essay-html.js::addsFragmentToSubessay()
-        //-------------------------------------------------------
-        // //\\ sets css-machinery for reverse-action
-        //      ===from-media---to---text
-        //-------------------------------------------------------
-        bFrag.dom$.cls( 'active-'+fid + ' exeg-frag');
-        activeFrags_styles += `
-            .${cssp}-text-widget.active-${fid} .active-${fid} {
-                display : inline;
-            }
-        `;
-        //-------------------------------------------------------
-        // \\// sets css-machinery for reverse-action
-        //-------------------------------------------------------
-        So, when app sets a class "flag" .${cssp}-text-widget.active-${fid} to
-        essay, then active fragment with fid becomes visible.
+    Example in app source code: src/base/parser/essay-html.js::addsTextToSubessay()
+        const stateClass = 'active-' + state;
+        ...
+        .${cssp}-text-widget.${stateClass} .${stateClass} {
+            display : inline;
+        }
+        So, when app sets a class "flag" .${cssp}-text-widget.${stateClass} to
+        essay, then active fragment with this state becomes visible.
         Like this:
             in gui-update.js::calculate8paintCurve_8_paintAxes()
                 sDomN.essaionsRoot$.removeClass( 'active-left' );

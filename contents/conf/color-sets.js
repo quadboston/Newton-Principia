@@ -151,8 +151,6 @@
             SVG_IMAGE_TOPIC_NON_HOVERED_OPACITY: 0.6,
             default_tp_stroke_opacity: 0.5, //2, todotodo bug everywhere
 
-            ANCHOR_OPACITY_HIGH: '1',
-
             // todo: test if ANCHOR_DEFAULT_COLOR is needed
             ANCHOR_DEFAULT_COLOR: 'rgba( 0, 255, 255, 1 )', //'rgba( 150, 0, 150, 1 )',
             //---------------------------------------------------

@@ -4,9 +4,9 @@
 const {
         ns, sn, $$, cssp, eachprop, nspaste, haff, has, haz, nsmethods, html,
         userOptions, fapp, sapp, fconf, sconf, engCssMs, fmethods, sDomF, sDomN,
-    topicColors_repo_camel2col, srg_modules, amode,
+    srg_modules, amode,
         //:nearly a patch
-        stdMod, ssD, ssF, wrkwin, topicStyles,
+        stdMod, ssD, ssF, wrkwin,
 } = window.b$l.apptree({});
 
     //======================================================
@@ -222,29 +222,6 @@ const {
                         function () {
                             ////essays are ready now,
 
-                            //this place looks like
-                            //the best to establish initial topics,
-                            //then additional topics will be extracted from essays
-                            var wwCase = sDomF.toCssIdentifier;
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-                            // //\\ central step
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-                            //pastes ssD['fixed-colors'] into l caseId2allLemTopics
-                            //ssD['fixed-colors'] - goes from JS-code and book's text,
-                            //l caseId2allLemTopics is empty at this moment,
-                            eachprop(topicColors_repo_camel2col, (colorArray, camelId) => {
-                                var topicId = wwCase(camelId);
-                                topicStyles[topicId] = {
-                                    //todo why fixedColor
-                                    'fixedColor': colorArray,
-                                    camelId,
-                                    topicId,
-                                };
-                            });
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-                            // \\// central step
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-
                             ////executes loaded "proferssor's scripts"
                             //=======================================
                             // //\\ html and css
@@ -279,7 +256,6 @@ const {
 
     //does: builds the essays, then sets up the app, its menu and its events
     function LANDING_VI___buildsEssays8majorInit() {
-        ssF.splitsEssaysIntoFragments(); //to active-areas
         ssF.buildsEssays();
 
         ///inits effective or empty astate_2_.... functions

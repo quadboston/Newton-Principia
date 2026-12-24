@@ -6,7 +6,6 @@
         rg, toreg,
         ssF, ssD,
         sDomF, sDomN, amode,
-        essays,
     } = window.b$l.apptree({
         ssFExportList: {
             line2abs,

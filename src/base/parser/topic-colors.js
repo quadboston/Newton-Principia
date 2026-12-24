@@ -1,9 +1,13 @@
+//Sets the colors and opacities of topics. A topic's color is either fixed, set
+//in sconf or in a content header's "fixed-colors", or generated.
 (function () {
     const {
         ns, nsmethods, haz, eachprop,
-        fconf, sconf, rg, sDomF, topicColors_repo, topicStyles,
+        fconf, sconf, rg, sDomF,
+        topicColors_repo, topicColors_repo_camel2col, topicStyles,
     } = window.b$l.apptree({
         ssFExportList: {
+            createsFixedColorTopics,
             setsTopicStyles,
         },
     });
@@ -12,99 +16,72 @@
     return;
 
 
-    ///assigns colors to topics,
-    ///     assigns either zebra-colors or "fixedColor"s,
-    ///     sets topicStyle props including low8high signature which is =
-    ///     { rgb, rgba_low, rgba_high, lowOpacity, highOpacity }
-    function setsTopicStyles() {
-        eachprop(topicStyles,
-                  (topicStyle, topicId, tcount, allTopicsCount) => {
-            const fc = haz(topicStyle, 'fixedColor');
-            let lh;
-            if (fc) {
-                setsFixedColorStyle(topicStyle);
-                return;
-            } else {
-                ////***********************************************
-                ////generates pseudo-random zebra colors
-                //// todm: don in colors.js ... do replace this ...
-                ////***********************************************
-                ////with TP_OPACITY_LOW
-                // TODO: only used for Prop 7? why?
-                const rem = tcount%2;
-                const zebra = rem ? (tcount-rem)/2 :
-                            tcount/2 + Math.floor(allTopicsCount / 2);
-                const hue = 359 / allTopicsCount * zebra;
-
-                lh = ns.hslo_2_rgba_low8high(
-                    hue,
-                    sconf.DEFAULT_TP_SATUR,
-                    sconf.default_tp_lightness,
-                    sconf.TP_OPACITY_LOW,
-                    sconf.TP_OPACITY_HIGH,
-                );
-            }
-            //lh==={ rgba_low, rgba_high, lowOpacity, highOpacity }
-            Object.assign(topicStyle, lh);
-            topicStyle.ownColor = topicStyle.rgba_low;
+    function createsFixedColorTopics() {
+        eachprop(topicColors_repo_camel2col, (fixedColor, camelId) => {
+            topicStyles[nsmethods.toCssIdentifier(camelId)] = { fixedColor, camelId };
         });
     }
 
-    function setsFixedColorStyle(topicStyle) {
-        const colorArray = haz(topicStyle, 'fixedColor');
-        const { rgb, rgba } = ns.arr2rgb_rgba(colorArray);
-        const ownHighOp = colorArray[4];
-        const ownFlag = !!(ownHighOp || ownHighOp === 0);
-        topicStyle.forAnchor = rgba; //patch
-        if (ownFlag) {
-            ////low and high opacity do exist,
-            ////moves them in global css,
-            ////(and removes them from own color)
-            topicStyle.highOpacity = ownHighOp;
-            topicStyle.lowOpacity = colorArray[3];
-            topicStyle.ownColor = rgb;
-        } else {
-            ////high opacity does not exist,
-            ////preserves own color and takes
-            ////opacities from global setting
-            if (fconf.sappId === 'b1sec2prop1' ||
-                fconf.sappId === 'b1sec2prop2'
-            ) {
-                topicStyle.highOpacity = sconf.TP_OPACITY_HIGH;
-                topicStyle.lowOpacity = sconf.TP_OPACITY_LOW;
+    //Gives each topic's style:
+    //     ownColor                    color of its shapes
+    //     lowOpacity, highOpacity     of its shapes, normally and highlighted
+    //     linkColor                   color of the links to it
+    //     fillOpacity, strokeOpacity  with fixed colors only: 0 for the part of
+    //                                 the shape that isn't painted
+    function setsTopicStyles() {
+        eachprop(topicStyles, (style, topicId, index, topicsCount) => {
+            if (style.fixedColor) {
+                setsFixedColorStyle(style);
             } else {
-                if (hasHigherOpacity(topicStyle)) {
-                    topicStyle.highOpacity = sconf.AREA_HIGHLIGHT_OPACITY;
-                    topicStyle.lowOpacity = sconf.AREA_DEFAULT_OPACITY;
-                } else {
-                    topicStyle.highOpacity = topicStyle.lowOpacity = 1;
-                }
+                setsGeneratedColorStyle(style, index, topicsCount);
             }
-            topicStyle.ownColor = rgba;
-        };
-
-        const rgX = haz(rg, topicStyle.camelId);
-        topicStyle.strokeOpacity = 1;
-        topicStyle.fillOpacity = 1;
-
-        const classmark = haz(rgX, 'classmark');
-        if (classmark) {
-            //legacy rubbish, rid
-            const tofill = !!classmark.match(/(\s+|^)tofill(\s+|$)/);
-            const tostroke = !!classmark.match(/(\s+|^)tostroke(\s+|$)/);
-
-            if (tofill && !tostroke) {
-                topicStyle.strokeOpacity = 0;
-            }
-            if (!tofill && tostroke) {
-                topicStyle.fillOpacity = 0;
-            }
-        }
+        });
     }
 
-    // kludge
-    function hasHigherOpacity(topicStyle) {
-        return typeof topicStyle['fixedColor'][3] === 'number';
+    //Spreads the hues over the color wheel. Topics next to each other in the
+    //list get hues from opposite halves, so they are easy to tell apart.
+    function setsGeneratedColorStyle(style, index, topicsCount) {
+        const half = Math.floor(index / 2);
+        const position = index % 2 ? half : half + Math.floor(topicsCount / 2);
+        const { rgb, rgba_low } = ns.hslo_2_rgba_low8high(
+            359 / topicsCount * position,
+            sconf.DEFAULT_TP_SATUR,
+            sconf.default_tp_lightness,
+            sconf.TP_OPACITY_LOW,
+            sconf.TP_OPACITY_HIGH,
+        );
+        style.ownColor = rgba_low;
+        style.linkColor = rgb;
+        style.lowOpacity = sconf.TP_OPACITY_LOW;
+        style.highOpacity = sconf.TP_OPACITY_HIGH;
+    }
+
+    //A fixed color is [red, green, blue, opacity, highlighted opacity], where
+    //the opacities are optional.
+    function setsFixedColorStyle(style) {
+        const [, , , opacity, highOpacity] = style.fixedColor;
+        const { rgb, rgba } = ns.arr2rgb_rgba(style.fixedColor);
+        style.linkColor = rgb;
+        style.ownColor = rgba;
+        if (typeof highOpacity === 'number') {
+            style.ownColor = rgb;
+            style.lowOpacity = opacity;
+            style.highOpacity = highOpacity;
+        } else if (fconf.sappId === 'b1sec2prop1' || fconf.sappId === 'b1sec2prop2') {
+            style.lowOpacity = sconf.TP_OPACITY_LOW;
+            style.highOpacity = sconf.TP_OPACITY_HIGH;
+        } else if (typeof opacity === 'number') {
+            style.lowOpacity = sconf.AREA_DEFAULT_OPACITY;
+            style.highOpacity = sconf.AREA_HIGHLIGHT_OPACITY;
+        } else {
+            style.lowOpacity = style.highOpacity = 1;
+        }
+
+        const classes = (haz(haz(rg, style.camelId), 'classmark') || '').split(/\s+/);
+        const isFilled = classes.includes('tofill');
+        const isStroked = classes.includes('tostroke');
+        style.fillOpacity = isStroked && !isFilled ? 0 : 1;
+        style.strokeOpacity = isFilled && !isStroked ? 0 : 1;
     }
 
 
@@ -113,26 +90,14 @@
      * fixed color palette. Arrays are converted to rgba format.
      *
      * @param {string | number[]} topicOrArray - Topic name (e.g., 'given',
-     * 		'proof') or rgba array [r, g, b, a]. Returns black if falsy.
+     *      'proof') or rgba array [r, g, b, a]. Returns black if falsy.
      * @param {boolean} [makeOpacity1] - If true, sets opacity to 1
      * @returns {string} rgba color string like 'rgba(44,150,120,1)'
      */
     function getFixedColor(topicOrArray, makeOpacity1) {
-        let colorArray, rgba;
-        if (typeof topicOrArray === 'string') {
-            const cleared = nsmethods.toCssIdentifier(topicOrArray);
-            colorArray = haz(topicColors_repo, cleared);
-        } else {
-            colorArray = topicOrArray;
-        }
-        ///returns "rgba(0,0,0,1)" if color is falsy
-        if (colorArray && makeOpacity1) {
-            rgba = ns.arr2rgba(
-                [colorArray[0], colorArray[1], colorArray[2], 1]
-            );
-        } else {
-            rgba = ns.arr2rgba(colorArray);
-        }
-        return rgba;
+        const color = typeof topicOrArray === 'string' ?
+            haz(topicColors_repo, nsmethods.toCssIdentifier(topicOrArray)) :
+            topicOrArray;
+        return ns.arr2rgba(color && makeOpacity1 ? [...color.slice(0, 3), 1] : color);
     }
 })();

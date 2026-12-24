@@ -292,7 +292,7 @@
         }
         essay.subessays.forEach(subessay => {
             //book's text
-            $$.removeClass('chosen', subessay.domEl);
+            subessay.domEl$.removeClass('chosen');
             (userOptions.shouldShowSubessayMenu(essay)) &&
               subessay.menuItem$.removeClass('chosen');
         });
@@ -311,9 +311,9 @@
         var firstSubessay   = essay.subessays[0];
         var chosenSubessay  = !amodel2app_8_extraWork &&
                               ns.haz(essay.subessaysById, amode.subessay);
-        var subessay        = chosenSubessay || ns.haz(essay, "default") ||
+        var subessay        = chosenSubessay || essay.defaultSubessay ||
                               firstSubessay;
-        amode.subessay      = subessay.header.subessay;
+        amode.subessay      = subessay.id;
         //**************************************************************
         //**************************************************************
         // \\// makes model change
@@ -340,7 +340,7 @@
             });
         } else {
             //adds 'chosen' to book's text
-            $$.addClass('chosen', firstSubessay.domEl);
+            firstSubessay.domEl$.addClass('chosen');
         }
 
         //flag to menu
@@ -421,12 +421,12 @@
     function addsChosenCSSCls_to_subessay8menuSubitem({ essay, subessay, }) {
         essay.subessays.forEach(subessay => {
             subessay.domEl$.removeClass('chosen');
-            if (userOptions.shouldShowSubessayMenu(essay, subessay)) {
+            if (userOptions.shouldShowSubessayMenu(essay)) {
                 subessay.menuItem$.removeClass('subexeg-toggler-chosen');
             }
         });
         subessay.domEl$.addClass('chosen');
-        if (userOptions.shouldShowSubessayMenu(essay, subessay)) {
+        if (userOptions.shouldShowSubessayMenu(essay)) {
             subessay.menuItem$.addClass('subexeg-toggler-chosen');
         }
     }
