@@ -49,10 +49,10 @@
             simSceneH,
         });
 
-        const essayHeight = measuresEssayHeight();
+        //the text's height depends on the essay's width
+        sDomN.essaionsRoot$.css('width', '92%');
         sDomN.essaionsRoot$
-            .css('width', '92%')
-            .css('height', essayHeight.toFixed(2) + 'px');
+            .css('height', measuresEssayHeight().toFixed(2) + 'px');
         stdMod.svgScene.style.width = '100%';
         stdMod.imgRk.dom$
             .css('width', '100%')
