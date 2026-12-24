@@ -1,42 +1,42 @@
 (function () {
     const {
         sn, nsmethods, nspaste, haz, has, eachprop,
-        ssD, topics, topicColors_repo, lowtpid_2_glocss8anchorRack,
-        anid2anrack, anix2anrack, sconf,
+        ssD, topics, topicColors_repo, topicStyles,
+        topicLinksByConfig, topicLinks, sconf,
     } = window.b$l.apptree({
         ssFExportList: {
-            fragment__collectsRawTpLinks,
-            rawFragments2htmlText,
+            collectsTopicLinks,
+            convertsTopicLinksToHtml,
         },
     });
-    const collectedDelayedLinks = sn('collectedDelayedLinks', ssD);
+    const delayedLinks = sn('delayedLinks', ssD);
 
 
     //---------------------------------------------
     // //\\ topic engine variables
     //---------------------------------------------
-    let tplinkCount = 0;
+    let linkCount = 0;
 
-    const SPACE_reg = /\s+|\//;
+    const SEPARATOR_REG = /\s+|\//;
 
     //todo: these regexes do proliferate in two files
     //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions
 
     //for delaeyd batch tp-clause:
-    //1. these chars "[ \ ^ $ . | ? * + ( )"  must not exist in replaceeKey
-    //   ¦controls¦replaceeKey¦¦¦
-    //2. replaceeKey must not be naked in controls for ordinary tp-clause and in
+    //1. these chars "[ \ ^ $ . | ? * + ( )"  must not exist in caption
+    //   ¦controls¦caption¦¦¦
+    //2. caption must not be naked in controls for ordinary tp-clause and in
     //   , until this fixed, controls for batch.
 
-    const TOP_ANCH_REG =
-        '(¦[^¦]+|)¦' +  //catches tplinkConf
+    const TOPIC_LINK_PATTERN =
+        '(¦[^¦]+|)¦' +  //catches config
         '([^¦]+)'   +   //catches topic caption
         '¦¦'        +   //catches topic terminator
         '(?:(¦)(¦)*' +  //catches delayed topc-link for MathJax sibling
         '|(\n|.)|$)';   //catches remainder for later accurate replacement
 
     //flag: u 	"unicode"; treat a pattern as a sequence of unicode code points.
-    const TOP_ANCH_REG_gu = new RegExp(TOP_ANCH_REG, 'gu');
+    const ALL_TOPIC_LINKS_REG = new RegExp(TOPIC_LINK_PATTERN, 'gu');
     //flag "g": With this flag the search looks for all matches,
     //          without it – only the first match is returned.
     //          https://javascript.info/regexp-introduction
@@ -45,7 +45,7 @@
     //          matches, not multiple sub-matches"
     //          https://stackoverflow.com/questions/19913667
     //          /javascript-regex-global-match-groups
-    const TOP_ANCH_REG_u = new RegExp(TOP_ANCH_REG, 'u');
+    const TOPIC_LINK_REG = new RegExp(TOPIC_LINK_PATTERN, 'u');
     //---------------------------------------------
     // \\// topic engine variables
     //---------------------------------------------
@@ -54,28 +54,28 @@
 
     ///*************************************************************
     ///Used: in landing parser and in user-console-messages.
-    ///Inputs: text string, rawActFrValue
+    ///Inputs: text string, text
     ///
     ///Does nothing to change acriveFrag, its text, or its HTML.
     ///     acriveFrag contains the "core-semantical-text-content"
     ///Collects
-    ///      |...|..|| - like preanchor-topics by TOP_ANCH_REG;
+    ///      |...|..|| - like preanchor-topics by TOPIC_LINK_PATTERN;
     ///Results in:
-    ///     anchorRack.tpid2true                 [ low_tpID ] = true;
-    ///     lowtpid_2_glocss8anchorRack[ low_tpID ]
+    ///     link.topicIds                 [ topicId ] = true;
+    ///     topicStyles[ topicId ]
     ///*************************************************************
-    function fragment__collectsRawTpLinks(
-        ///rawActFrValue are obtained from Book
+    function collectsTopicLinks(
+        ///text are obtained from Book
         ///with help by ACTION_SPLITTER = /¿/
-        rawActFrValue
+        text
     ) {
-        const topicPreAnchors = rawActFrValue.match(TOP_ANCH_REG_gu);
+        const linkTexts = text.match(ALL_TOPIC_LINKS_REG);
 
-        if (topicPreAnchors) {
-            topicPreAnchors.forEach(link => {
+        if (linkTexts) {
+            linkTexts.forEach(linkText => {
                 ////loops via all anchors having topic-link tl-TOPIC
-                //by RegExp( TOP_ANCH_REG, 'u' );
-                const parsedLink = link.match(TOP_ANCH_REG_u);
+                //by RegExp( TOPIC_LINK_PATTERN, 'u' );
+                const parsedLink = linkText.match(TOPIC_LINK_REG);
                 //=========================================
                 // //\\ indexes topic links and colors
                 //=========================================
@@ -86,7 +86,7 @@
                     ///replacing plain-words with match-clauses,
                     ///in the later second-step replacement, match-clauses will be normally
                     ///parsed to html-anchors as usual "tp-topics",
-                    collectedDelayedLinks[parsedLink[2]] = {
+                    delayedLinks[parsedLink[2]] = {
 
                         //total future match clause = string aka  ¦anchor config¦anchor caption¦¦
                         //note: trailing ¦¦ are stripped,
@@ -95,63 +95,63 @@
                                 //if is ¦IN¦¦¦, then makes ¦IN¦¦,
                                 parsedLink[0].length-1
                         ),
-                        replaceeKey: parsedLink[2],  //anchor caption = first match key
+                        caption: parsedLink[2],  //anchor caption = first match key
                     };
-                    //todo: now do remove this tp-clause from rawActFrValue
+                    //todo: now do remove this tp-clause from text
                 }
 
                 //=========================================
-                //tplinkConf is a set of raw_tpIDs;
+                //config is a set of words;
                 //This is pre-anchor index and not the "unique key".
-                //But it is an index of anid2anrack.
-                //(Recall beginning of '¦([^¦]+)¦' ... which catches tplinkConf.)
+                //But it is an index of topicLinksByConfig.
+                //(Recall beginning of '¦([^¦]+)¦' ... which catches config.)
 
-                //todm: make tplinkConf a leftSideTpCombination_id
-                //      make topics.anid2anrack a lstpc_id__2__linkRack
+                //todm: make config a leftSideTpCombination_id
+                //      make topics.topicLinksByConfig a lstpc_id__2__linkRack
 
-                let tplinkConf = parsedLink[1];
+                let config = parsedLink[1];
                 ///we must do key preporcessing, for time 1 out of 2:
                 ///handle strip '' or generate key
-                if (tplinkConf === '') {
+                if (config === '') {
                     ////no config found, taking caption as config
-                    tplinkConf = parsedLink[2]
+                    config = parsedLink[2]
                 } else {
                     ////config found, extracting it
-                    tplinkConf = tplinkConf.substring(1, tplinkConf.length);
+                    config = config.substring(1, config.length);
                 }
-                //at the moment tplinkConf is a set of commands,
+                //at the moment config is a set of commands,
                 //"config" is a poor word,
                 //=========================================
 
                 //=========================================
                 // collects first link and "loses" others,
-                // collects into anid2anrack
+                // collects into topicLinksByConfig
                 //
-                ///this scenario makes anchorRack missed from tplink_ix index, but
+                ///this scenario makes link missed from index index, but
                 ///it does not matter because these links are searched and
                 ///replaced again in aFrags_2_aFragsWithAnchor
-                ///recall: anid2anrack lives in lemma-scope.
+                ///recall: topicLinksByConfig lives in lemma-scope.
                 //=========================================
                 //right name would be anid2arack //anchor id 2 anchors rack
                 //of properties
-                if (!anid2anrack.hasOwnProperty(tplinkConf)) {
-                    ////does strip duplicate propery tplinkConf
-                    ////from anid2anrack
-                    ////  id is equal to tplinkConf
+                if (!topicLinksByConfig.hasOwnProperty(config)) {
+                    ////does strip duplicate propery config
+                    ////from topicLinksByConfig
+                    ////  id is equal to config
 
                     //counts unique ids
-                    const tplink_ix = tplinkCount++;
+                    const index = linkCount++;
 
-                    //recall: anix2anrack and anid2anrack do live in lemma-scope.
-                    anix2anrack[tplink_ix] =
+                    //recall: links and topicLinksByConfig do live in lemma-scope.
+                    topicLinks[index] =
                     ///at the moment, stripped duplicate links have nothing like
                     ///this object
-                    anid2anrack[tplinkConf] = {
-                        tplink_ix: tplink_ix,
-                        tpid2true: {},
+                    topicLinksByConfig[config] = {
+                        index: index,
+                        topicIds: {},
                     };
                 }
-                const anchorRack = anid2anrack[tplinkConf];
+                const link = topicLinksByConfig[config];
                 //=========================================
                 // \\// indexes topic links and colors
                 //=========================================
@@ -161,42 +161,42 @@
                 //=========================================
                 // splits anchor-configuration to smaller tokens, each
                 // token for separate topic or for reserved-command,
-                // raw_tpIDs - are "commands",
+                // words - are "commands",
                 //-------------------------------------------------------
                 // //\\ extracts an optional *href*URL command
-                //      must happen BEFORE split( SPACE_reg ), because
-                //      SPACE_reg also splits on "/" and would shred
+                //      must happen BEFORE split( SEPARATOR_REG ), because
+                //      SEPARATOR_REG also splits on "/" and would shred
                 //      any URL. Notation example:
                 //          ¦P *href*https://example.com/page¦caption¦¦
                 //      "P" still drives the mouseover-highlight of
                 //      object P exactly as before; the extra token
                 //      just additionally makes "caption" a real link.
                 //-------------------------------------------------------
-                const ANCH_HREF_CAT_rg = /\*href\*(\S+)/;
-                const hrefMatch = tplinkConf.match(ANCH_HREF_CAT_rg);
+                const HREF_REG = /\*href\*(\S+)/;
+                const hrefMatch = config.match(HREF_REG);
                 if (hrefMatch) {
-                    anchorRack.href = hrefMatch[1];
+                    link.href = hrefMatch[1];
                     //strips the *href*URL token out so it is not also
                     //mistaken for a topic-id by the split below
-                    tplinkConf = tplinkConf.replace(ANCH_HREF_CAT_rg, '').trim();
+                    config = config.replace(HREF_REG, '').trim();
                 }
                 //-------------------------------------------------------
                 // \\// extracts an optional *href*URL command
                 //-------------------------------------------------------
-                anchorRack.raw_tpIDs = tplinkConf.split(SPACE_reg).filter(Boolean);
-                const ANCH_COLOR_CAT_rg = /\*anch-color\*(.+)/;
+                link.words = config.split(SEPARATOR_REG).filter(Boolean);
+                const ANCHOR_COLOR_REG = /\*anch-color\*(.+)/;
                 /// loops via separate anchor operators
                 /// collected in anchor's rack
-                anchorRack.raw_tpIDs.forEach(
+                link.words.forEach(
                     anchorOperator => {
                     //..........................................................
                     // //\\ checks for reserved topic categories
                     //      like '*anch-color*given', ...
                     //..........................................................
-                    if (anchorOperator.match(ANCH_COLOR_CAT_rg)) {
-                        const ww = anchorOperator.match(ANCH_COLOR_CAT_rg);
+                    if (anchorOperator.match(ANCHOR_COLOR_REG)) {
+                        const ww = anchorOperator.match(ANCHOR_COLOR_REG);
                         //.fixed set to tp-link
-                        anchorRack['tpcolarr'] = haz(topicColors_repo, ww[1]);
+                        link['fixedColor'] = haz(topicColors_repo, ww[1]);
                         return;
                     }
                     //..........................................................
@@ -204,24 +204,24 @@
                     //..........................................................
 
                     //lowcase anchor's topic id
-                    const low_tpID = nsmethods.toCssIdentifier(anchorOperator);
-                    //anchorRack has collection of anchor commands,
-                    ///now we do add anchorRack.tpid2tru to anchorRack,
-                    if (low_tpID  && low_tpID.replace(/ /g, '')) {
-                        anchorRack.tpid2true[low_tpID] = true;
+                    const topicId = nsmethods.toCssIdentifier(anchorOperator);
+                    //link has collection of anchor commands,
+                    ///now we do add link.tpid2tru to link,
+                    if (topicId  && topicId.replace(/ /g, '')) {
+                        link.topicIds[topicId] = true;
                         //if topicId keyName is missed, then an empty object created
-                        if (!has(lowtpid_2_glocss8anchorRack, low_tpID)) {
+                        if (!has(topicStyles, topicId)) {
                             const href = window.location.href;
                             if (!href.includes('glossary') && !href.includes('conics')) {
-                                ccc('Helper: text topic "'+low_tpID +'" ' +
+                                ccc('Helper: text topic "'+topicId +'" ' +
                                     'is missed in js-code. '
                                 );
                             }
                             //for this keyName, 'fixed-colors'
                             //is a flag and is = 'undefined',
-                            //don't forget lowtpid_2_glocss8anchorRack is in topics.lowtpid_2_glocss8anchorRack
-                            sn(low_tpID,
-                                lowtpid_2_glocss8anchorRack // maps, topicId -> topicId
+                            //don't forget topicStyles is in topics.topicStyles
+                            sn(topicId,
+                                topicStyles // maps, topicId -> topicId
                             );
                         }
                     }
@@ -238,51 +238,51 @@
     //======================================================================
     // 1) wraps active and static fragment texts into object and
     // 2) replaces scriptedAnchors with real anchors text
-    //    <a ... tl-NNNNN dix ...
+    //    <a ... tl-NNNNN extraClasses ...
     //======================================================================
-    ///Input:   rawActiveFrag - string or dictionary of strings,
-    ///         string = subexeg.activeFrags[ ...ix-of-fragment... ],
+    ///Input:   fragment - string or dictionary of strings,
+    ///         string = subessay.fragments[ ...ix-of-fragment... ],
     ///         each string is a plain text, pre-ready for final-HTML-text,
     ///Output:  ready for html act8stat_fragments_texts rack,
     ///         see format at (*) in code below ...
-    function rawFragments2htmlText(
-        rawActiveFrag,
+    function convertsTopicLinksToHtml(
+        fragment,
     ) {
-        let normalizedActiveFrag;
-        if (typeof (rawActiveFrag) === 'object') {
+        let textByState;
+        if (typeof (fragment) === 'object') {
             ////we have active fragments:
             ////     { name1 : fragBody_raw1,
             ////       name2 : fragBody_raw2,
             ////       ....
-            normalizedActiveFrag = nspaste({}, rawActiveFrag);
+            textByState = nspaste({}, fragment);
         } else {
-            ////normalizes rawActiveFrag string to comply with active fragments format:
-            ////     { static : fragBody_raw,
+            ////normalizes fragment string to comply with active fragments format:
+            ////     { static : text,
             ////     }
             ////       ....
-            normalizedActiveFrag = { 'static': rawActiveFrag };
+            textByState = { 'static': fragment };
         }
-        const norFrRack = {};
-        eachprop(normalizedActiveFrag, (
-            fragBody_raw,   //this is a plain text,
+        const htmlByState = {};
+        eachprop(textByState, (
+            text,   //this is a plain text,
                             //pre-ready for final-HTML-text,
                             //it will be modified few times here without
-                            //affecting originally supplied rawActiveFrag argument.
-            akey
+                            //affecting originally supplied fragment argument.
+            state
         ) => {
             //these subs are the KINGs of processing the Book
-            //  doesInsertSiteHTMLMacros( fragBody_raw )
-            //  insertDelayedBatch( fragBody_raw )
-            //fragBody_raw = UTF-string of minimal Book-text-fragment
+            //  doesInsertSiteHTMLMacros( text )
+            //  insertsDelayedLinks( text )
+            //text = UTF-string of minimal Book-text-fragment
 
             //***************************************************
             // //\\ Macros filter
             //      (Macros are not "tp-anchor-scripts", macros
             //      are "undivided text bricks".)
-            //      Raw html-script-text is fragBody_raw.
-            //      Main place to add more fragBody_raw
+            //      Raw html-script-text is text.
+            //      Main place to add more text
             //      preconversions before
-            //      convertion fragBody_raw to tp-anchor-scripts.
+            //      convertion text to tp-anchor-scripts.
             //***************************************************
 
             //----------------------------------------------------
@@ -292,7 +292,7 @@
             //      implemented, since proposition 14,
             //----------------------------------------------------
             if (has(sconf, 'insertDelayedBatch')) {
-                fragBody_raw = insertDelayedBatch(fragBody_raw);
+                text = insertsDelayedLinks(text);
             }
             //----------------------------------------------------
             // \\// processes tp-batch-controllers
@@ -302,14 +302,14 @@
             // \\// Macros filter
             //***************************************************
 
-            norFrRack[akey] = {
+            htmlByState[state] = {
                 //(*) format:
                 //text ready to be injected into html dom$
-                fragBody: fragBody_raw.replace(TOP_ANCH_REG_gu, replWithAnchor),
-                              //normalizes scriptedAnchors to form <a ... tl-NNNNN dix ...
+                fragBody: text.replace(ALL_TOPIC_LINKS_REG, buildsAnchor),
+                              //normalizes scriptedAnchors to form <a ... tl-NNNNN extraClasses ...
             };
         });
-        return norFrRack;
+        return htmlByState;
 
         //--------------------------------------------------------
         // //\\ html conversion of body fragments
@@ -317,40 +317,40 @@
         // todo: to fix the bug, topics and links ids must be collected here.
         //       perhaps make a special parser for |...|| incursions.
 
-        function replWithAnchor(
+        function buildsAnchor(
             match,          //total match:      ¦anchor config¦anchor caption¦¦
-            anchorConfig,    //¦anchor config
-            scaption,       //anchor caption
-            cflag,          //close flag ¦
+            config,    //¦anchor config
+            caption,       //anchor caption
+            delayedFlag,          //close flag ¦
             farFlag,        //far flag   ¦
             remainder       //everything remained between ¦conf¦caption¦¦¦¦ and
                             //next occrance of ¦conf¦caption¦¦¦¦
         ) {
-            ///we must do anchorConfig preporcessing again, for time 2 out of 2:
-            ///do handle strip==='' or generate anchorConfig
-            if (anchorConfig === '') {
-                anchorConfig = scaption;
+            ///we must do config preporcessing again, for time 2 out of 2:
+            ///do handle strip==='' or generate config
+            if (config === '') {
+                config = caption;
             } else {
-                //strips "¦" from the lead of anchorConfig:
-                anchorConfig = anchorConfig.substring(1, anchorConfig.length);
+                //strips "¦" from the lead of config:
+                config = config.substring(1, config.length);
             }
 
-            const rack = topics.anid2anrack[anchorConfig];
-            let dix = cflag ? ' delayed-anchor' : '';
-            dix += farFlag ? ' delayed-far' : '';
+            const link = topics.topicLinksByConfig[config];
+            let extraClasses = delayedFlag ? ' delayed-anchor' : '';
+            extraClasses += farFlag ? ' delayed-far' : '';
 
 
             //***********************************************************
-            // This anchor with non-empty dix will be hidden? and
+            // This anchor with non-empty extraClasses will be hidden? and
             // will be a "seed" from
             // which its config will be spread on to siblings with
             // the same content. Siblings will become anchors which
             // are linked to media content configured in the seed,
             //***********************************************************
-            //.we cannot use anchorConfig because spaces inside of it, so
+            //.we cannot use config because spaces inside of it, so
             //.we use tplink_ix_str
-            //.todm ... this is a real bug: tplink_ix does not count all links with
-            //          the same config, same anchorConfig.
+            //.todm ... this is a real bug: index does not count all links with
+            //          the same config, same config.
             //          So, different targets will be "killed", and
             //          there will be only one target.
 
@@ -362,24 +362,24 @@
             //      turns the caption into a clickable link.
             //-------------------------------------------------------
             let hrefAttr = '';
-            if (rack.href) {
+            if (link.href) {
                 //minimal escaping so a stray '"' in the URL can't
                 //break out of the attribute
-                const safeHref = rack.href.replace(/"/g, '&quot;');
+                const safeHref = link.href.replace(/"/g, '&quot;');
                 //inline cursor:pointer guarantees the pointer-hand
                 //shows up even if site css sets cursor:default on
                 //.tl-N anchors (likely, since they weren't real links
                 //before). "has-href" class is an extra hook in case
                 //css wants to style real links differently (e.g. an
                 //underline or icon) beyond just the cursor.
-                dix += ' has-href';
+                extraClasses += ' has-href';
                 hrefAttr = ' href="' + safeHref + '" style="cursor:pointer"';
             }
             //-------------------------------------------------------
             // \\// optional real hyperlink
             //-------------------------------------------------------
 
-            const repl = '<a class="tl-' + rack.tplink_ix + dix + '"' + hrefAttr + '>'+ scaption +
+            const repl = '<a class="tl-' + link.index + extraClasses + '"' + hrefAttr + '>'+ caption +
                        '</a>' + (remainder || '');
             return repl;
         }
@@ -390,18 +390,18 @@
 
 
     ///replaces raw words with value from value found in
-    ///collection of collectedDelayedLinks
-    ///runs before tp machine parses fragBody_raw
-    function insertDelayedBatch(fragBody_raw) {
-        if (Object.keys(collectedDelayedLinks).length) {
+    ///collection of delayedLinks
+    ///runs before tp machine parses text
+    function insertsDelayedLinks(text) {
+        if (Object.keys(delayedLinks).length) {
             let regEx = '';
-            eachprop(collectedDelayedLinks, (lnk) => {
-                //these chars "\ [ ] { } ( ) \ ^ $ . | ? * +" must not exist in replaceeKey:
+            eachprop(delayedLinks, (lnk) => {
+                //these chars "\ [ ] { } ( ) \ ^ $ . | ? * +" must not exist in caption:
                 //see https://javascript.info/regexp-escaping
-                //replaceeKey is a "raw word caption": made before as:
-                //      replaceeKey : parsedLink[2],  //anchor caption = original-raw-caption
+                //caption is a "raw word caption": made before as:
+                //      caption : parsedLink[2],  //anchor caption = original-raw-caption
                 //      must have no destroy-reg-ex-chars = [ ] { } ( ) \ ^ $ . | ? * +
-                regEx += (regEx ? '|' : '') + lnk.replaceeKey;
+                regEx += (regEx ? '|' : '') + lnk.caption;
             });
             //***************************************************************
             //matchinig keyword in text must be separated by spacer,brackets,
@@ -412,7 +412,7 @@
             const dividors = '(\\s|\\n|\\r|\\[|\\]|\\(|\\)|' +
                            '\\{|\\}|\\+|\\.|\\*|-|;|,)';
             regEx = new RegExp(dividors + '(' + regEx + ')' + dividors, 'ug');
-            fragBody_raw = fragBody_raw.replace(regEx, function (arg) {
+            text = text.replace(regEx, function (arg) {
                 ///returns full-replacer = full match which
                 ///        is match=leadingDividor+|config|caption||+trailingDividor,
                 ///        this full-replacer is inserted after execution of this "return",
@@ -420,13 +420,13 @@
 
                        //this "match" will be a match-key for future replacement with anchor
                        //match===all===config+key+pipes: aka: ¦v2graph VSarea¦ABFD¦¦
-                       collectedDelayedLinks[arguments[2]].match +
+                       delayedLinks[arguments[2]].match +
 
                        arguments[3];  //trailing spacer: !!it cannot be used in ajacent RegEx if any,
                                       //must: KWA dividorA dividorB KWB, not dividorA is the same as
                                       //dividorB
             });
         }
-        return fragBody_raw;
+        return text;
     }
 })();

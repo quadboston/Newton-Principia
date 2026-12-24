@@ -3,8 +3,8 @@
         cssp, eachprop, globalCss, sconf, topics, topicColors_repo
     } = window.b$l.apptree({
         ssFExportList: {
-            v2_tplinks_2_highlightCss,
-            v2_topics_2_unhighCss,
+            addsTopicHighlightCss,
+            addsTopicCss,
         },
     });
     const ROOT = '.' + cssp + '-approot';
@@ -17,15 +17,15 @@
     //
     //"hover-width" decreases gigantic bold
     ///*************************************************
-    function v2_topics_2_unhighCss() {
-        eachprop(topics.lowtpid_2_glocss8anchorRack, (gcssRack, low_tpID) => {
-            const { fillOpacity, strokeOpacity, rgba_own } = gcssRack;
-            const Rtp = ROOT + ' .tp-' + low_tpID;
-            const tpOpacityLow_str = gcssRack.lowOpacity.toFixed(3);
+    function addsTopicCss() {
+        eachprop(topics.topicStyles, (topicStyle, topicId) => {
+            const { fillOpacity, strokeOpacity, ownColor } = topicStyle;
+            const Rtp = ROOT + ' .tp-' + topicId;
+            const lowOpacity = topicStyle.lowOpacity.toFixed(3);
             let ts = '';
             ts += `
 ${Rtp} {
-    opacity: ${tpOpacityLow_str};
+    opacity: ${lowOpacity};
     fill-opacity: ${fillOpacity};
 
     /* this sets stroke-opacity: 1, but has no effect on L2,3,4 rects because
@@ -34,80 +34,80 @@ ${Rtp} {
 }
 
 ${Rtp}.tofill {
-    fill: ${rgba_own};
+    fill: ${ownColor};
 }
 ${Rtp}.tostroke {
-    stroke: ${rgba_own};
+    stroke: ${ownColor};
 }
 
 ${Rtp}.tocolor {
-    color : ${rgba_own};
+    color : ${ownColor};
 }
 ${Rtp}.tobg {
-    background-color : ${rgba_own};
+    background-color : ${ownColor};
 }
             `;
             //todm move to shape html-element:
             //add on for svg <image>, Oct 23, 2021
             ts += `
-${ROOT} svg image.tp-${low_tpID} {
+${ROOT} svg image.tp-${topicId} {
     opacity : ${sconf.SVG_IMAGE_TOPIC_NON_HOVERED_OPACITY};
 }
-${ROOT} svg .tp-${low_tpID}.hover-width {
+${ROOT} svg .tp-${topicId}.hover-width {
     stroke-width:${sconf.nonhover_width}px;
 }
             `;
-            globalCss.replace(ts, 'glocss-'+low_tpID);
+            globalCss.replace(ts, 'glocss-'+topicId);
         });
     }
 
 
     ///this thing runs in LANDING VI
-    function v2_tplinks_2_highlightCss(nextTplinks) {
-        nextTplinks.forEach((anrack, tplink_ix) => {
-            Object.keys(anrack.tpid2true).forEach(low_tpID => {
-                const Rtp = ROOT + ' .tp-' + low_tpID;
-                const Rix = ROOT + '.tp-' + tplink_ix;
-                const gcssRack = topics.lowtpid_2_glocss8anchorRack[low_tpID];
+    function addsTopicHighlightCss(linksOnPage) {
+        linksOnPage.forEach((link, index) => {
+            Object.keys(link.topicIds).forEach(topicId => {
+                const Rtp = ROOT + ' .tp-' + topicId;
+                const Rix = ROOT + '.tp-' + index;
+                const topicStyle = topics.topicStyles[topicId];
                 let ts = '';
-                const { highOpacity, rgba_own } = gcssRack;
-                const tpOpacityHigh_str = highOpacity.toFixed(3);
+                const { highOpacity, ownColor } = topicStyle;
+                const highOpacity_str = highOpacity.toFixed(3);
                 ts += `
-${Rix} .tp-${low_tpID} {
-    opacity: ${tpOpacityHigh_str};
+${Rix} .tp-${topicId} {
+    opacity: ${highOpacity_str};
 }
                      `;
                     //competes with tobold, do we need all of them?
                     ts += `
-${Rix} .tp-${low_tpID}.tobold,
+${Rix} .tp-${topicId}.tobold,
 
-${Rix} svg text.tp-${low_tpID},
-${Rix} svg tspan.tp-${low_tpID},
-${Rix} span.tp-${low_tpID} {
+${Rix} svg text.tp-${topicId},
+${Rix} svg tspan.tp-${topicId},
+${Rix} span.tp-${topicId} {
     background-color : rgb(${topicColors_repo.highlight}); /* highlight instead of bold */
 }
                     `;
                         ///todm: very crude and wordy stroke width control
                      ts += `
-${Rix} svg .tp-${low_tpID}.tostroke {
+${Rix} svg .tp-${topicId}.tostroke {
     stroke-width:${sconf.default_tp_stroke_width}px;
 }
                     `;
 
 ts += `
 
-${Rix} svg .tp-${low_tpID}.tostroke.hover-width {
+${Rix} svg .tp-${topicId}.tostroke.hover-width {
     stroke-width:${sconf.hover_width}px;
 }
                     `;
                     //todm: can be done via tpOpacityLow = 0;
                     ts += `
-${Rix} .tohidden.tp-${low_tpID} {
+${Rix} .tohidden.tp-${topicId} {
     visibility:visible;
 }
                 `;
                 globalCss.update(ts,
-                    'glocss-id-' + low_tpID + '-glocss-ix-'+tplink_ix);
+                    'glocss-id-' + topicId + '-glocss-ix-'+index);
             });
         });
     }

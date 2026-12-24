@@ -1,10 +1,10 @@
 (function () {
     const {
         ns, nsmethods, haz, eachprop,
-        fconf, sconf, rg, sDomF, topicColors_repo, lowtpid_2_glocss8anchorRack,
+        fconf, sconf, rg, sDomF, topicColors_repo, topicStyles,
     } = window.b$l.apptree({
         ssFExportList: {
-            lowtpid__2__glocss8anchorRack,
+            setsTopicStyles,
         },
     });
     sDomF.toCssIdentifier = nsmethods.toCssIdentifier;
@@ -13,16 +13,16 @@
 
 
     ///assigns colors to topics,
-    ///     assigns either zebra-colors or "tpcolarr"s,
-    ///     sets gcssRack props including low8high signature which is =
+    ///     assigns either zebra-colors or "fixedColor"s,
+    ///     sets topicStyle props including low8high signature which is =
     ///     { rgb, rgba_low, rgba_high, lowOpacity, highOpacity }
-    function lowtpid__2__glocss8anchorRack() {
-        eachprop(lowtpid_2_glocss8anchorRack,
-                  (gcssRack, low_tpID, tcount, allTopicsCount) => {
-            const fc = haz(gcssRack, 'tpcolarr');
+    function setsTopicStyles() {
+        eachprop(topicStyles,
+                  (topicStyle, topicId, tcount, allTopicsCount) => {
+            const fc = haz(topicStyle, 'fixedColor');
             let lh;
             if (fc) {
-                colArray_2_flags(gcssRack);
+                setsFixedColorStyle(topicStyle);
                 return;
             } else {
                 ////***********************************************
@@ -45,24 +45,24 @@
                 );
             }
             //lh==={ rgba_low, rgba_high, lowOpacity, highOpacity }
-            Object.assign(gcssRack, lh);
-            gcssRack.rgba_own = gcssRack.rgba_low;
+            Object.assign(topicStyle, lh);
+            topicStyle.ownColor = topicStyle.rgba_low;
         });
     }
 
-    function colArray_2_flags(gcssRack) {
-        const colorArray = haz(gcssRack, 'tpcolarr');
+    function setsFixedColorStyle(topicStyle) {
+        const colorArray = haz(topicStyle, 'fixedColor');
         const { rgb, rgba } = ns.arr2rgb_rgba(colorArray);
         const ownHighOp = colorArray[4];
         const ownFlag = !!(ownHighOp || ownHighOp === 0);
-        gcssRack.forAnchor = rgba; //patch
+        topicStyle.forAnchor = rgba; //patch
         if (ownFlag) {
             ////low and high opacity do exist,
             ////moves them in global css,
             ////(and removes them from own color)
-            gcssRack.highOpacity = ownHighOp;
-            gcssRack.lowOpacity = colorArray[3];
-            gcssRack.rgba_own = rgb;
+            topicStyle.highOpacity = ownHighOp;
+            topicStyle.lowOpacity = colorArray[3];
+            topicStyle.ownColor = rgb;
         } else {
             ////high opacity does not exist,
             ////preserves own color and takes
@@ -70,22 +70,22 @@
             if (fconf.sappId === 'b1sec2prop1' ||
                 fconf.sappId === 'b1sec2prop2'
             ) {
-                gcssRack.highOpacity = sconf.TP_OPACITY_HIGH;
-                gcssRack.lowOpacity = sconf.TP_OPACITY_LOW;
+                topicStyle.highOpacity = sconf.TP_OPACITY_HIGH;
+                topicStyle.lowOpacity = sconf.TP_OPACITY_LOW;
             } else {
-                if (hasHigherOpacity(gcssRack)) {
-                    gcssRack.highOpacity = sconf.AREA_HIGHLIGHT_OPACITY;
-                    gcssRack.lowOpacity = sconf.AREA_DEFAULT_OPACITY;
+                if (hasHigherOpacity(topicStyle)) {
+                    topicStyle.highOpacity = sconf.AREA_HIGHLIGHT_OPACITY;
+                    topicStyle.lowOpacity = sconf.AREA_DEFAULT_OPACITY;
                 } else {
-                    gcssRack.highOpacity = gcssRack.lowOpacity = 1;
+                    topicStyle.highOpacity = topicStyle.lowOpacity = 1;
                 }
             }
-            gcssRack.rgba_own = rgba;
+            topicStyle.ownColor = rgba;
         };
 
-        const rgX = haz(rg, gcssRack.camelId);
-        gcssRack.strokeOpacity = 1;
-        gcssRack.fillOpacity = 1;
+        const rgX = haz(rg, topicStyle.camelId);
+        topicStyle.strokeOpacity = 1;
+        topicStyle.fillOpacity = 1;
 
         const classmark = haz(rgX, 'classmark');
         if (classmark) {
@@ -94,17 +94,17 @@
             const tostroke = !!classmark.match(/(\s+|^)tostroke(\s+|$)/);
 
             if (tofill && !tostroke) {
-                gcssRack.strokeOpacity = 0;
+                topicStyle.strokeOpacity = 0;
             }
             if (!tofill && tostroke) {
-                gcssRack.fillOpacity = 0;
+                topicStyle.fillOpacity = 0;
             }
         }
     }
 
     // kludge
-    function hasHigherOpacity(gcssRack) {
-        return typeof gcssRack['tpcolarr'][3] === 'number';
+    function hasHigherOpacity(topicStyle) {
+        return typeof topicStyle['fixedColor'][3] === 'number';
     }
 
 

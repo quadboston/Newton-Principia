@@ -78,7 +78,7 @@ Essay's structure
     
     The content-text is a mix of LaTeX text and HTML.
     Between HTML tags, there is an ordinary text which can have any characters except,
-    obviously, LaTeX escape chars, except upper-level-exegs separators, and except
+    obviously, LaTeX escape chars, except upper-level-essays separators, and except
     ordinary HTML-special chars:
         &, >, < ( html specials ). However in plain text, &amp; &gt; &lt; can be used.
 
@@ -103,7 +103,7 @@ More details if active-fragment implementation is of interest.
         The key 'static' is reserved ( for non-JSON content ).
     For above example, the active area in final text in running program has class like:
     "active-right exeg-frag".
-    Example in app source code: src/base/parser/essay-html.js::builtFrags_2_dom8mj()
+    Example in app source code: src/base/parser/essay-html.js::addsFragmentToSubessay()
         //-------------------------------------------------------
         // //\\ sets css-machinery for reverse-action
         //      ===from-media---to---text
@@ -126,7 +126,7 @@ More details if active-fragment implementation is of interest.
 
 
 references.html,
-    if provided, sets common footer for all exegs.
+    if provided, sets common footer for all essays.
 
 
 

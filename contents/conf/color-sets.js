@@ -115,7 +115,7 @@
             //***************************************************
             // //\\ tp color
             //===================================================
-            //takes precedence in: ssF.lowtpid__2__glocss8anchorRack
+            //takes precedence in: ssF.setsTopicStyles
 
             //this solution is not good:
             //some lemmas need bright red, but
@@ -133,7 +133,7 @@
             //---------------------------------------------------
             // //\\ tp color opacity
             //---------------------------------------------------
-            //affects only ssF.lowtpid__2__glocss8anchorRack
+            //affects only ssF.setsTopicStyles
             //does not affect text anchor colors, but does affect both model and table together
             TP_OPACITY_LOW: 0.5, // applied to 'topicColors_elected' in page's sconf.js
 

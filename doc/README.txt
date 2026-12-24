@@ -68,14 +68,14 @@ correcspondingly in code. These string are keys in Book-text segments in form:
 ...
 
 
-exegs - array of compiled essays of lemma
+essays - array of compiled essays of lemma
 //its structure is seen from the following itetrator:
 //==============================================
 // //\\ sapwns script-embedded-in-text to html
 //==============================================
-eachprop( exegs, ( logic_phaseAspects, logic_phase_id ) => {
-    eachprop( logic_phaseAspects, ( exAspect, aspect_id ) => {
-        exAspect.subexegs.forEach( ( subexeg, exegId ) => {
+eachprop( essays, ( phaseEssays, logic_phase_id ) => {
+    eachprop( phaseEssays, ( essay, aspect_id ) => {
+        essay.subessays.forEach( ( subessay, exegId ) => {
 
 
 

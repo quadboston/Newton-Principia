@@ -3,19 +3,19 @@
         ns, haz, fapp, sconf, topics, topicColors_repo
     } = window.b$l.apptree({
         ssFExportList: {
-            topics_anchor_css,
+            setsUpTopicLinks,
         },
     });
     return;
 
 
-    function topics_anchor_css() {
+    function setsUpTopicLinks() {
         let styleStr = '';
-        const nextTplinks = [];
+        const linksOnPage = [];
 
         const allAnchors = fapp.fappRoot$().querySelectorAll('a');
         if (allAnchors) {
-            const anchors__cssHighlighter = { value: '' };
+            const linkCss = { value: '' };
 
             ///at this point, anchors should be completely prepared
             ///with given design, we cannot index anchors before,
@@ -25,58 +25,58 @@
                 const cls = anchor.className;
                 const match = cls.match(/tl-(\S*)/);
                 if (!match) return;
-                const tplink_ix = parseInt(match[1]);
-                const anrack    = topics.anix2anrack[tplink_ix];
-                assigns_color_to_anchor({ anrack, anchors__cssHighlighter, });
-                setsAnchor_mouseHighlightEvents(anchor, tplink_ix);
-                nextTplinks[tplink_ix] = anrack;
+                const index = parseInt(match[1]);
+                const link    = topics.topicLinks[index];
+                buildsLinkCss({ link, linkCss, });
+                highlightsTopicsOnHover(anchor, index);
+                linksOnPage[index] = link;
             });
             //anchor colors
-            styleStr += anchors__cssHighlighter.value;
+            styleStr += linkCss.value;
         }
-        return { styleAnchors: styleStr, nextTplinks };
+        return { styleAnchors: styleStr, linksOnPage };
     }
 
 
     ///-----------------------------
     /// assigns color to anchor
     ///-----------------------------
-    function assigns_color_to_anchor({
-        anrack,
-        anchors__cssHighlighter,
+    function buildsLinkCss({
+        link,
+        linkCss,
     }) {
-        const tplink_ix = anrack.tplink_ix;
-        const tpIDs = Object.keys(anrack.tpid2true);
+        const index = link.index;
+        const topicIds = Object.keys(link.topicIds);
 
         const notfocusOp_str = sconf.ANCHOR_TOPIC_OPACITY_NOT_IN_FOCUS.toFixed(3);
         const focusOp_str = sconf.ANCHOR_TOPIC__OPACITY_IN_FOCUS.toFixed(3)
-        const fixedCol = haz(anrack, 'tpcolarr');
+        const fixedCol = haz(link, 'fixedColor');
         //selects the very first color-operand from anchor
-        const gcssRack = topics.lowtpid_2_glocss8anchorRack[tpIDs[0]];
+        const topicStyle = topics.topicStyles[topicIds[0]];
         let rgba_high;
         if (fixedCol) {
             rgba_high = ns.arr2rgb_a(fixedCol[0], fixedCol[1], fixedCol[2], 1);
-        } else if (tpIDs.length === 0) {
+        } else if (topicIds.length === 0) {
             ////safety case: no topics exist in collection,
             ////setting default anchor color
             rgba_high = sconf.ANCHOR_DEFAULT_COLOR;
         } else {
-            ////anrack which comprised of more than one topics,
+            ////link which comprised of more than one topics,
             //.gets color of the first topic in link's topics collection
-            rgba_high = gcssRack.rgba_high;
+            rgba_high = topicStyle.rgba_high;
         }
-        const forAnchor = (gcssRack && gcssRack.forAnchor) || rgba_high; //patch
+        const forAnchor = (topicStyle && topicStyle.forAnchor) || rgba_high; //patch
 
         rgba_high = forAnchor.replace(/,[^,]+$/, ',' +
                         sconf.ANCHOR_OPACITY_HIGH + ')');
 
         //  apparently padding highlighted anchor does bloat MathJax font,
         //  so, padding is disabled
-        const tplink_str = 'a.tl-'+tplink_ix;
+        const tplink_str = 'a.tl-'+index;
 
         const baseColor = adjustRGBA(rgba_high);
 
-        anchors__cssHighlighter.value += `
+        linkCss.value += `
             ${tplink_str} {
                border-radius : 4px;
                color         : ${baseColor};
@@ -110,7 +110,7 @@
         return `rgba(${r}, ${g}, ${b}, ${a})`;
     }
 
-    function setsAnchor_mouseHighlightEvents(anchor, coreName) {
+    function highlightsTopicsOnHover(anchor, coreName) {
         anchor.addEventListener('mouseover', ev => {
             fapp.fappRoot$.addClass('tp-' + coreName);
         });

@@ -68,13 +68,13 @@ Former tp-model.
 
     3.
         rgba_low (ie opacity) in 'topic-colors" is simply ignored in anchor-tp-links,
-        anrack = anid2anrack[ tplinkConf ] still keeps low opacity info
+        link = topicLinksByConfig[ config ] still keeps low opacity info
 
     4.
         normalizedIds_2_entireLemmaTopics still preserves low opacity array and adds merged and
         converted rgba_low, rgba_high.
             normalizedIds_2_entireLemmaTopics[ wwCase( topicId_ ) ] = {
-                'tpcolarr' : colorArray,
+                'fixedColor' : colorArray,
                 ...
                 rgba_low :   //from sconf...opacity if any or from default
                 rgba_high

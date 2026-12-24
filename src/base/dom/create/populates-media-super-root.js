@@ -7,7 +7,7 @@
         amode,
         ssF,
         stdMod, rg,
-        exegs, rgtools,
+        essays, rgtools,
     } = window.b$l.apptree({});
     fmethods.populate_mediaSuperRoot = populate_mediaSuperRoot;
     fmethods.cre__medRootDetails = cre__medRootDetails;
@@ -199,12 +199,12 @@
         // \\// hides all media before visualizing in relevant egreg-GUI
 
         //todo img load scenarios: remove timeout from load/resize ...
-        ns.eachprop(exegs, (theor, tkey) => {
-            ns.eachprop(theor, (exAspect, akey) => {
-                exAspect.subexegs.forEach(() => {
+        ns.eachprop(essays, (theor, tkey) => {
+            ns.eachprop(theor, (essay, akey) => {
+                essay.subessays.forEach(() => {
                     ///============================================================
-                    /// does images and CSS-visibility-machine for root of subexeg,
-                    ///      meaningly: only for first subexeg,
+                    /// does images and CSS-visibility-machine for root of subessay,
+                    ///      meaningly: only for first subessay,
                     ///============================================================
                     var imgRk = stdMod.imgRk;
                     if (has(imgRk, 'src')) return;

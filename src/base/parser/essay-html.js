@@ -1,12 +1,12 @@
 (function () {
     const {
         ns, $$, cssp, globalCss, eachprop, haz,
-        sDomN, sDomF, ssD, ssF, exegs,
+        sDomN, sDomF, ssD, ssF, essays,
         amode, userOptions
     } = window.b$l.apptree({
         ssFExportList: {
-            exegs_2_frags,
-            frags__2__dom_css_mjax_tpanchors,
+            splitsEssaysIntoFragments,
+            buildsEssays,
         },
     });
 
@@ -22,53 +22,53 @@
 
 
     ///===================================================================
-    ///Splits bodyscript-of-exegesis into array of "active"-fragments.
+    ///Splits script-of-exegesis into array of "active"-fragments.
     ///Attaches this array to exegesis.
     ///Fragments which is active is parsed into object.
-    ///After this, the lowest node in exegs construct is
-    ///subexeg = {
-    ///     activeFrags //"physical content"
-    ///     bodyscript { subessay : "text string, non-structured physical content" }
+    ///After this, the lowest node in essays construct is
+    ///subessay = {
+    ///     fragments //"physical content"
+    ///     script { subessay : "text string, non-structured physical content" }
     ///
-    ///     essayHeader
+    ///     header
     ///     classStr
     ///     ...
     ///}
     ///===================================================================
-    function exegs_2_frags() {
+    function splitsEssaysIntoFragments() {
         //will collect unique keys for aspect, logical_phase, and subessay keynames:
-        const allTkeys = {};
-        const allAkeys = {};
-        const allSkeys = {};
+        const phaseIds = {};
+        const aspectIds = {};
+        const subessayIds = {};
 
         //==============================================
         // //\\ sapwns script-embedded-in-text to html
         //==============================================
-        eachprop(exegs, (logic_phaseAspects, logic_phase_id) => {
-            allTkeys[logic_phase_id] = true;
-            eachprop(logic_phaseAspects, (exAspect, aspect_id) => {
-                allAkeys[aspect_id] = true;
-                exAspect.subexegs.forEach((subexeg, exegId) => {
-                    const subessay = subexeg.essayHeader.subessay;
-                    subexeg.classStr = 'original-text ' +
+        eachprop(essays, (phaseEssays, logic_phase_id) => {
+            phaseIds[logic_phase_id] = true;
+            eachprop(phaseEssays, (essay, aspect_id) => {
+                aspectIds[aspect_id] = true;
+                essay.subessays.forEach((subessay, index) => {
+                    const subessayId = subessay.header.subessay;
+                    subessay.classStr = 'original-text ' +
                         logic_phase_id + ' ' + aspect_id +
-                        ' subessay-' + subessay;
-                    //we do assume that exegId are already
+                        ' subessay-' + subessayId;
+                    //we do assume that index are already
                     //converted to subessay "human names" where possible:
-                    allSkeys[subessay] = true;
+                    subessayIds[subessayId] = true;
 
                     //-----------------------------------------------------
                     // //\\ preliminary prepasing to extract active content
                     //-----------------------------------------------------
-                    const bodySplit = subexeg.bodyscript.split(ACTION_SPLITTER);
+                    const bodySplit = subessay.script.split(ACTION_SPLITTER);
 
-                    //Creates array of subexeg.activeFrags.
+                    //Creates array of subessay.fragments.
                     //Elements of this array are atomic fragments which are either text or
                     //JSON object which sets digram2text-action.
                     //The action defines what fragment displays:
                     //the action looks for application state and by this state
                     //displays fragment's content.
-                    const activeFrags = bodySplit.map(function (splittee) {
+                    const fragments = bodySplit.map(function (splittee) {
                         if (splittee.indexOf(ACTION_INDICATOR) === 0) {
                             return JSON.parse(splittee.substring(1));
                         } else {
@@ -80,7 +80,7 @@
                     //-----------------------------------------------------
 
                     //array of JS-objects or strings of active Fragment text units
-                    subexeg.activeFrags = activeFrags; //obtained by ACTION_SPLITTER = /¿/
+                    subessay.fragments = fragments; //obtained by ACTION_SPLITTER = /¿/
                 });
             });
         });
@@ -89,30 +89,30 @@
         //==============================================
         // //\\ unhiders
         //it is made dynamic because states do depend on lemma's text
-        let hideeCss = '';
-        eachprop(allTkeys, (prop, kname) => {
-            hideeCss += (hideeCss ? ',\n' : '\n') +
+        let visibilityCss = '';
+        eachprop(phaseIds, (prop, kname) => {
+            visibilityCss += (visibilityCss ? ',\n' : '\n') +
             `svg.bsl--svgscene.logic_phase--${kname} .logic_phase--${kname}`;
         });
-        eachprop(allAkeys, (prop, kname) => {
-            hideeCss += (hideeCss ? ',\n' : '\n') +
+        eachprop(aspectIds, (prop, kname) => {
+            visibilityCss += (visibilityCss ? ',\n' : '\n') +
             `svg.bsl--svgscene.aspect--${kname} .aspect--${kname}`;
         });
-        eachprop(allSkeys, (prop, kname) => {
-            hideeCss += (hideeCss ? ',\n' : '\n') +
+        eachprop(subessayIds, (prop, kname) => {
+            visibilityCss += (visibilityCss ? ',\n' : '\n') +
             `svg.bsl--svgscene.subessay--${kname} .subessay--${kname}`;
         });
-        hideeCss = `
+        visibilityCss = `
             /* facilitates visibility for flagged control and amode: */
             .bsl--svgscene .hidee
             {
                 display : none;
     }
-        ` +  hideeCss + `
+        ` +  visibilityCss + `
             {
                 display : block;
             }`;
-        ns.globalCss.update(hideeCss);
+        ns.globalCss.update(visibilityCss);
         // \\// unhiders
     }
 
@@ -122,18 +122,18 @@
     ///
     ///called from main.js::bgImagesAreLoaded()...
     ///
-    function frags__2__dom_css_mjax_tpanchors() {
+    function buildsEssays() {
         //***********************************************************
         //contains //Frag. step I.
-        exegs__2__dom_indexedLinks_indexedTopics();
+        createsSubessaysDom();
         //***********************************************************
 
         //***********************************************************
         //Frag. step Ib. Colors.
-        ssF.lowtpid__2__glocss8anchorRack();
+        ssF.setsTopicStyles();
         ///Frag. step II. Norm. and anchor-texts and
         ///Frag. step III. Html and global-css-visib-of-active-category.
-        exegs__2__tpAn8dom8css8mjax();
+        fillsSubessaysWithText();
         //***********************************************************
 
         //***********************************************************
@@ -141,12 +141,12 @@
         //-----------------------------------------------------------
 
         ///Frag. step IV. Text anchors.
-        const { styleAnchors, nextTplinks } = ssF.topics_anchor_css();
+        const { styleAnchors, linksOnPage } = ssF.setsUpTopicLinks();
 
         ///Frag. step V. Unhighlighted global CSS.
-        ssF.v2_topics_2_unhighCss();
+        ssF.addsTopicCss();
         ///Frag. step VI. Highlighted global CSS.
-        ssF.v2_tplinks_2_highlightCss(nextTplinks);
+        ssF.addsTopicHighlightCss(linksOnPage);
         //inserts tp-highlight-machinery css into html-document
         globalCss.update(styleAnchors, 'style8afrag8media8anchors-anchors');
         //***********************************************************
@@ -154,43 +154,43 @@
 
 
     ///builds
-    ///         subexeg.subessayCaption
-    ///         subexeg.subessayMenuItem$
-    ///         subexeg.domEl$
-    ///collects fragment__collectsRawTpLinks
+    ///         subessay.subessayCaption
+    ///         subessay.menuItem$
+    ///         subessay.domEl$
+    ///collects collectsTopicLinks
     ///contains //Frag. step I.
     /*
         todm: dom and menu are messed with links and topics
-                    anrack.tpid2true[ tpid_lowcase ] = true;
+                    link.topicIds[ tpid_lowcase ] = true;
                     sn( tpid_lowcase, l caseId2allLemTopics );
     */
-    function exegs__2__dom_indexedLinks_indexedTopics() {
-        eachprop(exegs, (logic_phaseAspects) => {
-            eachprop(logic_phaseAspects, (exAspect) => {
-                exAspect.subexegs.forEach((subexeg, exegId) => {
-                    subexeg.cssCls = ' subessay-menuitem-id-' + exegId;
+    function createsSubessaysDom() {
+        eachprop(essays, (phaseEssays) => {
+            eachprop(phaseEssays, (essay) => {
+                essay.subessays.forEach((subessay, index) => {
+                    subessay.cssCls = ' subessay-menuitem-id-' + index;
                     //====================================================
                     // //\\ creates subessay's doms for text and
                     //      subessay menuItem
                     //====================================================
-                    if (userOptions.shouldShowSubessayMenu(exAspect)) {
-                        subexeg.subessayCaption =
-                                haz(subexeg.essayHeader, 'subessayCaption') ||
-                                haz(subexeg.essayHeader, 'menuCaption') ||
-                                subexeg.essayHeader.subessay;
-                        subexeg.subessayMenuItem$ = $$
+                    if (userOptions.shouldShowSubessayMenu(essay)) {
+                        subessay.menuCaption =
+                                haz(subessay.header, 'subessayCaption') ||
+                                haz(subessay.header, 'menuCaption') ||
+                                subessay.header.subessay;
+                        subessay.menuItem$ = $$
                           .c('div')
-                          .html(subexeg.subessayCaption)
+                          .html(subessay.menuCaption)
                           //... wrong wording ... not "toggler" but
                           //    "subessay-selector" === "menu-item"
                           .cls('subessay-toggler highlight-text-disabled' +
-                               subexeg.cssCls)
+                               subessay.cssCls)
                           .e('click', () => {
                                 let url = window.location.href;
-                                const subessayId = subexeg.essayHeader.subessay;
+                                const subessayId = subessay.header.subessay;
                                 const needsReload = isReloadNeeded(url, subessayId);
                                 if (!needsReload) {
-                                    virtualSubessayClick(subexeg);
+                                    choosesSubessay(subessay);
                                 }
                                 const match = url.includes('subessayId=');
                                 if (match) {
@@ -207,11 +207,11 @@
                           })
                           ;
                     }
-                    subexeg.domEl$ = $$
+                    subessay.domEl$ = $$
                       .c('div')
-                      .cls(subexeg.classStr)
+                      .cls(subessay.classStr)
                       ;
-                    subexeg.domEl = subexeg.domEl$();
+                    subessay.domEl = subessay.domEl$();
                     //====================================================
                     // \\// creates subessay's doms for text and menuItem
                     //====================================================
@@ -221,20 +221,20 @@
                     // //\\ does nothing for html-body
                     //===========================================================
                     ///collecting |...|..|| anchor-topics and
-                    //      sn( 'collectedDelayedLinks', ssD, [] ),
-                    ///subexeg.activeFrags are obtained by ACTION_SPLITTER = /¿/
+                    //      sn( 'delayedLinks', ssD, [] ),
+                    ///subessay.fragments are obtained by ACTION_SPLITTER = /¿/
                     ///   they are non-unJSONED-active Fragment text units
-                    ///rawActiveFrag and rawActFrValue are obtained from Book
+                    ///fragment and text are obtained from Book
                     ///with help by ACTION_SPLITTER = /¿/
-                    subexeg.activeFrags.forEach(function (rawActiveFrag) {
-                        if (typeof (rawActiveFrag) === 'object') {
-                            eachprop(rawActiveFrag, (rawActFrValue) => {
-                                ssF.fragment__collectsRawTpLinks(rawActFrValue);
+                    subessay.fragments.forEach(function (fragment) {
+                        if (typeof (fragment) === 'object') {
+                            eachprop(fragment, (text) => {
+                                ssF.collectsTopicLinks(text);
                             });
                         } else {
-                            //.strange why TOP_ANCH_REG_gu (with flag "g") works
-                            //.and TOP_ANCH_REG_u does not
-                            ssF.fragment__collectsRawTpLinks(rawActiveFrag);
+                            //.strange why ALL_TOPIC_LINKS_REG (with flag "g") works
+                            //.and TOPIC_LINK_REG does not
+                            ssF.collectsTopicLinks(fragment);
                         }
                     });
                     //===========================================================
@@ -250,24 +250,24 @@
                 //      this visibility,
                 //************************************************************
                 ///puts togglers on top
-                if (userOptions.shouldShowSubessayMenu(exAspect)
+                if (userOptions.shouldShowSubessayMenu(essay)
                 ) {
-                    const subessayMenuContainer$ = exAspect.subessayMenuContainer$ = $$
+                    const menu$ = essay.menu$ = $$
                         .c('div')
                         .cls('subessay-menu-container highlight-text-disabled')
                         .to(sDomN.essaionsRoot$)
                         ;
-                    exAspect.subexegs.forEach((subexeg) => {
-                        subexeg.subessayMenuItem$.to(subessayMenuContainer$);
+                    essay.subessays.forEach((subessay) => {
+                        subessay.menuItem$.to(menu$);
                         $$.c('span')
-                            .addClass(subexeg.cssCls)
+                            .addClass(subessay.cssCls)
                             .html('<br>')
-                            .to(subessayMenuContainer$);
+                            .to(menu$);
                     });
                 }
                 ///puts bodies to the bottom
-                exAspect.subexegs.forEach((subexeg) => {
-                    subexeg.domEl$.to(sDomN.essaionsRoot$);
+                essay.subessays.forEach((subessay) => {
+                    subessay.domEl$.to(sDomN.essaionsRoot$);
                 });
                 //************************************************************
                 // \\// here page content injects into html for the first time
@@ -291,8 +291,8 @@
                !(atEllipse && goingToEllipse);
     }
 
-    function virtualSubessayClick(subexeg) {
-        amode.subessay = subexeg.essayHeader.subessay;
+    function choosesSubessay(subessay) {
+        amode.subessay = subessay.header.subessay;
         sDomF.menu2lemma(!!'amodel2app_8_extraWork');
     }
 
@@ -300,32 +300,32 @@
     ///Includes step II and III:
     ///Frag. step II. Norm. and anchor-texts and
     ///Frag. step III. Html and global-css-visib-of-active-category.
-    function exegs__2__tpAn8dom8css8mjax() {
-        eachprop(exegs, (logic_phaseAspects, mcat_id) => {
-            eachprop(logic_phaseAspects, (exAspect, scat_id) => {
-                exAspect.subexegs.forEach((subexeg) => {
-                    subexeg.built_act8stat_fragments_texts = [];
+    function fillsSubessaysWithText() {
+        eachprop(essays, (phaseEssays, logic_phase_id) => {
+            eachprop(phaseEssays, (essay, aspect_id) => {
+                essay.subessays.forEach((subessay) => {
+                    subessay.built_act8stat_fragments_texts = [];
 
                     ///essay is comprised of fragments; active fragments
                     ///will get css-class which makes them visitble when
                     ///in some application state this class is assigned to top html-parent,
-                    ///subexeg.activeFrags are non-unJSONED-active Fragment text units,
-                    subexeg.activeFrags.forEach(function (rawActiveFrag, tix) {
-                        subexeg.built_act8stat_fragments_texts[tix] = {
+                    ///subessay.fragments are non-unJSONED-active Fragment text units,
+                    subessay.fragments.forEach(function (fragment, tix) {
+                        subessay.built_act8stat_fragments_texts[tix] = {
                             //text ready to be inserted in html with anchor-sripts
                             //converted to anchor text,
                             htmlReadyFragText_racks:
-                                ssF.rawFragments2htmlText(
-                                    rawActiveFrag
+                                ssF.convertsTopicLinksToHtml(
+                                    fragment
                                 )
                         };
                     });
 
-                    subexeg.built_act8stat_fragments_texts.forEach(function (bFrag, fix) {
+                    subessay.built_act8stat_fragments_texts.forEach(function (bFrag, fix) {
                         ///converts frags-texts into html
                         eachprop(bFrag.htmlReadyFragText_racks, (htmlReadyRack, fid) => {
-                            builtFrags_2_dom8mj(
-                                subexeg.domEl, htmlReadyRack, fid);
+                            addsFragmentToSubessay(
+                                subessay.domEl, htmlReadyRack, fid);
                         });
                     });
                 });
@@ -336,7 +336,7 @@
 
     ///Frag. step III. Html and global-css-visib-of-active-category.
     ///main sub. placing prof-script-fragments-txt into html-dom$
-    function builtFrags_2_dom8mj(
+    function addsFragmentToSubessay(
         parentDomEl,
 
         //rack for placeholder dom$, rack must already contain text
@@ -375,7 +375,7 @@
         //-------------------------------------------------------
         // //\\ sets global css for real-link topic-anchors
         //      (anchors that also carry *href*URL, marked with
-        //      the "has-href" class in replWithAnchor above).
+        //      the "has-href" class in buildsAnchor above).
         //      no underline at rest, underline on hover/focus,
         //      so readers can tell which highlighted terms are
         //      also clickable links, vs. highlight-only ones.

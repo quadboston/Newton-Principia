@@ -1,7 +1,7 @@
 (function () {
     var {
         sn, $$, nsmethods, haz, has, han, nssvg,
-        sconf, sDomF, ssF, lowtpid_2_glocss8anchorRack, rg, toreg,
+        sconf, sDomF, ssF, topicStyles, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
@@ -77,8 +77,8 @@
 
             ///shapes without pName presribed in Topics do
             ///paint colors in own attributes
-            var low_tpID = nsmethods.toCssIdentifier(pName);
-            var tpactive = haz(lowtpid_2_glocss8anchorRack, low_tpID);
+            var topicId = nsmethods.toCssIdentifier(pName);
+            var tpactive = haz(topicStyles, topicId);
             if (!tpactive) {
                 argsvg.fill = pt.fill;
                 argsvg.stroke = pt.stroke;

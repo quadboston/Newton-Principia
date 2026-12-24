@@ -20,12 +20,12 @@
     var topicColors_repo = sn('fixed-colors', ssD);
     var topicColors_repo_camel2col = sn('fixed-colors-original-id', ssD);
     var wrkwin      = sn('wrkwin', ssD); //work window
-    var exegs       = sn('exegs', ssD);
+    var essays      = sn('essays', ssD);
     var capture     = sn('capture', ssD);
     var topics      = sn('topics', ssD);
-    var lowtpid_2_glocss8anchorRack = sn('lowtpid_2_glocss8anchorRack', topics);
-    var anid2anrack   = sn('anid2anrack', topics);
-    var anix2anrack   = sn('anix2anrack', topics, []);
+    var topicStyles = sn('topicStyles', topics);
+    var topicLinksByConfig = sn('topicLinksByConfig', topics);
+    var topicLinks  = sn('topicLinks', topics, []);
 
     //lemma-dependent lemma-subapplication (aka lemma-class-instance functions in Java)
     var sapp        = sn('sapp');
@@ -148,13 +148,13 @@
             topos: sapp.topos,
             toreg: sapp.toreg,
 
-            rgtools, wrkwin, exegs,
+            rgtools, wrkwin, essays,
 
             capture,
             topics,
-            lowtpid_2_glocss8anchorRack,
-            anid2anrack,
-            anix2anrack,
+            topicStyles,
+            topicLinksByConfig,
+            topicLinks,
 
             sapp,
             amode,

@@ -71,7 +71,7 @@
         DRAGGER_TOLERANCE: 15, // distance from point that is draggable
 
         //since ver 1931 was automated from contents
-        //as of ver 2955 is created automatically in content2exegs.js
+        //as of ver 2955 is created automatically in src/base/parser/load-essays.js
         //dragPointDecoratorClasses : [],
         //[ 'aspect--video', 'aspect--english', 'aspect--xixcentury' ],
 

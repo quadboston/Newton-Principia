@@ -60,9 +60,9 @@ function sconf_points8lines() {
         //also set the triangle color in the model area.
         //If these are removed the triangles
         //default to red and green "zebra-colors"
-        //(for more see "colors-lib.js" section
+        //(for more see "src/base/parser/topic-colors.js" section
         //"generates pseudo-random zebra colors" in function
-        //lowtpid__2__glocss8anchorRack).
+        //setsTopicStyles).
         "SBC": givenColor,
         "SCD": givenColor,
         "SDE": givenColor,
