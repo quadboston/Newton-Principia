@@ -1,85 +1,66 @@
+//Fits the page to the window.  On desktop the essay is on the left and the
+//diagram with its legend on the right, with a divider between them that the
+//reader can drag.  On mobile the essay, the diagram and its legend are
+//stacked, in that order.
+//
+//The diagram is an svg element, drawn over the book's picture.  Where there's
+//room, the svg element is wider than the picture:
+//
+//  |<-------------------- simSceneW -------------------->|
+//  |<------------------ svgSceneW ------------------>|
+//  |<- bgImgOffset ->|<----- bgImgW ----->|
+//                    the book's picture
 (function () {
-    const { ns, haff, wrkwin, fconf, sconf, ssF, sDomN, stdMod, }
+    const { ns, haff, wrkwin, fconf, sconf, ssF, sDomN, stdMod }
         = window.b$l.apptree({});
-    wrkwin.laysOutPage =
-           laysOutPage;
-    wrkwin.sizesDiagramContainers = sizesDiagramContainers;
-    wrkwin.setsSvgViewBox = setsSvgViewBox;
-    wrkwin.calculateSliderWidth = calculateSliderWidth;
+    wrkwin.laysOutPage = laysOutPage;
+    wrkwin.sizesDiagram = sizesDiagram;
     return;
 
 
-    ///=============================================================================
-    /// //\\ restricts and sets super root and text pane sizes,
-    //       main resize engine manager,
-    ///      used in resize and in master-divider-slider
-    ///=============================================================================
-    function laysOutPage(
-             dividerMove,
-             doDividerSynch,
-    ) {
-        // legend tables shown only in some subessays must be shown or
-        // hidden for the current one before the legend is measured
-        haff(ssF, 'updatesLegendTablesDisplay');
-        if (
-            //isMobile
-            ns.widthThresholds[fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD]()
-        ) {
+    //dividerMove is given only while the reader drags the divider: how far,
+    //in pixels, it is from where the drag started
+    function laysOutPage(dividerMove) {
+        //shows the legend tables of the current subessay, and hides the
+        //others, before the legend is measured
+        ssF.updatesLegendTablesDisplay();
+
+        const isMobile =
+            ns.widthThresholds[fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD]();
+        if (isMobile) {
             wrkwin.laysOutMobile();
         } else {
-            wrkwin.laysOutDesktop({
-                dividerMove,
-                doDividerSynch,
-            });
+            wrkwin.laysOutDesktop(dividerMove);
         }
         haff(stdMod, 'model8media_upcreate');
     }
-    ///========================================================
-    /// \\// restricts and sets super root and text pane sizes,
-    ///========================================================
 
 
-    function sizesDiagramContainers() {
-        sDomN.simSScene$
-            .css('width', stdMod.simSceneW.toFixed(1) + 'px')
-            .css('height', stdMod.simSceneH.toFixed(1) + 'px')
-            ;
-        stdMod.simScene$
-            .css('width', stdMod.simSceneW.toFixed(1) + 'px')
-            .css('height', stdMod.simSceneH.toFixed(1) + 'px')
-            ;
-    }
+    //sizes the diagram and the elements around it; all sizes are in pixels,
+    //except viewBoxH, which is in the units of the svg element's viewBox
+    function sizesDiagram({
+        bgImgW,
+        bgImgOffset,
+        svgSceneW,
+        viewBoxH,
+        simSceneW,
+        simSceneH,
+    }) {
+        Object.assign(stdMod, { bgImgW, bgImgOffset, svgSceneW, simSceneW });
 
-
-    ///=============================================================================
-    /// expands media playable area to margins
-    /// be aware: this can damage shrink to mobile: do cleanup in mobile,
-    ///=============================================================================
-    function setsSvgViewBox() {
-        const offset_x    = stdMod.svgVB_offsX.toFixed(4);
-        const offset_y    = '0';
-        const width       = stdMod.svgVB_W.toFixed(4);
-        const height      = stdMod.svgVB_H.toFixed(4);
-        // **api svg viewable area horizontal legend
-        // |x=offset_x < 0 ------------------- |x=0---------------x=width-1|
-        // |<-------------- offset_x -------- >|<----narrow width -------->|
-        // |<--------------------- width --------------------------------->|
-        // |<---beginning-of-view-----------------------------end-of-view->|
-
-        const viewBox =
-            offset_x + ' ' + offset_y + ' ' +
-            width +    ' ' + height;
-        stdMod.mmedia.setAttributeNS(
-            null, 'viewBox', viewBox,
+        //x = 0 of the viewBox is the picture's left edge
+        const viewBoxUnitsPerPixel = sconf.innerMediaWidth / bgImgW;
+        const viewBoxX = -bgImgOffset * viewBoxUnitsPerPixel;
+        const viewBoxW = svgSceneW * viewBoxUnitsPerPixel;
+        stdMod.svgScene.setAttribute(
+            'viewBox',
+            `${viewBoxX.toFixed(4)} 0 ${viewBoxW.toFixed(4)} ${viewBoxH.toFixed(4)}`
         );
-    }
 
-    function calculateSliderWidth() {
-        //Uses bgImgW rather than eg. simSceneW.  This ensures the slider
-        //always lines up with the same parts of the figures.  If simSceneW is
-        //used, it doesn't take into account additional padding that's added
-        //to the model area sometimes.  This leads to the width being wrong
-        //sometimes.
-        return stdMod.bgImgW * sconf.BASES_SLIDER_WIDTH_FACTOR;
+        [sDomN.simSScene$, stdMod.simScene$].forEach(container$ => {
+            container$
+                .css('width', simSceneW.toFixed(1) + 'px')
+                .css('height', simSceneH.toFixed(1) + 'px');
+        });
     }
 })();

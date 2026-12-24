@@ -54,7 +54,7 @@
     };
 
     function fullResize() {
-        wrkwin.laysOutPage(null, !!'doDividerSynch');
+        wrkwin.laysOutPage();
     }
 
 

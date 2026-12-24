@@ -53,8 +53,7 @@
         showGraph.addEventListener('change', () => {
             userOptions.storesShowingGraph(showGraph.checked);
             setsGraphVisible(showGraph.checked);
-            wrkwin.laysOutPage(
-                null, !!'doDividerSynch');
+            wrkwin.laysOutPage();
         });
 
         appendsGraphCSS();

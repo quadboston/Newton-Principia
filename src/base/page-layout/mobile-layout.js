@@ -1,164 +1,90 @@
 (function () {
-    const { haz, wrkwin, fconf, sconf, sDomN, stdMod, }
-        = window.b$l.apptree({});
+    const { wrkwin, fconf, sconf, sDomN, stdMod } = window.b$l.apptree({});
     wrkwin.laysOutMobile = laysOutMobile;
+
+    //Pixels to add to the height of the diagram and legend, found by trial.
+    //todo: the narrower the window, the more space these leave below
+    const HEIGHT_CORRECTIONS = {
+        b1sec1lemma9: 320,
+        b1sec1lemma10: 320,
+        b1sec1lemma11: 570,
+        b1sec2prop1: 100,
+        b1sec2prop2: 100,
+        b1sec2prop6: 150,
+        b1sec2prop7: -100,
+        b1sec2prop9: -100,
+        b1sec2prop10: -100,
+        b1sec3prop12: 100,
+        b1sec3prop13: -100,
+        b1sec3prop17: -170,
+        b1sec5lemma20: -1150,
+        b1sec5lemma21: -1100,
+    };
     return;
 
 
+    //from top to bottom: the essay, the diagram, as wide as the page, and
+    //the legend
     function laysOutMobile() {
-        const wid             = window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN) - 50;
-        stdMod.bgImgW       = wid;
-        stdMod.bgImgH       = wid * stdMod.simSceSvg_narrowestAsp;
-        stdMod.bgImgOffset  = 0;
-        const picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
-
-        stdMod.simSceneW    = wid;
-        stdMod.svgSceneW    = stdMod.simSceneW;
-        stdMod.svgSceneH    = stdMod.bgImgH;
-
-        stdMod.svgVB_W        = stdMod.svgSceneW * picCSS_2_svgmodel;
-        stdMod.svgVB_H        = stdMod.svgSceneH * picCSS_2_svgmodel;
-        stdMod.svgVB_offsX  = 0;
-
-        const sliderGroup$ = sDomN.sliderGroup$;
-        if (sliderGroup$ && sconf.BASES_SLIDER_WIDTH_FACTOR != null) {
-            //Ensure the width gets updated as the window changes size
-            const sliderWidth = wrkwin.calculateSliderWidth();
-            let extendCanvas = stdMod.svgVB_H * 0.1;
-            if (sconf.sappId === 'b1sec1lemma4') {
-                extendCanvas = stdMod.svgVB_H * 0.25;
-            }
-            stdMod.svgVB_H += extendCanvas;
-            sliderGroup$
-                .css('display', 'inline-block')
-                //'relative' rather than 'static' so the z-index is enabled for
-                //slider-group in mobile mode.  Otherwise an issue can occur
-                //where the slider can't be dragged in mobile mode, eg. for L4.
-                //When "overlay original diagrams" mode is disabled (the
-                //default), and an empty image gets displayed instead of
-                //the background image, and it's position and dimensions are
-                //such that it can be on top of the slider.
-                .css('position', 'relative')
-                .css('top', '-80px')
-                .css('left', '0px')
-                .css('width', `${sliderWidth}px`);
-                stdMod.simSceneH = stdMod.svgVB_H + 750;
+        const width = window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN) - 50;
+        const height = width * stdMod.simSceSvg_narrowestAsp;
+        let viewBoxH = height * (sconf.innerMediaWidth / width);
+        let simSceneH;
+        if (sDomN.sliderGroup$) {
+            //extends the diagram to make room for the slider
+            viewBoxH += viewBoxH * (sconf.sappId === 'b1sec1lemma4' ? 0.25 : 0.1);
+            simSceneH = viewBoxH + 750;
+            placesSliderGroup(width);
         } else {
-            const legendHeight = stdMod.legendRoot$().getBoundingClientRect().height;
-            stdMod.simSceneH = stdMod.svgVB_H + legendHeight;
-
-            // todo: these conditionals aren't ideal but do the trick
-            // note: the narrower the window, the greater the space at bottom of page...
-            switch (fconf.sappId) {
-                case 'b1sec1lemma9': case 'b1sec1lemma10':
-                    stdMod.simSceneH += 320;
-                    break;
-                case 'b1sec1lemma11':
-                    stdMod.simSceneH += 570;
-                    break;
-                case 'b1sec2prop1': case 'b1sec2prop2':
-                    stdMod.simSceneH += 100;
-                    break;
-                case 'b1sec2prop6':
-                    stdMod.simSceneH += 150;
-                    break;
-                case 'b1sec2prop7': case 'b1sec2prop9': case 'b1sec2prop10':
-                case 'b1sec3prop13':
-                    stdMod.simSceneH -= 100;
-                    break;
-                case 'b1sec3prop12':
-                    stdMod.simSceneH += 100;
-                    break;
-                case 'b1sec3prop17':
-                    stdMod.simSceneH -= 170;
-                    break;
-                case 'b1sec5lemma20':
-                    stdMod.simSceneH -= 1150;
-                    break;
-                case 'b1sec5lemma21':
-                    stdMod.simSceneH -= 1100;
-                    break;
-                default:
-                    //the rest are fine as is
-                    break;
-            }
+            const legendBox = stdMod.legendRoot$().getBoundingClientRect();
+            simSceneH = viewBoxH + legendBox.height +
+                        (HEIGHT_CORRECTIONS[fconf.sappId] || 0);
         }
+        wrkwin.sizesDiagram({
+            bgImgW: width,
+            bgImgOffset: 0,
+            svgSceneW: width,
+            viewBoxH,
+            simSceneW: width,
+            simSceneH,
+        });
 
-        wrkwin.setsSvgViewBox();
-        wrkwin.sizesDiagramContainers();
-        appliesMobileCss();
+        const essayHeight = measuresEssayHeight();
+        sDomN.essaionsRoot$
+            .css('width', '92%')
+            .css('height', essayHeight.toFixed(2) + 'px');
+        stdMod.svgScene.style.width = '100%';
+        stdMod.imgRk.dom$
+            .css('width', '100%')
+            .css('left', '0px');
+        stdMod.legendRoot$
+            .css('top', '10px')
+            .css('left', '0px');
     }
 
 
-    function appliesMobileCss() {
-        //------------------------------------------------------------------
-        // //\\ essays css
-        // //\\ very tedious way to get the necessary height of visible text
-        //      by iterating through essaion children-texts
-        //------------------------------------------------------------------
-        //makes at least part of vertical menu visible
-        //todm: make all vertical menu visible:
-        let maxHeight = 250;
-        sDomN.essaionsRoot$.children(child => {
-            const wHeight = child.getBoundingClientRect().height;
-            if (maxHeight < wHeight) {
-                maxHeight = wHeight;
-            }
-        });
-        //------------------------------------------------------------------
-        // \\// very tedious way to get the necessary height of visible text
-        //------------------------------------------------------------------
-
-        //todm: why 2 in window.innerHeight/2 ?
-        const essH_str = Math.min(maxHeight, window.innerHeight/2
-                       ).toFixed(2) + 'px';
-        const essW_str = "92%";
-        sDomN.essaionsRoot$
-            .css('width',  essW_str)
-            .css('height',  essH_str)
-            ;
-        //------------------------------------------------------------------
-        // \\// essays css
-        //------------------------------------------------------------------
-
-
-        //----------------------------------------------------------------
-        // //\\ medias spatial css
-        //----------------------------------------------------------------
-        stdMod.svgScene.style.width = '100%';
-        const imgDom$ = haz(stdMod.imgRk, 'dom$');
-        imgDom$ && imgDom$  //if image exists
-            .css('width', '100%')
+    //the slider of lemmas 2, 3 and 4
+    function placesSliderGroup(diagramWidth) {
+        const width = diagramWidth * sconf.BASES_SLIDER_WIDTH_FACTOR;
+        sDomN.sliderGroup$
+            .css('display', 'inline-block')
+            //its z-index has no effect with position "static", and then the
+            //image, which is empty by default, can cover the slider, so that
+            //it can't be dragged, as in lemma 4
+            .css('position', 'relative')
+            .css('top', '-80px')
             .css('left', '0px')
-            ;
-        //----------------------------------------------------------------
-        // \\// medias spatial css
-        //----------------------------------------------------------------
-
-        //------------------------------------------------------------------
-        // //\\ legend css
-        //------------------------------------------------------------------
-        stdMod.legendRoot$.css('top', '10px');
-        stdMod.legendRoot$.css('left', '0px');
-        //------------------------------------------------------------------
-        // \\// legend css
-        //------------------------------------------------------------------
+            .css('width', `${width}px`);
+    }
 
 
-        //------------------------------------------------------------------
-        // //\\ video css
-        //------------------------------------------------------------------
-        const bgImgW = stdMod.bgImgW;
-        const videoW_mobile_px = (0.94*bgImgW).toFixed(2) + 'px';
-        const videoH_mobile_px = (0.94*bgImgW*10/16).toFixed(2) + 'px';
-        sDomN.mediaHorizontalHandlerCSS$.html(`
-            .bsl-showreel-video-wrap {
-                width   :${videoW_mobile_px};
-                height  :${videoH_mobile_px};
-            }
-        `);
-        //------------------------------------------------------------------
-        // \\// video css
-        //------------------------------------------------------------------
+    //the height of the essay's text, but at most half of the window, and at
+    //least enough to show part of the menu on the left
+    function measuresEssayHeight() {
+        let height = 250;
+        sDomN.essaionsRoot$.children(child => {
+            height = Math.max(height, child.getBoundingClientRect().height);
+        });
+        return Math.min(height, window.innerHeight/2);
     }
 })();

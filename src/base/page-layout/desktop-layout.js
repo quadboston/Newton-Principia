@@ -1,398 +1,163 @@
 (function () {
-    const { fmethods, haz, nspaste, wrkwin, fconf,
-        sconf, sDomN, dividerFractions, stdMod, }
-        = window.b$l.apptree({});
+    const { wrkwin, fconf, sconf, sDomN, stdMod } = window.b$l.apptree({});
     wrkwin.laysOutDesktop = laysOutDesktop;
+
+    //The height of the bar at the top of the page.  Measuring it instead
+    //leaves a gap below the divider, as it changes while the page loads.
+    const NAV_BAR_HEIGHT = 76;
+    //room below the diagram and the legend for the version number
+    const BOTTOM_MARGIN = 50;
     return;
 
 
-    function laysOutDesktop({
-        dividerMove,
-        doDividerSynch,
-    }) {
-        //========================================
-        // //\\ phase 1. detects parameters
-        //========================================
-        const winW        = window.innerWidth * (1-fconf.RIGHT_WORKAREA_MARGIN);
+    function laysOutDesktop(dividerMove) {
+        const pageWidth =
+            window.innerWidth * (1 - fconf.RIGHT_WORKAREA_MARGIN);
+        const pageHeight = window.innerHeight -
+            (fconf.doDisplayPageTopNavigatMenu ? NAV_BAR_HEIGHT : 0);
+        const slidersHeight = measuresSliderGroup();
+        const legend = measuresLegend();
 
-        // patch: hard coding height so it doesn't shift causing gap below
-        // partition on page load.
-        // note: will need to be adjusted if nav bar layout changes
-        const navBarHeight = 76;
-
-        const SSceneH     = window.innerHeight -
-                          (fconf.doDisplayPageTopNavigatMenu ?
-                            navBarHeight : 0
-                          );
-        ///-------------------------------------------
-        ///slider group patch for lemmas 2, 3, 4
-        ///-------------------------------------------
-        let bases_slidersH = 0;
-        const sliderGroup$ = sDomN.sliderGroup$;
-        if (sliderGroup$) {
-            bases_slidersH = sliderGroup$() ?
-                sliderGroup$.box().height : 0;
-            sliderGroup$.css('position', 'absolute');
-        }
-
-        //-------------------------------------------
-        // //\\ calculates legend
-        //-------------------------------------------
-        let legendWidth = 0, legendHeight = 0;
-
-        //measures container legend box children
-        stdMod.legendRoot$.children(child => {
-            const boxChild = child.getBoundingClientRect();
-            legendWidth = Math.max(legendWidth, boxChild.width);
-            legendHeight = Math.max(legendHeight, boxChild.height);
+        //the part of the legend's width that fits beside the narrowest essay
+        const fittingLegendWidth =
+            Math.min(legend.width, pageWidth - fconf.ESSAY_MIN_WIDTH);
+        const essayWidth = wrkwin.placesDivider({
+            pageWidth,
+            minRightWidth: Math.max(fittingLegendWidth, fconf.MODEL_MIN_WIDTH),
+            dividerMove,
         });
 
-        //measures container legend box itself
-        const boxLegend = stdMod.legendRoot$().getBoundingClientRect();
-        legendWidth = Math.max(legendWidth, boxLegend.width);
-
-        legendHeight += 60;
-        //adds gap at bottom page so data doesn't
-        //overlap version number
-
-        legendHeight = Math.max(legendHeight, boxLegend.height);
-        const consideredLegendWidth = Math.min(legendWidth, winW - fconf.ESSAY_MIN_WIDTH);
-        //-------------------------------------------
-        // \\// calculates legend
-        // \\// phase 1. detects parameters
-        //========================================
-
-
-        //========================================
-        // //\\ phase 2. calculates new values
-        //========================================
-        //Distribute the window width between the essay/text area, and the area to the right of it.
-        //Note that essay/text area constraints have priority.
-
-        //Compute the desired width of the right area.
-        let proposedRightW = 0;
-        if (dividerMove == null) {
-            //Partition handle was NOT moved (eg. window resize, tab pressed).
-            //Frac represents partition handle's current position.
-            const frac = dividerFractions;
-            proposedRightW = frac[1] / (frac[0] + frac[1]) * winW;
-        } else {
-            //Partition handle was moved (dividerMove is the x offset from where it started).
-            //Frac represents partition handle's starting position (before dragging).
-            const frac = wrkwin.divider.achieved.achieved;
-            //When dragging the media area width changes, so offset by dividerMove.
-            proposedRightW = frac[1] / (frac[0] + frac[1]) * winW - dividerMove;
-        }
-        proposedRightW = Math.max(
-            consideredLegendWidth,
-            fconf.MODEL_MIN_WIDTH,
-            proposedRightW
-        );
-
-        //Compute the essayWidth.
-        let essayWidth = Math.max(fconf.ESSAY_MIN_WIDTH, winW - proposedRightW);
-        if (dividerMove == null) {
-            //As the browser is widened, the text and model areas maintain a specific ratio
-            //until the text reaches a max-width, after which all extra space is allocated
-            //to the model area. The following ensures the same happens in reverse.
-            //
-            //If essayWidth would be above it's maximum set it to that, and don't update
-            //wrkwin.divider.achieved.achieved so that the desired ratio is remembered.
-            //Otherwise when decreasing both areas would decrease at a new ratio.  Note
-            //that wrkwin.divider is still updated.
-            const frac = wrkwin.divider.achieved.achieved;
-            const essayWidthNoMax = frac[0] / (frac[0] + frac[1]) * winW;
-            if (essayWidthNoMax > fconf.ESSAY_MAX_WIDTH) {
-                essayWidth = fconf.ESSAY_MAX_WIDTH;
-                doDividerSynch = false;
-            }
-        }
-        //Constrain to ensure not above maximum.
-        essayWidth = Math.min(essayWidth, fconf.ESSAY_MAX_WIDTH);
-
-        //Finally calculate width of the right area.
-        proposedRightW = winW - essayWidth;
-        //========================================
-        // \\// phase 2. calculates new values
-        //========================================
-
-        //==========================================================
-        // //\\ phase 3. synchs results with divider-slider states
-        //==========================================================
-        const fracLeft = essayWidth / winW;
-        dividerFractions[0] = fracLeft;
-        dividerFractions[1] = 1 - fracLeft;
-        if (doDividerSynch) {
-            //Refer to "As the browser is widened..." comment (phase 2), for more detail on when
-            //achieved needs to be set here.
-            wrkwin.divider.achieved.achieved = nspaste([], dividerFractions)
-            fmethods.panesD8D.updateAllDecPoints();
-        }
-        //Store the following (when resizing the window or dragging the partition handle).
-        wrkwin.storesDividerPosition();
-        //==========================================================
-        // \\// phase 3. synchs results with divider-slider states
-        //==========================================================
-
-
-        //===============================================
-        // //\\ phase 4. allocates widths and heights
-        //===============================================
-        let simSceneH = SSceneH
-
-            //todo make variable via fconf....
-            - sDomN.helpBoxAboveMedia$.box().height; //=helpBoxHeight
-
-        const svgW_Leg = (simSceneH - legendHeight) / stdMod.simSceSvg_narrowestAsp;
-        //but, really available width can be smaller:
-
-        //***************************************************************************
-        //svgW_min is narrowestASP-synched narrowest width
-        const svgW_min = Math.min(
-            proposedRightW - sconf.main_horizontal_divider_width_px,
-            svgW_Leg);
-        //***************************************************************************
-
-        //a lemma can prefer its legend below the media, as an orbit lemma
-        //does while its graph is hidden; the legend goes there unless it
-        //leaves the media smaller than the legend on the right would, as
-        //where the media's height limits it; these widths are bgImgW's
-        //below for each place
-        const mediaW_legendRight = Math.min(
-            (simSceneH - 50) / stdMod.simSceSvg_narrowestAsp - bases_slidersH,
-            proposedRightW - legendWidth + 20);
-        const mediaW_legendBelow = svgW_min - bases_slidersH;
-
-        let wideScreen_flag, bgImgW, legendMargin, bgImgOffset,
-            simSceneW, svgSceneW, svgSceneH;
-        //-------------------------------------------------------------
-        // //\\ wide screen,
-        //      legend stays on the right from model
-        //-------------------------------------------------------------
-        if (
-            stdMod.prefersLegendBelowMedia ?
-                mediaW_legendRight > mediaW_legendBelow :
-                (
-                svgW_Leg + consideredLegendWidth < proposedRightW &&
-                ////narrow screen,
-                //if legend aspect ratio is too small, then
-                //doesn't give right side space to legend: will look silly,
-                simSceneH/proposedRightW < 3*legendHeight/consideredLegendWidth
-                )
-        ) {
-            ////wide screen
-            wideScreen_flag = true;
-            simSceneH -= 50; // margin at bottom of page (give version # space)
-            //now we calculate H-restriction again
-            const svgW            = proposedRightW - legendWidth + 20;
-            // bases_slidersH to ensure svg sliders don't get cut off
-            bgImgW = Math.min(
-                                    (simSceneH / stdMod.simSceSvg_narrowestAsp
-                                        - bases_slidersH),
-                                    svgW);
-            legendMargin = 7;
-            bgImgOffset = Math.max(0, (svgW - bgImgW) / 2);
-            simSceneW = svgW + 20; // so tool tip and sliderGroup$ line up to svg canvas
-            svgSceneW = svgW;
-            svgSceneH = simSceneH;
-        //-------------------------------------------------------------
-        // \\// wide screen,
-        //-------------------------------------------------------------
-        } else {
-            ////narrow screen
-            wideScreen_flag = false;
-
-            //svg canvas height is dynamic to maximize use of space
-            svgSceneH = simSceneH - legendHeight;
-
-            //-------------------------------------------------
-            //does set media width
-            //-------------------------------------------------
-            // if bases_slidersH (L2-4) shrink model so slider fits inside canvas too
-            bgImgW = svgW_min - bases_slidersH;
-            //-------------------------------------------------
-            //:does set setting legendMarginr
-            //-------------------------------------------------
-            //does centering legend below the media
-            legendMargin = Math.max(0,
-                (proposedRightW - consideredLegendWidth) / 2);
-            bgImgOffset = Math.max(0,
-                (proposedRightW - bgImgW) / 2);
-            simSceneW = proposedRightW + 20;
-            svgSceneW = simSceneW;
-        }
-        //===============================================
-        // \\// phase 4. allocates widths and heights
-        //===============================================
-
-        //--------------------------------------------------------------------
-        // //\\ exports sizes
-        //--------------------------------------------------------------------
-        stdMod.simSceneW    = simSceneW;
-        stdMod.simSceneH    = simSceneH; //contains legend for narrow screens
-        stdMod.svgSceneW    = svgSceneW; //common width: =simSceneW
-        stdMod.svgSceneH    = svgSceneH; //no leg.
-
-        //-------------------------------------------------------
-        //these 3 things carry
-        //  place-reserved-to-fit-bg-image === minimal-place-for-svg
-        //  in CSS-model
-        stdMod.bgImgOffset  = bgImgOffset; //positive or 0
-        stdMod.bgImgW       = bgImgW;      //svgSceneW - offsets
-        //used only in lemma2:
-        stdMod.bgImgH       = stdMod.bgImgW * stdMod.simSceSvg_narrowestAsp;
-        //-------------------------------------------------------
-
-        //see **api innerMediaHeight
-        const picCSS_2_svgmodel = sconf.innerMediaWidth / stdMod.bgImgW;
-        //apparently "basic svg width( bgPictureWidth ) + margins(due widening screen)
-        stdMod.svgVB_W        = stdMod.svgSceneW * picCSS_2_svgmodel;
-        stdMod.svgVB_H        = stdMod.svgSceneH * picCSS_2_svgmodel;
-        stdMod.svgVB_offsX    = -stdMod.bgImgOffset * picCSS_2_svgmodel;
-        //--------------------------------------------------------------------
-        // \\// exports sizes
-        //--------------------------------------------------------------------
-
-        //===============================================
-        // //\\ phase 5. finalizes widths and heights
-        //===============================================
-        //Placed after "exports sizes" section to ensure slider width
-        //calculation has updated values.
-
-        if (sliderGroup$ && sconf.BASES_SLIDER_WIDTH_FACTOR != null) {
-            const sliderWidth = wrkwin.calculateSliderWidth();
-            let sliderTop; // offset slider so it appears within canvas
-            if (sconf.sappId === 'b1sec1lemma4') {
-                sliderTop = stdMod.bgImgH - 25;
-            } else { // L1, L2
-                sliderTop = stdMod.bgImgH - 20;
-            }
-            sliderGroup$
-                .css('top', sliderTop.toFixed() + 'px')
-                .css('width', `${sliderWidth}px`)
-                .css('left', ((simSceneW - sliderWidth) / 2).toFixed() + 'px')
-                ;
-        }
-
-
-        wrkwin.setsSvgViewBox();
-        wrkwin.sizesDiagramContainers();
-
-        appliesDesktopCss({
-            wideScreen_flag,
-            SSceneH,
-            essayWidth,
-
-            bgImgW,
-            bgImgOffset,
-
-            svgSceneW,
-            legendMargin,
+        const layout = choosesLegendPlace({
+            rightWidth: pageWidth - essayWidth,
+            rightHeight: pageHeight - sDomN.helpBoxAboveMedia$.box().height,
+            slidersHeight,
+            legend,
+            fittingLegendWidth,
         });
-        //===============================================
-        // \\// phase 5. finalizes widths and heights
-        //===============================================
+        wrkwin.sizesDiagram({
+            ...layout,
+            viewBoxH: layout.svgSceneH * (sconf.innerMediaWidth / layout.bgImgW),
+        });
+        placesSliderGroup(layout);
+
+        sDomN.essaionsRoot$
+            .css('width', (essayWidth - 40).toFixed() + 'px')
+            .css('height', (pageHeight - 20).toFixed() + 'px');
+        //the divider is as high as this element
+        sDomN.simSScene$.css('height', pageHeight.toFixed() + 'px');
+        stdMod.svgScene.style.width = layout.svgSceneW.toFixed() + 'px';
+        stdMod.imgRk.dom$
+            .css('width', layout.bgImgW.toFixed() + 'px')
+            .css('left', layout.bgImgOffset.toFixed() + 'px');
+        stdMod.legendRoot$
+            .css('left', layout.legendLeft)
+            .css('top', layout.legendTop);
     }
 
 
-    function appliesDesktopCss({
-        wideScreen_flag,
-        SSceneH,
-        essayWidth,
-
-        bgImgW,
-        bgImgOffset,
-
-        svgSceneW,
-        legendMargin,
-    }) {
-        //-------------------------------------------------------------
-        // //\\ essay
-        //      width is a scapegoat for failing width adjustment
-        //-------------------------------------------------------------
-        const essW_str  = (essayWidth
-            // manual safety patch
-            // decrease essay to give more space for fluind media and legend
-            - 40
-            ).toFixed()+'px';
-        const essH_str = (SSceneH
-                            - 20  //todm
-                       ).toFixed()+'px';
-        sDomN.essaionsRoot$
-            .css('width',  essW_str)
-            .css('height',  essH_str)
-            ;
-        //-------------------------------------------------------------
-        // \\// essay
-        //-------------------------------------------------------------
-
-        //---------------------------------------------------------
-        // //\\ super scene csss
-        //---------------------------------------------------------
-        sDomN.simSScene$
-            //needed for horizontal divider setting of 100%
-            .css('height', SSceneH.toFixed() + 'px')
-            ;
-        //---------------------------------------------------------
-        // \\// super scene csss
-        //---------------------------------------------------------
-
-        //---------------------------------------------------------
-        // //\\ medias spatial css
-        //---------------------------------------------------------
-        //compares with initial landing config:
-        stdMod.svgScene.style.width =
-            stdMod.svgSceneW.toFixed() + 'px';
-
-        const imgDom$ = haz(stdMod.imgRk, 'dom$');
-        imgDom$ && imgDom$  //if image exists
-            .css('width', bgImgW.toFixed() + 'px')
-            .css('left', bgImgOffset.toFixed() + 'px')
-            ;
-        //---------------------------------------------------------
-        // \\// medias spatial css
-        //---------------------------------------------------------
+    //the slider below the diagram in lemmas 2, 3 and 4; returns its height
+    function measuresSliderGroup() {
+        const sliderGroup$ = sDomN.sliderGroup$;
+        if (!sliderGroup$) return 0;
+        const height = sliderGroup$.box().height;
+        sliderGroup$.css('position', 'absolute');
+        return height;
+    }
 
 
-        //---------------------------------------------------------
-        // //\\ legend css
-        //---------------------------------------------------------
-        if (wideScreen_flag) {
-            stdMod.legendRoot$
-                .css('left', (svgSceneW + legendMargin).toFixed() + 'px')
-                .css('top', '0px')
-                ;
-        } else {
-            stdMod.legendRoot$
-                .css('top', (stdMod.svgSceneH + 10).toFixed()+'px')
-                .css('left', legendMargin.toFixed(2) + 'px')
-                ;
+    function measuresLegend() {
+        const box = stdMod.legendRoot$().getBoundingClientRect();
+        let width = box.width;
+        let height = 0;
+        stdMod.legendRoot$.children(child => {
+            const childBox = child.getBoundingClientRect();
+            width = Math.max(width, childBox.width);
+            height = Math.max(height, childBox.height);
+        });
+        //60 leaves room below the legend for the version number
+        return { width, height: Math.max(height + 60, box.height) };
+    }
+
+
+    //returns the sizes of the diagram, and the legend's position, with the
+    //legend either to the right of the diagram or below it
+    function choosesLegendPlace(room) {
+        const right = putsLegendRight(room);
+        const below = putsLegendBelow(room);
+
+        //A lemma can prefer its legend below, as an orbit lemma does while
+        //its graph is hidden.  The legend then goes below unless the diagram
+        //is larger with it on the right, as where the height limits the
+        //diagram.
+        if (stdMod.prefersLegendBelowMedia) {
+            return right.bgImgW > below.bgImgW ? right : below;
         }
-        //---------------------------------------------------------
-        // \\// legend css
-        //---------------------------------------------------------
+
+        const { rightWidth, rightHeight, legend, fittingLegendWidth } = room;
+        const widthForHeight = below.svgSceneH / stdMod.simSceSvg_narrowestAsp;
+        const hasRoomOnRight = widthForHeight + fittingLegendWidth < rightWidth;
+        //a legend that's low and wide looks out of place on the right
+        const isLegendHighEnough =
+            rightHeight/rightWidth < 3*legend.height/fittingLegendWidth;
+        return hasRoomOnRight && isLegendHighEnough ? right : below;
+    }
 
 
-        //--------------------
-        // //\\ video css
-        //--------------------
-        ///this is a part of essaion text pane,
-        ///this only modifies a whole CSS for this element
-        ///the whole CSS in in file fapp.css.js
-        // //\\ video preparations
-        const videoW      = essayWidth;
-        const videoH      = videoW*10/16;
-        const videoW_px   = videoW.toFixed(2) + 'px';
-        const videoH_px   = videoH.toFixed(2) + 'px';
-        // \\// video preparations
-        sDomN.mediaHorizontalHandlerCSS$.html(`
-            .bsl-showreel-video-wrap {
-                width   : ${videoW_px};
-                height  : ${videoH_px};
-            }
-        `);
-        //--------------------
-        // \\// video css
-        //--------------------
+    function putsLegendRight({
+        rightWidth, rightHeight, slidersHeight, legend,
+    }) {
+        const svgSceneW = rightWidth - legend.width + 20;
+        const svgSceneH = rightHeight - BOTTOM_MARGIN;
+        const bgImgW = Math.min(
+            svgSceneH / stdMod.simSceSvg_narrowestAsp - slidersHeight,
+            svgSceneW);
+        return {
+            bgImgW,
+            bgImgOffset: Math.max(0, (svgSceneW - bgImgW) / 2),
+            svgSceneW,
+            svgSceneH,
+            simSceneW: svgSceneW + 20,
+            simSceneH: svgSceneH,
+            legendLeft: (svgSceneW + 7).toFixed() + 'px',
+            legendTop: '0px',
+        };
+    }
+
+
+    function putsLegendBelow({
+        rightWidth, rightHeight, slidersHeight, legend, fittingLegendWidth,
+    }) {
+        const svgSceneW = rightWidth + 20;
+        const svgSceneH = rightHeight - legend.height;
+        const bgImgW = Math.min(
+            svgSceneH / stdMod.simSceSvg_narrowestAsp,
+            rightWidth - sconf.main_horizontal_divider_width_px,
+        ) - slidersHeight;
+        const legendLeft = Math.max(0, (rightWidth - fittingLegendWidth) / 2);
+        return {
+            bgImgW,
+            bgImgOffset: Math.max(0, (rightWidth - bgImgW) / 2),
+            svgSceneW,
+            svgSceneH,
+            simSceneW: svgSceneW,
+            simSceneH: rightHeight,
+            legendLeft: legendLeft.toFixed(2) + 'px',
+            legendTop: (svgSceneH + 10).toFixed() + 'px',
+        };
+    }
+
+
+    //centers the slider of lemmas 2, 3 and 4 just above the bottom of the
+    //book's picture
+    function placesSliderGroup({ bgImgW, simSceneW }) {
+        const sliderGroup$ = sDomN.sliderGroup$;
+        if (!sliderGroup$) return;
+        const pictureHeight = bgImgW * stdMod.simSceSvg_narrowestAsp;
+        const top = pictureHeight - (sconf.sappId === 'b1sec1lemma4' ? 25 : 20);
+        const width = bgImgW * sconf.BASES_SLIDER_WIDTH_FACTOR;
+        sliderGroup$
+            .css('top', top.toFixed() + 'px')
+            .css('width', `${width}px`)
+            .css('left', ((simSceneW - width) / 2).toFixed() + 'px');
     }
 })();
