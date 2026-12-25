@@ -82,9 +82,9 @@
             lawPower: -2,
             lawConstant: 1.95 / timeStep / timeStep,
 
-            // in the corollary of Proposition 2, C and V are displaced
-            // perpendicular to SB by tangentialFraction * force * Δt
-            tangentialFraction: 0.4,
+            // in the corollary of Proposition 2, the part of the force at B
+            // perpendicular to SB, as a fraction of the part along SB
+            perpendicularFraction: 4 / 15,
 
             // for the text "let the number of triangles be increased"
             manyTrianglesCount: stepsCount * 2,

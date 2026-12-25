@@ -109,10 +109,8 @@
     // also had a part perpendicular to SB
     function placesDeviatedPoints() {
         const { normal } = mat.unitAndNormal(mat.subV(rg.S.pos, rg.B.pos));
-        const timeStep = rg.dtSlider.value;
-        const force = mat.unitAndNormal(rg.solution.impulses[0]).abs / (2 * timeStep);
-        const deviation = mat.scaleV(
-            -sconf.tangentialFraction * force * timeStep, normal);
+        const { abs: lengthBV } = mat.unitVector(mat.subV(rg.V.pos, rg.B.pos));
+        const deviation = mat.scaleV(-sconf.perpendicularFraction * lengthBV, normal);
         nspaste(rg.Cprime.pos, mat.addV(rg.C.pos, deviation));
         nspaste(rg.Vprime.pos, mat.addV(rg.V.pos, deviation));
     }
