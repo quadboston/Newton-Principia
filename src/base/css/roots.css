@@ -250,6 +250,9 @@ b {
         position : relative;
         width    : 100%;
     }
+    .graph-parent {
+        max-width: 100%;
+    }
 }
 
 @media only screen and (max-width:720px){

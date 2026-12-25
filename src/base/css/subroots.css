@@ -186,7 +186,7 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 /* graphs in P6, P7, etc */
 .graph-parent {
     width: 400px;
-    height: 230px;
+    aspect-ratio: 400 / 230;
     padding-bottom: 1rem; /* so there's space between graph and data table */
     margin: auto;
 }
