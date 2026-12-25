@@ -2,6 +2,7 @@
     var {
         nsmethods,
         nssvg,
+        eachprop,
         $$,
     } = window.b$l.nstree();
     nsmethods.createsGraphFramework = createsGraphFramework;
@@ -194,7 +195,7 @@
                 dimY_withMarg,
                 brightenGrid,
             });
-            nsmethods.drawGraphLegend({
+            drawGraphLegend({
                 graphFM_self,
                 axisXLegend,
                 axisYLegend,
@@ -210,8 +211,8 @@
             let gMedia = graphFM_self.gmedia$();
             //hides parts of plots outside xMin..xMax, yMin..yMax, such as
             //values above a capped yMax
-            setsPlotAreaClip(gMedia, marginX, marginY,
-                              dimX_withMarg, dimY_withMarg);
+            nsmethods.setsPlotAreaClip(gMedia, clipPathId, marginX, marginY,
+                                       dimX_withMarg, dimY_withMarg);
             polylines.forEach((pl, plix) => {
                 if (!pl) return;
                 let svg = plotIx2plotSvg[plix];
@@ -224,13 +225,13 @@
                 });
                 svg.setAttribute('clip-path', 'url(#' + clipPathId + ')');
             });
-            drawsAsymptotes(gMedia, asymptotes, colorThreadArray,
-                             marginX, marginY, dimX_withMarg, dimY_withMarg);
+            nsmethods.drawsAsymptotes(gMedia, asymptotes, colorThreadArray,
+                                      marginX, marginY, dimX_withMarg, dimY_withMarg);
             //======================================================
             // \\// draws svg-plots from polylines
             //======================================================
 
-            nsmethods.drawMarkerLine({
+            drawMarkerLine({
                 graphFM_self,
                 graphArray,
                 marginX,
@@ -242,71 +243,6 @@
                 markerLineStyle: markerLine.markerLineStyle,
                 abscissaIxValue: markerLine.abscissaIxValue,
                 abscissaX: markerLine.abscissaX,
-            });
-        }
-
-
-        ///clip region for plots: the plot area, widened by half the
-        ///plot stroke so curves along an edge are not thinned
-        function setsPlotAreaClip(gMedia, marginX, marginY, width, height) {
-            const SVG_NS = 'http://www.w3.org/2000/svg';
-            const HALF_STROKE = 1;
-            const clip = document.createElementNS(SVG_NS, 'clipPath');
-            clip.setAttribute('id', clipPathId);
-            gMedia.appendChild(clip);
-            const rect = document.createElementNS(SVG_NS, 'rect');
-            clip.appendChild(rect);
-            rect.setAttribute('x', marginX - HALF_STROKE);
-            rect.setAttribute('y', marginY - HALF_STROKE);
-            rect.setAttribute('width', width + 2 * HALF_STROKE);
-            rect.setAttribute('height', height + 2 * HALF_STROKE);
-        }
-
-
-        ///a dashed vertical line across the plot area, marked "∞" at the
-        ///top, in the plot's color, for each place where a plot is infinite
-        function drawsAsymptotes(gMedia, asymptotes, colors,
-                                 marginX, marginY, width, height) {
-            const SVG_NS = 'http://www.w3.org/2000/svg';
-            const FONT_SIZE = 40;
-            const LABEL_GAP = 6;
-            const group = document.createElementNS(SVG_NS, 'g');
-            group.setAttribute('class', 'graph-asymptotes');
-            gMedia.appendChild(group);
-            //x spans of labels drawn so far, so close asymptotes share one
-            const labelSpans = [];
-            const LABEL_WIDTH = FONT_SIZE;
-            asymptotes.forEach(({ mediaX, yix }) => {
-                const color = colors[yix];
-                const line = document.createElementNS(SVG_NS, 'line');
-                line.setAttribute('x1', mediaX);
-                line.setAttribute('x2', mediaX);
-                line.setAttribute('y1', marginY);
-                line.setAttribute('y2', marginY + height);
-                line.setAttribute('stroke', color);
-                line.setAttribute('stroke-width', 2);
-                line.setAttribute('stroke-dasharray', '8 6');
-                group.appendChild(line);
-
-                //label on the side with more room
-                const onRight = mediaX < marginX + width / 2;
-                const labelX = mediaX + (onRight ? LABEL_GAP : -LABEL_GAP);
-                const span = onRight ? [labelX, labelX + LABEL_WIDTH] :
-                                       [labelX - LABEL_WIDTH, labelX];
-                if (labelSpans.some(([a, b]) => span[0] < b && a < span[1])) {
-                    return;
-                }
-                labelSpans.push(span);
-                const label = document.createElementNS(SVG_NS, 'text');
-                label.setAttribute('x', labelX);
-                label.setAttribute('y', marginY + FONT_SIZE);
-                label.setAttribute('text-anchor', onRight ? 'start' : 'end');
-                //inline style, because the page's stylesheet sets svg text
-                //to a small black font
-                label.setAttribute('style', `font-size: ${FONT_SIZE}px; ` +
-                    `fill: ${color}; stroke: ${color};`);
-                label.textContent = '∞';
-                group.appendChild(label);
             });
         }
 
@@ -329,5 +265,115 @@
         //==================================================
         // \\// builds svg-graph-container
         //==================================================
+    }
+
+
+    ///==========================================
+    /// API engine
+    ///==========================================
+    function drawGraphLegend({
+        graphFM_self,
+        axisXLegend,
+        axisYLegend,
+        dimX_withMarg,
+        marginX,
+        dimY_withMarg,
+        marginY,
+    }) {
+        //======================================================
+        // //\\ draws legend
+        //======================================================
+        drawsLegendl({ legend: axisYLegend });
+        //the x legend's positions are from the plot's bottom right corner
+        drawsLegendl({ legend: axisXLegend,
+            offset: {
+                x: dimX_withMarg + marginX,
+                y: dimY_withMarg + marginY,
+        } });
+        //======================================================
+        // \\// draws legend
+        //======================================================
+        return;
+
+
+        //==================================================
+        // //\\ draws x and y axes legends
+        //==================================================
+        function drawsLegendl({ legend, offset }) {
+            offset = offset || { x: 0, y: 0 };
+            let med = graphFM_self.gmedia$();
+            legend.forEach(subLeg => {
+                var sstyle = subLeg.style;
+                if (subLeg.text.match(/^\s*<text>/)) {
+                        let html = subLeg.text.replace(/<text>/, '').replace(/<\/text>/, '');
+                        const x = offset.x + subLeg.x;
+                        const y = offset.y + subLeg.y;
+                        var t = $$.cNS('text')
+                            .to(med)
+                            .aNS('x', x)
+                            .aNS('y', y)
+                            ();
+                        //optional: degrees to turn the text about its x, y;
+                        //-90 runs it upward
+                        if (subLeg.rotate) {
+                            t.setAttribute('transform',
+                                `rotate(${subLeg.rotate} ${x} ${y})`);
+                        }
+                        t.innerHTML = html;
+                        eachprop(sstyle, (prop, pname) => {
+                           t.style[pname] = prop;
+                        });
+                } else {
+                    nssvg.printText({
+                        text: subLeg.text,
+                        x: offset.x + subLeg.x,
+                        y: offset.y + subLeg.y,
+                        parent: med,
+                        style: sstyle,
+                    });
+                }
+            });
+        }
+        //==================================================
+        // \\// draws x and y axes legends
+        //==================================================
+    }
+
+
+    ///======================================================
+    /// draws a vertical marker line at a graph column, or at
+    /// abscissaX when given
+    ///======================================================
+    function drawMarkerLine({
+        graphFM_self,
+        graphArray,
+        abscissaIxValue,
+        abscissaX, //optional: the line's x, in place of the column's x
+        marginX,
+        marginY,
+        rangeX,
+        xMin,
+        dimB,
+        dimA,
+        markerLineStyle,
+    }) {
+        var graphElement = graphArray[Math.floor(abscissaIxValue)];
+        if (!graphElement) return;
+
+        const lineX = typeof abscissaX === 'number' ? abscissaX : graphElement.x;
+        var l_media = marginX + (lineX - xMin) / rangeX * dimA;
+        var pivots = [[l_media, marginY], [l_media, marginY + dimB],];
+
+        //======================================================
+        // //\\ prints marker line
+        //======================================================
+        nssvg.polyline({
+            pivots,
+            parent: graphFM_self.gmedia$(),
+            style: markerLineStyle,
+        });
+        //======================================================
+        // \\// prints marker line
+        //======================================================
     }
 })();
