@@ -96,7 +96,7 @@
             var rgCC = toreg(CCName)();
             rgCC.svgel = nssvg.createsOrUpdates({
                 svgel: rgCC.svgel,
-                parent: stdMod.mmedia,
+                parent: stdMod.svgScene,
                 type: 'circle',
                 stroke: rg.C.pcolor,
                 fill: 'transparent',

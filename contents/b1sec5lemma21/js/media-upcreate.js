@@ -15,8 +15,8 @@
 
     function media_upcreate___before_basic() {
         //this is a "policy" ... should be in the state manager if any ...
-        rg.detected_user_interaction_effect_DONE = false;
-        rg.allLettersAreHidden = false; //!rg.detected_user_interaction_effect_DONE;
+        rg.isModelRevealed = false;
+        rg.allLettersAreHidden = false;
     }
 
     //=========================================================
@@ -51,7 +51,7 @@
             t0: 0,
             t1: rg.alpha.value*sconf.MONITOR_Y_FLIP,
             svgel: rg.alpha.angleSvg,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             fill: 'transparent',
             'stroke-width': 1,
         });
@@ -73,7 +73,7 @@
 
             t1: Math.PI,
             svgel: rg.beta.angleSvg,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             fill: 'transparent',
             'stroke-width': 1,
             //a, b, t0, t1
@@ -98,7 +98,7 @@
             t0: alphaS*sconf.MONITOR_Y_FLIP,
             t1: (alphaS + rg.alpha.value) * sconf.MONITOR_Y_FLIP,
             svgel: rg.alpha.appliedAngleSvg,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             fill: 'rgba( 155, 155, 0, 0.3 )',
             stroke: 'transparent',
             'stroke-width': 1,
@@ -119,7 +119,7 @@
             t0: betaS*sconf.MONITOR_Y_FLIP,
             t1: (betaS - rg.beta.value) * sconf.MONITOR_Y_FLIP,
             svgel: rg.beta.appliedAngleSvg,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             fill: 'rgba( 155, 155, 0, 0.3 )',
             stroke: 'transparent',
             'stroke-width': 1,
@@ -150,7 +150,7 @@
                 nssvg.modelPolyline(br);
             } else {
                 ////makes ellipse first to put point over it later
-                br.parent = stdMod.mmedia;
+                br.parent = stdMod.svgScene;
                 br['stroke-width'] = 3;
                 br.stroke = ns.colorToRgba(topicColors_repo["ellipse"]);
                 br.svgel = nssvg.modelPolyline(br);

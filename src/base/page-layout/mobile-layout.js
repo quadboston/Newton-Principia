@@ -50,11 +50,11 @@
         });
 
         //the text's height depends on the essay's width
-        sDomN.essaionsRoot$.css('width', '92%');
-        sDomN.essaionsRoot$
+        sDomN.essayPane$.css('width', '92%');
+        sDomN.essayPane$
             .css('height', measuresEssayHeight().toFixed(2) + 'px');
         stdMod.svgScene.style.width = '100%';
-        stdMod.imgRk.dom$
+        stdMod.bookPicture.dom$
             .css('width', '100%')
             .css('left', '0px');
         stdMod.legendRoot$
@@ -82,7 +82,7 @@
     //least enough to show part of the menu on the left
     function measuresEssayHeight() {
         let height = 250;
-        sDomN.essaionsRoot$.children(child => {
+        sDomN.essayPane$.children(child => {
             height = Math.max(height, child.getBoundingClientRect().height);
         });
         return Math.min(height, window.innerHeight/2);

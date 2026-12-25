@@ -47,7 +47,7 @@
             const radius = sconf.mod2inn_scale * calcRadius();
             rgCircle.svgel = nssvg.createsOrUpdates({
                 svgel: rgCircle.svgel,
-                parent: stdMod.mmedia,
+                parent: stdMod.svgScene,
                 type: 'circle',
                 stroke: rg.circleJA.pcolor,
                 fill: 'transparent',

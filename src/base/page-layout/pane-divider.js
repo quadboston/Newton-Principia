@@ -24,7 +24,7 @@
             .create('div')
             .attr('class', cssp +'-resizable-handle')
             .attr('id', cssp +'-resizable-handle')
-            .to(sDomN.simSScene$)
+            .to(sDomN.diagramPane$)
             ();
         //only this image can be dragged; its cursor is set in subroots.css
         const handle = $$

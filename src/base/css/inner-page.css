@@ -122,7 +122,6 @@
     border-radius   : var(--border-radius);
     display         : flex;
     align-items     : center;
-    opacity         : var(--helpBoxOpacity);
 }
 
 .help-box img {
@@ -134,20 +133,17 @@
     //\\\\ study-lab buttons
   --------------------------------------------*/
 .bsl-approot.studylab  .capture-button,
-.bsl-approot.studylab  .change-model-data-button,
 .bsl-approot.studylab  .change-tools-button {
     display : flex;
 }
 
 .capture-button,
-.change-model-data-button,
 .change-tools-button {
     display : none;
 }
 
 .studylab-button,
 .capture-button,
-.change-model-data-button,
 .change-tools-button {
     float:right;
     margin-top:8px;
@@ -163,14 +159,12 @@
 
 .studylab-button img,
 .capture-button img,
-.change-model-data-button img,
 .change-tools-button img {
     margin-right: 8px;
 }
 
 .studylab-button:hover,
 .capture-button:hover,
-.change-model-data-button:hover,
 .change-tools-button:hover {
     border : 1px solid black;
     color : black;
@@ -234,8 +228,8 @@
 
 /* ///generic hidden and visible fragments in content:
 //  this works by toggling css-class in application code like:
-//      sDomN.essaionsRoot$.removeClass( 'active-left' );
-//      sDomN.essaionsRoot$.addClass( 'active-right' );
+//      sDomN.essayPane$.removeClass( 'active-left' );
+//      sDomN.essayPane$.addClass( 'active-right' );
 //      apparenlty these marks are from the same set:
 //          'active-right', .active-static, ...
 //          they are a part of do-feedback-from-diagram-model-to-Book-text, */

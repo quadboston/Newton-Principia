@@ -25,7 +25,7 @@
         //todo nearly bug: why create svg and set cls every time?
         rgTCir.svgel = nssvg.createsOrUpdates({
             svgel: rgTCir.svgel,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             type: 'circle',
             stroke: rg.C.pcolor,
             fill: 'transparent',

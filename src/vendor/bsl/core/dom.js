@@ -76,8 +76,7 @@
                 return chain;
             },
 
-            //:these get information
-            getHtml: () => element.innerHTML,
+            //gets the element's place and size in the window
             box: () => element.getBoundingClientRect(),
         });
     }

@@ -138,7 +138,7 @@
         // //\\ text_svg
         //-------------------------------------------------
         magnit_api.text_svg = sv.printText({
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             text: sliderCaption,
             style: { 'font-size': sconf.GENERIC_SLIDERS_FONT_SIZE +'px' },
            'stroke-width': 1,
@@ -222,7 +222,7 @@
         api.medpos = ssF.modelToUnzoomedMedia(api.pos,);
         sv.createsOrUpdates({
             svgel: api.svgel,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             cx: api.medpos[0],
             cy: api.medpos[1],
         });

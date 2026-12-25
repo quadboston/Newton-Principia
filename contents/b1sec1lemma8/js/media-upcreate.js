@@ -173,7 +173,7 @@
                 svgel: area.mediael,
                 type: 'path',
                 d: area.dd,
-                parent: stdMod.mmedia
+                parent: stdMod.svgScene
             });
 
             $$.wrap(area.mediael)

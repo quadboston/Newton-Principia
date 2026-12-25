@@ -386,7 +386,6 @@ function doExpandConfig() {
         //:scenario
         hideProofSlider: true,
         enableCapture: true,
-        enableDataFunctionsRepository: false,
     });
 
     /*

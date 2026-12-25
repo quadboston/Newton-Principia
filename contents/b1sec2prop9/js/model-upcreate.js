@@ -75,7 +75,7 @@
         var rgCurvatureCircle = toreg(curvatureCircleName)();
         rgCurvatureCircle.svgel = nssvg.createsOrUpdates({
             svgel: rgCurvatureCircle.svgel,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             type: 'circle',
             fill: 'transparent',
             'stroke-width': '1',

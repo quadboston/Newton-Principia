@@ -85,36 +85,22 @@ lemma-main-menu
 aspect-menu submenu: subessays - vertical
 
 ********************************************
-menu-dom-structure
-    fapp.fappRoot$.addClass( 'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect );
-        sDomN.essaionsRoot$ = $$.create('div').addClass( bsl-text-widget leftside-menuholder )
-            leftSide_menuRotator$ = $$.create('div').addClass( 'left-side-menu-rotator' ) ||| made in build_menu_top_leafs_placeholders()
-                sDomN.teafs$[ mcat_id ] = $$.create('div').addClass( 'menu-teaf ' + mcat_id ) ||| build_menu_top_leafs_placeholders()
-                    var teaf$ = sDomN.teafs$[ mcat_id ];
-                    //------------------------------------
-                    // shuttle
-                    //------------------------------------
-                    decorationsContainer$ = $$.create('div').addClass( 'tleaf-decorations-container' )   ||| build_teaf__localfun( mcat_id, subcatsMenu,
-                         decorOfShuttle$ = $$.create('div').addClass( 'shuttle shape' )
-                         /// subcatsMenu.list.forEach( function( mitem, mitemIx ) {
-                         //leafRk.itemShadow$ = $$.create('div').addClass( 'shadow shape' ) ||| make_menu_leaf__onceLocFun()
-                    li$ = leafRk.li$ = $$.create('div').addClass( 'shape litem' )   ||| make_menu_leaf__onceLocFun()
-                            .on('click', function( event ) {}
-                            .append([
-                                $$
-                                    .create('div').addClass( 'caption' )
-                                    .append( 
-                                        [   videoPlaceholder$,
-                                            leafRk.mItemCaptionHtml$ = $$.create('span').html( caption )
-                                        ]
-                                    )
-                            ]);    
+menu-dom-structure (made in src/base/dom/tabs.js)
+    fapp.fappRoot$              'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect
+        sDomN.essayPane$        'bsl-text-widget leftside-menuholder'
+            rotator$            'left-side-menu-rotator', holds the aspect group
+                sDomN.tabGroups$[ groupId ]     'menu-teaf ' + groupId   ||| createTabGroups()
+                    tab.shuttle$                'litem shuttle'          ||| createTabs()
+                    decoration$                 'decorated litem'        ||| createTab()
+                    tab.dom$                    'litem'                  ||| createTab()
+                        'caption'
+                            spacer$, tab.caption$
 CSS classes tree:
-    bsl-text-widget leftside-menuholder                         
+    bsl-text-widget leftside-menuholder
         left-side-menu-rotator
-            'menu-teaf ' + mcat_id
-                tleaf-decorations-container
-                    'shadow shape'
+            'menu-teaf ' + groupId
+                'litem shuttle'
+                'decorated litem'
                 'litem'
                     'caption'
 ********************************************

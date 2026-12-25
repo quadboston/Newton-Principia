@@ -20,7 +20,7 @@
     function media_upcreate_generic() {
         // letters stay hidden while the book's diagram is shown;
         // a lemma's media_upcreate___before_basic may override this
-        rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
+        rg.allLettersAreHidden = !rg.isModelRevealed;
         stdMod.media_upcreate___before_basic?.();
 
         updatesSubessay();
@@ -59,7 +59,7 @@
             writesSubessayToUrl(amode.subessay);
         }
         const subessay = essay.subessaysById[amode.subessay];
-        sDomF.addsChosenCSSCls_to_subessay8menuSubitem({ essay, subessay });
+        sDomF.markChosenSubessay({ essay, subessay });
     }
 
     // the URL's parameters are separated by commas

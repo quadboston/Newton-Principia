@@ -3,7 +3,7 @@
 (function () {
 const {
         ns, sn, $$, cssp, eachprop, nspaste, has, haz, nsmethods, html,
-        userOptions, fapp, sapp, fconf, sconf, engCssMs, fmethods, sDomF, sDomN,
+        userOptions, fapp, sapp, fconf, sconf, engCssMs, sDomF, sDomN,
     srg_modules, amode,
         //:nearly a patch
         stdMod, ssD, ssF, wrkwin,
@@ -58,7 +58,7 @@ const {
         // //\\ preconstructs home8lemmas
         // adds bsl-approot, bsl-home-pane, page-top-nav-bar to DOM
         //===============================
-        html.builds_body_4_home8lemma();
+        html.createPageFrame();
         html.builds_homePane();
         //===============================
         // \\// preconstructs home8lemmas
@@ -68,10 +68,10 @@ const {
         if (fconf.sappId === 'home-pane') {
             //// home. apparently does not do any modules landing-load
             LANDING_VII___landingFlag_8_nextLemmaButtons();
-            sDomN.landingPage8Options_click(!!'goToFrontPage');
+            sDomN.toggleFrontPage(!!'goToFrontPage');
             ns.scrollsToHash();
         } else {
-            sDomN.landingPage8Options_click(!'goToFrontPage');
+            sDomN.toggleFrontPage(!'goToFrontPage');
             if (!haz(fconf, 'lemmaHasHomeButton')) {
                 sDomN.homeButton$.css('display', 'none');
             }
@@ -213,9 +213,10 @@ const {
                     //==========================================================
 
 
-                    sDomF.creates_mainWorkspace_domRoots();
-                    fmethods.populate_mediaSuperRoot(); //rename: ?? popul sim Super Scene
-                    sDomF.cre_simscene8svg8legendIIslider();
+                    sDomF.createPanes();
+                    sDomF.createHelpBox();
+                    sDomF.createLabButtons();
+                    sDomF.createDiagramElements();
 
                     ///loads Book
                     ssF.loadsEssays(
@@ -238,7 +239,7 @@ const {
                             ////perhaps this is a cause of random failed load bug: ...
                             ////the body which follows below can be put in
                             ////cb for image-loader-ajax
-                            fmethods.cre__medRootDetails(
+                            sDomF.loadBookPicture(
                                 ///this callback goes to final event of
                                 ///loading all media-bg-images:
                                 () => {
@@ -290,15 +291,15 @@ const {
         //======================================================
         sapp.init_sapp();
 
-        sDomF.populateMenu();
+        sDomF.createTabs();
         sapp.finish_sapp_UI?.();
         nsmethods.establishesContentTriggers();
         sapp.isInitialized = true;
 
-        fmethods.setupEvents(); // sets up resize event
-        fmethods.fullResize(); // initial element sizing for page layout
+        window.addEventListener('resize', () => wrkwin.laysOutPage());
+        wrkwin.laysOutPage(); // initial element sizing for page layout
 
-        fmethods.setupCapturerEvents();
+        sDomF.setupCapturedLinks();
     }
 
     ///apparently does not do any modules landing-load
@@ -315,8 +316,7 @@ const {
         //--------------------------------------------
         // \\// remove_landing_state_from_top_html();
         //--------------------------------------------
-        fmethods.does_set_next_lemma_button_event('right');
-        fmethods.does_set_next_lemma_button_event('left');
+        sDomF.setupPageArrows();
 
         //todo: do observe does it fix vertical-misplacement-bug?
         //      remove this fix, reproduce

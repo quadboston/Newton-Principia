@@ -76,7 +76,7 @@
         if (isNew) {
             line.pname = name;
             line.svgel = sv.polyline({
-                parent: stdMod.mmedia,
+                parent: stdMod.svgScene,
                 pivots: ends,
                 'stroke-width': strokeWidth.toFixed(4),
             });
@@ -142,7 +142,7 @@
         const corner2 = [base[0] - normal[0] * halfWidth, base[1] - normal[1] * halfWidth];
         line.vectorArrowSvg = sv.polyline({
             svgel: haz(line, 'vectorArrowSvg'),
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             pivots: [corner1, corner2, tip, corner1],
         });
         const tipFill = haz(line, 'tipFill');
@@ -165,7 +165,7 @@
             stroke: color,
             fill: color,
             'stroke-width': strokeWidth,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             style: {
                 'font-size': line.fontSize + 'px',
                 'line-height': '1',

@@ -11,7 +11,7 @@
 //  |<- bgImgOffset ->|<----- bgImgW ----->|
 //                    the book's picture
 (function () {
-    const { ns, wrkwin, fconf, sconf, ssF, sDomN, stdMod }
+    const { wrkwin, fconf, sconf, ssF, sDomN, stdMod }
         = window.b$l.apptree({});
     wrkwin.laysOutPage = laysOutPage;
     wrkwin.sizesDiagram = sizesDiagram;
@@ -27,7 +27,7 @@
         ssF.updatesLegendTablesDisplay();
 
         const isMobile =
-            ns.widthThresholds[fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD]();
+            window.matchMedia(`(max-width: ${fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD}px)`).matches;
         if (isMobile) {
             wrkwin.laysOutMobile();
         } else {
@@ -58,7 +58,7 @@
             `${viewBoxX.toFixed(4)} 0 ${viewBoxW.toFixed(4)} ${viewBoxH.toFixed(4)}`
         );
 
-        [sDomN.simSScene$, stdMod.simScene$].forEach(container$ => {
+        [sDomN.diagramPane$, stdMod.simScene$].forEach(container$ => {
             container$
                 .css('width', simSceneW.toFixed(1) + 'px')
                 .css('height', simSceneH.toFixed(1) + 'px');

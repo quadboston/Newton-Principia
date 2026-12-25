@@ -39,7 +39,7 @@
         sv.curve({
             rgX: curve,
             svgel: haz(curve, 'svgel'),
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             curve: t => {
                 const [x, y] = fun(t);
                 return ssF.modelToMedia([x * magnitude, y * magnitude]);

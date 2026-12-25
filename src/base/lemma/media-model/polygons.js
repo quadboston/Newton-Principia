@@ -24,7 +24,7 @@
         polygon.pivotNames = pivotNames;
         polygon.svgel = sv.polyline({
             stroke: sDomF.getFixedColor(topicId),
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             pivots: closedOutline(polygon),
         });
         polygon.svgel$ = $$.wrap(polygon.svgel)
@@ -57,7 +57,7 @@
         if (haz(triangle, 'svgel')) {
             sv.updatePolyline({ pivots, svgel: triangle.svgel });
         } else {
-            triangle.svgel = sv.polyline({ pivots, parent: stdMod.mmedia });
+            triangle.svgel = sv.polyline({ pivots, parent: stdMod.svgScene });
             triangle.svgel$ = $$.wrap(triangle.svgel)
                 .addClass(`tofill ${cssClass} tp-${sDomF.toCssIdentifier(topicId)}`);
         }

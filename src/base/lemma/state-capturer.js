@@ -1,6 +1,6 @@
 (function () {
     var {
-        eachprop, nspaste, has, fapp, rg,
+        eachprop, nspaste, fapp, rg,
     } = window.b$l.apptree({
         ssFExportList: {
             captureAState_generic,
@@ -14,7 +14,6 @@
         eachprop(rg, (rgX, kname) => {
             if (typeof rgX !== 'function' &&
                 kname !== 'main-legend' &&               //todm ?bug
-                kname !== 'videoicon-placeholder' &&     //todm ?bug
                 kname !== 'rgId' &&
                 true //for "&&" at the end of line
             ) {

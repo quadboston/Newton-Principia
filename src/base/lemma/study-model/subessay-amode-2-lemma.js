@@ -20,7 +20,7 @@
     ///===================================================================
     function in_subessay_launch____amode2lemma(amodel2app_8_extraWork,) {
         // called once on page load from init-sapp.js
-        // called again on tab switch from lemma-master-menu.js
+        // called again on tab switch from tabs.js
 
         var { logic_phase, aspect, subessay } = amode;
         // //\\ patch. works for
@@ -57,7 +57,7 @@
                 nspaste(rg, haz(instr, "rg") || {});
 
                 if (has(instr, 'action')) {
-                    ////aka: sDomF.detected_user_interaction_effect()
+                    ////aka: sDomF.hideBookPicture()
                     eval(instr.action);
                 }
             }
@@ -99,12 +99,12 @@
         }
 
         // every tab starts with the book's diagram behind the model
-        if (haz(stdMod.imgRk, 'hasImage')) {
-            sDomF.detected_user_interaction_effect('doUndetected');
+        if (stdMod.bookPicture.hasImage) {
+            sDomF.showBookPicture();
         } else {
             // without the book's diagram there is nothing for interaction
             // to reveal, so letters show from the start
-            rg.detected_user_interaction_effect_DONE = true;
+            rg.isModelRevealed = true;
         }
 
         //reminder: captured here is the last satisfied captured,

@@ -94,7 +94,7 @@
         point.initialR = haz(point, 'initialR') ?? options.r ?? 4;
 
         const attributes = {
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             type: 'circle',
             'stroke-width': options['stroke-width'] ?? 0,
             cx: point.medpos[0],
@@ -152,7 +152,7 @@
             text: point.caption || point.pname,
             'stroke-width': 1,
             svgel: point.pnameLabelsvg,
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             x: (point.medpos[0] + point.letterOffsetX).toFixed() + 'px',
             y: (point.medpos[1] + point.letterOffsetY).toFixed() + 'px',
             style: {

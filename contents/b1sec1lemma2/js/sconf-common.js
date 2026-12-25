@@ -23,7 +23,6 @@
 
 
         //todm: this disables functionality ... not only CSS:
-        fconf.appDecor.helpBox_opacity0             = true;
         fconf.appDecor.idleHelpButtonTooltip        = '';
 
         //to make legend nicely seen, the legend needs

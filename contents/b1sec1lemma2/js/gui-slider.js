@@ -56,7 +56,7 @@
                 stdMod.removeOutdatedClasses?.(dr);
                 aduptPartitionChange(dr, newBases);
             });
-            sDomF.detected_user_interaction_effect();
+            sDomF.hideBookPicture();
             sconf.basesN = newBases;
             showBasesNumberInGui(sliderOutput, baseLabel);
 

@@ -84,14 +84,14 @@
         essay.subessays.forEach(subessay => {
             subessay.domEl$ = $$.create('div')
                 .addClass(`original-text ${logic_phase} ${aspect} subessay-${subessay.id}`)
-                .to(sDomN.essaionsRoot$);
+                .to(sDomN.essayPane$);
         });
     }
 
     function createsSubessayMenu(essay) {
         essay.menu$ = $$.create('div')
             .addClass('subessay-menu-container highlight-text-disabled')
-            .to(sDomN.essaionsRoot$);
+            .to(sDomN.essayPane$);
         essay.subessays.forEach((subessay, index) => {
             const { id, header } = subessay;
             const itemClass = 'subessay-menuitem-id-' + index;
@@ -118,7 +118,7 @@
             //the URL goes first, since updatesSubessay reads the subessay from it
             window.history.replaceState({}, '', newUrl);
             amode.subessay = id;
-            sDomF.menu2lemma(!!'amodel2app_8_extraWork');
+            sDomF.showChosenSubessay(true);
         }
     }
 

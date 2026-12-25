@@ -129,8 +129,8 @@
         shows_rects(dr);
 
         // //\\ resets app modes
-        let remove = sDomN.essaionsRoot$.removeClass;
-        let add = sDomN.essaionsRoot$.addClass;
+        let remove = sDomN.essayPane$.removeClass;
+        let add = sDomN.essayPane$.addClass;
         if (dr.figureParams.deltaOnLeft) {
             remove('active-right');
             add('active-left');

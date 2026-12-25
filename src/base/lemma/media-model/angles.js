@@ -41,7 +41,7 @@
             t0: start,
             t1: start + delta,
             svgel: haz(angle, 'svgel'),
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             fill: vertex.pcolor,
             stroke: 'transparent',
             'stroke-width': 1,
@@ -77,7 +77,7 @@
             stroke: vertex.pcolor,
             'stroke-width': 1,
             svgel: haz(angle, 'pnameLabelsvg'),
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             x: x.toFixed() + 'px',
             y: y.toFixed() + 'px',
             style: {
