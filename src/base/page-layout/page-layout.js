@@ -21,8 +21,9 @@
     //dividerMove is given only while the reader drags the divider: how far,
     //in pixels, it is from where the drag started
     function laysOutPage(dividerMove) {
-        //shows the legend tables of the current subessay, and hides the
-        //others, before the legend is measured
+        //shows the text and the legend tables of the current subessay, and
+        //hides the others, before the essay and the legend are measured
+        ssF.updatesSubessay();
         ssF.updatesLegendTablesDisplay();
 
         const isMobile =

@@ -115,9 +115,10 @@
         if (needsReload(url, id)) {
             window.location.href = newUrl;
         } else {
+            //the URL goes first, since updatesSubessay reads the subessay from it
+            window.history.replaceState({}, '', newUrl);
             amode.subessay = id;
             sDomF.menu2lemma(!!'amodel2app_8_extraWork');
-            window.history.replaceState({}, '', newUrl);
         }
     }
 
