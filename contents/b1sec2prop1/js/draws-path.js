@@ -1,48 +1,48 @@
 (function () {
     const { ns, ssF, sDomF, toreg, rg, } =
         window.b$l.apptree({ stdModExportList: {
-            path2rgModelPlaceholders__I,
-            allPathRacks_2_unseenSVGs,
-            SAvV_model__2__svg,
+            registersPathShapes,
+            drawsPathShapes,
+            drawsSAndV,
         }, });
     return;
 
 
     //indices
     //coinside with paths for
-    // rg.pathRacks.pathRacks
-    //      'pathSegment-' + pix
+    // rg.pathPoints.pathPoints
+    //      'pathSegment-' + pointIx
     // rg.speeds.vect
 
     //indices late by one unit for
     // rg.impulses.vectors
-    // rgOblects: 'kepltr-' + kix;
+    // rgOblects: 'triangle-' + stepIx;
 
     //indices late by two units for
     // rg.freePath.pos
     ///at current ver, runs at every model_upcreate
-    function path2rgModelPlaceholders__I() {
+    function registersPathShapes() {
         const S               = rg.S.pos;
         const path            = rg.path.pos;
 
         //this array feels uselees, it clones path.pos into pt,
         //  it serves for pivots for "real path line segment" with
-        //      'pathSegment-' + pix
-        const pathRacks       = rg.pathRacks.pathRacks;
-        const dt              = rg.rgslid_dt.val;
+        //      'pathSegment-' + pointIx
+        const pathPoints       = rg.pathPoints.pathPoints;
+        const dt              = rg.dtSlider.value;
 
-        path.forEach((pt, pix) => {
-            pathRacks[pix] = { pos: pt };
+        path.forEach((pt, pointIx) => {
+            pathPoints[pointIx] = { pos: pt };
 
             //---------------------------------------------------------
             // //\\ placifies keplerTriangles
             //---------------------------------------------------------
-            if (pix > 0) {
-                const kix = pix-1;
-                const pkey = 'kepltr-' + kix;
+            if (pointIx > 0) {
+                const stepIx = pointIx-1;
+                const pkey = 'triangle-' + stepIx;
                 const ktr = toreg(pkey)({ undisplay: true })();
                 //sets up model vertices for triangle
-                ktr.vertices = [path[pix-1], path[pix], S];
+                ktr.vertices = [path[pointIx-1], path[pointIx], S];
             }
             //---------------------------------------------------------
             // \\// placifies keplerTriangles
@@ -54,24 +54,24 @@
         //      and media-forces
         //---------------------------------------------------------
         const fvectors    = rg.impulses.vectors;
-        path.forEach((pt, pix) => {
+        path.forEach((pt, pointIx) => {
             //forces master-index offset is pi = 1 and
-            //identified with key 'kepltr-' + (pi-1)
-            if (pix < 1) return;
+            //identified with key 'triangle-' + (pi-1)
+            if (pointIx < 1) return;
 
             //*****************************************
             // //\\ paints forces attached to B, C, ...
             //*****************************************
-            const kix = pix-1;
-            const fkey = 'force-' + kix;
+            const stepIx = pointIx-1;
+            const fkey = 'force-' + stepIx;
             const fview = toreg(fkey)();
             //bare position at the base of force
-            const pos0 = path[pix];
+            const pos0 = path[pointIx];
             //applies force to pos0: just bare position
             const pos1 = [
                 ////we really draw paths, not forces
-                pos0[0]+fvectors[kix][0] * dt,
-                pos0[1]+fvectors[kix][1] * dt,
+                pos0[0]+fvectors[stepIx][0] * dt,
+                pos0[1]+fvectors[stepIx][1] * dt,
             ];
             fview.pivots = [{ pos: pos0 }, { pos: pos1 }];
             //makes red line segments for force
@@ -80,10 +80,10 @@
             //----------------------------------------
             // //\\ recalculates decorational Z, V pos
             //----------------------------------------
-            if (pix === 1) {
+            if (pointIx === 1) {
                 ns.paste(rg.V.pos, pos1);
             }
-            if (pix === 4) {
+            if (pointIx === 4) {
                 ns.paste(rg.Z.pos, pos1);
             }
             //----------------------------------------
@@ -98,9 +98,9 @@
         //-------------------------------------------------
         // //\\ real path line segment,
         //-------------------------------------------------
-        pathRacks.forEach((prack, pix) => {
-            if (pix === pathRacks.length - 1) return;
-            toreg('pathSegment-' + pix)({ undisplay: true })();
+        pathPoints.forEach((prack, pointIx) => {
+            if (pointIx === pathPoints.length - 1) return;
+            toreg('pathSegment-' + pointIx)({ undisplay: true })();
         });
         //-------------------------------------------------
         // \\// real path line segment
@@ -108,28 +108,28 @@
     }
 
     ///this fun. completes the split model and media code,
-    function allPathRacks_2_unseenSVGs() {
+    function drawsPathShapes() {
         const drawsLine = ssF.drawsLine;
         const drawsTriangle = ssF.drawsTriangle;
 
         const path            = rg.path.pos;
-        const pathRacks       = rg.pathRacks.pathRacks;
+        const pathPoints       = rg.pathPoints.pathPoints;
         //=======================================================
         // //\\ spawns path to
         //      path "rgPoints", Kepler-triangles, free-triangles
         //=======================================================
-        path.forEach((pt, pix) => {
+        path.forEach((pt, pointIx) => {
             //---------------------------------------------------------
             // //\\ placifies keplerTriangles
             //---------------------------------------------------------
-            if (pix > 0) {
-                const kix           = pix-1;
-                const pkey          = 'kepltr-' + kix;
+            if (pointIx > 0) {
+                const stepIx           = pointIx-1;
+                const pkey          = 'triangle-' + stepIx;
 
                 //Add the following classes as required so that the
                 //those triangles can be highlighted.
                 let cssCls = '';
-                switch (pix) {
+                switch (pointIx) {
                     case 1: cssCls += 'tp-_s_a_b'; break;
                     case 2: cssCls += 'tp-_s_b_c'; break;
                     case 3: cssCls += 'tp-_s_c_d'; break;
@@ -138,7 +138,7 @@
                 }
                 //Set the following class to either odd or even, to set
                 //the color and for highlighting.
-                const tpclass = pix % 2 ?
+                const tpclass = pointIx % 2 ?
                       'kepler-triangle-odd' : 'kepler-triangle-even';
 
                 //sets up model vertices for triangle
@@ -161,15 +161,15 @@
         // //\\ path to spatial-model-forces
         //      and media-forces
         //---------------------------------------------------------
-        path.forEach((pt, pix) => {
+        path.forEach((pt, pointIx) => {
             //forces master-index offset is pi = 1 and
-            //identified with key 'kepltr-' + (pi-1)
-            if (pix > 0) {
+            //identified with key 'triangle-' + (pi-1)
+            if (pointIx > 0) {
                 //*****************************************
                 // //\\ paints forces attached to B, C, ...
                 //*****************************************
-                const kix = pix-1;
-                const fkey = 'force-' + kix;
+                const stepIx = pointIx-1;
+                const fkey = 'force-' + stepIx;
                 const fview = toreg(fkey)();
 
                 //----------------------------------
@@ -212,13 +212,13 @@
         // //\\ real path line segment,
         //      apparently, segment after applying the force
         //-------------------------------------------------
-        pathRacks.forEach((prack, pix) => {
-            if (pix === pathRacks.length - 1) return;
-            const wwpname = 'pathSegment-' + pix;
+        pathPoints.forEach((prack, pointIx) => {
+            if (pointIx === pathPoints.length - 1) return;
+            const wwpname = 'pathSegment-' + pointIx;
             toreg(wwpname)({ undisplay: true });
             drawsLine(
                 wwpname,
-                [{ pos: prack.pos }, { pos: pathRacks[pix+1].pos }],
+                [{ pos: prack.pos }, { pos: pathPoints[pointIx+1].pos }],
                 {
                     cssClass: 'tostroke',
                     tpclass: 'bodyColor',
@@ -231,7 +231,7 @@
         //-------------------------------------------------
     }
 
-    function SAvV_model__2__svg() {
+    function drawsSAndV() {
         //==========================================
         // //\\ S to media
         //      "Wrong code". Does not match this sub

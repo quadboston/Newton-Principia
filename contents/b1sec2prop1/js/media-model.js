@@ -7,7 +7,7 @@ const { eachprop, haz,
         subessayLaunch_definedInLemma_after_model_upcreate,
 } });
 let zorderFixed = false;
-const lemmaP2coroll =
+const prop2CorollaryShapes =
     ('Cprime Vprime CCprime SCprime BCprime ' +
      'CPprime VVprime BVprime SBCprime cCprime').split(' ');
 return;
@@ -31,47 +31,47 @@ function media_upcreate___before_basic() {
         //user clicked text in the text area vs the time slider.
         //Therefore they are now both set with the exact same code below.
 
-        //decStart = 5 corresponds to clicking “the second part of
+        //showsFrom = 5 corresponds to clicking “the second part of
         //the time” in the 2nd paragraph.
         const last = 5
-        rg.c.decStart = last;
-        rg.Bc.decStart = last;
-        rg.SBc.decStart = last;
+        rg.c.showsFrom = last;
+        rg.Bc.showsFrom = last;
+        rg.SBc.showsFrom = last;
         //There was a bug where hovering the mouse over “cS”,
         //only made that line visible starting with “when the body
         //comes to B” rather
-        //than “the second part of the time”.  Therefore decStart was
+        //than “the second part of the time”.  Therefore showsFrom was
         //switched to the following from last+1 (6).
-        rg.Sc.decStart = last;
+        rg.Sc.showsFrom = last;
 
-        //decStart = 6 corresponds to clicking “when the body comes to B”
+        //showsFrom = 6 corresponds to clicking “when the body comes to B”
         //in the 2nd paragraph.
-        rg.C.decStart = last+1;
-        rg.V.decStart = last+1;
-        rg.BC.decStart = last+1;
-        rg.Cc.decStart = last+1;
+        rg.C.showsFrom = last+1;
+        rg.V.showsFrom = last+1;
+        rg.BC.showsFrom = last+1;
+        rg.Cc.showsFrom = last+1;
     } else {
         const last = 7
-        rg.c.decStart = last;
-        rg.Bc.decStart = last;
-        rg.SBc.decStart = last;
-        rg.Sc.decStart = last;
+        rg.c.showsFrom = last;
+        rg.Bc.showsFrom = last;
+        rg.SBc.showsFrom = last;
+        rg.Sc.showsFrom = last;
 
-        rg.C.decStart = last;
-        rg.V.decStart = last;
-        rg.BC.decStart = last;
-        rg.Cc.decStart = last;
+        rg.C.showsFrom = last;
+        rg.V.showsFrom = last;
+        rg.BC.showsFrom = last;
+        rg.Cc.showsFrom = last;
     }
 
     //-------------------------------------------------------
     // //\\ fixes logical step to 7 for corollary of P2
     //-------------------------------------------------------
-    const CStart = rg.C.decStart;
+    const CStart = rg.C.showsFrom;
 
     if (fconf.sappId === 'b1sec2prop2') {
-        lemmaP2coroll.forEach(pn => {
-            rg[pn].decStart = CStart;
-            rg[pn].decEnd = CStart+3;
+        prop2CorollaryShapes.forEach(pn => {
+            rg[pn].showsFrom = CStart;
+            rg[pn].showsUntil = CStart+3;
         });
     }
     if (
@@ -79,23 +79,23 @@ function media_upcreate___before_basic() {
         amode.subessay === 'cor-6' ||
         amode.logic_phase !== 'corollary'
     ) {
-        rg.V.decStart = 11111111;
-        rg.V.decEnd   = 1111111;
+        rg.V.showsFrom = 11111111;
+        rg.V.showsUntil   = 1111111;
     } else {
-        rg.V.decStart = 2;
-        rg.V.decEnd   = 1111111;
+        rg.V.showsFrom = 2;
+        rg.V.showsUntil   = 1111111;
     }
     //-------------------------------------------------------
     // \\// fixes logical step to 7 for corollary of P2
     //-------------------------------------------------------
-    stdMod.allPathRacks_2_unseenSVGs();
-    stdMod.SAvV_model__2__svg(); //changes svg
+    stdMod.drawsPathShapes();
+    stdMod.drawsSAndV(); //changes svg
 
     //***********************************************************
     //wraps remained tasks into d8d slider
     //if slider is already created ...
-    rg.slider_sltime?.upates_timeSlider8unmasksSvg?.();
-    rg.rgslid_dt?.updates_sliderGUI?.();
+    rg.timeSlider?.updatesTimeSlider?.();
+    rg.dtSlider?.updatesDtSlider?.();
     //***********************************************************
 
     rg['main-legend'].tb.corollary.style.display =
@@ -147,7 +147,7 @@ function media_upcreate___after_basic() {
         ///put handler kernels over vector tips
         ['B', 'C', 'D', 'E', 'F'].forEach((pname, ix) => {
             putInFront(rg[pname]); // force vector bases
-            putInFront(rg['VVV'+ix+'-kernel']); // force draggers
+            putInFront(rg['forceTip-'+ix+'-kernel']); // force draggers
         });
 
         zorderFixed = true;

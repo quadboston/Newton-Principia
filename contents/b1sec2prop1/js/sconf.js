@@ -53,13 +53,13 @@ function init_conf() {
     //----------------------------------------------------
     // //\\  prepares sconf data holder
     //----------------------------------------------------
-    const initialTimieStep = sconf.initialTimieStep;
-    const dtMin = 0.08;
+    const initialTimeStep = sconf.initialTimeStep;
+    const minTimeStep = 0.08;
     const stepsRange = 14;
-    const timeRange = stepsRange*initialTimieStep;
-    const numberOfManyBases = stepsRange*2;
-    const timeStepOfManyBases = initialTimieStep/4;
-    const unitlessMinTime = 1.000001;
+    const timeRange = stepsRange*initialTimeStep;
+    const manyTrianglesCount = stepsRange*2;
+    const manyTrianglesTimeStep = initialTimeStep/4;
+    const minTimeInSteps = 1.000001;
 
     fconf.DRAGGER_TOLERANCE = 10; // distance where crosshair appears
     //affects drag hanldes in p1
@@ -91,18 +91,18 @@ function init_conf() {
             //[ -2, 3.9 ], //apparently, the first number is a power n for f=Ar^n
             //f=kr^n
             [-2,                      //=n
-                1.95 / initialTimieStep / initialTimieStep //=k
+                1.95 / initialTimeStep / initialTimeStep //=k
             ],
         ],
 
         //for T2.Cor2: accelerating areas:
-        tangentialForcePerCentripetal_fraction: 0.4,
+        fractionOfCentripetal: 0.4,
 
-        dtMin,
-        numberOfManyBases,
-        timeStepOfManyBases,
+        minTimeStep,
+        manyTrianglesCount,
+        manyTrianglesTimeStep,
         timeRange,
-        unitlessMinTime,
+        minTimeInSteps,
         //----------------
         // \\// math model
         //----------------
@@ -122,8 +122,8 @@ function init_conf() {
         sconf.mod2inn_scale = u; //initial unit
         const inn2mod_scale = 1/sconf.mod2inn_scale;
         mp.v0 = [
-            uu[0]*inn2mod_scale / sconf.initialTimieStep,
-            uu[1]*inn2mod_scale / sconf.initialTimieStep *
+            uu[0]*inn2mod_scale / sconf.initialTimeStep,
+            uu[1]*inn2mod_scale / sconf.initialTimeStep *
                 sconf.MONITOR_Y_FLIP
         ];
     }
@@ -132,12 +132,12 @@ function init_conf() {
     //----------------------------------
 
     //this comes from theorem P2; this does not exist in P1;
-    if (has(ssF, 'init_conf_addon')) {
-        ssF.init_conf_addon();
+    if (has(ssF, 'setsProp2Settings')) {
+        ssF.setsProp2Settings();
     } else {
-        ssF.makesProfessorsCaptureFootnotes();
+        ssF.setsProp1CapturedStates();
     }
-    stdMod.sconf_points8lines();
-    ssF.sets_A_v_forces_sliders();
+    stdMod.configuresPointsAndLines();
+    ssF.setsDragHandlers();
 }
 })();

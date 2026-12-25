@@ -2,8 +2,8 @@
     const { sn, $$, sv, globalCss, sconf, sDomF, ssF,
             toreg, rg, amode, stdMod } =
         window.b$l.apptree({ stdModExportList: {
-            creates_sliderDomModel__4__time,
-            creates_delta_time_slider,
+            createsTimeSlider,
+            createsDtSlider,
         } });
     return;
 
@@ -13,7 +13,7 @@
     //      creates slider only once per
     //      app model creation;
     //----------------------------------------
-    function creates_sliderDomModel__4__time() {
+    function createsTimeSlider() {
         const drawsPoint = ssF.drawsPoint;
         const drawsLine = ssF.drawsLine;
 
@@ -30,13 +30,13 @@
         //=========================================
 
         //:spawns api pars
-        const api_rgid    = 'slider_sl'   + sliderId;
+        const sliderName    = 'timeSlider';
 
         //leaving this as toolsSliders breaks sliders, needs
         //split from generic slider framework,
         const toolsSliders_    = sn('toolsSliders_', stdMod, []);
         const sliderIx        = toolsSliders_.length;
-        toolsSliders_.push(api_rgid);
+        toolsSliders_.push(sliderName);
 
         const start_rgid  = 'railsStart_' + sliderId;
         const end_rgid    = 'railsEnd_'   + sliderId;
@@ -73,7 +73,7 @@
         //--------------------------------------------------------
         // //\\ slider api
         //--------------------------------------------------------
-        const api = toreg(api_rgid)();
+        const api = toreg(sliderName)();
         api.pos         = [startX, startY];
         api.railsLength = endX - startX; //in model units
         api.pcolor      = COLOR;
@@ -114,7 +114,7 @@
         //      as a point, adds medpos to api
         //-------------------------------------
         const wwrack = drawsPoint(
-            api_rgid,
+            sliderName,
             {
                 cssClass: 'tostroke',
                 stroke: COLOR,
@@ -155,12 +155,12 @@
         api.processDownEvent    = remembersTime;
         api.modPos_2_GUI        = ssF.modPos_2_GUI;
         api.stdMod              = stdMod;
-        api.upates_timeSlider8unmasksSvg = upates_timeSlider8unmasksSvg;
+        api.updatesTimeSlider = updatesTimeSlider;
         //-------------------------------------
         // \\// slider api
         //--------------------------------------------------------
 
-        const rgX = api; //rg.slider_sltime;
+        const rgX = api; //rg.timeSlider;
         ///this sub is defined in full-app/lib/custom-slider.js module
         ssF.rgXSlider__2__dragwrap_gen_list({
             rgX,
@@ -172,8 +172,8 @@
         ///recalculate the evolution, but
         ///  sets slider position and
         ///  shows evolution corresponding to time;
-        function upates_timeSlider8unmasksSvg() {
-            const rawTime = api.curtime;
+        function updatesTimeSlider() {
+            const rawTime = api.value;
 
             //interpolates slider GUI position
             const sliderXpos =
@@ -182,7 +182,7 @@
             api.pos = [sliderXpos, railsStart.pos[1]];
 
             //does what it says, no extra calculations
-            slTime_2_stepIndice8tCaption();
+            countsSteps();
 
             api.slCaption = slCaption0 + ' = ' +
                             rg.displayTime.value;
@@ -193,10 +193,10 @@
             //perpendicular and point "T"
             //they depend on slider-time, this is why their math model pos
             //updates here and not in model_upcreate()
-            stdMod.doesPosition_PTandTheirLine();
+            stdMod.placesPerpendicular();
 
             //at the end of job, runs application-provided callback
-            stdMod.unmasksVisib();
+            stdMod.showsCurrentShapes();
             stdMod.updatesLegend();
             if (ssF.mediaModelInitialized) {
                 stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
@@ -209,7 +209,7 @@
 
     ///must be in contex of pointWrap ( like this = rg.B )
     function remembersTime() {
-        this.achieved.achieved = this.curtime;
+        this.achieved.achieved = this.value;
     }
 
     ///move_2_val8gui8cb
@@ -225,34 +225,34 @@
                             api.railsLength *
                             sconf.timeRange;
         //sets value:
-        stdMod.protects_curTime_ranges(newTime);
+        stdMod.setsTime(newTime);
 
         stdMod.media_upcreate();
         //this slider does not affect path calculation
         //======================================================
     }
 
-    function slTime_2_stepIndice8tCaption() {
-        const ctime    = rg.slider_sltime.curtime;
+    function countsSteps() {
+        const ctime    = rg.timeSlider.value;
 
         //*****************************************************
         // //\\ establishes master step, main step, and substep
-        //      stepIx4   = 0,1,2,3,  4,5,6,7,  8,9,10,11, ...
-        //      substepIx = 0,1,2,3,  0,1,2,3,  0,1, 2, 3, ...
-        //      stepIx    = 0,0,0,0,  1,1,1,1,  2,2, 2, 2, ...
+        //      quartersDone   = 0,1,2,3,  4,5,6,7,  8,9,10,11, ...
+        //      quarter = 0,1,2,3,  0,1,2,3,  0,1, 2, 3, ...
+        //      stepsDone    = 0,0,0,0,  1,1,1,1,  2,2, 2, 2, ...
         //      point     = A,A,A,A,  -,-,-,B,  -,-, C, C, ...
         //*****************************************************
         //full index = master index reached in orbit and logic:
-        //virtual thing, just stretches time to better subdivide stepIx
-        const stepIx4 = Math.floor(ctime * 4 / rg.rgslid_dt.val);
-        rg.stretchedFourTimes_stIx = stepIx4;
+        //virtual thing, just stretches time to better subdivide stepsDone
+        const quartersDone = Math.floor(ctime * 4 / rg.dtSlider.value);
+        rg.quartersDone = quartersDone;
 
         //local index = reached substep
-        rg.substepIx  = stepIx4%4;
+        rg.quarter  = quartersDone%4;
 
         //cell index = main step of orbit =
         //number of completed orbit steps =
-        const stepIx      = (stepIx4 - rg.substepIx) / 4;
+        const stepsDone      = (quartersDone - rg.quarter) / 4;
 
         //The following line caused some bugs, has been commented out,
         //and left for reference.  If the delta time slider is moved to the
@@ -262,15 +262,15 @@
         //This caused similar increasing/decreasing issues for the “path step”
         //text in the Proof tab, and showing/hiding the last red force vector
         //in the model area.
-        // stepIx = Math.min( stepIx, rg.spatialSteps - 1 );
-        toreg('stepIx')('value', stepIx);
+        // stepsDone = Math.min( stepsDone, rg.pathPointsCount - 1 );
+        rg.stepsDone = stepsDone;
         //*****************************************************
         // \\// establishes master step, main step, and substep
         //*****************************************************
 
         //sets granular time display increment during last proof step
-        const nexStepDisplay = (rg.substepIx === 3 ? 1 : 0) + rg.stepIx.value;
-        rg.displayTime.value = (nexStepDisplay * rg.rgslid_dt.val).toFixed(2);
+        const stepsShown = (rg.quarter === 3 ? 1 : 0) + rg.stepsDone;
+        rg.displayTime.value = (stepsShown * rg.dtSlider.value).toFixed(2);
     }
 
     //----------------------------------------
@@ -278,7 +278,7 @@
     //      creates slider only once per
     //      app model creation;
     //----------------------------------------
-    function creates_delta_time_slider() {
+    function createsDtSlider() {
         const drawsPoint = ssF.drawsPoint;
         const drawsLine = ssF.drawsLine;
 
@@ -297,15 +297,15 @@
         //=========================================
 
         //:spawns api pars
-        const api_rgid    = 'rgslid_'   + sliderId;
+        const sliderName    = 'dtSlider';
 
         //leaving this as toolsSliders breaks sliders, needs
         //split from generic slider framework,
         const toolsSliders_    = sn('toolsSliders_', stdMod, []);
         const sliderIx        = toolsSliders_.length;
-        toolsSliders_.push(api_rgid);
+        toolsSliders_.push(sliderName);
 
-        const api         = toreg(api_rgid)();
+        const api         = toreg(sliderName)();
         const rgX         = api;
         const start_rgid  = 'railsStart_' + sliderId;
         const end_rgid    = 'railsEnd_'   + sliderId;
@@ -382,7 +382,7 @@
         //      as a point, adds medpos to api
         //-------------------------------------
         drawsPoint(
-            api_rgid,
+            sliderName,
             {
                 cssClass: 'tostroke',
                 stroke: COLOR,
@@ -424,8 +424,8 @@
         api.processDownEvent    = remembersDt;
         api.modPos_2_GUI        = ssF.modPos_2_GUI;
         api.stdMod              = stdMod;
-        api.val                 = sconf.initialTimieStep;
-        api.updates_sliderGUI   = updates_sliderGUI;
+        api.value                 = sconf.initialTimeStep;
+        api.updatesDtSlider   = updatesDtSlider;
         //-------------------------------------
         // \\// slider api
         //--------------------------------------------------------
@@ -442,18 +442,18 @@
         ///recalculate the evolution, but
         ///  sets slider position and
         ///  shows evolution corresponding to time;
-        function updates_sliderGUI() {
-            const rawDeltaT = api.val;
+        function updatesDtSlider() {
+            const rawDeltaT = api.value;
             //-----------------------------------------------------
             // //\\ corrects pos and updates slider's GUI
             //-----------------------------------------------------
             //interpolates slider GUI position
             const sliderXpos =
                  railsStart.pos[0] +
-                 rawDeltaT / sconf.initialTimieStep * api.railsLength;
+                 rawDeltaT / sconf.initialTimeStep * api.railsLength;
             api.pos = [sliderXpos, railsStart.pos[1]];
 
-            api.slCaption = slCaption0 + ' = ' + api.val.toFixed(2);
+            api.slCaption = slCaption0 + ' = ' + api.value.toFixed(2);
             //at curr. ver., does what it says: pos to GUI
             ///updates media position of svg-shape from
             ///model position of this shape;
@@ -474,7 +474,7 @@
 
     ///must be in contex of pointWrap ( like this = rg.B )
     function remembersDt() {
-        this.achieved.achieved = this.val;
+        this.achieved.achieved = this.value;
     }
 
     ///move_2_val8gui8cb
@@ -487,12 +487,12 @@
         let newdt = api.achieved.achieved +
                             move_in_model[0] /
                             api.railsLength *
-                            sconf.initialTimieStep;
-        newdt = Math.max(sconf.dtMin, Math.min(sconf.initialTimieStep, newdt));
-        api.val = newdt;
+                            sconf.initialTimeStep;
+        newdt = Math.max(sconf.minTimeStep, Math.min(sconf.initialTimeStep, newdt));
+        api.value = newdt;
 
         //sets the rest:
-        stdMod.protects_curTime_ranges();
+        stdMod.setsTime();
         stdMod.model_upcreate();
         stdMod.media_upcreate();
     }

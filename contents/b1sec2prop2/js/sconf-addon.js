@@ -1,22 +1,22 @@
 (function () {
 const { sconf, nspaste, capture, ssF, ssD, } =
       window.b$l.apptree({});
-    ssF.init_conf_addon = init_conf_addon;
-    ssD.P2_topicColors_elected = topicColors_elected;
+    ssF.setsProp2Settings = setsProp2Settings;
+    ssD.prop2TopicColors = topicColors_elected;
     return;
 
 
 ///====================================================
 /// add ownself to umbrella-subapp init_conf
 ///====================================================
-function init_conf_addon() {
+function setsProp2Settings() {
     sconf.mediaBgImage = "../../b1sec2prop1/js/img/b1s2p1t1.png";
 
     // //\\ makes capture
     nspaste(capture, {
     "initial-state": {
-    "slider_sltime": {
-        "curtime": 5.0001 * sconf.initialTimieStep
+    "timeSlider": {
+        "value": 5.0001 * sconf.initialTimeStep
     },
     "A": {
         "pos": [
@@ -28,11 +28,11 @@ function init_conf_addon() {
     "t2corollary": {
 
     "detected_user_interaction_effect_DONE": true,
-    "slider_sltime": {
-        "curtime": 7.0001/4 * sconf.initialTimieStep
+    "timeSlider": {
+        "value": 7.0001/4 * sconf.initialTimeStep
     },
-            "rgslid_dt": {
-            "val": sconf.initialTimieStep
+            "dtSlider": {
+            "value": sconf.initialTimeStep
     },
     "diagram-panner": {
         "achieved": {
@@ -62,9 +62,9 @@ function init_conf_addon() {
         "amode.logic_phase === 'proof'",
         {
             "rg": {
-                "rgslid_dt": { "val": sconf.initialTimieStep },
-                "slider_sltime": {
-                    "curtime": 3.2 //to capture dD, triangle SCD
+                "dtSlider": { "value": sconf.initialTimeStep },
+                "timeSlider": {
+                    "value": 3.2 //to capture dD, triangle SCD
                 }
             }
         }
@@ -80,12 +80,12 @@ function init_conf_addon() {
   });
 }
 
-function topicColors_elected(tpel) {
+function topicColors_elected(topicColors) {
     const {
         proofColor,
         deviationColor,
         deviationAreaColor,
-    } = tpel;
+    } = topicColors;
     return {
         "Cprime": deviationColor,  //Point C'
         "CCprime": deviationColor,  //Line C to C'

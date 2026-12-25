@@ -1,10 +1,10 @@
 (function () {
     const { nspaste, capture, sconf, } =
         window.b$l.apptree({ ssFExportList: {
-            makesProfessorsCaptureFootnotes,
+            setsProp1CapturedStates,
         } });
         Object.assign(sconf, {
-            initialTimieStep: 0.75,
+            initialTimeStep: 0.75,
         });
         const positionA = {
             "pos": [
@@ -15,8 +15,8 @@
         const speedVector = {
             "vect": [
                 [
-                    0.2618140190615299 / sconf.initialTimieStep,
-                    0.9651183447758357 / sconf.initialTimieStep
+                    0.2618140190615299 / sconf.initialTimeStep,
+                    0.9651183447758357 / sconf.initialTimeStep
                 ]
             ]
         };
@@ -26,94 +26,94 @@
 ///sets captured states of the simulator,
 ///used in by-click-actions in text,
 ///jsobject has indices of this these actions,
-function makesProfessorsCaptureFootnotes() {
+function setsProp1CapturedStates() {
     nspaste(capture, {
         "1-0": {
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
             "speeds": speedVector,
             "A": positionA,
 
-            "slider_sltime": {
-                "curtime": 1.01  * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 1.01  * sconf.initialTimeStep
             },
         },
 
         "1-1": {
-            "slider_sltime": {
-                "curtime": 1.26 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 1.26 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
         },
         "1-2": {
-            "slider_sltime": {
-                "curtime": 1.51 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 1.51 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
         },
         "1-3": {
-            "slider_sltime": {
-                "curtime": 1.751 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 1.751 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
         },
         "1-C": {
-            "slider_sltime": {
-                "curtime": 3.01 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 3.01 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
         },
         "1-D": {
-            "slider_sltime": {
-                "curtime": 4.01 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 4.01 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
         },
         "1-E": {
-            "slider_sltime": {
-                "curtime": 5.01 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 5.01 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
         },
         "more-triangles": {
             "speeds": {
                 "vect": [
                     [
-                        0.15653007129470273/sconf.initialTimieStep,
-                        0.9876731933086345/sconf.initialTimieStep
+                        0.15653007129470273/sconf.initialTimeStep,
+                        0.9876731933086345/sconf.initialTimeStep
                     ]
                 ]
             },
-            "slider_sltime": {
-                "curtime":
-                    sconf.numberOfManyBases * sconf.timeStepOfManyBases,
+            "timeSlider": {
+                "value":
+                    sconf.manyTrianglesCount * sconf.manyTrianglesTimeStep,
             },
-            "rgslid_dt": {
-                "val": sconf.timeStepOfManyBases
+            "dtSlider": {
+                "value": sconf.manyTrianglesTimeStep
             },
         },
         ///see also __amode2rgstate,
         ///the very first generic statement
         "initial-state": {
             "A": positionA,
-            "slider_sltime": {
-                "curtime": 5.01 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 5.01 * sconf.initialTimeStep
             },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
             "speeds": speedVector,
         },
@@ -127,11 +127,11 @@ function makesProfessorsCaptureFootnotes() {
                     ]
                 }
             },
-                "rgslid_dt": {
-                "val": sconf.initialTimieStep
+                "dtSlider": {
+                "value": sconf.initialTimeStep
             },
-            "slider_sltime": {
-                "curtime": 3.00,
+            "timeSlider": {
+                "value": 3.00,
             },
 
             "A": positionA,
@@ -139,64 +139,64 @@ function makesProfessorsCaptureFootnotes() {
             // //\\ perpendicular
             //---------------------------
             "SP": {
-                //normal step=stepIx4=23
-                "decStart": 1, "decEnd": 1111111111111
+                //normal step=quartersDone=23
+                "showsFrom": 1, "showsUntil": 1111111111111
             },
             "TP": {
-                //normal step=stepIx4=23
-                "decStart": 1, "decEnd": 1111111111111
+                //normal step=quartersDone=23
+                "showsFrom": 1, "showsUntil": 1111111111111
             },
             "P": {
-                "decStart": 1, "decEnd": 1111111111111
+                "showsFrom": 1, "showsUntil": 1111111111111
             },
             "T": {
-                "decStart": 1, "decEnd": 1111111111111
+                "showsFrom": 1, "showsUntil": 1111111111111
             },
             //---------------------------
             // \\// perpendicular
             //---------------------------
         },
         "corollary-2": {
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
             "speeds": speedVector,
-            "slider_sltime": {
-                "curtime": 2.9897076114077104 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 2.9897076114077104 * sconf.initialTimeStep
             },
             "A": positionA,
         },
         "corollary-4": {
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
             "AC": {
-                //stepIx4=23
-                "decStart": 10, "decEnd": 111111111111,
+                //quartersDone=23
+                "showsFrom": 10, "showsUntil": 111111111111,
             },
             "DF": {
-                "decStart": 21, "decEnd": 111111111111,
+                "showsFrom": 21, "showsUntil": 111111111111,
             },
             "BU": {
-                "decStart": 10, "decEnd": 111111111111,
+                "showsFrom": 10, "showsUntil": 111111111111,
             },
             "EW": {
-                "decStart": 21, "decEnd": 111111111111,
+                "showsFrom": 21, "showsUntil": 111111111111,
             },
-            "slider_sltime": {
-                "curtime": 5.3 * sconf.initialTimieStep,
+            "timeSlider": {
+                "value": 5.3 * sconf.initialTimeStep,
             },
             "speeds": speedVector,
             "A": positionA,
         },
 
         "corollary-3": {
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
+            "dtSlider": {
+                "value": sconf.initialTimeStep
             },
             "speeds": speedVector,
-            "slider_sltime": {
-                "curtime": 5.1 * sconf.initialTimieStep
+            "timeSlider": {
+                "value": 5.1 * sconf.initialTimeStep
             },
             "A": positionA,
         },
@@ -211,38 +211,38 @@ function makesProfessorsCaptureFootnotes() {
                     //this block does its job:
                     rg: {
                         "AC": {
-                            //normal step=stepIx4=23
-                            "decStart": 10, "decEnd": 1
+                            //normal step=quartersDone=23
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         "DF": {
-                            "decStart": 10, "decEnd": 1
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         //saggitas
                         "BU": {
-                            "decStart": 10, "decEnd": 1
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         "EW": {
-                            "decStart": 10, "decEnd": 1
+                            "showsFrom": 10, "showsUntil": 1
                         },
 
                         //---------------------------
                         // //\\ perpendicular
                         //---------------------------
                         "SP": {
-                            //normal step=stepIx4=23
-                            "decStart": 10, "decEnd": 1
+                            //normal step=quartersDone=23
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         "TP": {
-                            //normal step=stepIx4=23
-                            "decStart": 10, "decEnd": 1
+                            //normal step=quartersDone=23
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         "P": {
-                            //normal step=stepIx4=23
-                            "decStart": 10, "decEnd": 1
+                            //normal step=quartersDone=23
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         "T": {
-                            //normal step=stepIx4=23
-                            "decStart": 10, "decEnd": 1
+                            //normal step=quartersDone=23
+                            "showsFrom": 10, "showsUntil": 1
                         },
                         //---------------------------
                         // \\// perpendicular
@@ -305,13 +305,13 @@ function makesProfessorsCaptureFootnotes() {
                 {
                     "rg": {
                         "Z": {
-                            "decEnd": 11111111
+                            "showsUntil": 11111111
                         },
                         "ABCV": {
-                            "decEnd": 11111111
+                            "showsUntil": 11111111
                         },
                         "DEFZ": {
-                            "decEnd": 11111111
+                            "showsUntil": 11111111
                         },
                     }
                 }
@@ -321,13 +321,13 @@ function makesProfessorsCaptureFootnotes() {
                 {
                     "rg": {
                         "Z": {
-                            "decEnd": 1
+                            "showsUntil": 1
                         },
                         "ABCV": {
-                            "decEnd": 1
+                            "showsUntil": 1
                         },
                         "DEFZ": {
-                            "decEnd": 1
+                            "showsUntil": 1
                         },
                     }
                 }

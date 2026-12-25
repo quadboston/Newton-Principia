@@ -7,7 +7,7 @@
             createsLegend,
         },
     });
-    const clustersToUpdate_corollary = {};
+    const valueCells = {};
     return;
 
 
@@ -24,11 +24,11 @@
     //      slider;
     //=========================================
     function updatesLegend() {
-        const wwc = clustersToUpdate_corollary;
-        const stepIx = rg.stepIx.value;
+        const wwc = valueCells;
+        const stepsDone = rg.stepsDone;
 
         // for corollary 1:
-        const speed = rg.speeds.vect[stepIx-1];
+        const speed = rg.speeds.vect[stepsDone-1];
         let velocity;
         if (speed) {
             const vx = speed[0].toFixed(3);
@@ -57,18 +57,18 @@
         let row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        makeCl(row, 'speed', 'velocity');
+        createsRow(row, 'speed', 'velocity');
         row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        makeCl(row, 'SP', 'perpendicular');
+        createsRow(row, 'SP', 'perpendicular');
         row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        makeCl(row, 'vp', 'velocity × perpendicular');
+        createsRow(row, 'vp', 'velocity × perpendicular');
         //-----------------------------------------------------
         // \\// corollary 1
         //=====================================================
@@ -82,7 +82,7 @@
     ///        form "mname = mvalue",
     ///Input:  mname = magnitude name, just an ID of a cell and
     ///        tip for the css-class
-    function makeCl(row, mname, mcaption) {
+    function createsRow(row, mname, mcaption) {
         const cssName = sDomF.toCssIdentifier(mname);
 
         $$.create('td')
@@ -94,6 +94,6 @@
                    .addClass('value')
                    .addClass('tostroke tocolor tobold tp-'+cssName)
                    .to(row);
-        clustersToUpdate_corollary[mname] = c$();
+        valueCells[mname] = c$();
     }
 })();

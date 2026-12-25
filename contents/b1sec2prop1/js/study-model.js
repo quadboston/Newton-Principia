@@ -4,31 +4,31 @@
     } = window.b$l.apptree({ stdModExportList: {
             init_model_parameters,
             model_upcreate,
-            doesPosition_PTandTheirLine,
-            protects_curTime_ranges,
+            placesPerpendicular,
+            setsTime,
         },
     });
     return;
 
 
     function init_model_parameters() {
-        stdMod.sconf_2_shapes();
-        stdMod.shapeSconf_2_svg();
+        stdMod.registersShapes();
+        stdMod.createsPolygons();
         rg.displayTime = { value: '' };
-        stdMod.creates_sliderDomModel__4__time();
-        stdMod.creates_delta_time_slider();
+        stdMod.createsTimeSlider();
+        stdMod.createsDtSlider();
     }
 
     function model_upcreate() {
-        //for case if captured click does not have curtime set
-        protects_curTime_ranges();
+        //for case if captured click does not have value set
+        setsTime();
 
-        ssF.solvesTrajectoryMath__O();
+        ssF.solvesPath();
 
         //apparently all of this is virtual
-        stdMod.path2rgModelPlaceholders__I();
-        traj2decs__II();
-        stdMod.trajectoryShapes_2_groups__III();
+        stdMod.registersPathShapes();
+        placesPoints();
+        stdMod.groupsPathShapes();
         {
             const v = rg.speeds.vect[0];
             const pos = mat.addV(v, rg.A.pos);
@@ -37,7 +37,7 @@
     }
 
     ///at current ver, runs at every model_upcreate
-    function traj2decs__II() {
+    function placesPoints() {
         const path            = rg.path.pos;
         const freePath        = rg.freePath.pos;
 
@@ -58,7 +58,7 @@
         //-----------------------------------------------------
         ['B', 'C', 'D', 'E', 'F'].forEach((kname, ix) => {
             nspaste(rg[kname].pos, path[ix + 1]);
-            nspaste(rg['VVV'+ix].pos, rg['force-' + ix].pivots[1].pos);
+            nspaste(rg['forceTip-'+ix].pos, rg['force-' + ix].pivots[1].pos);
         });
         //-------------------------------------------------
         // \\// recalculates BCDEF points pos
@@ -83,7 +83,7 @@
 
         if (fconf.sappId === 'b1sec2prop2') {
             //top of the accelerated kepler-triangle
-            nspaste(rg.Cprime.pos, rg.pathAracc.pos[2]);
+            nspaste(rg.Cprime.pos, rg.pathPrime.pos[2]);
             //=== normal-to-radii-displacement - added to position "V"
             rg.Vprime.pos[0] =
                     rg.Cprime.pos[0]-rg.C.pos[0]+ //normal displaysment
@@ -93,21 +93,21 @@
     }
 
     ///returns protected time
-    function protects_curTime_ranges(ctime) {
-        const sl = rg.slider_sltime;
-        ctime = (ctime || ctime === 0) ? ctime : sl.curtime;
+    function setsTime(ctime) {
+        const sl = rg.timeSlider;
+        ctime = (ctime || ctime === 0) ? ctime : sl.value;
         ctime = Math.min(ctime, sconf.timeRange * 0.999999);
-        sl.curtime = ctime = Math.max(
+        sl.value = ctime = Math.max(
             ctime,
-            sconf.unitlessMinTime * rg.rgslid_dt.val
+            sconf.minTimeInSteps * rg.dtSlider.value
         );
         return ctime;
     }
 
     ///points P and T do depend on time, so cannot be updated
     ///in tr2decs subroutine
-    function doesPosition_PTandTheirLine() {
-        let st      = rg.stepIx.value;
+    function placesPerpendicular() {
+        let st      = rg.stepsDone;
         const path    = rg.path.pos;
         //Constrain the step value as follows.  Previously
         //"if( st >= path.length -1 ) return;" was run however this caused an issue.

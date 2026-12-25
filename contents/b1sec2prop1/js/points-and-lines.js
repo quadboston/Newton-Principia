@@ -2,16 +2,16 @@
     const { sn, eachprop, has,
             fconf, sconf, ssF, toreg, rg, stdMod, originalPoints,
     } = window.b$l.apptree({ stdModExportList: {
-            sconf_points8lines,
-            sconf_2_shapes,
-            shapeSconf_2_svg,
+            configuresPointsAndLines,
+            registersShapes,
+            createsPolygons,
         },
     });
     const decor = sn('decor', stdMod);
-    const shapesConf = sn('shapes', sconf);
-    const theor2corollary = fconf.sappId === 'b1sec2prop2' ?
+    const polygons = sn('shapes', sconf);
+    const prop2Corollary = fconf.sappId === 'b1sec2prop2' ?
         'logic_phase--corollary' : 'logic_phase--none';
-    const theor1corollary = fconf.sappId === 'b1sec2prop2' ?
+    const prop1Corollary = fconf.sappId === 'b1sec2prop2' ?
         'logic_phase--none' : 'logic_phase--corollary';
     return;
 
@@ -23,13 +23,13 @@
     //
     //      runs only once at start of init_model_parameters,
     //-------------------------------------------------------
-    function sconf_points8lines() {
-        const tpel = stdMod.electsTopicColors();
+    function configuresPointsAndLines() {
+        const topicColors = stdMod.choosesTopicColors();
 
         //lemma modes
-        const theor1proof = fconf.sappId === 'b1sec2prop2' ?
+        const prop1Proof = fconf.sappId === 'b1sec2prop2' ?
             'logic_phase--none' : 'logic_phase--proof';
-        const lemmaModes = fconf.sappId === 'b1sec2prop2' ?
+        const proofOrProp2Corollary = fconf.sappId === 'b1sec2prop2' ?
             'logic_phase--proof logic_phase--corollary' :
             'logic_phase--proof';
 
@@ -42,10 +42,10 @@
         //      in model space
         //------------------------------------
         const firstSteps_conf = {
-            A: { decStart: -2, decEnd: 1111111111,
+            A: { showsFrom: -2, showsUntil: 1111111111,
                     draggableX: true, draggableY: true,
                   },
-            B: { decStart: -2, decEnd: 1111111111,
+            B: { showsFrom: -2, showsUntil: 1111111111,
                     letterAngle: -45,
                   },
         };
@@ -56,23 +56,23 @@
         const CDEF_conf = {
             //"rg" [ 'B', 'C', 'D', 'E', 'F' ].pos <-- path[ ix + 1 ]
             C: {
-                    decStart: 6,
+                    showsFrom: 6,
                     letterAngle: 62,
                     letterRotRadius: 21,
             },
-            D: { decStart: 10,
+            D: { showsFrom: 10,
                     letterAngle: 80,
             },
-            E: { decStart: 14,
+            E: { showsFrom: 14,
                     letterAngle: 90,
             },
-            F: { decStart: 18,
+            F: { showsFrom: 18,
                     letterAngle: 99,
             },
         };
         ///makes proof points disappear after a while
         eachprop(CDEF_conf, (fs) => {
-            fs.decEnd = sconf.numberOfManyBases*4 *
+            fs.showsUntil = sconf.manyTrianglesCount*4 *
                         sconf.FIRST_POINT_LABELS_DISPLAY_LIMIT;
         });
         Object.assign(decor, CDEF_conf);
@@ -88,16 +88,16 @@
             prime_conf = {
                 Cprime: {
                     caption: "C′",
-                    decStart: decor.C.decStart,
-                    decEnd: decor.C.decStart,
+                    showsFrom: decor.C.showsFrom,
+                    showsUntil: decor.C.showsFrom,
                     letterAngle: 66,
                     cssClass: 'logic_phase--corollary',
                 },
                 //will be repositioned by algo
                 Vprime: {
                     caption: "V′",
-                    decStart: decor.C.decStart,
-                    decEnd: decor.C.decStart,
+                    showsFrom: decor.C.showsFrom,
+                    showsUntil: decor.C.showsFrom,
                     letterAngle: 50,
                     cssClass: 'logic_phase--corollary',
                 },
@@ -111,8 +111,8 @@
             // //\\ c,d,e,f
             c: {
                 caption: '𝑐',
-                decStart: decor.C.decStart,
-                decEnd: decor.F.decStart+2,
+                showsFrom: decor.C.showsFrom,
+                showsUntil: decor.F.showsFrom+2,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'subessay--cor-3 logic_phase--proof',
@@ -120,22 +120,22 @@
             },
             d: {
                 caption: '𝑑',
-                decStart: decor.D.decStart,
-                decEnd: decor.F.decStart+2,
-                cssClass: lemmaModes,
+                showsFrom: decor.D.showsFrom,
+                showsUntil: decor.F.showsFrom+2,
+                cssClass: proofOrProp2Corollary,
                 letterAngle: 80,
             },
             e: {
                 caption: '𝑒',
-                decStart: decor.E.decStart,
-                decEnd: decor.F.decStart+2,
-                cssClass: lemmaModes,
+                showsFrom: decor.E.showsFrom,
+                showsUntil: decor.F.showsFrom+2,
+                cssClass: proofOrProp2Corollary,
                 letterAngle: 80,
             },
             f: {
                 caption: '𝑓',
-                decStart: decor.F.decStart,
-                decEnd: decor.F.decStart+2,
+                showsFrom: decor.F.showsFrom,
+                showsUntil: decor.F.showsFrom+2,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'subessay--cor-3 logic_phase--proof',
@@ -146,64 +146,64 @@
 
         const forceTip_conf = {
             //double sagitta layed down from point B
-            V: { decStart: -2, decEnd: 1111111,
+            V: { showsFrom: -2, showsUntil: 1111111,
                     cssClass: 'logic_phase--corollary',
                     letterAngle: -50,
                     letterRotRadius: 35,
                   },
             //double sagitta layed down from point E
             Z: {
-                    decStart: decor.F.decStart,
-                    decEnd: decor.F.decEnd,
-                    cssClass: theor1corollary,
+                    showsFrom: decor.F.showsFrom,
+                    showsUntil: decor.F.showsUntil,
+                    cssClass: prop1Corollary,
                     letterAngle: -160,
                   },
         };
 
         const mixedSteps_conf = {
             S: {
-                    decStart: -2,      //always visible
+                    showsFrom: -2,      //always visible
                     letterAngle: -90,
                     initialR: 5 * sconf.controlsScale,
                   },
             v: {
                     caption: '𝘷𝘦𝘭𝘰𝘤𝘪𝘵𝘺',
-                    decStart: -2, //always visible
+                    showsFrom: -2, //always visible
                     draggableX: true, draggableY: true,
                   },
             P: {
-                    decStart: -2, //always visible
+                    showsFrom: -2, //always visible
                     doPaintPname: false,
-                    cssClass: theor1corollary,
+                    cssClass: prop1Corollary,
                     },
-            T: { decStart: 28,
-                    decEnd: -2,  //no end visibility
+            T: { showsFrom: 28,
+                    showsUntil: -2,  //no end visibility
                     doPaintPname: false,
-                    cssClass: theor1corollary,
+                    cssClass: prop1Corollary,
                     },
             //sagittae ABC = middle sagitta in sagittae-parallelogram,
             //layed down from point B,
             U: {
-                    decStart: decor.C.decStart,
-                    decEnd: decor.C.decEnd,
+                    showsFrom: decor.C.showsFrom,
+                    showsUntil: decor.C.showsUntil,
                     doPaintPname: false,
                     cssClass: 'hidden',
             },
             //sagittae DEF=middle sagitta in sagittae-parallelogram
             //layed down from point E,
             W: {
-                    decStart: decor.F.decStart,
-                    decEnd: decor.D.decEnd,
+                    showsFrom: decor.F.showsFrom,
+                    showsUntil: decor.D.showsUntil,
                     doPaintPname: false,
                     cssClass: 'hidden',
             },
         };
         ['B', 'C', 'D', 'E', 'F'].forEach((pname, ix) => {
             //tips of forces
-            const nam1 = 'VVV'+ix;
+            const nam1 = 'forceTip-'+ix;
 
             const doPaintPname = false;
-            const pcolor = tpel.force;
+            const pcolor = topicColors.force;
             //tips of foreces (double sagittas)
             mixedSteps_conf[nam1] = {
                 doPaintPname,
@@ -256,7 +256,7 @@
         let linesConf = [
 
             { nam: ['A', 'v'],
-              decStart: -2,
+              showsFrom: -2,
               cssClass: 'tp-supplementColor',
               vectorTipIx: 1,
               tipFraction: 0.15,
@@ -271,11 +271,11 @@
 
             // //\\ raddi
             { nam: ['S', 'A'],		// SA
-                decStart: -1, //always started until ended
+                showsFrom: -1, //always started until ended
                 cssClass: 'logic_phase--proof',
             },
             { nam: ['S', 'B'],		// SB
-                decStart: -1, //always started until ended
+                showsFrom: -1, //always started until ended
                 cssClass: 'logic_phase--proof',
             },
             { nam: ['S', 'C'],		// SC
@@ -293,34 +293,34 @@
             // \\// raddi
 
             { nam: ['S', 'P'],		// SP
-                cssClass: theor1corollary,
-                decStart: -2,
+                cssClass: prop1Corollary,
+                showsFrom: -2,
             },
             { nam: ['T', 'P'],		// TP
-                cssClass: theor1corollary,
-                decStart: -2,
+                cssClass: prop1Corollary,
+                showsFrom: -2,
             },
             { nam: ['S', 'c'],     // Sc
-                cssClass: theor1proof,
+                cssClass: prop1Proof,
             },
             { nam: ['S', 'd'],     // Sd
-                cssClass: theor1proof,
+                cssClass: prop1Proof,
             },
             { nam: ['S', 'e'],     // Se
-                cssClass: theor1proof,
+                cssClass: prop1Proof,
             },
             { nam: ['S', 'f'],     // Sf
-                cssClass: theor1proof,
+                cssClass: prop1Proof,
             },
             //this is a thin line, which remains after thick line goes away,
             { nam: ['D', 'd'],
-                decStart: rg.D.decStart,
+                showsFrom: rg.D.showsFrom,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'logic_phase--proof',
             },
             { nam: ['C', 'd'],
-                decEnd: rg.f.decStart,
+                showsUntil: rg.f.showsFrom,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'logic_phase--proof',
@@ -331,7 +331,7 @@
                     'logic_phase--proof',
             },
             { nam: ['E', 'e'],
-                decStart: rg.E.decStart,
+                showsFrom: rg.E.showsFrom,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'logic_phase--proof',
@@ -344,9 +344,9 @@
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'subessay--cor-3 logic_phase--proof',
-                decEnd: rg.f.decStart,
+                showsUntil: rg.f.showsFrom,
             },
-            { nam: ['C', 'c'], decStart: rg.C.decStart,
+            { nam: ['C', 'c'], showsFrom: rg.C.showsFrom,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'subessay--cor-3 logic_phase--proof',
@@ -357,7 +357,7 @@
                     'subessay--cor-3 logic_phase--proof',
             },
             { nam: ['F', 'f'],
-                decStart: rg.F.decStart,
+                showsFrom: rg.F.showsFrom,
                 cssClass: fconf.sappId === 'b1sec2prop2' ?
                     'logic_phase--proof logic_phase--corollary' :
                     'subessay--cor-3 logic_phase--proof',
@@ -370,39 +370,39 @@
             // //\\ cor4 prop1
             //------------------------------------
             { nam: ['B', 'U'], //saggitae at B
-                cssClass: 'hover-width ' + theor1corollary,
+                cssClass: 'hover-width ' + prop1Corollary,
                 //for specaial width at hover
                 'vectorTipIx': 1,
                 'tipFraction': 0.2,
-                'pcolor': tpel.forceColor,
-                'tipFill': tpel.forceColor,
+                'pcolor': topicColors.forceColor,
+                'tipFill': topicColors.forceColor,
             },
             { nam: ['E', 'W'],  //saggitae at E
-                cssClass: 'hover-width ' + theor1corollary,
+                cssClass: 'hover-width ' + prop1Corollary,
                 'vectorTipIx': 1,
                 'tipFraction': 0.4,
-                'pcolor': tpel.forceColor,
-                'tipFill': tpel.forceColor,
+                'pcolor': topicColors.forceColor,
+                'tipFill': topicColors.forceColor,
             },
             //------------------------------------
             // \\// cor4 prop1
             //------------------------------------
-            { nam: ['B', 'V'], cssClass: 'hover-width ' + theor1corollary }, // BV
-            { nam: ['A', 'C'], cssClass: theor1corollary },	// AC
-            { nam: ['D', 'F'], cssClass: theor1corollary },	// DF
+            { nam: ['B', 'V'], cssClass: 'hover-width ' + prop1Corollary }, // BV
+            { nam: ['A', 'C'], cssClass: prop1Corollary },	// AC
+            { nam: ['D', 'F'], cssClass: prop1Corollary },	// DF
         ];
 
         if (fconf.sappId === 'b1sec2prop2') {
             linesConf = linesConf.concat([
-                { nam: ['c', 'Cprime'], cssClass: theor2corollary, },
-                { nam: ['C', 'Cprime'], cssClass: theor2corollary, },
-                { nam: ['S', 'Cprime'], cssClass: theor2corollary, },
-                { nam: ['B', 'Cprime'], cssClass: theor2corollary,
+                { nam: ['c', 'Cprime'], cssClass: prop2Corollary, },
+                { nam: ['C', 'Cprime'], cssClass: prop2Corollary, },
+                { nam: ['S', 'Cprime'], cssClass: prop2Corollary, },
+                { nam: ['B', 'Cprime'], cssClass: prop2Corollary,
                     //equal to path
                     'stroke-width': 4,
                 },
-                { nam: ['V', 'Vprime'], cssClass: theor2corollary, },
-                { nam: ['B', 'Vprime'], cssClass: theor2corollary, },
+                { nam: ['V', 'Vprime'], cssClass: prop2Corollary, },
+                { nam: ['B', 'Vprime'], cssClass: prop2Corollary, },
             ]);
         }
 
@@ -426,35 +426,35 @@
                 has(ln, pname) && (lineConf[pname] = ln[pname]);
                 has(ln, pname) && (rgElem[pname] = ln[pname]);
             })
-            ///if there is not explicit decStart in the line element, then
-            ///decStart in extracted from the directional point of the line segment
-            const decStart = has(ln, 'decStart') ?
-                ln.decStart : rg[ln.nam[1]].decStart;
+            ///if there is not explicit showsFrom in the line element, then
+            ///showsFrom in extracted from the directional point of the line segment
+            const showsFrom = has(ln, 'showsFrom') ?
+                ln.showsFrom : rg[ln.nam[1]].showsFrom;
             ///the same procedure happens with "end" setting
-            const decEnd = has(ln, 'decEnd') ?
-                ln.decEnd : rg[ln.nam[1]].decEnd;
-            rgElem.decStart = decStart;
-            rgElem.decEnd = decEnd;
+            const showsUntil = has(ln, 'showsUntil') ?
+                ln.showsUntil : rg[ln.nam[1]].showsUntil;
+            rgElem.showsFrom = showsFrom;
+            rgElem.showsUntil = showsUntil;
         });
 
-        stdMod.registersTopicColors(tpel);
+        stdMod.registersTopicColors(topicColors);
 
-        //Update decStart for the following decorations if needed,
+        //Update showsFrom for the following decorations if needed,
         //to ensure they start becoming visible for the specified steps.
-        rg.SC.decStart = 7;
+        rg.SC.showsFrom = 7;
         [rg.D, rg.d, rg.Dd, rg.Cd, rg.CD, rg.SD, rg.Sd, rg.SCd].forEach(pn => {
-            pn.decStart = rg.SC.decStart + 4;
+            pn.showsFrom = rg.SC.showsFrom + 4;
         });
         [rg.E, rg.e, rg.Ee, rg.De, rg.DE, rg.SE, rg.Se, rg.SDe].forEach(pn => {
-            pn.decStart = rg.SC.decStart + 8;
+            pn.showsFrom = rg.SC.showsFrom + 8;
         });
         [rg.F, rg.Z, rg.W, rg.EW, rg.DF, rg.f, rg.Ff, rg.Ef, rg.EF,
             rg.SF, rg.Sf, rg.SEf,
         ].forEach(pn => {
-            pn.decStart = rg.SC.decStart + 12;
+            pn.showsFrom = rg.SC.showsFrom + 12;
         });
 
-        //Update decEnd for the following decorations, to ensure they are
+        //Update showsUntil for the following decorations, to ensure they are
         //hidden once the time slider is advanced beyond point F.
         [
             rg.c, rg.Cc, rg.Bc, rg.Sc, rg.SBc,
@@ -463,37 +463,36 @@
             rg.f, rg.Ff, rg.Ef, rg.SF, rg.Sf, rg.SEf,
             rg.SA, rg.SB, rg.SC,
         ].forEach(pn => {
-            pn.decEnd = rg.f.decStart + 3;
+            pn.showsUntil = rg.f.showsFrom + 3;
         });
         //******************************
         // \\// lines config
         //******************************
     }
 
-    function shapeSconf_2_svg() {
+    function createsPolygons() {
         //path and speeds have master-index, pi, offset pi=0
         toreg('path')('pos', [rg.A.pos]);
-        toreg('pathAracc')('pos', [rg.A.pos]);
-        Object.keys(shapesConf).forEach(key => {
-            const { pivotNames, cssClass } = shapesConf[key];
+        toreg('pathPrime')('pos', [rg.A.pos]);
+        Object.keys(polygons).forEach(key => {
+            const { pivotNames, cssClass } = polygons[key];
             ssF.drawsPolygon(pivotNames, cssClass);
         });
     }
 
     //one time call function, called in inti...
-    function sconf_2_shapes() {
+    function registersShapes() {
         //note: in svg-z-order, these fall behind
         //      decorational-"kepler-triangles" etc, but
         //      due transparency are still well-visible,
-        saggPolyNames_2_rg();
-        keplerPolyNames_2_rg();
-        (fconf.sappId === 'b1sec2prop2') && acceleratingArea_2_rg();
+        configuresParallelograms();
+        configuresFreeTriangles();
+        (fconf.sappId === 'b1sec2prop2') && configuresDeviatedTriangle();
         //=========================================================
         // //\\ placeholders for body states along trajectory,
         //      Aracc postfix stands for "area-accelerating force"
         //=========================================================
-        toreg('force');
-        rg.force.inarray = ['B', 'C', 'D', 'E', 'F'].map(() => {
+                rg.forceLaws = ['B', 'C', 'D', 'E', 'F'].map(() => {
             return {
                 'lawPower': sconf.force[0][0],
                 'lawConstant': sconf.force[0][1],
@@ -502,9 +501,9 @@
 
         //awkward prop name. "pos"
         //area accelerating force
-        toreg('forceAracc')
-            ('tangentialForcePerCentripetal_fraction',
-               sconf.tangentialForcePerCentripetal_fraction)
+        toreg('tangentialForce')
+            ('fractionOfCentripetal',
+               sconf.fractionOfCentripetal)
             ;
 
         //:auxiliary params
@@ -512,37 +511,37 @@
 
         //forces have master-index, pi, offset  ... see media-model
         toreg('impulses')('vectors', []);
-        toreg('impulsesAracc')('vectors', []);
+        toreg('impulsesPrime')('vectors', []);
 
         //spawnes path placeholder
-        toreg('pathRacks')('pathRacks', []);
+        toreg('pathPoints')('pathPoints', []);
         //=========================================================
         // \\// placeholders for body states along trajectory,
         //=========================================================
     }
 
-    function saggPolyNames_2_rg() {
+    function configuresParallelograms() {
         [
             ['A', 'B', 'C', 'V'],   //ABCV
             ['D', 'E', 'F', 'Z'],   //DEFZ
         ].forEach(pNames => {
             const pName = pNames.join('');
-            const rgElem = shapesConf[pName] = toreg(pName)();
+            const rgElem = polygons[pName] = toreg(pName)();
             rgElem.pivotNames = pNames;
-            rgElem.cssClass = 'tostroke thickable hidee ' + theor1corollary;
+            rgElem.cssClass = 'tostroke thickable hidee ' + prop1Corollary;
             rgElem.undisplay = true;
             decor[pName] = rgElem;
             //lead Point defines range and ix
             const leadPoint = 2;
-            rgElem.decStart = rg[pNames[leadPoint]].decStart;
-            rgElem.decEnd = rg[pNames[leadPoint]].decEnd;
+            rgElem.showsFrom = rg[pNames[leadPoint]].showsFrom;
+            rgElem.showsUntil = rg[pNames[leadPoint]].showsUntil;
         });
-        rg.ABCV.decStart = 7;
-        rg.DEFZ.decStart += 1;
-        rg.DEFZ.decEnd += 1;
+        rg.ABCV.showsFrom = 7;
+        rg.DEFZ.showsFrom += 1;
+        rg.DEFZ.showsUntil += 1;
     }
 
-    function keplerPolyNames_2_rg() {
+    function configuresFreeTriangles() {
         [   ////these triangles override free triangles attached to path
             ////in path-2-media js-code,
             ['S', 'B', 'c',],   //SBc
@@ -551,31 +550,31 @@
             ['S', 'E', 'f',],   //SEf
         ].forEach(pNames => {
             const pName = pNames.join('');
-            const rgElem = shapesConf[pName] = toreg(pName)();
+            const rgElem = polygons[pName] = toreg(pName)();
             rgElem.pivotNames = pNames;
             //expands-conf.js adds "hidee" to points and lines only
-            rgElem.cssClass = 'thickable tofill hidee logic_phase--proof ' + theor2corollary;
+            rgElem.cssClass = 'thickable tofill hidee logic_phase--proof ' + prop2Corollary;
             rgElem.undisplay = true;
             decor[pName] = rgElem;
             const lp = rg[pNames[2]];
-            rgElem.decStart = lp.decStart;
-            rgElem.decEnd = lp.decEnd;
+            rgElem.showsFrom = lp.showsFrom;
+            rgElem.showsUntil = lp.showsUntil;
         });
     }
 
-    function acceleratingArea_2_rg() {
+    function configuresDeviatedTriangle() {
         [
             ['S', 'B', 'Cprime',],  //SBCprime
         ].forEach(pNames => {
             const pName = pNames.join('');
-            const rgElem = shapesConf[pName] = toreg(pName)();
+            const rgElem = polygons[pName] = toreg(pName)();
             rgElem.pivotNames = pNames;
-            rgElem.cssClass = 'thickable tofill hidee ' + theor2corollary;
+            rgElem.cssClass = 'thickable tofill hidee ' + prop2Corollary;
             rgElem.undisplay = true;
             const lp = rg[pNames[pNames.length-1]];
             decor[pName] = rgElem;
-            rgElem.decStart = lp.decStart;
-            rgElem.decEnd = lp.decEnd;
+            rgElem.showsFrom = lp.showsFrom;
+            rgElem.showsUntil = lp.showsUntil;
         });
     }
 })();

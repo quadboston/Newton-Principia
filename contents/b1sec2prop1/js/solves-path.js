@@ -2,7 +2,7 @@
     const {
         mat, sconf, rg,
     } = window.b$l.apptree({ ssFExportList: {
-            solvesTrajectoryMath__O,
+            solvesPath,
         },
     });
     return;
@@ -17,26 +17,26 @@
     ///    is labeled with postfix "prime".
     ///
     ///=================================================================
-    function solvesTrajectoryMath__O() {
+    function solvesPath() {
         //:study-pars
-        const sSteps          = rg.spatialSteps = Math.floor(sconf.timeRange
-                              / rg.rgslid_dt.val);
+        const pathPointsCount          = rg.pathPointsCount = Math.floor(sconf.timeRange
+                              / rg.dtSlider.value);
         const S               = rg.S.pos;
         const path            = rg.path.pos;
-        const pathAracc       = rg.pathAracc.pos;
+        const pathPrime       = rg.pathPrime.pos;
         const impulses        = rg.impulses.vectors;
-        const impulsesAracc   = rg.impulsesAracc.vectors;
+        const impulsesPrime   = rg.impulsesPrime.vectors;
         const freePath        = rg.freePath.pos;
         const speeds          = rg.speeds.vect;
-        const speedsAracc     = rg.speedsAracc.vect;
+        const speedsPrime     = rg.speedsPrime.vect;
 
-        //:fixes lenghts to synch with new sSteps
-        path.length         = Math.min(path.length, sSteps);
-        impulses.length     = Math.min(impulses.length, sSteps-1);
-        impulsesAracc.length = Math.min(impulsesAracc.length, sSteps-1);
-        speeds.length       = Math.min(speeds.length, sSteps-1);
-        speedsAracc.length  = Math.min(speedsAracc.length, sSteps-1);
-        freePath.length     = Math.min(freePath.length, sSteps-2);
+        //:fixes lenghts to synch with new pathPointsCount
+        path.length         = Math.min(path.length, pathPointsCount);
+        impulses.length     = Math.min(impulses.length, pathPointsCount-1);
+        impulsesPrime.length = Math.min(impulsesPrime.length, pathPointsCount-1);
+        speeds.length       = Math.min(speeds.length, pathPointsCount-1);
+        speedsPrime.length  = Math.min(speedsPrime.length, pathPointsCount-1);
+        freePath.length     = Math.min(freePath.length, pathPointsCount-2);
 
         //***********************************************
         // //\\ calculates body's trajectory
@@ -45,19 +45,19 @@
         //      later;
         //      time here starts with 0 and
         //      has nothing to do with
-        //      time rg.slider_sltime.... set for lemma;
+        //      time rg.timeSlider.... set for lemma;
         //***********************************************
         {
-            const timeStep = rg.rgslid_dt.val;
-            //pi = path index, we start here from poinit B:
-            for (let pi = 1; pi < sSteps; pi++) {
+            const timeStep = rg.dtSlider.value;
+            //pointIx = path index, we start here from poinit B:
+            for (let pointIx = 1; pointIx < pathPointsCount; pointIx++) {
                 //====================================================
                 // //\\ recalls current and former speed placeholders
                 //====================================================
                 //takes speed from previous step
-                //===speed at A when pi = 1
-                const speed = speeds[pi-1];
-                const speedAracc = speedsAracc[pi-1];
+                //===speed at A when pointIx = 1
+                const speed = speeds[pointIx-1];
+                const speedPrime = speedsPrime[pointIx-1];
                 //====================================================
                 // \\// recalls current and former speed placeholders
                 //====================================================
@@ -71,20 +71,20 @@
                     speed[0]*timeStep,
                     speed[1]*timeStep,
                 ];
-                const stepAracc = [
-                    speedAracc[0]*timeStep,
-                    speedAracc[1]*timeStep,
+                const stepPrime = [
+                    speedPrime[0]*timeStep,
+                    speedPrime[1]*timeStep,
                 ];
                 //path increment is added to path
-                path[pi] = [
+                path[pointIx] = [
                     //for example: (path at A + step) === path at B
-                    path[pi-1][0]+step[0],
-                    path[pi-1][1]+step[1],
+                    path[pointIx-1][0]+step[0],
+                    path[pointIx-1][1]+step[1],
                 ];
-                ////recall pi = 0 maps to A, pi = 1 to B,
-                pathAracc[pi] = [
-                    pathAracc[pi-1][0]+stepAracc[0], //=== path at A + step === path at B
-                    pathAracc[pi-1][1]+stepAracc[1],
+                ////recall pointIx = 0 maps to A, pointIx = 1 to B,
+                pathPrime[pointIx] = [
+                    pathPrime[pointIx-1][0]+stepPrime[0], //=== path at A + step === path at B
+                    pathPrime[pointIx-1][1]+stepPrime[1],
                 ];
 
                 //freePath would be a "short segment"
@@ -92,12 +92,12 @@
                 //do not have contribution of a current force
                 //(but have contributions of forces before current
                 //force is applied)
-                if (pi > 1) {
+                if (pointIx > 1) {
                     ////"path > B" === C, or, D, or ...
-                    const formerSpeed = speeds[pi-2];
-                    const formerPath = path[pi-1];
+                    const formerSpeed = speeds[pointIx-2];
+                    const formerPath = path[pointIx-1];
                     //this thing index shifted by two units:
-                    freePath[pi-2] = [
+                    freePath[pointIx-2] = [
                         formerPath[0]+formerSpeed[0]*timeStep,
                         formerPath[1]+formerSpeed[1]*timeStep,
                     ];
@@ -111,8 +111,8 @@
                 // //\\ calculates forces
                 //====================================
                 //calculates vectors to center S
-                const x = path[pi][0];
-                const y = path[pi][1];
+                const x = path[pointIx][0];
+                const y = path[pointIx][1];
                 const rx = S[0] - x;
                 const ry = S[1] - y;
                 const r2 = rx*rx + ry*ry;
@@ -122,7 +122,7 @@
                 //calculate vector to center S
 
                 //applies force law
-                const { lawPower, lawConstant } = rg.force.inarray[pi < 6 ? pi-1 : 4];
+                const { lawPower, lawConstant } = rg.forceLaws[pointIx < 6 ? pointIx-1 : 4];
                 const forceByDistance = Math.exp(lawPower * Math.log(r));
                 const forceAbs = lawConstant * forceByDistance;
                  //speed impuls of force over double-time-step
@@ -133,17 +133,17 @@
 
                 //impulses begin with point B and, naturally,
                 //shifted in one unit from index of paht array
-                impulses[pi-1] = [fx, fy];
+                impulses[pointIx-1] = [fx, fy];
                 {
-                    //now, makes force impulsesAracc[ pi-1 ]
+                    //now, makes force impulsesPrime[ pointIx-1 ]
                     //normal to original force
-                    const orts = mat.unitAndNormal(impulses[pi-1]);
+                    const orts = mat.unitAndNormal(impulses[pointIx-1]);
                     const df = -forceAbs *
-                             rg.forceAracc.tangentialForcePerCentripetal_fraction;
-                    const fAracc = [df * orts.normal[0], df * orts.normal[1]];
+                             rg.tangentialForce.fractionOfCentripetal;
+                    const forcePrime = [df * orts.normal[0], df * orts.normal[1]];
 
                     //adds normal accelerating component to "legacy impulse"
-                    impulsesAracc[pi-1] = [fx+fAracc[0], fy+fAracc[1]];
+                    impulsesPrime[pointIx-1] = [fx+forcePrime[0], fy+forcePrime[1]];
                 }
                 //====================================
                 // \\// calculates forces
@@ -157,16 +157,16 @@
                 //speed at index Ix is a speed with which
                 //body begins to travel in path point paths[Ix],
                 //for example speeds[1] = speed of departue from point B
-                speeds[pi] = [
+                speeds[pointIx] = [
                     speed[0]+fx,
                     speed[1]+fy,
                 ];
                 ///speeds with tangential acc. contribution
                 ///recall, impulses and speeds have different indices meaning,
                 ///base of impulse (, index = 0) is coincided with index 1 of speed
-                speedsAracc[pi] = [
-                    speedAracc[0]+impulsesAracc[pi-1][0],
-                    speedAracc[1]+impulsesAracc[pi-1][1],
+                speedsPrime[pointIx] = [
+                    speedPrime[0]+impulsesPrime[pointIx-1][0],
+                    speedPrime[1]+impulsesPrime[pointIx-1][1],
                 ];
                 //====================================
                 // \\// forces do change velocities

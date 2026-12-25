@@ -3,14 +3,14 @@
         sconf, toreg, ssD, sDomF,
         topicColors_repo, topicColors_repo_camel2col,
     } = window.b$l.apptree({ stdModExportList: {
-            electsTopicColors,
+            choosesTopicColors,
             registersTopicColors,
         },
     });
     return;
 
 
-    function electsTopicColors() {
+    function choosesTopicColors() {
         let {
             givenColor,
             proofColor,
@@ -39,7 +39,7 @@
         }
 
         ///topic names elected
-        const tpel = {
+        const topicColors = {
             proofColor,
             forceColor,
             time: infoColor,                       //Time slider
@@ -148,36 +148,36 @@
 
             "v": supplementColor,
         };
-        const p2_elected = ssD.P2_topicColors_elected?.(tpel);
-        if (p2_elected) {
-            Object.assign(tpel, p2_elected);
+        const prop2Colors = ssD.prop2TopicColors?.(topicColors);
+        if (prop2Colors) {
+            Object.assign(topicColors, prop2Colors);
         }
-        return tpel;
+        return topicColors;
     }
 
-    function registersTopicColors(tpel) {
+    function registersTopicColors(topicColors) {
         //==================================================
         // //\\ equalizes topicColors_elected, topicColors_repo, and
         // topicColors_repo_camel2col
         // which should be done in the core,
         //
         // this is abnormal, there must be two arrays:
-        // topics_repo and tpel
+        // topics_repo and topicColors
         //
         // expands predefinedTopic colors into rg,
         // todo rg.SCd will be crashed later without this
         // expansion, this scenario must have more steps
         //==================================================
-        sconf.topicColors_elected = tpel;
-        ////array tpel will be discraded upon leaving this function,
-        Object.keys(tpel).forEach(tpCamel => {
+        sconf.topicColors_elected = topicColors;
+        ////array topicColors will be discraded upon leaving this function,
+        Object.keys(topicColors).forEach(tpCamel => {
             //generates rg for all topics,
             //this code is a substitute of expand-config.js
             toreg(tpCamel)('pname', tpCamel);
             const tpLowKey = sDomF.toCssIdentifier(tpCamel);
             //compliments topicColors_repo from stuff created in this sconf,
             //topicColors_repo are based on non-Camel id,
-            const fck = topicColors_repo[tpLowKey] = tpel[tpCamel].concat();
+            const fck = topicColors_repo[tpLowKey] = topicColors[tpCamel].concat();
             //compensates missing of "extend-confib" in engine core
             topicColors_repo_camel2col[tpCamel] = fck; //based on Camel Id
         });
