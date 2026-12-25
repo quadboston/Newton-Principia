@@ -185,8 +185,42 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 
 /* graphs in P6, P7, etc */
 .graph-parent {
+    width: 400px;
+    height: 230px;
     padding-bottom: 1rem; /* so there's space between graph and data table */
     margin: auto;
+}
+.graph-container {
+    position: relative;
+    width: 95%;
+    left: 2%;
+    top: 5px;
+    z-index: 1100;
+}
+.graph-media {
+    position: relative;
+    width: 100%;
+    border: 2px solid var(--border-color);
+    background-color: white;
+}
+/* above the diagram's background image, which can reach below the diagram
+   and over the legend, as the graph's container is */
+.show-graph {
+    position: relative;
+    z-index: 1100;
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    line-height: 14px;
+    margin-top: 8px;
+    color: var(--color-medium-grey);
+    cursor: pointer;
+    user-select: none;
+}
+.show-graph input {
+    vertical-align: middle;
+    margin: 0 4px 0 0;
+    cursor: pointer;
 }
 
 /*todm: should be automated */

@@ -1,73 +1,119 @@
+// Draws a chart's plots and marks their vertical asymptotes.
 (function () {
-    const {
-        nsmethods,
-    } = window.b$l.nstree();
-    nsmethods.setsPlotAreaClip = setsPlotAreaClip;
-    nsmethods.drawsAsymptotes = drawsAsymptotes;
+    const { nsmethods, nssvg, } = window.b$l.nstree();
+    nsmethods.drawsPlots = drawsPlots;
     return;
 
 
-    ///clip region for plots: the plot area, widened by half the
-    ///plot stroke so curves along an edge are not thinned
-    function setsPlotAreaClip(svg, clipPathId, plotLeft, plotTop, width, height) {
-        const SVG_NS = 'http://www.w3.org/2000/svg';
-        const HALF_STROKE = 1;
-        const clip = document.createElementNS(SVG_NS, 'clipPath');
-        clip.setAttribute('id', clipPathId);
-        svg.appendChild(clip);
-        const rect = document.createElementNS(SVG_NS, 'rect');
-        clip.appendChild(rect);
-        rect.setAttribute('x', plotLeft - HALF_STROKE);
-        rect.setAttribute('y', plotTop - HALF_STROKE);
-        rect.setAttribute('width', width + 2 * HALF_STROKE);
-        rect.setAttribute('height', height + 2 * HALF_STROKE);
+    //scale: from createsScale in chart.js
+    //columns, plots: see drawsChart in chart.js
+    //clipPathId: an id for the svg element that hides what is outside the
+    //    plot area, such as values above yMax
+    function drawsPlots({ svg, scale, columns, plots, clipPathId }) {
+        createsClipPath(svg, scale, clipPathId);
+        const asymptotes = [];
+        //later svg elements cover earlier ones, so the first plot goes last
+        plots.map((plot, plotIndex) => ({ ...plot, plotIndex })).reverse()
+            .filter(plot => plot.isShown)
+            .forEach(({ color, cssClass, plotIndex }) => {
+                const points = columns
+                    .map(({ x, y }) => ({ x, y: y[plotIndex] }))
+                    .filter(({ y }) => y !== null);
+                if (!points.length) return;
+
+                const polyline = nssvg.polyline({
+                    pivots: points.map(point => pointToSvg(point, scale)),
+                    parent: svg,
+                    style: { stroke: color },
+                    'stroke-width': 2,
+                });
+                polyline.setAttribute('clip-path', `url(#${clipPathId})`);
+                if (cssClass) {
+                    polyline.setAttribute('class', cssClass);
+                }
+                points.filter(({ y }) => y === Infinity).forEach(({ x }) =>
+                    asymptotes.push({ svgX: scale.xToSvg(x), color }));
+            });
+        drawsAsymptotes(svg, scale, asymptotes);
     }
 
 
-    ///a dashed vertical line across the plot area, marked "∞" at the
-    ///top, in the plot's color, for each place where a plot is infinite
-    function drawsAsymptotes(svg, asymptotes, colors,
-                             plotLeft, plotTop, width, height) {
-        const SVG_NS = 'http://www.w3.org/2000/svg';
-        const FONT_SIZE = 40;
-        const LABEL_GAP = 6;
-        const group = document.createElementNS(SVG_NS, 'g');
-        group.setAttribute('class', 'graph-asymptotes');
-        svg.appendChild(group);
-        //x spans of labels drawn so far, so close asymptotes share one
-        const labelSpans = [];
-        const LABEL_WIDTH = FONT_SIZE;
-        asymptotes.forEach(({ mediaX, plotIndex }) => {
-            const color = colors[plotIndex];
-            const line = document.createElementNS(SVG_NS, 'line');
-            line.setAttribute('x1', mediaX);
-            line.setAttribute('x2', mediaX);
-            line.setAttribute('y1', plotTop);
-            line.setAttribute('y2', plotTop + height);
-            line.setAttribute('stroke', color);
-            line.setAttribute('stroke-width', 2);
-            line.setAttribute('stroke-dasharray', '8 6');
-            group.appendChild(line);
+    //Returns the point's position, at most ten plot heights above or below
+    //the plot area, because Firefox leaves out parts of a polyline that has
+    //points millions of pixels away. This also gives an infinite y a
+    //position.
+    function pointToSvg({ x, y }, { xToSvg, yToSvg, top, bottom }) {
+        const farthest = 10 * (bottom - top);
+        const svgY = Math.max(top - farthest,
+            Math.min(bottom + farthest, yToSvg(y)));
+        return [xToSvg(x), svgY];
+    }
 
-            //label on the side with more room
-            const onRight = mediaX < plotLeft + width / 2;
-            const labelX = mediaX + (onRight ? LABEL_GAP : -LABEL_GAP);
-            const span = onRight ? [labelX, labelX + LABEL_WIDTH] :
-                                   [labelX - LABEL_WIDTH, labelX];
-            if (labelSpans.some(([a, b]) => span[0] < b && a < span[1])) {
+
+    //The clip path is the plot area, widened by half the width of a plot's
+    //line, so a curve along an edge keeps its full width.
+    function createsClipPath(svg, { left, right, top, bottom }, id) {
+        const HALF_LINE = 1;
+        const clipPath = nssvg.u({ type: 'clipPath', parent: svg, id });
+        nssvg.u({
+            type: 'rect',
+            parent: clipPath,
+            x: left - HALF_LINE,
+            y: top - HALF_LINE,
+            width: right - left + 2 * HALF_LINE,
+            height: bottom - top + 2 * HALF_LINE,
+        });
+    }
+
+
+    //Draws a dashed vertical line across the plot area for each asymptote,
+    //marked "∞" at the top. asymptotes: [{ svgX, color }, ...]
+    function drawsAsymptotes(svg, { left, right, top, bottom }, asymptotes) {
+        const FONT_SIZE = 40;
+        const LABEL_WIDTH = FONT_SIZE;
+        const LABEL_GAP = 6;
+        const group = nssvg.u({
+            type: 'g', parent: svg, 'class': 'graph-asymptotes',
+        });
+        //the left edges of the labels drawn so far
+        const labelLefts = [];
+        asymptotes.forEach(({ svgX, color }) => {
+            nssvg.u({
+                type: 'line',
+                parent: group,
+                x1: svgX,
+                x2: svgX,
+                y1: top,
+                y2: bottom,
+                stroke: color,
+                'stroke-width': 2,
+                'stroke-dasharray': '8 6',
+            });
+
+            //the label goes on the side with more room
+            const isOnRight = svgX < (left + right) / 2;
+            const labelX = svgX + (isOnRight ? LABEL_GAP : -LABEL_GAP);
+            const labelLeft = isOnRight ? labelX : labelX - LABEL_WIDTH;
+            //asymptotes close to each other share one label
+            if (labelLefts.some(
+                other => Math.abs(other - labelLeft) < LABEL_WIDTH)) {
                 return;
             }
-            labelSpans.push(span);
-            const label = document.createElementNS(SVG_NS, 'text');
-            label.setAttribute('x', labelX);
-            label.setAttribute('y', plotTop + FONT_SIZE);
-            label.setAttribute('text-anchor', onRight ? 'start' : 'end');
-            //inline style, because the page's stylesheet sets svg text
-            //to a small black font
-            label.setAttribute('style', `font-size: ${FONT_SIZE}px; ` +
-                `fill: ${color}; stroke: ${color};`);
-            label.textContent = '∞';
-            group.appendChild(label);
+            labelLefts.push(labelLeft);
+            nssvg.printText({
+                text: '∞',
+                parent: group,
+                x: labelX,
+                y: top + FONT_SIZE,
+                'text-anchor': isOnRight ? 'start' : 'end',
+                //as a style, because the page's stylesheet sets svg text to
+                //a small black font
+                style: {
+                    'font-size': `${FONT_SIZE}px`,
+                    fill: color,
+                    stroke: color,
+                },
+            });
         });
     }
 })();
