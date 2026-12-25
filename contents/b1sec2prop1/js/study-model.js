@@ -1,126 +1,127 @@
+// The model: the reader sets the start of the motion, the forces, Δt and the
+// time; solves-path.js finds the path, and this file places the points on it.
+//
+// In the registry rg,
+//   A.pos                 the body's starting point
+//   speeds.vect[0]        its velocity there
+//   forceLaws             the laws of the forces at B, C, D, E and F
+//   dtSlider.value        Δt, the time step
+//   timeSlider.value      the time since A
+//
+//   stepsDone             time steps finished by this time
+//   quarter               quarter of the current step, 0 to 3
+//   quartersDone          stepsDone * 4 + quarter
 (function () {
-    const { nspaste, mat,
-            fconf, sconf, rg, ssF, stdMod,
-    } = window.b$l.apptree({ stdModExportList: {
+    const {
+        nspaste, mat, fconf, sconf, amode, toreg, rg, ssF, stdMod,
+    } = window.b$l.apptree({
+        stdModExportList: {
             init_model_parameters,
             model_upcreate,
-            placesPerpendicular,
             setsTime,
+            countsSteps,
+            placesPerpendicular,
         },
     });
     return;
 
 
+    // called once, when the page loads
     function init_model_parameters() {
-        stdMod.registersShapes();
+        const timeStep = sconf.initialTimeStep;
+        const velocity = mat.scaleV(1 / timeStep, sconf.vectorAB);
+        toreg('speeds')('vect', [velocity]);
+        rg.forceLaws = [0, 1, 2, 3, 4].map(() => ({
+            power: sconf.lawPower,
+            constant: sconf.lawConstant,
+        }));
+        toreg('dtSlider')('value', timeStep);
+        toreg('timeSlider')('value', sconf.minTimeInSteps * timeStep);
+
         stdMod.createsPolygons();
-        rg.displayTime = { value: '' };
-        stdMod.createsTimeSlider();
-        stdMod.createsDtSlider();
+        stdMod.createsSliders();
     }
 
+    // called when anything but the time changes
     function model_upcreate() {
-        //for case if captured click does not have value set
-        setsTime();
-
+        setsTime(rg.timeSlider.value);
         ssF.solvesPath();
-
-        //apparently all of this is virtual
-        stdMod.registersPathShapes();
         placesPoints();
-        stdMod.groupsPathShapes();
-        {
-            const v = rg.speeds.vect[0];
-            const pos = mat.addV(v, rg.A.pos);
-            nspaste(rg.v.pos, pos);
-        }
+        // see draws-path.js
+        rg.forcesShowEarlier = amode.userControl === 'text';
     }
 
-    ///at current ver, runs at every model_upcreate
-    function placesPoints() {
-        const path            = rg.path.pos;
-        const freePath        = rg.freePath.pos;
 
-        //-----------------------------------------------------
-        // //\\ allocates positions for c,d,e,f
-        //-----------------------------------------------------
-        //      for c,d,e,f - "free" points
-        nspaste(rg.c.pos, freePath[0]);
-        nspaste(rg.d.pos, freePath[1]);
-        nspaste(rg.e.pos, freePath[2]);
-        nspaste(rg.f.pos, freePath[3]);
-        //-----------------------------------------------------
-        // \\// allocates positions for c,d,e,f
-        //-----------------------------------------------------
-
-        //-----------------------------------------------------
-        // //\\ recalculates BCDEF points pos
-        //-----------------------------------------------------
-        ['B', 'C', 'D', 'E', 'F'].forEach((kname, ix) => {
-            nspaste(rg[kname].pos, path[ix + 1]);
-            nspaste(rg['forceTip-'+ix].pos, rg['force-' + ix].pivots[1].pos);
-        });
-        //-------------------------------------------------
-        // \\// recalculates BCDEF points pos
-        //-------------------------------------------------
-
-        //-------------------------------------------------
-        // //\\ recalculates sagittaes pos
-        //-------------------------------------------------
-        (function () {
-            nspaste(rg.U.pos, [
-                (rg.B.pos[0] + rg.V.pos[0])*0.5,
-                (rg.B.pos[1] + rg.V.pos[1])*0.5,
-            ]);
-            nspaste(rg.W.pos, [
-                (rg.E.pos[0] + rg.Z.pos[0])*0.5,
-                (rg.E.pos[1] + rg.Z.pos[1])*0.5,
-            ]);
-        })();
-        //-------------------------------------------------
-        // \\// recalculates sagittaes pos
-        //-------------------------------------------------
-
-        if (fconf.sappId === 'b1sec2prop2') {
-            //top of the accelerated kepler-triangle
-            nspaste(rg.Cprime.pos, rg.pathPrime.pos[2]);
-            //=== normal-to-radii-displacement - added to position "V"
-            rg.Vprime.pos[0] =
-                    rg.Cprime.pos[0]-rg.C.pos[0]+ //normal displaysment
-                    rg.V.pos[0];                  //position "V"
-            rg.Vprime.pos[1] = rg.Cprime.pos[1]-rg.C.pos[1]+rg.V.pos[1];
-        }
-    }
-
-    ///returns protected time
-    function setsTime(ctime) {
-        const sl = rg.timeSlider;
-        ctime = (ctime || ctime === 0) ? ctime : sl.value;
-        ctime = Math.min(ctime, sconf.timeRange * 0.999999);
-        sl.value = ctime = Math.max(
-            ctime,
+    //==============================================
+    // //\\ time
+    //==============================================
+    // the allowed time depends on Δt
+    function setsTime(time) {
+        rg.timeSlider.value = Math.max(
+            Math.min(time, sconf.timeRange * 0.999999),
             sconf.minTimeInSteps * rg.dtSlider.value
         );
-        return ctime;
     }
 
-    ///points P and T do depend on time, so cannot be updated
-    ///in tr2decs subroutine
+    function countsSteps() {
+        rg.quartersDone = Math.floor(rg.timeSlider.value * 4 / rg.dtSlider.value);
+        rg.quarter = rg.quartersDone % 4;
+        rg.stepsDone = (rg.quartersDone - rg.quarter) / 4;
+    }
+    //==============================================
+    // \\// time
+    //==============================================
+
+
+    //==============================================
+    // //\\ points
+    //==============================================
+    function placesPoints() {
+        const { path, freePath, forceTips } = rg.solution;
+        nspaste(rg.v.pos, mat.addV(rg.speeds.vect[0], rg.A.pos));
+        ['B', 'C', 'D', 'E', 'F'].forEach((name, stepIx) => {
+            nspaste(rg[name].pos, path[stepIx + 1]);
+            nspaste(rg['forceTip-' + stepIx].pos, forceTips[stepIx]);
+        });
+        ['c', 'd', 'e', 'f'].forEach((name, stepIx) => {
+            nspaste(rg[name].pos, freePath[stepIx]);
+        });
+
+        // parallelograms ABCV and DEFZ, and the middles of their diagonals
+        nspaste(rg.V.pos, forceTips[0]);
+        nspaste(rg.Z.pos, forceTips[3]);
+        nspaste(rg.U.pos, middle(rg.B.pos, rg.V.pos));
+        nspaste(rg.W.pos, middle(rg.E.pos, rg.Z.pos));
+
+        if (fconf.sappId === 'b1sec2prop2') placesDeviatedPoints();
+    }
+
+    function middle(point1, point2) {
+        return mat.scaleV(0.5, mat.addV(point1, point2));
+    }
+
+    // C′ and V′: where C and V would be if the force at B
+    // also had a part perpendicular to SB
+    function placesDeviatedPoints() {
+        const { normal } = mat.unitAndNormal(mat.subV(rg.S.pos, rg.B.pos));
+        const timeStep = rg.dtSlider.value;
+        const force = mat.unitAndNormal(rg.solution.impulses[0]).abs / (2 * timeStep);
+        const deviation = mat.scaleV(
+            -sconf.tangentialFraction * force * timeStep, normal);
+        nspaste(rg.Cprime.pos, mat.addV(rg.C.pos, deviation));
+        nspaste(rg.Vprime.pos, mat.addV(rg.V.pos, deviation));
+    }
+
+    // The perpendicular SP from S to the line on which the body moved in the
+    // last finished step, and T, where this step began.
     function placesPerpendicular() {
-        let st      = rg.stepsDone;
-        const path    = rg.path.pos;
-        //Constrain the step value as follows.  Previously
-        //"if( st >= path.length -1 ) return;" was run however this caused an issue.
-        //The positions for the “perpendicular” and “rectilinear tangent” lines
-        //in P1 “Corollary 1”, didn't get updated when the time
-        //slider was at its maximum and the delta time slider was dragged to the left.
-        st = Math.min(st, path.length -1);
-
-        const pos0    = path[st-1];
-        const pos1    = path[st];
-        nspaste(rg.P.pos, mat.dropPerpendicular(rg.S.pos, pos0, pos1));
-        nspaste(rg.T.pos, pos0);
-        //rg.P.p is unit vector interface
-        rg.P.p = mat.p1_to_p2(rg.S.pos, rg.P.pos);
+        const { path } = rg.solution;
+        const endIx = Math.min(rg.stepsDone, path.length - 1);
+        const start = path[endIx - 1];
+        nspaste(rg.P.pos, mat.dropPerpendicular(rg.S.pos, start, path[endIx]));
+        nspaste(rg.T.pos, start);
     }
+    //==============================================
+    // \\// points
+    //==============================================
 })();

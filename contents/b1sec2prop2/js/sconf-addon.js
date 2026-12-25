@@ -1,109 +1,61 @@
+// What Proposition 2 adds to the code of Proposition 1, which it uses.
+// In its corollary, the force at B also has a part perpendicular to SB: it
+// brings the body to C′ (Cprime) instead of C, and V to V′ (Vprime).
 (function () {
-const { sconf, nspaste, capture, ssF, ssD, } =
-      window.b$l.apptree({});
-    ssF.setsProp2Settings = setsProp2Settings;
-    ssD.prop2TopicColors = topicColors_elected;
+    const {
+        sconf, nspaste, capture, ssD,
+    } = window.b$l.apptree({ ssFExportList: { setsProp2Settings } });
+    ssD.prop2TopicColors = prop2TopicColors;
     return;
 
 
-///====================================================
-/// add ownself to umbrella-subapp init_conf
-///====================================================
-function setsProp2Settings() {
-    sconf.mediaBgImage = "../../b1sec2prop1/js/img/b1s2p1t1.png";
+    // called by b1sec2prop1/js/sconf.js
+    function setsProp2Settings() {
+        const timeStep = sconf.initialTimeStep;
+        const positionA = { pos: [2.4846663769760875, -0.010267216433785486] };
+        sconf.mediaBgImage = '../../b1sec2prop1/js/img/b1s2p1t1.png';
 
-    // //\\ makes capture
-    nspaste(capture, {
-    "initial-state": {
-    "timeSlider": {
-        "value": 5.0001 * sconf.initialTimeStep
-    },
-    "A": {
-        "pos": [
-            2.4846663769760875,
-            -0.010267216433785486
-        ]
+        // see b1sec2prop1/js/captured-states.js
+        nspaste(capture, {
+            'initial-state': {
+                timeSlider: { value: 5.0001 * timeStep },
+                A: positionA,
+            },
+            corollary: {
+                detected_user_interaction_effect_DONE: true,
+                timeSlider: { value: 7.0001 / 4 * timeStep },
+                dtSlider: { value: timeStep },
+                'diagram-panner': { achieved: { achieved: [47, 611] } },
+                A: positionA,
+            },
+            __amode2rgstate: [
+                // the first one is for a page which opens at the proof
+                ['!ssF.mediaModelInitialized', { captured: 'initial-state' }],
+                ["logic_phase === 'claim' || logic_phase === 'scholium'",
+                    { captured: 'initial-state' }],
+                ["logic_phase === 'proof'", {
+                    rg: {
+                        dtSlider: { value: timeStep },
+                        // shows Dd and the triangle SCD
+                        timeSlider: { value: 3.2 },
+                    },
+                }],
+                ["logic_phase === 'corollary'", { captured: 'corollary' }],
+            ],
+        });
     }
-    },
-    "t2corollary": {
 
-    "detected_user_interaction_effect_DONE": true,
-    "timeSlider": {
-        "value": 7.0001/4 * sconf.initialTimeStep
-    },
-            "dtSlider": {
-            "value": sconf.initialTimeStep
-    },
-    "diagram-panner": {
-        "achieved": {
-            "achieved": [
-                47,
-                611
-            ]
-        }
-    },
-    "A": {
-        "pos": [
-            2.4846663769760875,
-            -0.010267216433785486
-        ]
+    function prop2TopicColors({ deviationColor, deviationAreaColor }) {
+        return {
+            Cprime: deviationColor,
+            cCprime: deviationColor,
+            CCprime: deviationColor,
+            SCprime: deviationColor,
+            BCprime: deviationColor,
+            SBCprime: deviationAreaColor,
+            Vprime: deviationColor,
+            VVprime: deviationColor,
+            BVprime: deviationColor,
+        };
     }
-    },
-
-    "__amode2rgstate": [
-    [
-        "!ssF.mediaModelInitialized || amode.logic_phase === 'scholium' || amode.logic_phase === 'claim'",
-        {
-            "captured": "initial-state",
-        }
-    ],
-
-    [
-        "amode.logic_phase === 'proof'",
-        {
-            "rg": {
-                "dtSlider": { "value": sconf.initialTimeStep },
-                "timeSlider": {
-                    "value": 3.2 //to capture dD, triangle SCD
-                }
-            }
-        }
-    ],
-
-    [
-        "( logic_phase === 'corollary' )",
-        {
-            "captured": "t2corollary",
-        }
-    ]
-    ]
-  });
-}
-
-function topicColors_elected(topicColors) {
-    const {
-        proofColor,
-        deviationColor,
-        deviationAreaColor,
-    } = topicColors;
-    return {
-        "Cprime": deviationColor,  //Point C'
-        "CCprime": deviationColor,  //Line C to C'
-        "CPprime": proofColor,  //Line C to C''
-        "cCprime": deviationColor,  //Line c to C'
-        "BCprime": deviationColor,     //Line B to C'
-        "SCprime": deviationColor,  //Line S C'
-
-        // triangle SBC area description accelerated
-        "SBCprime": deviationAreaColor,
-
-        "Vprime": deviationColor,    //Point V'
-        // force at B deviated toward V;        Line B to V'
-        // area description accelerated
-        "BVprime": deviationColor,
-        // force vector at V displaced to V';   Line V to V'
-        // area description accelerated
-        "VVprime": deviationColor,
-    };
-}
 })();
