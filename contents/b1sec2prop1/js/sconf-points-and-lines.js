@@ -4,7 +4,6 @@ const { sn, eachprop, has,
         topicColors_repo, topicColors_repo_camel2col, originalPoints,
 } = window.b$l.apptree({ stdModExportList: { sconf_points8lines, }, });
 const decor = sn('decor', stdMod);
-const LOGIC = false; //true does separate spatial and logic steps
 return;
 
 
@@ -72,8 +71,6 @@ function sconf_points8lines() {
         "kepler-triangle-odd": topicColors_repo["kepler-triangle-odd"],
         "kepler-triangle-even": topicColors_repo["kepler-triangle-even"],
 
-        "sagitta-chords": corollaryColor,
-
         "SBc": proofArea,
         "SCd": proofArea,
         "SDe": proofArea,
@@ -116,7 +113,6 @@ function sconf_points8lines() {
         "force-3-applied": forceColor,
         "force-4-applied": forceColor,
 
-        "force-center": forceColor,
         "S": sunColor,
 
         "SA": givenColor,
@@ -183,20 +179,6 @@ function sconf_points8lines() {
     var firstSteps_conf = {
         A: { decStart: -2, decEnd: 1111111111,
                 draggableX: true, draggableY: true,
-                // //\\ templates
-                //t/ pcolor : force,
-                //t/ cssClass : 'tp-force logic_phase--proof',
-                //t/ caption : 'X',
-                //t/ pos: S,
-                //t/ letterAngle : -90, //works
-                //t/ letterRotRadius : 40, //works
-                //t/ draggableX  : true,
-                //t/ draggableY  : fconf.sappId === 'b1sec2prop7',
-                //t/ initialR    : 5 * sconf.controlsScale, //works
-                //t/ fontSize : 30,
-                //t/ undisplayAlways : true,
-                //t/ doPaintPname : false,
-                // \\// templates
               },
         B: { decStart: -2, decEnd: 1111111111,
                 letterAngle: -45,
@@ -265,8 +247,8 @@ function sconf_points8lines() {
         // //\\ c,d,e,f
         c: {
             caption: '𝑐',
-            decStart: LOGIC ? 5 : decor.C.decStart,
-            decEnd: decor.F.decStart+2, //22, //10,
+            decStart: decor.C.decStart,
+            decEnd: decor.F.decStart+2,
             cssClass: fconf.sappId === 'b1sec2prop2' ?
                 'logic_phase--proof logic_phase--corollary' :
                 'subessay--cor-3 logic_phase--proof',
@@ -274,21 +256,21 @@ function sconf_points8lines() {
         },
         d: {
             caption: '𝑑',
-            decStart: LOGIC ? 9 : decor.D.decStart,
+            decStart: decor.D.decStart,
             decEnd: decor.F.decStart+2,
             cssClass: lemmaModes,
             letterAngle: 80,
         },
         e: {
             caption: '𝑒',
-            decStart: LOGIC ? 13 : decor.E.decStart,
+            decStart: decor.E.decStart,
             decEnd: decor.F.decStart+2,
             cssClass: lemmaModes,
             letterAngle: 80,
         },
         f: {
             caption: '𝑓',
-            decStart: LOGIC ? 17 : decor.F.decStart,
+            decStart: decor.F.decStart,
             decEnd: decor.F.decStart+2,
             cssClass: fconf.sappId === 'b1sec2prop2' ?
                 'logic_phase--proof logic_phase--corollary' :
@@ -314,14 +296,13 @@ function sconf_points8lines() {
               },
     };
 
-    var mixedSteps_conf = ssD.mixedSteps_conf = {
+    var mixedSteps_conf = {
         S: {
                 decStart: -2,      //always visible
                 letterAngle: -90,
                 initialR: 5 * sconf.controlsScale,
               },
         v: {
-                //pos      : sconf.B.concat(),
                 caption: '𝘷𝘦𝘭𝘰𝘤𝘪𝘵𝘺',
                 decStart: -2, //always visible
                 draggableX: true, draggableY: true,
@@ -335,7 +316,6 @@ function sconf_points8lines() {
                 decEnd: -2,  //no end visibility
                 doPaintPname: false,
                 cssClass: theor1corollary,
-                //undisplay : true,
                 },
         //sagittae ABC = middle sagitta in sagittae-parallelogram,
         //layed down from point B,
@@ -355,19 +335,11 @@ function sconf_points8lines() {
         },
     };
     ['B', 'C', 'D', 'E', 'F'].forEach((pname, ix) => {
-        let nam0 = 'VV'+ix;  //starts of forces
-
         //tips of forces
-        //rg['VVV'+ix].pos <-- rg['force-'+ix+'-1'].pos
         let nam1 = 'VVV'+ix;
 
         let doPaintPname = false;
         let pcolor = tpel.force;
-        mixedSteps_conf[nam0] = {
-            doPaintPname,
-            pcolor,
-            initialR: 5 * sconf.controlsScale,
-        };
         //tips of foreces (double sagittas)
         mixedSteps_conf[nam1] = {
             doPaintPname,
@@ -542,7 +514,6 @@ function sconf_points8lines() {
             'tipFill': tpel.forceColor,
         },
         { nam: ['E', 'W'],  //saggitae at E
-            //decStart : rg.F.decStart,
             cssClass: 'hover-width ' + theor1corollary,
             'vectorTipIx': 1,
             'tipFraction': 0.4,
@@ -575,9 +546,7 @@ function sconf_points8lines() {
         let linesArrElem = {};
         sconf.linesArray.push(linesArrElem);
         const lineName = ln.nam[0]+ln.nam[1];
-        const lineConf = linesArrElem[lineName] = {
-            isLine: true,
-        };
+        const lineConf = linesArrElem[lineName] = {};
         //equalizing rg, decor elements and lineConf,
         let rgElem = decor[lineName] = sn(lineName, rg);
         rgElem.pname = lineName;
@@ -585,12 +554,8 @@ function sconf_points8lines() {
         rgElem.isPoint = false;
         ['cssClass',
             'pcolor',
-            'caption',
-            'captionShiftNorm',
-            'undisplay',
             'vectorTipIx',
             'stroke-width',
-            'fontSize',
             'tipFraction',
             'tipFill'
         ].forEach(pname => {
@@ -604,9 +569,6 @@ function sconf_points8lines() {
         ///the same procedure happens with "end" setting
         var decEnd = has(ln, 'decEnd') ?
             ln.decEnd : rg[ln.nam[1]].decEnd;
-        if (ln.nam[0] === 'S' && ln.nam[1] === 'C') {
-            decStart = 7;
-        }
         rgElem.decStart = decStart;
         rgElem.decEnd = decEnd;
     });
@@ -642,20 +604,18 @@ function sconf_points8lines() {
 
     //Update decStart for the following decorations if needed,
     //to ensure they start becoming visible for the specified steps.
-    if (sconf.TIMER_AND_LOGIC_STEPS_COINSIDE === false) {
-        rg.SC.decStart = 7;
-        [rg.D, rg.d, rg.Dd, rg.Cd, rg.CD, rg.SD, rg.Sd, rg.SCd].forEach(pn => {
-            pn.decStart = rg.SC.decStart + 4;
-        });
-        [rg.E, rg.e, rg.Ee, rg.De, rg.DE, rg.SE, rg.Se, rg.SDe].forEach(pn => {
-            pn.decStart = rg.SC.decStart + 8;
-        });
-        [rg.F, rg.Z, rg.W, rg.EW, rg.DF, rg.f, rg.Ff, rg.Ef, rg.EF,
-            rg.SF, rg.Sf, rg.SEf,
-        ].forEach(pn => {
-            pn.decStart = rg.SC.decStart + 12;
-        });
-    }
+    rg.SC.decStart = 7;
+    [rg.D, rg.d, rg.Dd, rg.Cd, rg.CD, rg.SD, rg.Sd, rg.SCd].forEach(pn => {
+        pn.decStart = rg.SC.decStart + 4;
+    });
+    [rg.E, rg.e, rg.Ee, rg.De, rg.DE, rg.SE, rg.Se, rg.SDe].forEach(pn => {
+        pn.decStart = rg.SC.decStart + 8;
+    });
+    [rg.F, rg.Z, rg.W, rg.EW, rg.DF, rg.f, rg.Ff, rg.Ef, rg.EF,
+        rg.SF, rg.Sf, rg.SEf,
+    ].forEach(pn => {
+        pn.decStart = rg.SC.decStart + 12;
+    });
 
     //Update decEnd for the following decorations, to ensure they are
     //hidden once the time slider is advanced beyond point F.

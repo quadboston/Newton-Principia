@@ -1,11 +1,10 @@
 (function () {
-const { sn, $$, sv, globalCss, haz, sconf, sDomF, ssF, ssD,
+const { sn, $$, sv, globalCss, sconf, sDomF, ssF,
         toreg, rg, amode, stdMod } =
         window.b$l.apptree({ stdModExportList: {
-        //creates_sliderDomModel__4__time
+        creates_sliderDomModel__4__time,
     },
 });
-stdMod.creates_sliderDomModel__4__time = creates_sliderDomModel__4__time;
 return;
 
 
@@ -24,15 +23,8 @@ function creates_sliderDomModel__4__time() {
     var slCaption0   = 'time';
     var sliderId    = 'time';
 
-    /// adds input pars to api
-    /// store-name for value delivered from sliding ===
-    /// model value which is set by slider,
-    var apiValueName = 'curtime';
-
-    var captionPrefix = 'm = ';
     ///will be overridden with tp-color if any:
     var COLOR         = sDomF.getFixedColor(sliderId);
-    var customSliderShift = 0; //picture units
     //=========================================
     // \\// slider api pars
     //=========================================
@@ -66,7 +58,6 @@ function creates_sliderDomModel__4__time() {
                                     - sconf.innerMediaHeight
                                     + sconf.SLIDERS_OFFSET_Y
                                     - (sliderIx
-                                        //+ customSlidersAbove
                                         ) * sconf.GENERIC_SLIDER_HEIGHT_Y
                                     + sconf.SLIDERS_LEGEND_HEIGHT
                             ;
@@ -84,8 +75,6 @@ function creates_sliderDomModel__4__time() {
     //--------------------------------------------------------
     var api = toreg(api_rgid)();
     api.pos         = [startX, startY];
-    api.startX      = startX;
-    api.endX        = endX;
     api.railsLength = endX - startX; //in model units
     api.pcolor      = COLOR;
     api.slCaption   = slCaption0;
@@ -162,7 +151,6 @@ function creates_sliderDomModel__4__time() {
         `,
         'svg-text-special'
     );
-    api.apiValueName        = apiValueName;
     api.move_2_updates      = move_2_updates;
     api.processDownEvent    = processDownEvent;
     api.modPos_2_GUI        = ssF.modPos_2_GUI;
@@ -185,7 +173,7 @@ function creates_sliderDomModel__4__time() {
     ///  sets slider position and
     ///  shows evolution corresponding to time;
     function upates_timeSlider8unmasksSvg() {
-        var rawTime = api[apiValueName]; //===rg.slider_sltime.curtime;
+        var rawTime = api.curtime;
 
         //interpolates slider GUI position
         var sliderXpos =
@@ -197,9 +185,7 @@ function creates_sliderDomModel__4__time() {
         slTime_2_stepIndice8tCaption();
 
         api.slCaption = slCaption0 + ' = ' +
-                        //discrete time:
                         rg.displayTime.value;
-                        //continuous time: api[ apiValueName ].toFixed(2);
         //at curr. ver.,
         //    does pos to GUI, does slCaption
         api.modPos_2_GUI();
@@ -222,7 +208,7 @@ function creates_sliderDomModel__4__time() {
 //----------------------------------------
 
 ///must be in contex of pointWrap ( like this = rg.B )
-function processDownEvent(arg) {
+function processDownEvent() {
     this.achieved.achieved = this.curtime;
 }
 
@@ -233,11 +219,6 @@ function move_2_updates(move_in_model) {
     amode.userControl = 'diagram';
     sDomF.detected_user_interaction_effect();
 
-    //this fixes missed model-decoration-points after user made an action,
-    //not sure why media-model.js::media_upcreate does not fix it?,
-    //this is a "policy" ... should be in the state manager if any ...
-    rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
-
     //sets preliminary time:
     var newTime = api.achieved.achieved +
                         move_in_model[0] /
@@ -247,14 +228,11 @@ function move_2_updates(move_in_model) {
     stdMod.protects_curTime_ranges(newTime);
 
     stdMod.media_upcreate();
-    //we don't need this,
-    //  stdMod.model_upcreate();
     //this slider does not affect path calculation
     //======================================================
 }
 
 function slTime_2_stepIndice8tCaption() {
-    var sp8ep   = haz(rg, 'slider_sltime');
     var ctime    = rg.slider_sltime.curtime;
 
     //*****************************************************
@@ -286,21 +264,12 @@ function slTime_2_stepIndice8tCaption() {
     //in the model area.
     // stepIx = Math.min( stepIx, rg.spatialSteps - 1 );
     toreg('stepIx')('value', stepIx);
-    /*
-        c cc( 'ctime=' + ctime +
-            ' ESTABLISH: stepIx4=' + stepIx4 +
-            ' substepIx=' + rg.substepIx +
-            ' stepIx=' + stepIx
-        );
-    */
     //*****************************************************
     // \\// establishes master step, main step, and substep
     //*****************************************************
 
-    rg.thoughtStep.value = (rg.substepIx+1) + '';
     //sets granular time display increment during last proof step
     let nexStepDisplay = (rg.substepIx === 3 ? 1 : 0) + rg.stepIx.value;
     rg.displayTime.value = (nexStepDisplay * rg.rgslid_dt.val).toFixed(2);
-    rg.displayPathStep = { value: nexStepDisplay };
 }
 })();

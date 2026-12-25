@@ -1,6 +1,6 @@
 (function () {
-    const { sn, haz, globalCss, nspaste,
-            fconf, sconf, ssF, ssD, stdMod, amode, toreg, rg,
+    const { sn,
+            fconf, sconf, ssF, stdMod, toreg, rg,
     } = window.b$l.apptree({ stdModExportList: {
             shapeSconf_2_svg,
             sconf_2_shapes,
@@ -8,10 +8,6 @@
     });
     var decor = sn('decor', stdMod);
     const shapesConf = sn('shapes', sconf);
-    var theor1proof = fconf.sappId === 'b1sec2prop1' ?
-        'logic_phase--proof' : 'logic_phase--none';
-    var theor2proof = fconf.sappId === 'b1sec2prop2' ?
-        'logic_phase--none' : 'logic_phase--proof';
     var theor2corollary = fconf.sappId === 'b1sec2prop2' ?
         'logic_phase--corollary' : 'logic_phase--none';
     var theor1corollary = fconf.sappId === 'b1sec2prop2' ?
@@ -31,12 +27,6 @@
 
     //one time call function, called in inti...
     function sconf_2_shapes() {
-        ///MERGING P1 WITH standalone sconf machinery
-        ///syncs these points with hidden force-displacement-handles bases
-        ['B', 'C', 'D', 'E', 'F'].forEach((name, ix) => {
-            let nam0 = 'VV'+ix;
-            rg[nam0].pos = rg[name].pos;
-        });
         //note: in svg-z-order, these fall behind
         //      decorational-"kepler-triangles" etc, but
         //      due transparency are still well-visible,
@@ -47,11 +37,8 @@
         // //\\ placeholders for body states along trajectory,
         //      Aracc postfix stands for "area-accelerating force"
         //=========================================================
-        toreg('force')
-            ('lawPower', sconf.force[0][0]) //-2
-            ('lawConstant', sconf.force[0][1]
-            );
-        rg.force.inarray = ['B', 'C', 'D', 'E', 'F'].map((pname, fix) => {
+        toreg('force');
+        rg.force.inarray = ['B', 'C', 'D', 'E', 'F'].map(() => {
             return {
                 'lawPower': sconf.force[0][0],
                 'lawConstant': sconf.force[0][1],
@@ -65,15 +52,8 @@
                sconf.tangentialForcePerCentripetal_fraction)
             ;
 
-        //path and speeds have master-index, pi, offset pi=0
-        //toreg( 'path' )( 'pos', [ rg.A.pos ] );
-        //toreg( 'pathAracc' )( 'pos', [ rg.A.pos ] );
         //:auxiliary params
         toreg('freePath')('pos', []);
-        toreg('freePathAracc')('pos', []);
-
-        //keplerTriangles have master-index, pi, offset ... see media-model
-        toreg('keplerTriangles');
 
         //forces have master-index, pi, offset  ... see media-model
         toreg('impulses')('vectors', []);
@@ -81,7 +61,6 @@
 
         //spawnes path placeholder
         toreg('pathRacks')('pathRacks', []);
-        toreg('pathRacksAracc')('pathRacks', []);
         //=========================================================
         // \\// placeholders for body states along trajectory,
         //=========================================================

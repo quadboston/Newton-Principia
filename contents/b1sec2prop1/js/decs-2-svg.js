@@ -1,6 +1,6 @@
 (function () {
     var {
-        ssF, sDomF, rg,
+        ssF, sDomF,
     } = window.b$l.apptree({
         stdModExportList: {
             SAvV_model__2__svg,
@@ -42,15 +42,8 @@
         drawsPoint(
             'V',
             {
-                //this possibly collides with white filling
-                //cssClass : 'tostroke',
-
-                //this possibly collides with white filling
-                //tpclass : 'path',
-
                 'fill': sDomF.getFixedColor('forceColor'),
                 'stroke': sDomF.getFixedColor('forceColor'),
-                //'stroke-width' : 3,
                 r: 5,
             }
         );

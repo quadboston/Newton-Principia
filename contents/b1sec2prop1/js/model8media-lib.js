@@ -1,8 +1,6 @@
 (function () {
     var {
-        sn, haz, nspaste, mat, nssvg,
-        sconf, sDomF, ssF, ssD, toreg, rg,
-        amode,
+        nspaste, mat, sconf, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             doesPosition_PTandTheirLine,
@@ -36,8 +34,6 @@
         //slider was at its maximum and the delta time slider was dragged to the left.
         st = Math.min(st, path.length -1);
 
-        //perpendicular to unseen lines looks awkward
-        //st -= rg.substepIx < 2 ? 1 : 0;
         var pos0    = path[st-1];
         var pos1    = path[st];
         nspaste(rg.P.pos, mat.dropPerpendicular(rg.S.pos, pos0, pos1));

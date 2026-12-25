@@ -1,14 +1,11 @@
 (function () {
-const { sn, $$, eachprop, has, haz, fmethods,
-        fconf, sconf, ssF, sDomF, rg,  amode, stdMod,
+const { eachprop, haz,
+        fconf, ssF, sDomF, rg,  amode, stdMod,
 } = window.b$l.apptree({ stdModExportList: {
         media_upcreate___before_basic,
         media_upcreate___after_basic,
 } });
-var initialization_is_done = false;
 var zorderFixed = false;
-//enables steps BC, CD, ... by clicks on B, C, ...
-var POINTS_BCDE_ARE_ACTIVE = false;
 const lemmaP2coroll =
     ('Cprime Vprime CCprime SCprime BCprime ' +
      'CPprime VVprime BVprime SBCprime cCprime').split(' ');
@@ -21,17 +18,8 @@ function media_upcreate___before_basic() {
     sDomF.detected_user_interaction_effect(
         !rg.detected_user_interaction_effect_DONE);
 
-    //***********************************************************
-    //todo //patch
-    sn('displayPathStep', rg, { value: 1 });
-    sn('stepIx', rg, { value: 1 });
-    sn('p', rg.P, { abs: 1 });
-    //***********************************************************
-
-    if (sconf.TIMER_AND_LOGIC_STEPS_COINSIDE ||
-        (haz(amode, 'logic_phase') === 'proof' &&
-            fconf.sappId === "b1sec2prop1"
-        )
+    if (haz(amode, 'logic_phase') === 'proof' &&
+        fconf.sappId === "b1sec2prop1"
     ) {
         //Adjust when the following decorations start
         //becoming visible for the P1 proof tab.
@@ -59,8 +47,8 @@ function media_upcreate___before_basic() {
         //in the 2nd paragraph.
         rg.C.decStart = last+1;
         rg.V.decStart = last+1;
-        rg.BC.decStart = last+1; //rg.C.decStart;
-        rg.Cc.decStart = last+1; //rg.C.decStart;
+        rg.BC.decStart = last+1;
+        rg.Cc.decStart = last+1;
     } else {
         const last = 7
         rg.c.decStart = last;
@@ -99,8 +87,6 @@ function media_upcreate___before_basic() {
     //-------------------------------------------------------
     // \\// fixes logical step to 7 for corollary of P2
     //-------------------------------------------------------
-    //no svg, only logic:
-    pathDelays2forceDraggers();
     stdMod.allPathRacks_2_unseenSVGs();
     stdMod.SAvV_model__2__svg(); //changes svg
 
@@ -111,90 +97,10 @@ function media_upcreate___before_basic() {
     rg.rgslid_dt?.updates_sliderGUI?.();
     //***********************************************************
 
-    //----------------------------------------------------
-    // //\\ shows next move of the proof
-    //----------------------------------------------------
-    if (!initialization_is_done) {
-        ///launch time work
-        initialization_is_done = true;
-        if (POINTS_BCDE_ARE_ACTIVE) {
-            rg.B.svgel.addEventListener('click', function () {
-                if (amode.logic_phase === 'proof') {
-                    fmethods.executeCapturedState('1-4');
-                }
-            });
-            rg.C.svgel.addEventListener('click', function () {
-                if (amode.logic_phase === 'proof') {
-                    fmethods.executeCapturedState('1-C');
-                }
-            });
-            rg.D.svgel.addEventListener('click', function () {
-                if (amode.logic_phase === 'proof') {
-                    fmethods.executeCapturedState('1-D');
-                }
-            });
-            rg.E.svgel.addEventListener('click', function () {
-                if (amode.logic_phase === 'proof') {
-                    fmethods.executeCapturedState('1-E');
-                }
-            });
-            ['B', 'C', 'D', 'E'].forEach(id => {
-                rg[id + 'title'] = $$
-                    .createSvg('title')
-                    .to(rg[id].svgel)
-                    .addClass('tpstroke')
-                    .addClass('tpfill')
-                    ();
-            });
-        }
-    }
-    var pointsAreOn = POINTS_BCDE_ARE_ACTIVE &&
-                        amode.logic_phase === 'proof';
-    ['B', 'C', 'D', 'E'].forEach(id => {
-            let rgX = rg[id];
-            if (has(rgX, 'svgel')) {
-                rgX.svgel.setAttribute('r', pointsAreOn ? '6' : '4');
-                rgX.svgel.style['fill'] = pointsAreOn ?
-                '#cccccc' : sDomF.getFixedColor('bodyColor');// TODO: check
-            //} else {
-                //todo why is this?
-                //c cc( rgX.pname + ' svg is missed in media-model.js' );
-            }
-            if (POINTS_BCDE_ARE_ACTIVE) {
-                rg[id + 'title'].textContent =
-                    pointsAreOn ? 'show next move' : '';
-            }
-    });
-    //----------------------------------------------------
-    // \\// shows next move of the proof
-    //----------------------------------------------------
-    if (!haz(fconf, 'RESEARCH')) {
-        //exists in popular ver:
-        rg['main-legend'].tb.corollary.style.display =
-           (amode.logic_phase === 'corollary' && amode.subessay === 'cor-1') ?
-           'table' : 'none';
-    }
+    rg['main-legend'].tb.corollary.style.display =
+       (amode.logic_phase === 'corollary' && amode.subessay === 'cor-1') ?
+       'table' : 'none';
     ssF.mediaModelInitialized = true;
-}
-
-function pathDelays2forceDraggers() {
-    ['B', 'C', 'D', 'E', 'F'].forEach((pname, ix) => {
-        let decEnd = rg.C.decEnd+(ix+10)*4;
-        let decStart = rg.C.decStart+ix*4;
-        let nam0 = 'VV'+ix;
-        let nam1 = 'VVV'+ix;
-        let doPaintPname = false;
-        Object.assign(rg[nam0], {
-            decStart: 111111111,
-            decEnd,
-            doPaintPname,
-        });
-        Object.assign(rg[nam1], {
-            decStart: 111111111,
-            decEnd,
-            doPaintPname,
-        });
-    });
 }
 
 function putInFront(...items) {
@@ -218,7 +124,7 @@ function putInBack(...items) {
 function media_upcreate___after_basic() {
     ///todm this fixes refreshment of green free Kepler triangles
     ///when media scales,
-    eachprop(stdMod.decor, (dec, pname) => {
+    eachprop(stdMod.decor, dec => {
         if (!dec.isPoint && dec.pivotNames.length !== 2) {
             ssF.updatesPolygon(dec);
         }

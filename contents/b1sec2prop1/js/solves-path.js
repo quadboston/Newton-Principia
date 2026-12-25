@@ -1,7 +1,6 @@
 (function () {
     const {
-        mat, nspaste,
-        sconf, sDomF, ssF, toreg, rg, stdMod, amode,
+        mat, sconf, rg,
     } = window.b$l.apptree({ ssFExportList: {
             solvesTrajectoryMath__O,
         },
@@ -23,14 +22,11 @@
         var sSteps          = rg.spatialSteps = Math.floor(sconf.timeRange
                               / rg.rgslid_dt.val);
         var S               = rg.S.pos;
-        var B               = rg.B.pos;
-        var force           = rg.force;
         var path            = rg.path.pos;
         var pathAracc       = rg.pathAracc.pos;
         var impulses        = rg.impulses.vectors;
         var impulsesAracc   = rg.impulsesAracc.vectors;
         var freePath        = rg.freePath.pos;
-        //var freePathAracc   = rg.freePathAracc.pos;
         var speeds          = rg.speeds.vect;
         var speedsAracc     = rg.speedsAracc.vect;
 
@@ -52,7 +48,6 @@
         //      time rg.slider_sltime.... set for lemma;
         //***********************************************
         {
-            var path = rg.path.pos;
             var timeStep = rg.rgslid_dt.val;
             //pi = path index, we start here from poinit B:
             for (pi = 1; pi < sSteps; pi++) {
@@ -130,9 +125,6 @@
                 let { lawPower, lawConstant } = rg.force.inarray[pi < 6 ? pi-1 : 4];
                 var forceByDistance = Math.exp(lawPower * Math.log(r));
                 var forceAbs = lawConstant * forceByDistance;
-                if (pi < 6) {
-                    rg.force.inarray[pi-1].forceAbs = forceAbs;
-                }
                  //speed impuls of force over double-time-step
                 var fx = forceAbs * rux
                     * timeStep*2;
@@ -146,7 +138,7 @@
                     //now, makes force impulsesAracc[ pi-1 ]
                     //normal to original force
                     let orts = mat.unitAndNormal(impulses[pi-1]);
-                    let df = -forceAbs * //pure forses timeStep *
+                    let df = -forceAbs *
                              rg.forceAracc.tangentialForcePerCentripetal_fraction;
                     var fAracc = [df * orts.normal[0], df * orts.normal[1]];
 

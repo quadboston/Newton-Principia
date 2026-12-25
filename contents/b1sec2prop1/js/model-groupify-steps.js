@@ -1,5 +1,5 @@
 (function () {
-const { haz, rg, amode, stdMod, sconf, } =
+const { haz, rg, amode, } =
       window.b$l.apptree({ stdModExportList: {
           trajectoryShapes_2_groups__III,
 } });
@@ -18,7 +18,7 @@ function trajectoryShapes_2_groups__III() {
     var pathRacks = rg.pathRacks.pathRacks;
     ///pathIx_2_groups: pathIx |-> fGroups = [ fgroup0, fgroup1, ... ].
     rg.pathIx_2_pathSubsteps = pathRacks.map((
-        rgPathPoint,
+        rack,
         pix //=total index ~ (motion-step, logical-interaction-substep)
     ) => {
         // in plain words:
@@ -34,55 +34,25 @@ function trajectoryShapes_2_groups__III() {
 
         if (pix === 0) {
             ////logical group 0 = empty grop for reached point A
-            var fgroup = [];
-            fGroups.push(fgroup);
+            fGroups.push([]);
         } else {
-            ////logical groups for C and beyond
-            //------------------------------------
-            // //\\ logical group 0
-            //------------------------------------
-            var fgroup = [];
-            fGroups.push(fgroup);
-            fgroup.push(rgPathPoint);
-            //------------------------------------
-            // \\// logical group 0
-            //------------------------------------
-
-            //------------------------------------
-            // //\\ logical group 1
-            //------------------------------------
-            var fgroup = [];
-            fGroups.push(fgroup);
-            fgroup.push(rgPathPoint);
-            //------------------------------------
-            // \\// logical group 1
-            //------------------------------------
+            ////logical groups for C and beyond:
+            ////groups 0 and 1 are empty
+            fGroups.push([]);
+            fGroups.push([]);
 
             //------------------------------------
             // //\\ logical group 2 = force applied group
             //------------------------------------
             var fgroup = [];
             fGroups.push(fgroup);
-            fgroup.push(rgPathPoint);
-            if (sconf.TIMER_AND_LOGIC_STEPS_COINSIDE ||
-                haz(amode, 'userControl') === 'text' ||
+            if (haz(amode, 'userControl') === 'text' ||
                 pix === 1 // this is a sort of anomaly,
                           // needs a thought,
             ) {
                 //:force appears
-                var fkey        = 'force-' + (pix-1);
-                var fappliedKey = fkey + '-applied';
-                var tipKey      = fkey+'-1';
-                fgroup.push(rg[fappliedKey]);
-                fgroup.push(rg[tipKey]);
+                fgroup.push(rg['force-' + (pix-1) + '-applied']);
                 fgroup.push(rg['VVV'+(pix-1)]);
-                //this is a blue thickable path line:
-                //we show it here in prelast proof-substep of motion-step
-                //fgroup.push( rg[ 'pathSegment-' + (pix-1) ] ); //bug fix
-                fgroup.push(pathRacks[pix]);
-                if (pix < pathRacks.lengh-1) {
-                    fgroup.push(rg['pathSegment-' + (pix)]);
-                }
             }
             //------------------------------------
             // \\// logical group 2 = force applied group
@@ -93,16 +63,9 @@ function trajectoryShapes_2_groups__III() {
             //------------------------------------
             var fgroup = [];
             fGroups.push(fgroup);
-            fgroup.push(rgPathPoint);
 
             //:force still visible
-            var fkey = 'force-' + (pix-1);
-            var fappliedKey = fkey + '-applied';
-            var tipKey      = fkey+'-1';
-            fgroup.push(rg[fkey + '-applied']);
-            fgroup.push(rg[fkey+'-1']);
-            fgroup.push(rg[fappliedKey]);
-            fgroup.push(rg[tipKey]);
+            fgroup.push(rg['force-' + (pix-1) + '-applied']);
             fgroup.push(rg['VVV'+(pix-1)]);
 
             //The following previously checked "pix<pathRacks.length-1",
@@ -116,7 +79,6 @@ function trajectoryShapes_2_groups__III() {
                 fgroup.push(rg['kepltr-' + pix]);
                 fgroup.push(rg['pathSegment-' + (pix)]);
             }
-            fgroup.push(pathRacks[pix]);
             //------------------------------------
             // \\// logical group 3 = path finalized group
             //------------------------------------

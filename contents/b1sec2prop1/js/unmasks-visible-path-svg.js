@@ -19,20 +19,13 @@ function unmasksVisib() {
     //===================================================
     // //\\ localizes variables
     //===================================================
-    const path          = rg.path.pos;
-    const pathRacks     = rg.pathRacks.pathRacks;
     const pathIx_2_pathSubsteps = rg.pathIx_2_pathSubsteps;
     //----------------------------------------
     // //\\ time offsets
     //----------------------------------------
-    const steps       = pathRacks.length;
     const stepIx4     = rg.stretchedFourTimes_stIx;
     const substepIx   = rg.substepIx;
     const stepIx      = rg.stepIx.value;
-    //c cc( 'stepIx4 '+stepIx4, 'substepIx '+substepIx, 'stepIx '+stepIx );
-    //todm why this can happen? float-calc error of stepIx?
-    //no path paint above the time step
-    //if( pathRacks.length <= stepIx ) return;
     //----------------------------------------
     // \\// time offsets
     // \\// localizes variables
@@ -48,7 +41,6 @@ function unmasksVisib() {
     $$.wrap(rg['kepltr-' + 0].svgel).removeClass('undisplay');
     //Also show the path segment.
     $$.wrap(rg['pathSegment-' + 0].svgel).removeClass('undisplay');
-    //rg[ 'VVV0' ].undisplay = false;
     //--------------------------------------
     // \\// picture drawing began
     //--------------------------------------
@@ -81,7 +73,6 @@ function unmasksVisib() {
                 indexFGroupsMax : substepIx), indexFGroupsMax);
         if (indexSubstep > -1) {
             fgroups[indexSubstep].forEach((paintee) => {
-                //paintee?.pname === 'VVV0' && ccc(index,indexSubstep,paintee)
                 paintee?.svgel && $$.wrap(paintee.svgel).removeClass('undisplay');
                 paintee?.vectorArrowSvg$?.removeClass('undisplay');
                 paintee && (paintee.undisplay = false);

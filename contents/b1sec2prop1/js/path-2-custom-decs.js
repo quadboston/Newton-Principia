@@ -26,7 +26,7 @@ function traj2decs__II() {
     //-----------------------------------------------------
     ['B', 'C', 'D', 'E', 'F'].forEach((kname, ix) => {
         nspaste(rg[kname].pos, path[ix + 1]);
-        nspaste(rg['VVV'+ix].pos, rg['force-' + ix + '-1'].pos);
+        nspaste(rg['VVV'+ix].pos, rg['force-' + ix].pivots[1].pos);
     });
     //-------------------------------------------------
     // \\// recalculates BCDEF points pos

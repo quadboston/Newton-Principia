@@ -1,5 +1,5 @@
 (function () {
-    const { sn, $$, eachprop, haz, sconf, rg, stdMod } =
+    const { $$, eachprop, haz, rg, stdMod } =
         window.b$l.apptree({ stdModExportList: {
             hides_all_shapes,
     } });
@@ -15,11 +15,9 @@
         eachprop(stdMod.decor, dec => {
             dec.undisplay = true;
         });
-        rg.pathIx_2_pathSubsteps.forEach((fragment, fix) => {
-            fragment.forEach((fgroup, gix) => {
-                fgroup.forEach((paintee, mix) => {
-                    //paintee.undisplay = true;
-                    //todm ... make following line to follow from above line
+        rg.pathIx_2_pathSubsteps.forEach(fragment => {
+            fragment.forEach(fgroup => {
+                fgroup.forEach(paintee => {
                     paintee?.svgel && $$.wrap(paintee.svgel).addClass('undisplay');
                     let tipArrow$ = haz(paintee, 'vectorArrowSvg$');
                     tipArrow$ && tipArrow$.addClass('undisplay');

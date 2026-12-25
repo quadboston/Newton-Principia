@@ -1,11 +1,11 @@
 (function () {
     var {
         sn, $$, sv, globalCss,
-        sconf, sDomF, ssF, ssD, toreg, rg,
-        amode, stdMod,
+        sconf, sDomF, ssF, toreg,
+        stdMod,
     } = window.b$l.apptree({
+        stdModExportList: { creates_delta_time_slider },
     });
-    stdMod.creates_delta_time_slider = creates_delta_time_slider;
     return;
 
 
@@ -28,7 +28,6 @@
 
         ///will be overridden with tp-color if any:
         var COLOR = sDomF.getFixedColor(sliderId);
-        var customSliderShift = -20; //picture units
         //=========================================
         // \\// slider api pars
         //=========================================
@@ -62,7 +61,6 @@
                                         - sconf.innerMediaHeight
                                         + sconf.SLIDERS_OFFSET_Y
                                         - (sliderIx
-                                            //+ customSlidersAbove
                                           ) * sconf.GENERIC_SLIDER_HEIGHT_Y
                                         + sconf.SLIDERS_LEGEND_HEIGHT
                                 ;
@@ -82,8 +80,6 @@
         // //\\ slider api
         //--------------------------------------------------------
         api.pos         = [startX, startY];
-        api.startX      = startX;
-        api.endX        = endX;
         api.railsLength = endX - startX; //in model units
         api.pcolor      = COLOR;
         api.slCaption   = slCaption0;
@@ -203,12 +199,6 @@
             // \\// corrects pos and updates slider's GUI
             //-----------------------------------------------------
 
-            //api.text_svg = sv.printText({
-            //    parent          : stdMod.mmedia,
-            //    text            : sliderId,
-            //at the end of job, runs application-provided callback
-            //stdMod.unmasks Visib();
-            //stdMod.upcreate_ mainLegend();
             if (ssF.mediaModelInitialized) {
                 stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
             }
@@ -219,7 +209,7 @@
     //----------------------------------------
 
     ///must be in contex of pointWrap ( like this = rg.B )
-    function processDownEvent(arg) {
+    function processDownEvent() {
         this.achieved.achieved = this.val;
     }
 
@@ -229,11 +219,6 @@
         var api = this;
         sDomF.detected_user_interaction_effect();
 
-        //this fixes missed model-decoration-points after user made an action,
-        //not sure why media-model.js::media_upcreate does not fix it?,
-        //this is a "policy" ... should be in the state manager if any ...
-        rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
-
         //sets preliminary time:
         var newdt = api.achieved.achieved +
                             move_in_model[0] /
@@ -241,12 +226,6 @@
                             sconf.initialTimieStep;
         newdt = Math.max(sconf.dtMin, Math.min(sconf.initialTimieStep, newdt));
         api.val = newdt;
-        var posB = rg.path.pos[1];
-        var absAB = sconf.speed * newdt;
-        var absB = Math.sqrt(posB[0]*posB[0] + posB[1]*posB[1]);
-        var scale = absAB / absB;
-        posB[0] = posB[0]*scale;
-        posB[1] = posB[1]*scale;
 
         //sets the rest:
         stdMod.protects_curTime_ranges();

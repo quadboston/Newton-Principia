@@ -1,7 +1,6 @@
 (function () {
     const { nspaste, capture, sconf, } =
         window.b$l.apptree({ ssFExportList: {
-            setsCommonT1andT2capture,
             makesProfessorsCaptureFootnotes,
         } });
         Object.assign(sconf, {
@@ -24,39 +23,6 @@
         return;
 
 
-function setsCommonT1andT2capture() {
-    nspaste(capture, {
-        //"1-B", replaced with 1-4
-        "1-C": {
-            "slider_sltime": {
-                //"curtime": 2.71, // 2.5752915514853103 * sconf.initialTimieStep
-                "curtime": 3.01 * sconf.initialTimieStep
-            },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
-            },
-        },
-        "1-D": {
-            "slider_sltime": {
-                //"curtime": 3.45
-                "curtime": 4.01 * sconf.initialTimieStep
-            },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
-            },
-        },
-        "1-E": {
-            "slider_sltime": {
-                //"curtime": 4.26
-                "curtime": 5.01 * sconf.initialTimieStep
-            },
-            "rgslid_dt": {
-                "val": sconf.initialTimieStep
-            },
-        },
-    });
-}
-
 ///sets captured states of the simulator,
 ///used in by-click-actions in text,
 ///jsobject has indices of this these actions,
@@ -70,14 +36,12 @@ function makesProfessorsCaptureFootnotes() {
             "A": positionA,
 
             "slider_sltime": {
-                //"curtime": 1.75000001 * sconf.initialTimieStep
                 "curtime": 1.01  * sconf.initialTimieStep
             },
         },
 
         "1-1": {
             "slider_sltime": {
-                //"curtime": 2.099161816013016 * sconf.initialTimieStep
                 "curtime": 1.26 * sconf.initialTimieStep
             },
             "rgslid_dt": {
@@ -86,7 +50,6 @@ function makesProfessorsCaptureFootnotes() {
         },
         "1-2": {
             "slider_sltime": {
-                //"curtime": 2.099161816013016 * sconf.initialTimieStep
                 "curtime": 1.51 * sconf.initialTimieStep
             },
             "rgslid_dt": {
@@ -95,14 +58,29 @@ function makesProfessorsCaptureFootnotes() {
         },
         "1-3": {
             "slider_sltime": {
-                //"curtime": 2.765743445674228 * sconf.initialTimieStep
                 "curtime": 1.751 * sconf.initialTimieStep
             },
             "rgslid_dt": {
                 "val": sconf.initialTimieStep
             },
         },
-        "motion-F": {
+        "1-C": {
+            "slider_sltime": {
+                "curtime": 3.01 * sconf.initialTimieStep
+            },
+            "rgslid_dt": {
+                "val": sconf.initialTimieStep
+            },
+        },
+        "1-D": {
+            "slider_sltime": {
+                "curtime": 4.01 * sconf.initialTimieStep
+            },
+            "rgslid_dt": {
+                "val": sconf.initialTimieStep
+            },
+        },
+        "1-E": {
             "slider_sltime": {
                 "curtime": 5.01 * sconf.initialTimieStep
             },
@@ -138,10 +116,6 @@ function makesProfessorsCaptureFootnotes() {
                 "val": sconf.initialTimieStep
             },
             "speeds": speedVector,
-            "force": {
-                'lawPower': sconf.force[0][0],
-                'lawConstant': sconf.force[0][1]
-            }
         },
 
         "corollary-1": {
@@ -236,9 +210,6 @@ function makesProfessorsCaptureFootnotes() {
                     //is clicked,
                     //this block does its job:
                     rg: {
-                        "V": {
-                            "decEnd": 1,
-                        },
                         "AC": {
                             //normal step=stepIx4=23
                             "decStart": 10, "decEnd": 1
@@ -280,32 +251,16 @@ function makesProfessorsCaptureFootnotes() {
                 }
             ],
             [
-                "!ssF.mediaModelInitialized",
-                {
-                    "captured": "initial-state",
-                    "rg": {
-                    }
-                }
-            ],
-            [
                 "( logic_phase === 'proof' )",
                 {
                     "captured": "1-0",
-                    "rg": {
-                        "V": {
-                            "decEnd": 11111111,
-                            "doPaintPname": true,
-                        },
-                    }
                 }
             ],
 
             [
-                "( logic_phase === 'claim' && aspect !== 'model' )",
+                "( logic_phase === 'claim' )",
                 {
                     "captured": "initial-state",
-                    "rg": {
-                    }
                 }
             ],
 
@@ -313,45 +268,32 @@ function makesProfessorsCaptureFootnotes() {
                 "( logic_phase === 'corollary' )",
                 {
                     "captured": "initial-state",
-                    "rg": {
-                    }
                 }
             ],
             [
-                //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
                 "( subessay === 'cor-1' )",
                 {
                     "captured": "corollary-1",
-                    "rg": {
-                    }
                 }
             ],
             [
                 "( subessay === 'cor-2' )",
                 {
                     "captured": "corollary-2",
-                    "rg": {
-                    }
                 }
             ],
             [
-                //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
                 "( subessay === 'cor-3' )",
                 {
                     "captured": "corollary-3",
-                    "rg": {
-                    }
                 }
             ],
             [
-                //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
                 "( subessay === 'cor-4' )",
                 {
                     //we set here condisions of cor4, but saggita will
                     //depend on time which is good for cor2
                     "captured": "corollary-4",
-                    "rg": {
-                    }
                 }
             ],
 
@@ -361,15 +303,9 @@ function makesProfessorsCaptureFootnotes() {
             [
                 "( subessay === 'cor-2' || subessay === 'cor-3' || subessay === 'cor-4' )",
                 {
-                    //we set here condisions of cor4, but saggita will depend on time
-                    //which is good for cor2
-                    "captured": "",
                     "rg": {
                         "Z": {
                             "decEnd": 11111111
-                        },
-                        "V": {
-                            "decEnd": 11111111,
                         },
                         "ABCV": {
                             "decEnd": 11111111
@@ -383,9 +319,6 @@ function makesProfessorsCaptureFootnotes() {
             [
                 "( subessay !== 'cor-2' && subessay !== 'cor-3' && subessay !== 'cor-4' )",
                 {
-                    //we set here condisions of cor4, but saggita will depend on time
-                    //which is good for cor2
-                    "captured": "",
                     "rg": {
                         "Z": {
                             "decEnd": 1
@@ -402,57 +335,7 @@ function makesProfessorsCaptureFootnotes() {
             //---------------------------
             // \\// redundant points
             //---------------------------
-
-            [
-                "( subessay !== 'cor-3' )",
-                {
-                    //we set here condisions of cor4, but saggita will depend on time
-                    //which is good for cor2
-                    "captured": "",
-                }
-            ],
-            [
-                "( subessay === 'cor-3' )",
-                {
-                    //we set here conditions of cor4, but saggita will depend on time
-                    //which is good for cor2
-                    "captured": "",
-                }
-            ],
-
-            [
-                //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
-                "( logic_phase === 'corollary' && aspect === 'model' )",
-                {
-                    //we set here condisions of cor4, but saggita will depend on time
-                    //which is good for cor2
-                    "captured": "corollary-4",
-                    "rg": {
-                        //---------------------------
-                        // //\\ perpendicular
-                        //---------------------------
-                        "SP": {
-                            //normal step=stepIx4=23
-                            "decStart": 1, "decEnd": 1111111111111
-                        },
-                        "TP": {
-                            //normal step=stepIx4=23
-                            "decStart": 1, "decEnd": 1111111111111
-                        },
-                        "P": {
-                            "decStart": 1, "decEnd": 1111111111111
-                        },
-                        "T": {
-                            "decStart": 1, "decEnd": 1111111111111
-                        },
-                        //---------------------------
-                        // \\// perpendicular
-                        //---------------------------
-                    }
-                }
-            ],
         ]
-
     });
 }
 })();

@@ -11,37 +11,9 @@ const { sconf, nspaste, capture, ssF, ssD, } =
 ///====================================================
 function init_conf_addon() {
     sconf.mediaBgImage = "../../b1sec2prop1/js/img/b1s2p1t1.png";
-    //sconf.hide_perp_P_and_alike = true;
-    //dose not work: sconf.SVG_IMAGE_TOPIC_NON_HOVERED_OPACITY = 0.8;
-
-    //{
-        ////--------------------------------------------------
-        ////expands predefinedTopic colors into rg
-        ////--------------------------------------------------
-        /*
-        let pt = topicColors_elected();
-        Object.keys( topicColors_elected() ).forEach( topicKey => {
-            toreg( topicKey )( 'pname', topicKey );
-            var tk = sDomF.toCssIdentifier( topicKey );
-            topicColors_repo[ tk ] = pt[ topicKey ];
-        });
-        */
-    //}
 
     // //\\ makes capture
     nspaste(capture, {
-    "proof-step-D": {
-    "slider_sltime": {
-        "curtime": 4.01 * sconf.initialTimieStep
-    },
-    "A": {
-        "pos": [
-            2.4846663769760875,
-            -0.010267216433785486
-        ]
-    }
-    },
-
     "initial-state": {
     "slider_sltime": {
         "curtime": 5.0001 * sconf.initialTimieStep
@@ -102,8 +74,6 @@ function init_conf_addon() {
         "( logic_phase === 'corollary' )",
         {
             "captured": "t2corollary",
-            "rg": {
-            }
         }
     ]
     ]

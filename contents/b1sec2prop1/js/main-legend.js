@@ -7,8 +7,6 @@
             createsLegend,
         },
     });
-    var clustersToUpdate = {};
-    var clustersToUpdate_claim = {};
     var clustersToUpdate_corollary = {};
     return;
 
@@ -46,16 +44,6 @@
     //=========================================
     function createTables(mlegend) {
         mlegend.tb = mlegend.tb || {};
-        var tb = mlegend.tb.proof = $$
-            .create('table')
-            .addClass('main-legend proof')
-            .to(stdMod.legendRoot$)
-            ();
-
-        var row = $$.create('tr')
-            .addClass('tostroke')
-            .to(tb)();
-
         //-----------------------------------------------------
         // //\\ corollary 1
         //-----------------------------------------------------
@@ -68,18 +56,18 @@
         var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        makeCl(row, 'speed', 'velocity', 'corollary');
+        makeCl(row, 'speed', 'velocity');
         var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        makeCl(row, 'SP', 'perpendicular', 'corollary');
+        makeCl(row, 'SP', 'perpendicular');
         var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        makeCl(row, 'vp', 'velocity × perpendicular', 'corollary');
+        makeCl(row, 'vp', 'velocity × perpendicular');
         //-----------------------------------------------------
         // \\// corollary 1
         //=====================================================
@@ -93,31 +81,18 @@
     ///        form "mname = mvalue",
     ///Input:  mname = magnitude name, just an ID of a cell and
     ///        tip for the css-class
-    function makeCl(row, mname, mcaption, table_logic_phase) {
+    function makeCl(row, mname, mcaption) {
         var cssName = sDomF.toCssIdentifier(mname);
 
-        if (mcaption !== ']no caption[') {
-            var c$ = $$.create('td')
-                       .html(mcaption || mname)
-                       .addClass('tostroke tocolor tobold tp-' + cssName)
-                       .to(row);
-        }
+        $$.create('td')
+          .html(mcaption)
+          .addClass('tostroke tocolor tobold tp-' + cssName)
+          .to(row);
 
         var c$ = $$.create('td')
                    .addClass('value')
                    .addClass('tostroke tocolor tobold tp-'+cssName)
                    .to(row);
-        switch (table_logic_phase) {
-            case 'claim':
-                clustersToUpdate_claim[mname] = c$();
-                break;
-            case 'corollary':
-                clustersToUpdate_corollary[mname] = c$();
-                break;
-            default:
-                clustersToUpdate[mname] = c$();
-                break;
-        }
-        return c$;
+        clustersToUpdate_corollary[mname] = c$();
     }
 })();

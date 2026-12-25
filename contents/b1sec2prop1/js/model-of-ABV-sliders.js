@@ -1,6 +1,6 @@
 //sets slider hanlders
 (function () {
-const { sn, mat, nspaste, sconf, sDomF, ssF, rg, toreg, stdMod, amode } =
+const { sn, mat, sconf, rg, toreg } =
         window.b$l.apptree({ ssFExportList: { sets_A_v_forces_sliders
 } });
 return;
@@ -29,8 +29,8 @@ function sets_A_v_forces_sliders() {
         let nam1 = 'VVV'+ix;
         rgX = sn(nam1, rg);
         rgX.acceptPos =
-            function (newVPos, dummyPar, enforceNewPos) {
-                return V2forceParams(newVPos, dummyPar, enforceNewPos, ix);
+            function (newVPos) {
+                return V2forceParams(newVPos, ix);
             };
     });
     sn('A', rg).acceptPos = A2distanceToS;
@@ -40,21 +40,10 @@ function sets_A_v_forces_sliders() {
 /// estimates speed direction in the first step and
 /// resets speed direction;
 ///=============================================================
-function v2params(newPos, dummyPar,) {
+function v2params(newPos) {
     var path_Av = mat.subV(newPos, rg.A.pos);
-    var unitAv = mat.unitVector(path_Av);
-
-    // gets new speed, but speed abs value does not change
-    var newv0 = mat.scaleV(sconf.speed, unitAv.unitVec);
-    var newv0 = path_Av;
-
-    toreg('speeds')('vect', [newv0]);
-    toreg('speedsAracc')('vect', [newv0]);
-
-    //updates dragger position
-    var newP = mat.addV(newv0, rg.A.pos);
-    newPos[0] = newP[0];
-    newPos[1] = newP[1];
+    toreg('speeds')('vect', [path_Av]);
+    toreg('speedsAracc')('vect', [path_Av]);
     return true;
 }
 
@@ -62,11 +51,9 @@ function v2params(newPos, dummyPar,) {
 ///when dragging point V, converts V pos change to force-law constant change,
 ///returns true which means newPos is allowed,
 ///=============================================================
-function V2forceParams(newVPos, dummyPar, enforceNewPos, fix) {
-    let nam0 = 'VV'+fix;
-    let nam1 = 'VVV'+fix;
+function V2forceParams(newVPos, fix) {
     var tstep               = rg.rgslid_dt.val;
-    var posB                = rg[nam0].pos;
+    var posB                = rg[['B', 'C', 'D', 'E', 'F'][fix]].pos;
     var posS                = rg.S.pos;
     var newBV               = mat.unitVector(mat.subV(newVPos, posB));
     var bvNorm              = newBV.unitVec;
@@ -101,16 +88,10 @@ function V2forceParams(newVPos, dummyPar, enforceNewPos, fix) {
 ///==============================================================
 /// when dragging, changes initial distance: distance from A to S
 ///==============================================================
-function A2distanceToS(newAPos, dummyPar,) {
+function A2distanceToS(newAPos) {
     var posS    = rg.S.pos;
     var newAS   = mat.unitVector(mat.subV(newAPos, posS));
     //A is too close to S, forbid this configuration
-    if (newAS.abs < 1e-20) return false;
-
-    //updates dragger v position
-    var newP = mat.addV(rg.speeds.vect[0], rg.A.pos);
-    rg.v.pos[0] = newP[0];
-    rg.v.pos[1] = newP[1];
-    return true;
+    return newAS.abs >= 1e-20;
 }
 })();

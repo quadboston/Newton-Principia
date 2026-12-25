@@ -1,7 +1,6 @@
 (function () {
     var {
         sDomF,
-        amode,
     } = window.b$l.apptree({
         stdModExportList: {
             subessayLaunch_definedInLemma_after_model_upcreate,

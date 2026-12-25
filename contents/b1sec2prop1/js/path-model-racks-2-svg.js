@@ -7,7 +7,6 @@
     ///this fun. completes the split model and media code,
     function allPathRacks_2_unseenSVGs() {
         var drawsLine = ssF.drawsLine;
-        var drawsPoint = ssF.drawsPoint;
         var drawsTriangle = ssF.drawsTriangle;
 
         var path            = rg.path.pos;
@@ -17,23 +16,6 @@
         //      path "rgPoints", Kepler-triangles, free-triangles
         //=======================================================
         path.forEach((pt, pix) => {
-            //---------------------------------------------------------
-            // //\\ spawns path-points to media,
-            //      path[0] apparently used nowhere
-            //---------------------------------------------------------
-            var pkey = 'path-' + pix;
-            pathRacks[pix].undisplay = true;
-            drawsPoint(
-                pkey,
-                  {
-                    'fill': 'transparent',
-                    r: 1,
-                  }
-            );
-            //---------------------------------------------------------
-            // \\// spawns path-points to media,
-            //---------------------------------------------------------
-
             //---------------------------------------------------------
             // //\\ placifies keplerTriangles
             //---------------------------------------------------------
@@ -86,20 +68,6 @@
                 var kix = pix-1;
                 var fkey = 'force-' + kix;
                 var fview = toreg(fkey)();
-                var ffkey0 = fkey+'-0';
-                var ffkey1 = fkey+'-1';
-                toreg(ffkey0)({ undisplay: true })();
-                toreg(ffkey1)({ undisplay: true })();
-
-                drawsPoint(ffkey0, {
-                    fill: 'transparent',
-                    tpclass: 'force-_move hidden',
-                });
-                drawsPoint(ffkey1, {
-                    cssClass: 'tofill',
-                    tpclass: 'force-_move hidden',
-                    r: 6, //this is circle's radius
-                });
 
                 //----------------------------------
                 // //\\ makes red line segments for force
@@ -117,9 +85,9 @@
                     ('pcolor', pcolor)
                     ('tipFill', pcolor)
                     ();
-                let forceShape = drawsLine(
+                drawsLine(
                     wwpname,
-                    fview.pivots,
+                    fview.pivots.map(({ pos }) => ({ pos })),
                     {
                         cssClass: 'tostroke tp-' + wwpname,
                         'stroke-width': 3,
@@ -144,10 +112,10 @@
         pathRacks.forEach((prack, pix) => {
             if (pix === pathRacks.length - 1) return;
             var wwpname = 'pathSegment-' + pix;
-            const segment = toreg(wwpname)({ undisplay: true })();
+            toreg(wwpname)({ undisplay: true });
             drawsLine(
                 wwpname,
-                segment.pivots,
+                [{ pos: prack.pos }, { pos: pathRacks[pix+1].pos }],
                 {
                     cssClass: 'tostroke',
                     tpclass: 'bodyColor',
