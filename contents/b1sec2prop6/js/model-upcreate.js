@@ -162,8 +162,10 @@
             mask[0] = solvable && mask[0];
             mask[1] = solvable && mask[1];
             if (solvable) {
-                lastSolvableGraphYRange =
-                    { yMin: graphArg.yMin, yMax: graphArg.yMax };
+                lastSolvableGraphYRange = {
+                    yMin: graphArg.yMin,
+                    yMax: graphArg.yMax,
+                };
             } else if (lastSolvableGraphYRange) {
                 Object.assign(graphArg, lastSolvableGraphYRange);
             }
