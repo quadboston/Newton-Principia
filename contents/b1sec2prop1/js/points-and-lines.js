@@ -180,7 +180,8 @@
         // sagittas, diagonals and chords of the parallelograms
         addsLine('B', 'U', ALWAYS, { ...sagitta, tipFraction: 0.2 });   // BU
         addsLine('E', 'W', ALWAYS, { ...sagitta, tipFraction: 0.4 });   // EW
-        addsLine('B', 'V', ALWAYS, { cssClass: 'hover-width ' + IN_COROLLARY_1 }); // BV
+        addsLine('B', 'V', [AT_C, Infinity],                            // BV
+            { cssClass: 'hover-width ' + IN_COROLLARY_1 });
         addsLine('A', 'C', ALWAYS, { cssClass: IN_COROLLARY_1 });       // AC
         addsLine('D', 'F', ALWAYS, { cssClass: IN_COROLLARY_1 });       // DF
 

@@ -35,14 +35,11 @@
             stepIx === rg.stepsDone && rg.quarter === 3;
     }
 
-    // The force at the end of step stepIx acts during the next step.
-    // It shows from the last quarter of that one, or, at B and after a click
-    // on a link in the text, from the third quarter.
+    // The force at the end of step stepIx acts during the next step. It shows
+    // together with the point to which it brings the body. For the force at B
+    // this is C, which has its own time in the proof, see shows-shapes.js.
     function isForceShown(stepIx) {
-        const nextStep = stepIx + 1;
-        const firstQuarter = stepIx === 0 || rg.forcesShowEarlier ? 2 : 3;
-        return nextStep < rg.stepsDone ||
-            nextStep === rg.stepsDone && rg.quarter >= firstQuarter;
+        return stepIx === 0 ? !rg.C.undisplay : isStepShown(stepIx + 1);
     }
     //==============================================
     // \\// when shapes show

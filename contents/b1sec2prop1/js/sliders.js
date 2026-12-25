@@ -1,7 +1,7 @@
 // The sliders of the time and of the time step Δt, below the diagram.
 (function () {
     const {
-        $$, sv, globalCss, sconf, sDomF, ssF, toreg, rg, amode, stdMod,
+        $$, sv, globalCss, sconf, sDomF, ssF, toreg, rg, stdMod,
     } = window.b$l.apptree({
         stdModExportList: { createsSliders, updatesSliders },
     });
@@ -42,7 +42,6 @@
     //==============================================
     // the path stays the same
     function dragsTimeTo(value) {
-        amode.userControl = 'diagram';
         stdMod.setsTime(value);
         stdMod.media_upcreate();
     }
