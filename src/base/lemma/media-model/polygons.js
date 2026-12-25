@@ -26,7 +26,6 @@
             stroke: sDomF.getFixedColor(topicId),
             parent: stdMod.mmedia,
             pivots: closedOutline(polygon),
-            'stroke-width': 2,
         });
         polygon.svgel$ = $$.wrap(polygon.svgel)
             .toggleClass('undisplay', haz(polygon, 'undisplay'))
@@ -36,7 +35,7 @@
 
     // moves the polygon to the current positions of its corners
     function updatesPolygon(polygon) {
-        sv.polyline({
+        sv.updatePolyline({
             svgel: polygon.svgel,
             pivots: closedOutline(polygon),
         });
