@@ -90,11 +90,11 @@ menu-dom-structure (made in src/base/dom/tabs.js)
         sDomN.essayPane$        'bsl-text-widget leftside-menuholder'
             rotator$            'left-side-menu-rotator', holds the aspect group
                 sDomN.tabGroups$[ groupId ]     'menu-teaf ' + groupId   ||| createTabGroups()
-                    tab.shuttle$                'litem shuttle'          ||| createTabGroupItems()
-                    decor$                      'decorated litem'        ||| createTab()
-                    tab.li$                     'litem'                  ||| createTab()
+                    tab.shuttle$                'litem shuttle'          ||| createTabs()
+                    decoration$                 'decorated litem'        ||| createTab()
+                    tab.dom$                    'litem'                  ||| createTab()
                         'caption'
-                            videoPlaceholder$, tab.caption$
+                            spacer$, tab.caption$
 CSS classes tree:
     bsl-text-widget leftside-menuholder
         left-side-menu-rotator

@@ -1,14 +1,8 @@
-/*
-        vital jargon:
-            groupId = "logic_phase", "aspect"
-            menu tree is like:
-                groupId = "logic_phase"
-                              tabId = claim, proof, ...
-                groupId = "aspect"
-                              tabId = latin, english, video, ...
-*/
-
-
+//The tabs around the essay. There are two groups of them:
+//  "logic_phase", along the top: Theorem, Proof, ...
+//  "aspect", along the left: English, Latin, ...
+//Each pair of a logic_phase and an aspect has its own essay. An essay may be
+//divided into subessays, which have a menu of their own.
 (function () {
     const {
         ns, $$,
@@ -19,364 +13,194 @@
         stdMod, amode,
         wrkwin,
         essays,
-        userOptions
     } = window.b$l.apptree({
     });
-    sDomF.createTabs  = createTabs;
-    sDomF.showChosenSubessay    = showChosenSubessay;
-    sDomF.markChosenSubessay =
-          markChosenSubessay;
-    sDomF.createTabGroups =
-          createTabGroups;
+    sDomF.createTabGroups = createTabGroups;
+    sDomF.createTabs = createTabs;
+    sDomF.showChosenSubessay = showChosenSubessay;
+    sDomF.markChosenSubessay = markChosenSubessay;
     return;
 
 
-    //====================================
-    // //\\ populate menu
-    //      creates menu from config list,
-    //      at this moment, essays are built,
-    //====================================
-    function createTabs(
-    ) {
-        ns.eachprop(sconf.asp8theor_menus, function (menu, groupId) {
-            createTabGroupItems(groupId, menu,
-            );
-        });
-        //:sets up a state and logic_phase-menu
-        const choice = sconf.asp8theor_menus.logic_phase.duplicates[amode.logic_phase];
-        selectTab(choice.tab, !'isByReader');
-
-        //:sets up aspect menu
-        //do only CSS job:
-        const lRk = sconf.asp8theor_menus.aspect.duplicates[amode.aspect].tab;
-        lRk.li$.addClass('chosen');
-        lRk.shuttle$.attr('class', 'litem shuttle shuttle-'+lRk.ix);
-    }
-    //====================================
-    // \\// populate menu
-    //====================================
-
-
+    //Creates the empty groups, before the essays are loaded.
     function createTabGroups() {
-        //group$ is one of the top-leafs of menu
-        sDomN.tabGroups$ = {};
-
         const rotator$ = $$.create('div')
             .addClass('left-side-menu-rotator')
             .to(sDomN.essayPane$);
+        sDomN.tabGroups$ = {
+            aspect: createTabGroup('aspect', rotator$),
+            logic_phase: createTabGroup('logic_phase', sDomN.essayPane$),
+        };
+    }
 
-        ['aspect', 'logic_phase'].forEach(function (groupId) {
-            sDomN.tabGroups$[groupId] = $$.create('div')
-                .addClass('menu-teaf ' + groupId)
-                .to(groupId === 'aspect' ? rotator$ : sDomN.essayPane$);
-        });
+    function createTabGroup(groupId, parent$) {
+        return $$.create('div')
+            .addClass('menu-teaf ' + groupId)
+            .to(parent$);
     }
 
 
-    //====================================
-    // //\\ sets menu top leaf
-    //====================================
-    //Input: menu - contains list = array of items in submenu
-    function createTabGroupItems(groupId, menu,
-    ) {
-        const group$ = sDomN.tabGroups$[groupId];
-        //------------------------------------
-        // shuttle
-        //------------------------------------
-        //makes shuttle non-chosen and its position undefined
-        const shuttle$ = $$.create('div').addClass('litem shuttle').to(group$);
-        //------------------------------------
-        // builds mencat own tree
-        //------------------------------------
-        menu.list.forEach(function (choice, index) {
-            const tabId = choice.id;
-            const tab = choice.tab = {
-                ix: index,
-                groupId,
-                tabId,
-                group$,
-                studylab: choice.studylab, //comes from essaion header
-                caption: choice.hasOwnProperty('caption') ? choice.caption : tabId,
-                shuttle$,
-            };
-            createTab(tab);
+    //Fills the groups with the tabs of the loaded essays, and selects the
+    //tabs given in the page's address.
+    function createTabs() {
+        ns.eachprop(sconf.asp8theor_menus, (menu, groupId) => {
+            const group$ = sDomN.tabGroups$[groupId];
+            //the highlight that slides to the selected tab
+            const shuttle$ = $$.create('div').addClass('litem shuttle').to(group$);
+            menu.list.forEach((choice, index) => {
+                choice.tab = createTab({ choice, index, groupId, group$, shuttle$ });
+            });
         });
+        selectTab(selectedTab('logic_phase'), 'keepsSubessay');
+        markSelectedTab(selectedTab('aspect'));
     }
-    //====================================
-    // \\// sets menu top leaf
-    //====================================
 
+    function createTab({ choice, index, groupId, group$, shuttle$ }) {
+        const tab = { index, groupId, id: choice.id, shuttle$ };
 
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    // //\\ makes radio menu
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    /// for single tab indexed with pair (groupId, tabId),
-    /// builds its togglable-menu-tab;
-    /// makes tab's components button;
-    function createTab(tab) {
-        const groupId     = tab.groupId;   //main category: logic_phase or aspect
-        const caption     = tab.caption;
-        const studylab    = tab.studylab;
-        const group$       = tab.group$;
-
-        //--------------------------
-        // //\\ fluid-html part
-        // //\\ video-button placeholder
-        //------------------------------
-        ///this thing participate in creation placeholder inside
-        ///logic_phase tab-tags-buttons
-        const iconClass = 'videoicon-placeholder' +
-            (groupId === 'aspect' ? '-aspect' : '');
-        const videoPlaceholder$ = $$
-            .create('div')
-            .addClass(iconClass)
+        //an empty box, which places the caption in the tab
+        const spacer$ = $$.create('div')
+            .addClass('videoicon-placeholder' + (groupId === 'aspect' ? '-aspect' : ''))
             .css('display', 'inline-block')
             .css('position', 'relative')
             .css('top', '2px')
             .css('padding-right', '4%')
             .css('padding-left', '0%')
             .css('height', '10px');
-        //------------------------------
-        // \\// video-button placeholder
-        // \\// fluid-html part
-        //--------------------------
+        tab.caption$ = $$.create('span').html(choice.caption ?? choice.id);
 
-        //-------------------------------------------------------------------
-        // //\\ builds clickable dom element to toggle essay-texts-menu-items
-        //-------------------------------------------------------------------
-        const decor$ = $$.create('div')
-            .addClass('decorated litem litem-'+tab.ix)
+        const decoration$ = $$.create('div')
+            .addClass('decorated litem litem-' + index)
             .to(group$);
-        const li$ = tab.li$ = $$
-            .create('div')
-            .addClass('litem litem-'+tab.ix)
+        tab.dom$ = $$.create('div')
+            .addClass('litem litem-' + index)
             .to(group$)
-            .on('mouseover', ()=>{ decor$.addClass('hovered') })
-            .on('mouseleave', ()=>{ decor$.removeClass('hovered') })
-            .on('click', function () {
-                const update = updateURL(tab.groupId, tab.tabId)
-                if (update) {
-                    //:todm: it is not clear why this is required, and why flag
-                    //:'chosen' is not cleared up downstream automatically
-                    const mid = groupId;
-                    const choice = sconf.asp8theor_menus[mid].duplicates[amode[mid]];
-                        choice.tab.li$.removeClass('chosen');
-
-                    selectTab(tab, !!'isByReader');
+            .on('mouseover', () => { decoration$.addClass('hovered'); })
+            .on('mouseleave', () => { decoration$.removeClass('hovered'); })
+            .on('click', () => {
+                //a click on the selected top tab does nothing
+                if (groupId === 'logic_phase' && urlOptions()[groupId + 'Id'] === tab.id) {
+                    return;
                 }
+                putTabInUrl(tab);
+                selectTab(tab);
+                showChosenSubessay();
             })
-            .append([
-                $$
-                    .create('div')
-                    .addClass('caption')
-                    .append(
-                        [videoPlaceholder$,
-                            tab.caption$ = $$.create('span').html(caption)
-                        ]
-                    )
-            ]);
-        //-------------------------------------------------------------------
-        // \\// builds clickable dom element to toggle essay-texts-menu-items
-        //-------------------------------------------------------------------
+            .append($$.create('div')
+                .addClass('caption')
+                .append([spacer$, tab.caption$])
+            );
 
-        if (studylab && groupId === 'aspect') {
-            li$.addClass('studylab');
+        //shown only while the lab is open
+        if (choice.studylab && groupId === 'aspect') {
+            tab.dom$.addClass('studylab');
         }
-    }
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    // \\// makes radio menu
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-
-    function updateURL(mcat, scat) {
-        const currentUrl = window.location.href;
-        const url = new URL(currentUrl);
-        const confParam = url.searchParams.get("conf");
-
-        const params = {};
-        if (confParam) {
-            confParam.split(",").forEach(pair => {
-                const [key, value] = pair.split("=");
-                params[key] = value;
-            });
-        }
-
-        if (mcat === 'logic_phase') { // horizontal tabs
-            if (params["logic_phaseId"] !== scat) {
-                params["logic_phaseId"] = scat;
-            } else {
-                return false; // do not update model if we haven't actually switched tabs
-            }
-        } else if (mcat === 'aspect') { // vertcial tabs
-            params["aspectId"] = scat;
-        } else {
-            // todo: are there more?
-            console.log('unhandled: ' + mcat + ' ' + scat);
-        }
-
-        // Rebuild the conf string
-        const newConf = Object.entries(params)
-        .map(([key, value]) => `${key}=${value}`)
-        .join(",");
-
-        // Construct the new URL
-        const newUrl = `${url.origin}${url.pathname}?conf=${newConf}`;
-
-        // Update the browser URL without reload
-        window.history.replaceState({}, "", newUrl);
-
-        return true; // indicates the model should be updated
+        return tab;
     }
 
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    // //\\ does select menu-leaf
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    function selectTab(tab, isByReader) {
-        const tabId         = tab.tabId;
-        const groupId         = tab.groupId;
-        const shuttle$ = tab.shuttle$;
-        const oldEssay        = essays[amode.logic_phase][amode.aspect];
 
-        //==================================================
-        // does cleanup before change
-        //==================================================
-        //sets menu flag
-        tab.li$.removeClass('chosen');
+    function selectedTab(groupId) {
+        return sconf.asp8theor_menus[groupId].duplicates[amode[groupId]].tab;
+    }
 
-        //sets fappRoot flags
-        fapp.fappRoot$.removeClass('logic_phase--' + amode.logic_phase +
-            ' aspect--' + amode.aspect);
-        //sets content-text visibility
-        if (userOptions.shouldShowSubessayMenu(oldEssay)) {
-            oldEssay.menu$.removeClass('chosen');
-        }
-        oldEssay.subessays.forEach(subessay => {
-            //book's text
-            subessay.domEl$.removeClass('chosen');
-            (userOptions.shouldShowSubessayMenu(oldEssay)) &&
-              subessay.menuItem$.removeClass('chosen');
-        });
+    function markSelectedTab(tab) {
+        tab.dom$.addClass('chosen');
+        tab.shuttle$.attr('class', 'litem shuttle shuttle-' + tab.index);
+    }
 
 
-        //**************************************************************
-        //**************************************************************
-        // //\\ makes model change
-        //**************************************************************
-        //**************************************************************
-        amode[groupId]    = tabId;
-        const essay           = essays[amode.logic_phase][amode.aspect];
-        //on page load, keeps the subessay already chosen (eg from the URL),
-        //so the first layout measures what is shown; otherwise selects the
-        //default, or the first essay if there is no default
-        const firstSubessay   = essay.subessays[0];
-        const chosenSubessay  = !isByReader &&
-                              ns.haz(essay.subessaysById, amode.subessay);
-        const subessay        = chosenSubessay || essay.defaultSubessay ||
-                              firstSubessay;
-        amode.subessay      = subessay.id;
-        //**************************************************************
-        //**************************************************************
-        // \\// makes model change
-        //**************************************************************
-        //**************************************************************
+    //Reads the options in the page's address, such as
+    //?conf=sappId=b1sec2prop6,logic_phaseId=proof
+    function urlOptions() {
+        const conf = new URL(window.location.href).searchParams.get('conf');
+        return conf ? Object.fromEntries(conf.split(',').map(pair => pair.split('='))) : {};
+    }
+
+    function putTabInUrl({ groupId, id }) {
+        const { origin, pathname } = window.location;
+        const conf = Object.entries({ ...urlOptions(), [groupId + 'Id']: id })
+            .map(([key, value]) => `${key}=${value}`)
+            .join(',');
+        window.history.replaceState({}, '', `${origin}${pathname}?conf=${conf}`);
+    }
 
 
-        //==================================================
-        // //\\ spawns changes
-        //==================================================
-        //flag to root
-        fapp.fappRoot$.addClass(
-            'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect
-        );
+    //Selects the tab and one of the subessays of its essay: the default one,
+    //or else the first. When the page loads, "keepsSubessay" keeps the
+    //subessay given in the address, so the first layout measures what is shown.
+    function selectTab(tab, keepsSubessay) {
+        const { groupId } = tab;
 
-        //flag to content-text-components
-        if (userOptions.shouldShowSubessayMenu(essay)) {
-            //vital: makes an entire subessays-menu visible ...
-            //       misleading wording "chosen"
-            essay.menu$.addClass('chosen');
+        unmarkEssay(essays[amode.logic_phase][amode.aspect]);
+        selectedTab(groupId).dom$.removeClass('chosen');
 
-            essay.subessays.forEach(subessay => {
-                subessay.menuItem$.addClass('chosen');
-            });
-        } else {
-            //adds 'chosen' to book's text
-            firstSubessay.domEl$.addClass('chosen');
-        }
+        amode[groupId] = tab.id;
+        const essay = essays[amode.logic_phase][amode.aspect];
+        const { subessays, subessaysById, defaultSubessay } = essay;
+        amode.subessay = (
+            (keepsSubessay && ns.haz(subessaysById, amode.subessay)) ||
+            defaultSubessay ||
+            subessays[0]
+        ).id;
 
-        //flag to menu
-        //menu "button"
-        tab.li$.addClass('chosen'); //todm redundant state-flag, but fails if omitted
-        //flag to shuttle
-        shuttle$.attr('class', 'litem shuttle shuttle-'+tab.ix);
+        markEssay(essay);
+        markSelectedTab(tab);
         if (groupId === 'logic_phase') {
-            ns.eachprop(essays[amode.logic_phase], (essay, aspId) => {
-                //updates left menu caption for logic_phases with omitted aspect texts
-                const choice = sconf.asp8theor_menus.aspect.duplicates[aspId];
-                choice.tab.caption$.html(
-                    essay.subessays[0].header.menuCaption ||
-                    choice.caption //where this came from?
-                                    // ... where theoreon caption comes?
-                                    // ... theoreonCaption ?
-                );
-            });
-        }
-
-        //==================================================
-        // updates app and ...
-        //==================================================
-
-
-        ///=========================================================
-        /// establishes amodel state if lemma is ready for it
-        ///=========================================================
-        showChosenSubessay(isByReader);
-        //==================================================
-        // \\// spawns changes
-        //==================================================
-    }
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    // \\// does select menu-leaf
-    //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-
-
-    ///this happens only on 2 click events(ver Dec10,2020)
-    ///one click is for top-text-menu?,
-    ///second click is for submenu,
-    ///param = false on initial page load, true on tab switch
-    function showChosenSubessay(isByReader) {
-        //we need to run "media" updater because we need to update
-        //archived, "sleeping", d8d past values,
-        //todm ... instead the solution of updating them at "down" event
-        //         will be more elagant and cause less fuss,
-        if (isByReader) {
-            // runs from init-sapp.js on page load
-            // we need to run again here when switching tabs to update model
-            ssF.in_subessay_launch____amode2lemma(isByReader);
-
-            stdMod.sliders_value2pos?.();
-
-            //Tab (text or video) changed so load the following.
-            wrkwin.loadsDividerPosition();
-
-            //.todm code proliferation ... model runs twice?
-            wrkwin.laysOutPage();
-
-            // laysOutPage draws the diagram a moment later; drawing it now
-            // keeps the old diagram from showing in the new tab
-            stdMod.media_upcreate();
+            updateAspectCaptions();
         }
     }
 
-    //reveals subessay in menu and in text
-    function markChosenSubessay({ essay, subessay, }) {
-        essay.subessays.forEach(subessay => {
-            subessay.domEl$.removeClass('chosen');
-            if (userOptions.shouldShowSubessayMenu(essay)) {
-                subessay.menuItem$.removeClass('subexeg-toggler-chosen');
-            }
+    //The style sheets show and hide things by the classes set here.
+    function markEssay({ menu$, subessays }) {
+        fapp.fappRoot$.addClass(
+            `logic_phase--${amode.logic_phase} aspect--${amode.aspect}`);
+        if (menu$) {
+            menu$.addClass('chosen');
+            subessays.forEach(({ menuItem$ }) => { menuItem$.addClass('chosen'); });
+        } else {
+            subessays[0].domEl$.addClass('chosen');
+        }
+    }
+
+    function unmarkEssay({ menu$, subessays }) {
+        fapp.fappRoot$.removeClass(
+            `logic_phase--${amode.logic_phase} aspect--${amode.aspect}`);
+        menu$?.removeClass('chosen');
+        subessays.forEach(({ domEl$, menuItem$ }) => {
+            domEl$.removeClass('chosen');
+            menuItem$?.removeClass('chosen');
+        });
+    }
+
+    //An essay's header may give its aspect a caption for its logic_phase only.
+    function updateAspectCaptions() {
+        ns.eachprop(essays[amode.logic_phase], ({ subessays }, aspect) => {
+            const { tab, caption } = sconf.asp8theor_menus.aspect.duplicates[aspect];
+            tab.caption$.html(subessays[0].header.menuCaption || caption);
+        });
+    }
+
+
+    //Updates the page after the reader has chosen a tab or a subessay.
+    function showChosenSubessay() {
+        ssF.in_subessay_launch____amode2lemma(true);
+        stdMod.sliders_value2pos?.();
+        wrkwin.loadsDividerPosition();
+        wrkwin.laysOutPage();
+
+        // laysOutPage draws the diagram a moment later; drawing it now
+        // keeps the old diagram from showing in the new tab
+        stdMod.media_upcreate();
+    }
+
+
+    //Shows the text of the subessay and highlights its item in the menu.
+    function markChosenSubessay({ essay, subessay }) {
+        essay.subessays.forEach(({ domEl$, menuItem$ }) => {
+            domEl$.removeClass('chosen');
+            menuItem$?.removeClass('subexeg-toggler-chosen');
         });
         subessay.domEl$.addClass('chosen');
-        if (userOptions.shouldShowSubessayMenu(essay)) {
-            subessay.menuItem$.addClass('subexeg-toggler-chosen');
-        }
+        subessay.menuItem$?.addClass('subexeg-toggler-chosen');
     }
 })();

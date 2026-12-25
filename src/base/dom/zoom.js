@@ -1,3 +1,5 @@
+//Zooms the diagram with the mouse wheel, or with two fingers on a touch
+//screen. The point under the mouse, or between the fingers, stays in place.
 (function () {
     const {
         sconf,
@@ -7,161 +9,79 @@
         sDomF,
     } = window.b$l.apptree({
     });
+    const WHEEL_SPEED = 0.001;
+    const PINCH_SPEED = 0.015;
     sDomF.setupZoom = setupZoom;
     return;
 
 
     function setupZoom(svgScene$) {
-        // mouse wheel to zoom
-        const WHEEL_SCALE_FOR_SCROLL_MODE = 0.001;
-        svgScene$.on('wheel', wheelHandler);
+        svgScene$.on('wheel', event => {
+            keepEventForZoom(event);
+            zoom(event.deltaY * WHEEL_SPEED, pointInDiagram(event));
+        });
 
-        function wheelHandler(ev) {
-            stopAftershocks(ev);
-            sDomF.hideBookPicture();
+        let startDistance, center;
+        svgScene$.on('touchstart', ({ touches }) => {
+            if (touches.length !== 2) return;
+            startDistance = distance(touches);
+            center = pointInDiagram({
+                clientX: (touches[0].clientX + touches[1].clientX) / 2,
+                clientY: (touches[0].clientY + touches[1].clientY) / 2,
+            });
+        });
+        svgScene$.on('touchmove', event => {
+            if (event.touches.length !== 2) return;
+            keepEventForZoom(event);
+            zoom(Math.log(distance(event.touches) / startDistance) * PINCH_SPEED, center);
+        });
+    }
 
-            const oldScale = rg.media_scale.value;
+    //keeps the event from scrolling the page and from dragging points
+    function keepEventForZoom(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
 
-            const newScale =
-                Math.exp(
-                    Math.log(oldScale) +
-                    ev.deltaY * WHEEL_SCALE_FOR_SCROLL_MODE
-                );
+    function distance([a, b]) {
+        return Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+    }
 
-            const validated = rg.media_scale.value2validate2pos(newScale);
-            if (!validated) return;
+    //converts a place in the window to the units of the diagram
+    function pointInDiagram({ clientX, clientY }) {
+        const point = stdMod.svgScene.createSVGPoint();
+        point.x = clientX;
+        point.y = clientY;
+        return point.matrixTransform(stdMod.svgScene.getScreenCTM().inverse());
+    }
 
-            rg.media_scale.value = newScale;
-            ssF.setsZoom(newScale); // resets applic. state to new scale
-            rg.media_scale.modPos_2_GUI();
 
-            const svgEl = document.querySelector('svg');
-            const pt = svgEl.createSVGPoint();
-            pt.x = ev.clientX;
-            pt.y = ev.clientY;
-            const ctm = svgEl.getScreenCTM();
-            let mousePicX, mousePicY;
-            if (!ctm) {
-                // fallback to bounding rect if CTM not available
-                const rect = svgEl.getBoundingClientRect();
-                mousePicX = ev.clientX - rect.left;
-                mousePicY = ev.clientY - rect.top;
-            } else {
-                const svgP = pt.matrixTransform(ctm.inverse());
-                mousePicX = svgP.x;
-                mousePicY = svgP.y;
-            }
+    //"logOfRatio" is the natural logarithm of new scale / old scale
+    function zoom(logOfRatio, center) {
+        sDomF.hideBookPicture();
 
-            pansToKeepZoomCenter(oldScale, newScale, mousePicX, mousePicY);
-            stdMod.model8media_upcreate();
-        };
+        const { media_scale } = rg;
+        const oldScale = media_scale.value;
+        const newScale = Math.exp(Math.log(oldScale) + logOfRatio);
+        //false if the new scale is beyond the limits
+        if (!media_scale.value2validate2pos(newScale)) return;
 
-        // pinch to zoom
-        let startDist = 0;
-        let pinchCenterPicX, pinchCenterPicY;
-        const PINCH_SCALE_FACTOR = 0.015;
-        svgScene$.on('touchstart', pinchStart);
-        svgScene$.on('touchmove', pinchZoom);
-        svgScene$.on('touchend', pinchEnd);
+        media_scale.value = newScale;
+        ssF.setsZoom(newScale);
+        media_scale.modPos_2_GUI();
+        panToKeepInPlace(center, newScale / oldScale);
+        stdMod.model8media_upcreate();
+    }
 
-        function getDistance(t1, t2) {
-            return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-        }
+    //moves the model's origin so the point "center" stays where it is
+    function panToKeepInPlace(center, ratio) {
+        sconf.modorInPicX += (1 - ratio) * (center.x - sconf.modorInPicX);
+        sconf.modorInPicY += (1 - ratio) * (center.y - sconf.modorInPicY);
 
-        function pinchStart(e) {
-            if (e.touches.length !== 2) return;
-
-            const [t1, t2] = e.touches;
-            startDist = getDistance(t1, t2);
-
-            // midpoint in screen coords
-            const midX = (t1.clientX + t2.clientX) / 2;
-            const midY = (t1.clientY + t2.clientY) / 2;
-
-            // convert midpoint to SVG coords at touch start
-            const svgEl = document.querySelector('svg');
-            const pt = svgEl.createSVGPoint();
-            pt.x = midX;
-            pt.y = midY;
-
-            const ctm = svgEl.getScreenCTM();
-
-            if (!ctm) {
-                const rect = svgEl.getBoundingClientRect();
-                pinchCenterPicX = midX - rect.left;
-                pinchCenterPicY = midY - rect.top;
-            } else {
-                const svgP = pt.matrixTransform(ctm.inverse());
-                pinchCenterPicX = svgP.x;
-                pinchCenterPicY = svgP.y;
-            }
-        }
-
-        function pinchZoom(e) {
-            if (e.touches.length !== 2) return;
-
-            e.preventDefault();
-            stopAftershocks(e);
-            sDomF.hideBookPicture();
-
-            const [t1, t2] = e.touches;
-            const oldScale = rg.media_scale.value;
-
-            // compute scale delta
-            const dist = getDistance(t1, t2);
-            const ratio = dist / startDist;
-            const deltaLog = Math.log(ratio) * PINCH_SCALE_FACTOR;
-
-            const newScale = Math.exp(Math.log(oldScale) + deltaLog);
-
-            const validated = rg.media_scale.value2validate2pos(newScale);
-            if (!validated) return;
-
-            // apply scale same as wheelHandler
-            rg.media_scale.value = newScale;
-            ssF.setsZoom(newScale);
-            rg.media_scale.modPos_2_GUI();
-
-            // use the original midpoint as zoom center
-            pansToKeepZoomCenter(oldScale, newScale, pinchCenterPicX, pinchCenterPicY);
-
-            stdMod.model8media_upcreate();
-        }
-
-        function pinchEnd(e) {
-            if (e.touches.length < 2) {
-                startDist = 0;
-            }
-        }
-
-        // moves model so zoom is around mouse
-        function pansToKeepZoomCenter(oldScale, newScale, mousePicX, mousePicY) {
-            const originX = sconf.modorInPicX;
-            const originY = sconf.modorInPicY;
-
-            const r = newScale / oldScale;
-
-            // vector from model origin to mouse in picture coords
-            const dx = mousePicX - originX;
-            const dy = mousePicY - originY;
-
-            // compute dragMove so the model point under the mouse stays fixed
-            const dragMoveX = (1 - r) * dx;
-            const dragMoveY = (1 - r) * dy;
-
-            sconf.modorInPicX += dragMoveX;
-            sconf.modorInPicY += dragMoveY;
-
-            // necessary so drag to move starts at correct position
-            rg["diagram-panner"].achieved.achieved = [
-                sconf.modorInPicX,
-                sconf.modorInPicY
-            ];
-        }
-
-        function stopAftershocks(ev) {
-            ev.preventDefault();
-            ev.stopImmediatePropagation();
-        };
+        //the next drag of the diagram starts from here
+        rg['diagram-panner'].achieved.achieved = [
+            sconf.modorInPicX,
+            sconf.modorInPicY,
+        ];
     }
 })();

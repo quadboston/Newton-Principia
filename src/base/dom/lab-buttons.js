@@ -1,3 +1,7 @@
+//The buttons of the lab, a set of tools for developers. They are above the
+//diagram, to the right of the help text.
+//With "enableStudylab" set, as in ?conf=sappId=b1sec2prop6,enableStudylab=yes,
+//the page has a "lab" button, which shows the others.
 (function () {
     const {
         ns, $$,
@@ -14,104 +18,78 @@
 
 
     function createLabButtons() {
-        //..........................
-        // //\\ change-tools button
-        //..........................
-        $$
-            .create('div')
-            .addClass('change-tools-button')
-            .html("tools")
-            .to(sDomN.topMediaControls$)
-            .on('click', () => {
-                rgtools.value = rgtools.value === 'on' ? 'off' : 'on';
-                if (rgtools.value === 'on') {
-                    fapp.fappRoot$.addClass('rgtools');
-                } else {
-                    fapp.fappRoot$.removeClass('rgtools');
-                }
-                stdMod.model8media_upcreate?.();
-            })
-            ;
-            rgtools.value = 'off'
-            fapp.fappRoot$.removeClass('rgtools');
-        //..........................
-        // \\// change-tools button
-        //..........................
-
-        //..........................
-        // //\\ sets capture button
-        //..........................
+        createToolsButton();
         if (sconf.enableCapture) {
-            sDomN.captureButton$ = $$
-                .create('div')
-                .addClass('capture-button')
-                .html("capture")
-                .to(sDomN.topMediaControls$)
-                .on('click', () => {
-                    if (sDomN.captureButton$.getHtml().indexOf('capture') > -1) {
-                        //------------------------------------------------
-                        // //\\ do wrap into capture-method or refactor
-                        //------------------------------------------------
-                        const ast = {};
-                        ///non-rg property: media center:
-                        ///todm: legalize;
-                        const mcenter = ns.haz(rg, 'diagram-panner');
-                        if (mcenter) {
-                            ns.paste(ast, {
-                                'diagram-panner': { achieved: mcenter.achieved },
-                                subessay: amode.subessay,
-                            });
-                        }
-                        (
-                            ns.haz(stdMod, 'captureAState') ||
-                            ns.haz(ssF, 'captureAState') ||
-                            ssF.captureAState_generic
-                        )(ast);
-                        //------------------------------------------------
-                        // \\// do wrap into capture-method or refactor
-                        //------------------------------------------------
-
-
-                        fapp.captureWindow.openWindow();
-                        sDomN.captureButton$.html('close');
-                    } else {
-                        fapp.captureWindow.closeWindow();
-                        sDomN.captureButton$.html('capture');
-                    }
-                })
-                ;
-            //todm: simplify: this line has a side effect =
-            //side effect = creates capturer functions
+            createCaptureButton();
             sDomF.createCaptureWindow();
         }
-        //..........................
-        // \\// sets capture button
-        //..........................
-
-        //..........................
-        // //\\ sets studylab button
-        //..........................
         if (sconf.enableStudylab) {
-            sDomN.enableStudylab$ = $$
-                .create('div')
-                .addClass('studylab-button')
-                .attr('title', 'tools and theory to study and experiment')
-                .html("lab")
-                .to(sDomN.topMediaControls$)
-                .css('display', 'block')
-                .on('click', () => {
-                    if (sDomN.enableStudylab$.getHtml().indexOf('close lab') === -1) {
-                        sDomN.enableStudylab$.html('close lab');
-                        fapp.fappRoot$.addClass('studylab');
-                    } else {
-                        fapp.fappRoot$.removeClass('studylab')
-                        sDomN.enableStudylab$.html('lab');
-                    }
-                })
-                ;
+            createLabButton();
         }
-        //..........................
-        // \\// sets studylab button
-        //..........................
+    }
+
+
+    //shows the sliders for zoom and line thickness
+    function createToolsButton() {
+        rgtools.value = 'off';
+        createButton('change-tools-button', 'tools', () => {
+            const isOn = rgtools.value !== 'on';
+            rgtools.value = isOn ? 'on' : 'off';
+            fapp.fappRoot$.toggleClass('rgtools', isOn);
+            stdMod.model8media_upcreate?.();
+        });
+    }
+
+    function createCaptureButton() {
+        let isOpen = false;
+        const button$ = createButton('capture-button', 'capture', () => {
+            isOpen = !isOpen;
+            if (isOpen) {
+                captureState();
+                fapp.captureWindow.openWindow();
+            } else {
+                fapp.captureWindow.closeWindow();
+            }
+            button$.html(isOpen ? 'close' : 'capture');
+        });
+        sDomN.captureButton$ = button$;
+    }
+
+    function createLabButton() {
+        let isOpen = false;
+        const button$ = createButton('studylab-button', 'lab', () => {
+            isOpen = !isOpen;
+            fapp.fappRoot$.toggleClass('studylab', isOpen);
+            button$.html(isOpen ? 'close lab' : 'lab');
+        });
+        button$
+            .attr('title', 'tools and theory to study and experiment')
+            .css('display', 'block');
+    }
+
+    function createButton(cssClass, caption, onClick) {
+        return $$.create('div')
+            .addClass(cssClass)
+            .html(caption)
+            .to(sDomN.topMediaControls$)
+            .on('click', onClick);
+    }
+
+
+    //A page may have its own function for this.
+    function captureState() {
+        const state = {};
+        const panner = ns.haz(rg, 'diagram-panner');
+        if (panner) {
+            ns.paste(state, {
+                'diagram-panner': { achieved: panner.achieved },
+                subessay: amode.subessay,
+            });
+        }
+        (
+            ns.haz(stdMod, 'captureAState') ||
+            ns.haz(ssF, 'captureAState') ||
+            ssF.captureAState_generic
+        )(state);
     }
 })();

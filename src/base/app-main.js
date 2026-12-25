@@ -316,8 +316,7 @@ const {
         //--------------------------------------------
         // \\// remove_landing_state_from_top_html();
         //--------------------------------------------
-        sDomF.setupPageArrow('right');
-        sDomF.setupPageArrow('left');
+        sDomF.setupPageArrows();
 
         //todo: do observe does it fix vertical-misplacement-bug?
         //      remove this fix, reproduce

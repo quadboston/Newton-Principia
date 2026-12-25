@@ -1,3 +1,4 @@
+//The links in the essays that put the diagram in a prepared state.
 (function () {
     const {
         stdMod,
@@ -9,23 +10,15 @@
     return;
 
 
-    ///===================================================
-    /// sets click event for each capture reference
-    ///  "captured reference" can be found in essay text
-    ///===================================================
+    //a link's class "id-..." names the state in ssD.capture
     function setupCapturedLinks() {
-        const links = document.querySelectorAll('.captured-reference');
-        links.forEach(link => {
-            const match = link.getAttribute('class').match(/\sid-(\S+)/);
+        document.querySelectorAll('.captured-reference').forEach(link => {
+            const stateId = link.getAttribute('class').match(/\sid-(\S+)/)[1];
             link.setAttribute('title', 'click to go to episode');
-            link.addEventListener('click', function () {
-                executeCapturedState(match[1]);
+            link.addEventListener('click', () => {
+                sDomF.hideBookPicture();
+                stdMod.astate_2_rg8model8media?.(ssD.capture[stateId]);
             });
         });
-    };
-
-    function executeCapturedState(captureKeyName) {
-        sDomF.hideBookPicture();
-        stdMod.astate_2_rg8model8media?.(ssD.capture[captureKeyName]);
     }
 })();

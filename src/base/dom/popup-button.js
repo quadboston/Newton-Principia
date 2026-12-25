@@ -1,4 +1,4 @@
-//\\// Application Entry
+//A message over the diagram, which the reader can click.
 (function () {
     const {
         $$,
@@ -13,26 +13,20 @@
     return;
 
 
-    function createPopupButton({
-        caption,
-        buttonId,      //must be safe for JavaScript and CSS
-        clickCallback,          //real callback
-        cssText,
-    }) {
-        return ssD.lastPopupButton =
-            sData[buttonId] = { dom$: $$.create('div')
+    //"buttonId" becomes the button's class, and its name in sData
+    function createPopupButton({ caption, buttonId, clickCallback, cssText }) {
+        const dom$ = $$.create('div')
             .addClass(buttonId)
             .cssText(cssText)
             .to(sDomN.diagramPane$)
-            .on('click', (ev) => {
-                clickCallback(ev);
-            })
+            .on('click', clickCallback)
             .append($$.create('div')
-                   .css('position', 'relative')
-                   .css('top', '50%')
-                   .css('transform',  'translate(0%,-50%)')
-                   .html(caption)
-            )
-        }
+                .css('position', 'relative')
+                .css('top', '50%')
+                .css('transform', 'translate(0%,-50%)')
+                .html(caption)
+            );
+        sData[buttonId] = { dom$ };
+        ssD.lastPopupButton = sData[buttonId];
     }
 })();

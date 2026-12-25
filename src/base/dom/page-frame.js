@@ -1,7 +1,11 @@
+//Creates the top bar, with the list of contents, and switches between the
+//page and the front page.
 (function () {
     const {
-        ns, $$, userOptions,
-        fapp, sapp, sDomN, html, fconf,
+        ns, $$,
+        fapp, sapp, fconf,
+        sDomN, html,
+        userOptions,
     } = window.b$l.apptree({
     });
     html.createPageFrame = createPageFrame;
@@ -9,125 +13,63 @@
     return;
 
 
+    //Creates the elements that every page has. The front page is part of each
+    //page, hidden until the reader goes to it.
     function createPageFrame() {
-        //===================================
-        // //\\ creates application root
-        //===================================
-        const fappRoot$ =
-            fapp.fappRoot$ = $$
-              .create('div')
-              .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
-              .to(document.body);
-        //===================================
-        // \\// creates application root
-        //===================================
+        fapp.fappRoot$ = $$.create('div')
+            .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
+            .to(document.body);
+        fapp.homePage$ = $$.create('div')
+            .addClass('bsl-home-pane is-hidden')
+            .to(fapp.fappRoot$);
 
-
-        //===================================
-        // //\\ makes CSS testers
-        //      we do this as soon as possible to enable the test service ...
-        //===================================
-        ns.create_mobile_tester(fappRoot$(),
-                                 fconf.MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD);
-        //===================================
-        // \\// makes CSS testers
-        //===================================
-
-
-        //==========================================
-        // //\\ creates home page behind the scenes
-        //==========================================
-        fapp.homePage$ = $$
-              .create('div')
-              .addClass('bsl-home-pane is-hidden')
-              .to(fappRoot$);
-        //==========================================
-        // \\// creates home page behind the scenes
-        //==========================================
-
-
-        //==========================================
-        // //\\ creates basic css
-        //==========================================
         //creates these two style tags before the others, since a later style
         //tag's rules win over an earlier one's
         ns.globalCss.add('', 'home');
         ns.globalCss.add('');
-        //==========================================
-        // \\// creates basic css
-        //==========================================
+
+        createTopBar();
+        createVersionLabel();
+    }
 
 
-        //==================================================
-        // //\\ page master menu
-        //==================================================
-        const ww = fconf.sappId2lemmaDef[fconf.sappId];
-        const caption = ww.caption;
+    function createTopBar() {
+        sDomN.homeButton$ = createButton('home-button')
+            .html(contentsList());
+        sDomN.returnToLemmaButton$ = createButton('return-to-lemma-button')
+            .html(fconf.appDecor.backButtonCaption)
+            .on('click', () => toggleFrontPage());
+        sDomN.leftButton$ = createButton('left')
+            .attr('title', 'Previous item of site content.');
+        sDomN.currentPageButton$ = createButton('current-lemma')
+            .attr('title', 'Current content')
+            .css('border', '3px solid rgba(150, 175, 200, 1)')
+            .html(fconf.sappId2lemmaDef[fconf.sappId].caption);
+        sDomN.rightButton$ = createButton('right')
+            .attr('title', 'Next item of site content.');
 
-        //pageNavTopBar
-        const navBar$ =
-            $$.create('div').addClass('page-top-nav-bar')
+        $$.create('div')
+            .addClass('page-top-nav-bar')
             .to(fapp.fappRoot$)
-            ;
-        //==================================================
-        // //\\ builds drop down button
-        //==================================================
-        navBar$
-            .append(sDomN.homeButton$ = $$
-                .create('div')
-                .addClass("master-pagination-btn home-button")
-            )
-            .append(sDomN.returnToLemmaButton$ = $$
-                .create('div')
-                .addClass("master-pagination-btn return-to-lemma-button")
-                .on('click', function () {
-                    toggleFrontPage();
-                 })
-            );
-        //==================================================
-        // \\// builds drop down button
-        //==================================================
+            .append([
+                sDomN.homeButton$,
+                sDomN.returnToLemmaButton$,
+                $$.create('div')
+                    .addClass('middle-subnav-bar')
+                    .append([
+                        sDomN.leftButton$,
+                        sDomN.currentPageButton$,
+                        sDomN.rightButton$,
+                    ]),
+            ]);
+        fapp.fappRoot$.on('click', closeContentsList);
+    }
 
-        navBar$
-            .append($$.create('div').addClass('middle-subnav-bar')
-                //==================================================
-                // //\\ site menu: builds lemmas' navigator
-                //==================================================
-                .append(
-                    sDomN.leftButton$ = $$
-                    .create('div')
-                    .addClass("master-pagination-btn left")
-                    .attr('title', 'Previous item of site content.')
-                )
-                .append(
-                    sDomN.currentPageButton$ = $$
-                    .create('div')
-                    .addClass("master-pagination-btn current-lemma")
-                    .attr('title', 'Current content')
-                    //todo hard problem: why border is still black?
-                    .css('border', '3px solid rgba(150, 175, 200, 1)')
-                    .html(caption)
-                )
-                .append(
-                    sDomN.rightButton$ = $$
-                    .create('div')
-                    .addClass("master-pagination-btn right")
-                    .attr('title', 'Next item of site content.')
-                )
-                //==================================================
-                // \\// site menu: builds lemmas' navigator
-                //==================================================
-            );
-        //==================================================
-        // \\// page master menu
-        //==================================================
+    function createButton(cssClass) {
+        return $$.create('div').addClass('master-pagination-btn ' + cssClass);
+    }
 
-        sDomN.homeButton$.html(fillsLemmasList());
-        sDomN.returnToLemmaButton$.html(fconf.appDecor.backButtonCaption);
-
-        //==================================================
-        // //\\ application version label
-        //==================================================
+    function createVersionLabel() {
         $$.create('div')
             .to(fapp.fappRoot$)
             .addClass('test-version')
@@ -137,12 +79,10 @@
             .css('color', fapp.versionColor)
             .css('font-size', '10px')
             .html('Version ' + fapp.version);
-        //==================================================
-        // \\// application version label
-        //==================================================
     }
-    ///inserts itself into sDomN.homeButton$.html
-    function fillsLemmasList() {
+
+
+    function contentsList() {
         let coreText =
         `
             <div class="lemma-list-opener isclosed" style="position:absolute; text-align:left;">
@@ -167,34 +107,27 @@
                 </div>
             </div>
         `;
-        fapp.fappRoot$.on('click', function (event) {
-            stepUp(event.target)
-        });
         return coreText;
     }
-    ///recurses up till button found or nothing found,
-    ///if button found, does nothing,
-    ///if not, then closes list,
-    function stepUp(el) {
-        if (!el || !el.className || typeof el.className !== 'string') {
-            const b = document.body.querySelector(
-                '.master-pagination-btn.home-button div');
-            $$.wrap(b).removeClass('isopen').addClass('isclosed');
-            return;
-        }
-        if (el.className.indexOf('trigger-option') < 0) {
-            stepUp(el.parentNode);
-        }
+
+    //A click on the list's own button opens or closes it (see trigger.js); a
+    //click anywhere else closes it.
+    function closeContentsList(event) {
+        if (event.target.closest('.trigger-option')) return;
+        $$.wrap(document.querySelector('.master-pagination-btn.home-button div'))
+            .removeClass('isopen')
+            .addClass('isclosed');
     }
 
+
+    //Shows the front page if goToFrontPage is true and the page itself if it is
+    //false. Without it, switches from one to the other.
     function toggleFrontPage(goToFrontPage) {
         userOptions.userOptions_2_updatedGUI();
 
         if (typeof goToFrontPage === 'undefined') {
             goToFrontPage = fapp.homePage$().className.indexOf('is-hidden') > -1;
         }
-        ////it does always click on landing of pure home page when
-        ////no lemmas called
         if (goToFrontPage) {
             //keeps the styles of the home page and of the lemma apart: the
             //home page's are only enabled while it's shown

@@ -1,3 +1,4 @@
+//The arrows at the top of the page, to the previous and the next page.
 (function () {
     const {
         ns,
@@ -5,39 +6,31 @@
         sDomF, sDomN,
     } = window.b$l.apptree({
     });
-    sDomF.setupPageArrow = setupPageArrow;
+    sDomF.setupPageArrows = setupPageArrows;
     return;
 
 
-    function setupPageArrow(direction) {
-        const pager$ = direction === 'right' ? sDomN.rightButton$ :
-                     sDomN.leftButton$;
+    function setupPageArrows() {
+        const pages = fconf.ix2lemmaDefAllowed;
+        const index = fconf.sappId2lemmaDef[fconf.sappId].allowedIx;
+        setupArrow(sDomN.leftButton$, pages[index - 1],
+            `<img alt="back arrow" src="${fconf.engineImg}/back-arrow-link.svg">`);
+        setupArrow(sDomN.rightButton$, pages[index + 1],
+            `<img alt="forward arrow" src="${fconf.engineImg}/right-page-triangle.svg"> `);
+    }
 
-        const mList = fconf.sappId2lemmaDef[fconf.sappId];
-        const allowedIx = mList.allowedIx;
-        const next = direction === 'right' ? allowedIx + 1 : allowedIx - 1;
-        if (next >= fconf.ix2lemmaDefAllowed.length || next < 0 ||
-            fconf.ix2lemmaDefAllowed[next].sappId === 'home-pane'
-        ) {
-            pager$.addClass('non-displayed');
-        } else {
-            const nextSapp = fconf.ix2lemmaDefAllowed[next];
-
-            const newLoc = window.location.pathname + '?conf=' +
-                'sappId=' + nextSapp.sappId +
-                ',logic_phaseId=claim,aspectId=' + ns.DEFAULT_ASPECT_ID;
-
-            pager$.html(direction === 'right' ?
-                '<img alt="forward arrow" src="' + fconf.engineImg +
-                '/right-page-triangle.svg"> ' :
-                '<img alt="back arrow" src="' + fconf.engineImg +
-                '/back-arrow-link.svg">');
-
-            pager$.attr('title', "Go to " + nextSapp.caption);
-            pager$.removeClass('non-displayed');
-            pager$.on('click', function () {
-                window.location = newLoc;
-            });
+    //hides the arrow if there is no page for it, or only the front page
+    function setupArrow(arrow$, page, image) {
+        if (!page || page.sappId === 'home-pane') {
+            arrow$.addClass('non-displayed');
+            return;
         }
+        arrow$
+            .html(image)
+            .attr('title', 'Go to ' + page.caption)
+            .on('click', () => {
+                window.location = `${window.location.pathname}?conf=sappId=${page.sappId}` +
+                    `,logic_phaseId=claim,aspectId=${ns.DEFAULT_ASPECT_ID}`;
+            });
     }
 })();
