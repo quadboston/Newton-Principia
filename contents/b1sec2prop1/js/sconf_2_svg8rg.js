@@ -1,5 +1,5 @@
 (function () {
-    const { sn, haff, hafff, haz, globalCss, nspaste,
+    const { sn, haz, globalCss, nspaste,
             fconf, sconf, ssF, ssD, stdMod, amode, toreg, rg,
     } = window.b$l.apptree({ stdModExportList: {
             shapeSconf_2_svg,

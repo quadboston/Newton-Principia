@@ -39,7 +39,7 @@
         //Show/hide the following on the figure as needed
         if (sconf.HIDE_WHEN_NON_MONOTONIC) {
             //Figure base
-            $$.$(dr.baseAxis).css('display',
+            $$.wrap(dr.baseAxis).css('display',
                 !study.isMonotonic(dr) ? 'none' : 'block');
 
             if (dr.POINT_LABELS) {

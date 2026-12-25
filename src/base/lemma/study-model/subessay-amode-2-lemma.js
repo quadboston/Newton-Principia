@@ -1,6 +1,6 @@
 (function () {
     var {
-        nspaste, eachprop, has, haz, haff,
+        nspaste, eachprop, has, haz,
         fconf, ssF, ssD, rg, sDomF,
         stdMod, amode,
         //**************************************************
@@ -118,7 +118,7 @@
             if (!amodel2app_8_extraWork) return;
             //patch-function,
             //todom: must be ported to normal app-launch-subessay scenario
-            haff(stdMod, 'subessayLaunch_definedInLemma_after_model_upcreate');
+            stdMod.subessayLaunch_definedInLemma_after_model_upcreate?.();
         }
     }
 })();

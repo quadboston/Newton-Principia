@@ -230,7 +230,7 @@
             // //\\ api.achieved is an optional parameter
             //      see page footnote comment;
             //==============================================
-            if (!ns.h(pointWrap, 'achieved')) {
+            if (!ns.has(pointWrap, 'achieved')) {
                 pointWrap.achieved = (achieved || achieved === 0) ?
                                      { achieved: achieved } : { achieved: {} };
             }
@@ -422,7 +422,6 @@
                     //ns.d('down: fw=' + fw.frameworkId );
 
                     if (selectedElement_flag) {
-                        ns.d('bug ' + down_move_up + '"');
                         ////possible bug
                         ////ns.d(ww);
                         return true;
@@ -439,7 +438,7 @@
 
                     if (ns.haz(selectedElement_flag, 'decPoint')) {
                         //c cc('grabbing ' + selectedElement_flag.decPoint.className);
-                        $$.$(selectedElement_flag.decPoint).addClass('grabbing');
+                        $$.wrap(selectedElement_flag.decPoint).addClass('grabbing');
                     }
 
                     //todM: let it to return !!'forbid drag'
@@ -462,7 +461,7 @@
 
                     if (down_move_up !== 'move' &&
                         ns.haz(selectedElement_flag, 'decPoint')) {
-                        $$.$(selectedElement_flag.decPoint).removeClass('grabbing');
+                        $$.wrap(selectedElement_flag.decPoint).removeClass('grabbing');
                     }
 
                     selectedElement_flag.doProcessWrap({

@@ -55,7 +55,7 @@
         topicLinks.forEach(link => link.topicIds.forEach(topicId => {
             const root = `${ROOT}.tp-${link.index}`;
             const shape = `.tp-${topicId}`;
-            globalCss.update(`
+            globalCss.add(`
                 ${root} ${shape} {
                     opacity: ${topicStyles[topicId].highOpacity};
                 }

@@ -107,8 +107,8 @@
             attributes.fill = point.fill;
             attributes.stroke = point.stroke;
         }
-        point.svgel = nssvg.u(attributes);
-        point.svgel$ = $$.$(point.svgel);
+        point.svgel = nssvg.createsOrUpdates(attributes);
+        point.svgel$ = $$.wrap(point.svgel);
 
         // points are opaque even if their topic is translucent
         point.svgel.style['fill-opacity'] = '1';
@@ -142,7 +142,7 @@
     function drawsLetter(point) {
         if (!point.doPaintPname || point.caption === '') {
             if (haz(point, 'pnameLabelsvg')) {
-                $$.$(point.pnameLabelsvg).addClass('undisplay');
+                $$.wrap(point.pnameLabelsvg).addClass('undisplay');
             }
             return;
         }
@@ -169,7 +169,7 @@
             !haz(point, 'showsWhileLettersHidden');
         const isHidden = !haz(point, 'displayAlways') &&
             (waitsForUser || haz(point, 'undisplay'));
-        $$.$(point.pnameLabelsvg)
+        $$.wrap(point.pnameLabelsvg)
             .toggleClass('undisplay', isHidden)
             .addClass(haz(point, 'classmark'))
             .addClass('tobold');

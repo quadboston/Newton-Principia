@@ -65,7 +65,7 @@
             addsSelector('aspect--' + aspect);
             essay.subessays.forEach(({ id }) => addsSelector('subessay--' + id));
         });
-        globalCss.update(`
+        globalCss.add(`
             .bsl--svgscene .hidee {
                 display : none;
             }
@@ -82,25 +82,25 @@
             createsSubessayMenu(essay);
         }
         essay.subessays.forEach(subessay => {
-            subessay.domEl$ = $$.c('div')
-                .cls(`original-text ${logic_phase} ${aspect} subessay-${subessay.id}`)
+            subessay.domEl$ = $$.create('div')
+                .addClass(`original-text ${logic_phase} ${aspect} subessay-${subessay.id}`)
                 .to(sDomN.essaionsRoot$);
         });
     }
 
     function createsSubessayMenu(essay) {
-        essay.menu$ = $$.c('div')
-            .cls('subessay-menu-container highlight-text-disabled')
+        essay.menu$ = $$.create('div')
+            .addClass('subessay-menu-container highlight-text-disabled')
             .to(sDomN.essaionsRoot$);
         essay.subessays.forEach((subessay, index) => {
             const { id, header } = subessay;
             const itemClass = 'subessay-menuitem-id-' + index;
-            subessay.menuItem$ = $$.c('div')
+            subessay.menuItem$ = $$.create('div')
                 .html(haz(header, 'subessayCaption') || haz(header, 'menuCaption') || id)
-                .cls('subessay-toggler highlight-text-disabled ' + itemClass)
-                .e('click', () => choosesSubessay(id))
+                .addClass('subessay-toggler highlight-text-disabled ' + itemClass)
+                .on('click', () => choosesSubessay(id))
                 .to(essay.menu$);
-            $$.c('span')
+            $$.create('span')
                 .addClass(itemClass)
                 .html('<br>')
                 .to(essay.menu$);
@@ -138,12 +138,12 @@
         subessay.fragments.forEach(fragment => {
             eachprop(fragment, (text, state) => {
                 const stateClass = 'active-' + state;
-                const fragment$ = $$.c('div')
-                    .cls(stateClass + ' exeg-frag')
+                const fragment$ = $$.create('div')
+                    .addClass(stateClass + ' exeg-frag')
                     .html(ssF.convertsTopicLinksToHtml(text))
                     .to(subessay.domEl$);
                 insertsBookReferences(fragment$());
-                globalCss.updateIfKeyDifferent(`
+                globalCss.addOnce(`
                     .${cssp}-text-widget.${stateClass} .${stateClass} {
                         display : inline;
                     }`,

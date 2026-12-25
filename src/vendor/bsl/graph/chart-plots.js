@@ -54,8 +54,8 @@
     //line, so a curve along an edge keeps its full width.
     function createsClipPath(svg, { left, right, top, bottom }, id) {
         const HALF_LINE = 1;
-        const clipPath = nssvg.u({ type: 'clipPath', parent: svg, id });
-        nssvg.u({
+        const clipPath = nssvg.createsOrUpdates({ type: 'clipPath', parent: svg, id });
+        nssvg.createsOrUpdates({
             type: 'rect',
             parent: clipPath,
             x: left - HALF_LINE,
@@ -72,13 +72,13 @@
         const FONT_SIZE = 40;
         const LABEL_WIDTH = FONT_SIZE;
         const LABEL_GAP = 6;
-        const group = nssvg.u({
+        const group = nssvg.createsOrUpdates({
             type: 'g', parent: svg, 'class': 'graph-asymptotes',
         });
         //the left edges of the labels drawn so far
         const labelLefts = [];
         asymptotes.forEach(({ svgX, color }) => {
-            nssvg.u({
+            nssvg.createsOrUpdates({
                 type: 'line',
                 parent: group,
                 x1: svgX,

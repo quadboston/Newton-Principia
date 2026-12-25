@@ -47,12 +47,12 @@
     function createTables(mlegend) {
         mlegend.tb = mlegend.tb || {};
         var tb = mlegend.tb.proof = $$
-            .c('table')
-            .cls('main-legend proof')
+            .create('table')
+            .addClass('main-legend proof')
             .to(stdMod.legendRoot$)
             ();
 
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tb)();
 
@@ -60,23 +60,23 @@
         // //\\ corollary 1
         //-----------------------------------------------------
         var tbc = mlegend.tb.corollary = $$
-            .c('table')
-            .cls('main-legend corollary')
+            .create('table')
+            .addClass('main-legend corollary')
             .to(stdMod.legendRoot$)
             ();
 
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         makeCl(row, 'speed', 'velocity', 'corollary');
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         makeCl(row, 'SP', 'perpendicular', 'corollary');
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         makeCl(row, 'vp', 'velocity × perpendicular', 'corollary');
@@ -97,15 +97,15 @@
         var cssName = sDomF.toCssIdentifier(mname);
 
         if (mcaption !== ']no caption[') {
-            var c$ = $$.c('td')
+            var c$ = $$.create('td')
                        .html(mcaption || mname)
                        .addClass('tostroke tocolor tobold tp-' + cssName)
                        .to(row);
         }
 
-        var c$ = $$.c('td')
-                   .cls('value')
-                   .cls('tostroke tocolor tobold tp-'+cssName)
+        var c$ = $$.create('td')
+                   .addClass('value')
+                   .addClass('tostroke tocolor tobold tp-'+cssName)
                    .to(row);
         switch (table_logic_phase) {
             case 'claim':

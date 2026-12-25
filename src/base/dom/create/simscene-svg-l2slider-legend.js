@@ -10,7 +10,7 @@
         // //\\ media root
         //..........................
         var simScene$ = $$
-            .c('div')
+            .create('div')
             .addClass('bsl-simscene highlight-text-disabled')
             .addClass('model')
             .to(sDomN.simSScene$)
@@ -30,7 +30,7 @@
         //      , placing it before media
         //..........................
         stdMod.imgRk = {};
-        stdMod.imgRk.dom$ = $$.img().to(stdMod.simScene);
+        stdMod.imgRk.dom$ = $$.create('img').to(stdMod.simScene);
         stdMod.imgRk.onloadStarted = false;
         //..........................
         // \\// bgimage
@@ -38,14 +38,14 @@
 
         stdMod.mmedia = stdMod.svgScen = stdMod.svgScene =
         (stdMod.mmedia$ = stdMod.svgScen$ = stdMod.svgScene$ =
-            $$.svg()
+            $$.createSvg('svg')
 
                  //reserved, will be overriden in
                  //in_subessay_launch____amode2lemma:
                  //.a( 'class', 'bsl--svgscene' )
 
-                .a('preserveAspectRatio', "xMidYMid meet")
-                .a('draggable', "false")
+                .attr('preserveAspectRatio', "xMidYMid meet")
+                .attr('draggable', "false")
                 .to(stdMod.simScene)
         )();
 
@@ -80,14 +80,16 @@
         }
 
         stdMod.legendRoot$ = $$
-            .dct('bsl-legend-root', stdMod.simScene);
+            .create('div')
+            .addClass('bsl-legend-root')
+            .to(stdMod.simScene);
         if (sconf.ADD_BASES_SLIDER) {
             stdMod.legendRoot$.css('padding-bottom', '15px');
         }
     }
 
     function addBasesSliderGroup() {
-        sDomN.sliderGroup$ = $$.c('div')
+        sDomN.sliderGroup$ = $$.create('div')
             .addClass("slider-group")
             .to(stdMod.simScene)
             .html(`

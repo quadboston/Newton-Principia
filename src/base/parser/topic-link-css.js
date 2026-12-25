@@ -42,7 +42,7 @@
                cursor           : default;
             }
         `);
-        globalCss.update(css.join(''), 'style8afrag8media8anchors-anchors');
+        globalCss.add(css.join(''), 'style8afrag8media8anchors-anchors');
     }
 
     //A link takes the color of its first topic. If that topic has only a

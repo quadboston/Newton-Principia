@@ -67,8 +67,8 @@
         };
 
         //colors and border match the page's legend tables
-        select$ = $$.c('select')
-            .a('aria-label', 'Curve shape')
+        select$ = $$.create('select')
+            .attr('aria-label', 'Curve shape')
             .css('position', 'absolute')
             .css('top', SELECT_INSET_PX + 'px')
             .css('zIndex', '10')
@@ -80,17 +80,17 @@
             .to(stdMod.simScene);
         positions_curve_presets_selector();
         OPTIONS.forEach(([value, caption]) => {
-            $$.c('option').a('value', value).html(caption).to(select$);
+            $$.create('option').attr('value', value).html(caption).to(select$);
         });
-        select$.e('change', () => appliesShape(select$().value));
+        select$.on('change', () => appliesShape(select$().value));
         //as in Firefox, picking with a mouse or finger leaves no focus
         //ring, and keyboard use shows the browser's ring; Escape, which
         //only closes the list, leaves the ring hidden
-        select$.e('pointerdown', () => { select$().style.outline = 'none'; });
-        select$.e('keydown', event => {
+        select$.on('pointerdown', () => { select$().style.outline = 'none'; });
+        select$.on('keydown', event => {
             if (event.key !== 'Escape') select$().style.outline = '';
         });
-        select$.e('blur', () => { select$().style.outline = ''; });
+        select$.on('blur', () => { select$().style.outline = ''; });
 
 
         function appliesShape(name) {

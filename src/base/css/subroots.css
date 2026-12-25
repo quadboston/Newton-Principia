@@ -311,7 +311,7 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 //
 ///todm: should be in sapp module, not "full app" module, */
 /* todo: why wasn't this just appended to ret? */
-/* globalCss.update( ` */
+/* globalCss.add( ` */
         .bsl-simscene svg text {
             font-size       : 12px;
             font-style      : normal;

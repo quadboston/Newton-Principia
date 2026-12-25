@@ -61,11 +61,11 @@
             swap.forEach(sw => {
                 sw.forEach(sw2 => {
                      //why this carefully made block misses cleanup?
-                     //dir && $$.$( dl[ii] ).removeClass( sw2 );
-                     //(!dir) && $$.$( dl[bN - 4 + ii] ).removeClass( sw2 );
+                     //dir && $$.wrap( dl[ii] ).removeClass( sw2 );
+                     //(!dir) && $$.wrap( dl[bN - 4 + ii] ).removeClass( sw2 );
 
-                     $$.$(dl[ii]).removeClass(sw2);
-                     $$.$(dl[bN - 4 + ii]).removeClass(sw2);
+                     $$.wrap(dl[ii]).removeClass(sw2);
+                     $$.wrap(dl[bN - 4 + ii]).removeClass(sw2);
                 });
             });
         }
@@ -84,8 +84,8 @@
             let direct2 = dir ? pair[1] : pair[0];
             let low = dir ? ii : bN - 4 + ii;
             let high = dir ? 4 - ii - 1 : bN-ii-1;
-            $$.$(dl[low]).addClass(direct1);
-            $$.$(dl[high]).addClass(direct2);
+            $$.wrap(dl[low]).addClass(direct1);
+            $$.wrap(dl[high]).addClass(direct2);
         }
     }
 })();

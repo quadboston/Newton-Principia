@@ -2,7 +2,7 @@
 
 (function () {
     var {
-        ns, sn, $$, haz, haff,
+        ns, sn, $$, haz,
         sconf, toreg,
         stdMod, sDomF,
     } = window.b$l.apptree({
@@ -86,7 +86,7 @@
         if (haz(sconf, 'dragHidesPictures')) {
             sDomF.detected_user_interaction_effect();
         }
-        if (ns.h(this, 'diagramPanner')) {
+        if (ns.has(this, 'diagramPanner')) {
             //// non-ordinary case:
             //// dragging model as a whole "inside media"
             //sconf.originX_onPicture - original position remains intact
@@ -120,14 +120,14 @@
         if (ns.haz(this, 'diagramPanner')) {
             //// non-ordinary case:
             this.hideD8Dpoint = false;
-            $$.$(this.svgel).toggleClass('undisplay', false);
+            $$.wrap(this.svgel).toggleClass('undisplay', false);
 
             var mscale = sDomF.mediaUnitsPerCssPixel();
             this.medpos = sDomF.cssToMedia(arg.point_on_dragSurf);
             this.svgel.setAttributeNS(null, 'cx', this.medpos[0]);
             this.svgel.setAttributeNS(null, 'cy', this.medpos[1]);
             if (ns.haz(arg.dragWrap, 'decPoint')) {
-                $$.$(arg.dragWrap.decPoint)
+                $$.wrap(arg.dragWrap.decPoint)
                     .css('display', 'block')
                     ;
             }
@@ -141,8 +141,8 @@
         }
 
         //already done on low level of d8d-framework
-        //$$.$( arg.dragWrap.decPoint ).addClass( 'grabbing' );
-        haff(this, 'processOwnDownEvent');
+        //$$.wrap( arg.dragWrap.decPoint ).addClass( 'grabbing' );
+        this.processOwnDownEvent?.();
     }
 
     function processUpEvent(arg) {
@@ -153,22 +153,22 @@
             //// non-ordinary case:
             this.undisplay = true;
             this.hideD8Dpoint = true;
-            $$.$(this.svgel).toggleClass('undisplay', true);
-            $$.$(this.svgel).removeClass('grabbing');
+            $$.wrap(this.svgel).toggleClass('undisplay', true);
+            $$.wrap(this.svgel).removeClass('grabbing');
             if (ns.haz(arg.dragWrap, 'decPoint')) {
-                $$.$(arg.dragWrap.decPoint).css('display', 'none');
+                $$.wrap(arg.dragWrap.decPoint).css('display', 'none');
             }
             //vital to toggle pointer from grabbing:
             stdMod.simScene.style.cursor = 'pointer';
         }
 
         //already done on low level of d8d-framework
-        //$$.$( arg.dragWrap.decPoint ).removeClass( 'grabbing' );
+        //$$.wrap( arg.dragWrap.decPoint ).removeClass( 'grabbing' );
 
         //possibly good to make dynamic coursor change
-        //$$.$( this.svgel ).removeClass( 'grabbing' ); //seems redundant
+        //$$.wrap( this.svgel ).removeClass( 'grabbing' ); //seems redundant
 
-        haff(this, 'processOwnUpEvent');
+        this.processOwnUpEvent?.();
         stdMod.model8media_upcreate(); //capital update, todo: check
     }
 })();

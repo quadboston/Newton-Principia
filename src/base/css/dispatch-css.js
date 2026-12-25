@@ -30,7 +30,7 @@
                 var cssGenerator = engCssMs[modname];
                 var cssTxt = cssGenerator(cssp, fconf);
                 //update( moreText, htmlkey )
-                ns.globalCss.update( //addText(
+                ns.globalCss.add( //addText(
                     decorateText(cssTxt, modname),
                     'lemma-style'
                 );

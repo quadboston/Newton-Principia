@@ -1,5 +1,5 @@
 (function () {
-    const { sn, haff, hafff, nspaste, haz, globalCss, mat,
+    const { sn, nspaste, haz, globalCss, mat,
             rg, sconf, ssF, stdMod,
     } = window.b$l.apptree({ stdModExportList: {
             init_model_parameters,
@@ -24,7 +24,6 @@
         stdMod.protects_curTime_ranges();
 
         ssF.solvesTrajectoryMath__O();
-        //what is this? haff( stdMod, 'model_upcreate_addon' );
         //what is this? ssF.ABVpos_2_trajectory();
 
         //apparently all of this is virtual

@@ -1,7 +1,7 @@
 (function () {
     var ns          = window.b$l;
     var sn          = ns.sn;
-    var has         = ns.h;
+    var has         = ns.has;
     var nsmethods   = sn('methods');
     nsmethods.loadAjaxFiles = loadAjaxFiles;
     return;

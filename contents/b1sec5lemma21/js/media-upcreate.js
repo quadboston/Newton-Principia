@@ -55,7 +55,7 @@
             fill: 'transparent',
             'stroke-width': 1,
         });
-        $$.$(rg.alpha.angleSvg).cls('tp-angle-alpha tofill');
+        $$.wrap(rg.alpha.angleSvg).addClass('tp-angle-alpha tofill');
 
         rg.beta.angleSvg = nssvg.ellipseSector({
             stepsCount: 20,
@@ -79,7 +79,7 @@
             //a, b, t0, t1
         });
         //static angle
-        $$.$(rg.beta.angleSvg).cls('tp-angle-beta tofill');
+        $$.wrap(rg.beta.angleSvg).addClass('tp-angle-beta tofill');
 
         // //\\ applied angles
         //      , algorithm core-angles
@@ -104,7 +104,7 @@
             'stroke-width': 1,
         });
         //MCD
-        $$.$(rg.alpha.appliedAngleSvg).cls('tp-angle-alpha-core tofill');
+        $$.wrap(rg.alpha.appliedAngleSvg).addClass('tp-angle-alpha-core tofill');
         // \\// applied alpha
         // //\\ applied beta
         var BM = mat.p1_to_p2(rg.B.pos, rg.M.pos);
@@ -125,7 +125,7 @@
             'stroke-width': 1,
         });
         //MBD
-        $$.$(rg.beta.appliedAngleSvg).cls('tp-angle-beta-core tofill');
+        $$.wrap(rg.beta.appliedAngleSvg).addClass('tp-angle-beta-core tofill');
         // \\// applied alpha
         // \\// applied angles
         //---------------------------------------
@@ -147,14 +147,14 @@
         for (var ib = 0; ib < bN; ib++) {
             const br = brs[ib];
             if (has(br, 'svgel')) {
-                nssvg.branch2svg(br);
+                nssvg.modelPolyline(br);
             } else {
                 ////makes ellipse first to put point over it later
                 br.parent = stdMod.mmedia;
                 br['stroke-width'] = 3;
-                br.stroke = ns.arr2rgba(topicColors_repo["ellipse"]);
-                br.svgel = nssvg.branch2svg(br);
-                $$.$(br.svgel).cls('tp-ellipse tostroke thickable');
+                br.stroke = ns.colorToRgba(topicColors_repo["ellipse"]);
+                br.svgel = nssvg.modelPolyline(br);
+                $$.wrap(br.svgel).addClass('tp-ellipse tostroke thickable');
             }
         }
     }

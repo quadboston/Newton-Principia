@@ -22,7 +22,7 @@
         guicon.constructsWidestRect = function (dr) {
             //Really a polygon so it can be transformed
             dr.faaf   = document.createElementNS(svgNS, "polygon");
-            $$.$(dr.faaf)
+            $$.wrap(dr.faaf)
                 .addClass('widest-rectangular tp-widest-rectangular tofill')
                 .to(stdMod.svgScene);
         };

@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, $$, hafa,
+        ns, $$,
         ssF, sDomN, fapp,
         stdMod, amode,
     } = window.b$l.apptree({
@@ -40,20 +40,20 @@
                     ///adds new capture link
                     if (!capturedEl) {
                         if (pix === '0') {
-                            etext.appendChild($$.c('pre').html('\ncaptures:\n')());
+                            etext.appendChild($$.create('pre').html('\ncaptures:\n')());
                         }
-                        capturedEl$ = $$.c('a')
-                            .a('href', '#')
-                            .a('title', 'click to go to bookmark ' + pix)
+                        capturedEl$ = $$.create('a')
+                            .attr('href', '#')
+                            .attr('title', 'click to go to bookmark ' + pix)
                             .addClass(stateMark)
 
                             ///*******************************************
                             ///changes the state by click on bookmark
                             ///*******************************************
-                            .e('click', ()=> {
+                            .on('click', ()=> {
                                 ////prevents code-crash if subapp does
                                 //// not define "appState__2..."
-                                hafa(stdMod, 'astate_2_rg8model8media')(
+                                stdMod.astate_2_rg8model8media?.(
                                         cap.captured[pix],);
                                 })
                             .html(pix + ' ')
@@ -74,8 +74,8 @@
                 ;
         };
         var dom$ = fapp.captureWind.dom$ = $$
-            .c('textarea')
-            .a('disabled', '')
+            .create('textarea')
+            .attr('disabled', '')
             .to(sDomN.topMediaControls$)
             ;
         var top = sDomN.captureButton$.box().top - sDomN.topMediaControls$.box().top + 50;

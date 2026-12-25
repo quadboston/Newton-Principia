@@ -1,13 +1,13 @@
 // //\\// site-wide conf
 (function () {
     var {
-        ns, url2conf,
+        ns, readsConfigFromUrl,
         fconf,
     } = window.b$l.apptree({
     });
 
     //fconf.basicSiteFeatures = true;
-    url2conf(fconf);
+    readsConfigFromUrl(fconf);
 
     fconf.pathToContentSite     = '.';
 

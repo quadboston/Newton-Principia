@@ -28,9 +28,9 @@
             pivots: closedOutline(polygon),
             'stroke-width': 2,
         });
-        polygon.svgel$ = $$.$(polygon.svgel)
+        polygon.svgel$ = $$.wrap(polygon.svgel)
             .toggleClass('undisplay', haz(polygon, 'undisplay'))
-            .cls(cssClass + ' tp-' + topicId);
+            .addClass(cssClass + ' tp-' + topicId);
         return polygon;
     }
 
@@ -59,8 +59,8 @@
             sv.updatePolyline({ pivots, svgel: triangle.svgel });
         } else {
             triangle.svgel = sv.polyline({ pivots, parent: stdMod.mmedia });
-            triangle.svgel$ = $$.$(triangle.svgel)
-                .cls(`tofill ${cssClass} tp-${sDomF.toCssIdentifier(topicId)}`);
+            triangle.svgel$ = $$.wrap(triangle.svgel)
+                .addClass(`tofill ${cssClass} tp-${sDomF.toCssIdentifier(topicId)}`);
         }
         triangle.svgel$.toggleClass('undisplay', haz(triangle, 'undisplay'));
         return triangle;

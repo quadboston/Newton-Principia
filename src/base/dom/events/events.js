@@ -2,7 +2,7 @@
 (function () {
     var {
         sn, $$,
-        has, haz, haf, hafa,
+        has, haz,
         sapp, fapp,
         fconf, sconf,
         fmethods,
@@ -44,9 +44,7 @@
 
     function executeCapturedState(captureKeyName) {
         sDomF.detected_user_interaction_effect();
-        //match[1] is astateKey
-        //was: hafa( stdMod, 'astate_2_rg8model8media' )( ... match[1] ], match[1] );
-        hafa(stdMod, 'astate_2_rg8model8media')(ssD.capture[captureKeyName]);
+        stdMod.astate_2_rg8model8media?.(ssD.capture[captureKeyName]);
     }
 
     function setupEvents() {
@@ -91,15 +89,13 @@
                 wwFullCaption + '<img alt="back arrow"' +
                                 'src="' + fconf.engineImg + '/back-arrow-link.svg">');
 
-            pager$.a('title', "Go to " + nextSapp.caption);
+            pager$.attr('title', "Go to " + nextSapp.caption);
             pager$.removeClass('non-displayed');
             ///this did work but anchor works better
-            pager$.e('click', function () {
+            pager$.on('click', function () {
                 const match = newLoc.match(/sappId=([^,]+)/);
                 if (match) {
-                    var sappId = match[1];
-                    var aspect = ns.getAspectId(sappId);
-                    newLoc = newLoc.replace(/aspectId=[^,]*/, `aspectId=${aspect}`);
+                    newLoc = newLoc.replace(/aspectId=[^,]*/, `aspectId=${ns.DEFAULT_ASPECT_ID}`);
                 }
                 window.location = newLoc;
                 return false;
@@ -111,7 +107,7 @@
     function attachWeelToDomEl(domel$,) {
         // mouse wheel to zoom
         const WHEEL_SCALE_FOR_SCROLL_MODE = 0.001;
-        domel$.e('wheel', wheelHandler);
+        domel$.on('wheel', wheelHandler);
 
         function wheelHandler(ev) {
             stopAftershocks(ev);
@@ -156,9 +152,9 @@
         // pinch to zoom
         let startDist = 0;
         const PINCH_SCALE_FACTOR = 0.015;
-        domel$.e('touchstart', pinchStart);
-        domel$.e('touchmove', pinchZoom);
-        domel$.e('touchend', pinchEnd);
+        domel$.on('touchstart', pinchStart);
+        domel$.on('touchmove', pinchZoom);
+        domel$.on('touchend', pinchEnd);
 
         function getDistance(t1, t2) {
             return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);

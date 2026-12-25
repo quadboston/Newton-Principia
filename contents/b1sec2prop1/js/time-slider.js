@@ -115,7 +115,7 @@ function creates_sliderDomModel__4__time() {
             cssClass: 'tofill tostroke',
             }
     );
-    $$.$(rails.svgel).cls(tptpId);
+    $$.wrap(rails.svgel).addClass(tptpId);
     //-------------------------------------
     // \\// adds helpers
     //-------------------------------------
@@ -153,8 +153,8 @@ function creates_sliderDomModel__4__time() {
             'stroke-width': 1,
         },
     });
-    $$.$(api.text_svg).addClass('tp-time');
-    globalCss.update(`
+    $$.wrap(api.text_svg).addClass('tp-time');
+    globalCss.add(`
             .bsl-simscene svg text.${tptpId} {
                 stroke          : ${COLOR};
                 fill            : ${COLOR};

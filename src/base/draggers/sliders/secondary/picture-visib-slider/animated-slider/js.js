@@ -42,7 +42,7 @@
                   anslider.css(cssp, sliderClassId, railsLegend,
                                 ancestorClassToHideSlider, sconf.hideProofSlider
                   );
-        $$.style()
+        $$.create('style')
             .html(css)
             .to(document.head);
         //-------------------------------
@@ -52,13 +52,13 @@
 
         //:appends slider root
         return_slider.slider$ = $$
-            .c('div')
-            .a('class', cssp + '-slider-' + (sliderClassId ? sliderClassId : ''))
+            .create('div')
+            .attr('class', cssp + '-slider-' + (sliderClassId ? sliderClassId : ''))
             .to(parent);
         //:appends draggee
         return_slider.draggee$ = $$
-            .c('div')
-            .a('class', cssp +'-draggee')
+            .create('div')
+            .attr('class', cssp +'-draggee')
             .to(return_slider.slider$());
         //===============================
         // \\// creates dom placeholders

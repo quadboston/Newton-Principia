@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, paste, capture,
+        ns, nspaste, capture,
         sDomF, ssD, globalCss, sData,
         amode, rg,
     } = window.b$l.apptree({
@@ -41,7 +41,7 @@
 
 
     function setCapture() {
-        paste(capture,
+        nspaste(capture,
         {
             "reset-to-origin": {
                     curveRotationAngle: Object.assign(ANGLE_AUTH),
@@ -131,7 +131,7 @@
                 rg.curveRotationAngle.angle = ANGLE_AUTH;
 
                 ///shows differential tangent row in data table
-                globalCss.update(`
+                globalCss.add(`
                     .main-legend.proof tr:nth-child(4)
                     {
                         display : table-row;

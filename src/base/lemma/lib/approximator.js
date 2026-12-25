@@ -169,7 +169,7 @@
                 //fill             : haz( arg, 'fill' ),
             });
             //##tp-machine
-            $$.$(polylineSvg).addClass('tostroke thickable tp-'+lowname);
+            $$.wrap(polylineSvg).addClass('tostroke thickable tp-'+lowname);
 
             /*
             var strokeWidth = haz( arg, 'stroke-width' );

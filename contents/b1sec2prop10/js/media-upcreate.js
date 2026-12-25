@@ -23,7 +23,7 @@
         var RRmedpos = sconf.mod2inn_scale * rgTCir.tangentCircleRadius;
 
         //todo nearly bug: why create svg and set cls every time?
-        rgTCir.svgel = nssvg.u({
+        rgTCir.svgel = nssvg.createsOrUpdates({
             svgel: rgTCir.svgel,
             parent: stdMod.mmedia,
             type: 'circle',
@@ -34,7 +34,7 @@
             cy: RCmedpos[1],
             r: RRmedpos,
         });
-        $$.$(rgTCir.svgel).addClass(
+        $$.wrap(rgTCir.svgel).addClass(
             'tostroke tp-' + nsmethods.toCssIdentifier(tCircleName)
         );
         rgTCir.svgel.style.display =

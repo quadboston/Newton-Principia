@@ -52,9 +52,9 @@
     //  shownPlots: [shows actual force, shows estimated force]
     function createsGraph(parent$) {
         const showGraph = createsShowGraphCheckbox(parent$);
-        const graphParent$ = $$.div().addClass('graph-parent').to(parent$);
+        const graphParent$ = $$.create('div').addClass('graph-parent').to(parent$);
         const chart = nsmethods.createsChart({
-            parent$: $$.div().addClass('graph-container').to(graphParent$),
+            parent$: $$.create('div').addClass('graph-container').to(graphParent$),
             width: WIDTH,
             height: HEIGHT,
             margins: PLOT_MARGINS,
@@ -117,7 +117,7 @@
     //the checkbox is above the graph, and stays when the graph is hidden;
     //returns the input
     function createsShowGraphCheckbox(parent$) {
-        const label$ = $$.c('label')
+        const label$ = $$.create('label')
             .addClass('show-graph')
             .to(parent$)
             .html('<input type="checkbox">Show graph');

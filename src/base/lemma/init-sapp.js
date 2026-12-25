@@ -1,6 +1,6 @@
 (function () {
     const {
-        ns, sn, nspaste, has, haz, haff, eachprop,
+        ns, sn, nspaste, has, haz, eachprop,
         sapp, fapp, sconf, fconf, ssF, sDomF, sDomN, ssD,
         stdMod, amode, rg,
     } = window.b$l.apptree({
@@ -49,7 +49,7 @@
         //------------------------------------------------------------------
         // \\// rerouts name "media_upcreate_generic"
         //------------------------------------------------------------------
-        haff(stdMod, 'createsModelFunctions_before___init_model_parameters');
+        stdMod.createsModelFunctions_before___init_model_parameters?.();
         rgDict__2__dragWrap_gen_list();
         //======================================================
         // \\// definitions
@@ -66,7 +66,7 @@
         //sDomN.simSScene$$().offsetTop=500;
         //sDomN.medRoot$().offsetTop=550;
         //fapp.homePage$().offsetTop=0;
-        sDomN.midddleButton$.a('tabindex', '0');
+        sDomN.midddleButton$.attr('tabindex', '0');
         //breaks border's color: sDomN.midddleButton$().focus();
         //==============================================================
         // \\// shifted-landing-frames-fix-patch
@@ -76,10 +76,10 @@
         stdMod.init_model_parameters();
         //todm: rename with "dragWrapGenList":
         //on Dec 4, 2021, this is only for lem. 20,21,5
-        haff(stdMod, 'populates__cust_draggers_list');
+        stdMod.populates__cust_draggers_list?.();
 
         ssF.in_subessay_launch____amode2lemma();
-        haff(stdMod, 'sliders_value2pos');
+        stdMod.sliders_value2pos?.();
 
         if (fconf.sappId === 'b3lemma5') {
             stdMod.media_upcreate();

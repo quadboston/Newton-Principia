@@ -80,7 +80,7 @@
                 pivots: ends,
                 'stroke-width': strokeWidth.toFixed(4),
             });
-            line.svgel$ = $$.$(line.svgel).cls(cssClass);
+            line.svgel$ = $$.wrap(line.svgel).addClass(cssClass);
         } else {
             sv.updatePolyline({
                 pivots: ends,
@@ -150,9 +150,9 @@
             line.vectorArrowSvg.style.fill = tipFill;
             line.vectorArrowSvg.style.stroke = tipFill;
         }
-        line.vectorArrowSvg$ = $$.$(line.vectorArrowSvg)
+        line.vectorArrowSvg$ = $$.wrap(line.vectorArrowSvg)
             .toggleClass('undisplay', isHidden)
-            .cls(cssClass + ' tofill');
+            .addClass(cssClass + ' tofill');
     }
 
 
@@ -171,8 +171,8 @@
                 'line-height': '1',
             },
         });
-        line.pnameLabelsvg$ = $$.$(line.pnameLabelsvg)
-            .cls(cssClass)
+        line.pnameLabelsvg$ = $$.wrap(line.pnameLabelsvg)
+            .addClass(cssClass)
             .addClass('tofill tobold hover-width');
     }
 
@@ -186,8 +186,8 @@
         const y = (start[1] + end[1]) / 2 - normal[1] * shift -
             NOMINAL_FONT_SIZE * liftInFontSizes;
         line.pnameLabelsvg$
-            .aNS('x', x.toFixed() + 'px')
-            .aNS('y', y.toFixed() + 'px')
+            .attr('x', x.toFixed() + 'px')
+            .attr('y', y.toFixed() + 'px')
             .toggleClass('undisplay', haz(rg, 'allLettersAreHidden') || isHidden);
     }
     //==============================================

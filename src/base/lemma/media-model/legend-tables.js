@@ -42,14 +42,14 @@
     //   isMonospace  shows the values in a monospace font
     // Records it in rg['main-legend'][logic_phase].
     function createsLegendTable({ logic_phase, rows, isVisible, isMonospace }) {
-        const tableDom = $$.c('table')
+        const tableDom = $$.create('table')
             .to(stdMod.legendRoot$)
-            .cls('main-legend ' + logic_phase)
+            .addClass('main-legend ' + logic_phase)
             .css('border-collapse', 'collapse')
             ();
         const valueCells = [];
         rows.forEach(cells => {
-            const rowDom = $$.c('tr').to(tableDom)();
+            const rowDom = $$.create('tr').to(tableDom)();
             cells.forEach(([topic, caption, value]) => {
                 const valueCell$ = createsCell({ rowDom, topic, caption, isMonospace });
                 if (value) {
@@ -86,12 +86,12 @@
     // returns the value's
     function createsCell({ rowDom, topic, caption, isMonospace }) {
         const cssClass = 'tostroke tocolor tobold tp-' + sDomF.toCssIdentifier(topic);
-        $$.c('td')
+        $$.create('td')
             .html(caption)
-            .cls(cssClass)
+            .addClass(cssClass)
             .to(rowDom);
-        return $$.c('td')
-            .cls('value ' + cssClass + (isMonospace ? ' monospace' : ''))
+        return $$.create('td')
+            .addClass('value ' + cssClass + (isMonospace ? ' monospace' : ''))
             .css('padding-right', '4px')
             .css('padding-left', '0px')
             .to(rowDom);

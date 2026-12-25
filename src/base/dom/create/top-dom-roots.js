@@ -24,15 +24,15 @@
                 if (fconf.attach_menu_to_essaion_root) {
                     wCls += ' leftside-menuholder';
                 }
-                sDomN.essaionsRoot$ = $$.div()
-                    .cls(wCls)
+                sDomN.essaionsRoot$ = $$.create('div')
+                    .addClass(wCls)
                     .to(fapp.fappRoot$)
                     ;
                 // \\// creates essaion pane
             } else {
                 //: creates media superroot
-                sDomN.simSScene$ = $$.div()
-                    .cls('bsl-sim-superscene')
+                sDomN.simSScene$ = $$.create('div')
+                    .addClass('bsl-sim-superscene')
                     .to(fapp.fappRoot$)
                     ;
             }

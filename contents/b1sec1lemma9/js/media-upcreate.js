@@ -1,6 +1,6 @@
 (function () {
     var {
-        sn, $$, paste, haz, bezier, nssvg,
+        sn, $$, nspaste, haz, bezier, nssvg,
         sconf, ssD, ssF,
         stdMod, rg, toreg,
     } = window.b$l.apptree({
@@ -81,17 +81,15 @@
         var w0 = 1;
         for( var w0=1; w0<3; w0++) {
             var ww = mainCurve.mediael.pivotPoints[w0].svgel;
-            $$.$( ww ).addClass( 'tp-_a_b_c' +' tostroke' );
+            $$.wrap( ww ).addClass( 'tp-_a_b_c' +' tostroke' );
             //tr( 'pivotPoint'+w0, 'svgel', ww );
         }
         */
-        $$.cls('tostroke', mainCurve.mediael.paintedCurve)
-          .cls('tp-' + '_a_b_c')
-          ;
+        $$.wrap(mainCurve.mediael.paintedCurve).addClass('tostroke tp-_a_b_c');
         rg['pivotPoint1'].doWhiteKernel = true;
         rg['pivotPoint2'].doWhiteKernel = true;
-        paste(rg.pivotPoint1.pos, modCurvPivots[1]);
-        paste(rg.pivotPoint2.pos, modCurvPivots[2]);
+        nspaste(rg.pivotPoint1.pos, modCurvPivots[1]);
+        nspaste(rg.pivotPoint2.pos, modCurvPivots[2]);
         //--------------------------------------------------------------
         // \\// helps to draw hollow dragee-points on diagram
         //--------------------------------------------------------------
@@ -106,7 +104,7 @@
                 'stroke-width': 1
             }
         });
-        $$.$(remoteCurve.mediael.paintedCurve)
+        $$.wrap(remoteCurve.mediael.paintedCurve)
             .addClass('tostroke tp-_abc')
             .toggleClass('undisplay', haz(remoteCurve, 'undisplay'))
             ;
@@ -196,7 +194,7 @@
                         area.endPoint[0] + ' ' +
                         area.endPoint[1] + ' ';
 
-            area.mediael = nssvg.u({
+            area.mediael = nssvg.createsOrUpdates({
                 svgel: area.mediael,
                 type: 'path',
                 d: dd,
@@ -205,8 +203,8 @@
             //area.mediael.setAttributeNS( null, 'class', fullMode + ' tofill' );
             fullMode = fullMode ? ' ' + fullMode : '';
 
-            $$.$(area.mediael)
-                .cls(' tp-'+topicGroup_decapitalized + fullMode + ' tofill')
+            $$.wrap(area.mediael)
+                .addClass(' tp-'+topicGroup_decapitalized + fullMode + ' tofill')
                 .toggleClass('undisplay', haz(area, 'undisplay'))
                 ;
         }
@@ -229,7 +227,7 @@
                 svgel: area.mediael,
                 parent: stdMod.mmedia
             });
-            $$.$(area.mediael)
+            $$.wrap(area.mediael)
                 .addClass(`tp-${topicGroup_decapitalized} tofill`)
                 .toggleClass('undisplay', haz(area, 'undisplay'))
                 ;

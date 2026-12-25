@@ -1,6 +1,6 @@
 // //\\// application-level d8d module
 (function () {
-    var { sn, mat, dpdec, d8dp, fmethods, globalCss, fapp, sconf, sDomN, sDomF,
+    var { sn, mat, dpdec, d8dp, fmethods, fapp, sconf, sDomN, sDomF,
         ssF, fconf, amode, stdMod, } = window.b$l.apptree({ setModule, });
     var stdL2       = sn('stdL2', fapp);
     var dataregs    = sn('dataregs', stdL2);
@@ -66,9 +66,6 @@
             Object.values(dr.transforms.pts).forEach((pointWrap) => {
                 setPoint(dr, pointWrap, pointWrap.index);
             });
-
-            //for decorator ... todm very easy to forget and be in pain ...
-            globalCss.update();
         }
 
 

@@ -106,7 +106,7 @@
         });
         // \\// css /////////////////////////////////////////
 
-        ns.globalCss.update(ret, spinnerClsId);
+        ns.globalCss.add(ret, spinnerClsId);
     }
 
 
@@ -235,7 +235,7 @@
         /*=============================*/
         `;
         // \\// css /////////////////////////////////////////
-        ns.globalCss.update(ret, 'spinner-core-css');
+        ns.globalCss.add(ret, 'spinner-core-css');
         globalCssCreated_flag = true;
     };
 })();

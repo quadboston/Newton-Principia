@@ -1,5 +1,5 @@
 (function () {
-    var { sconf, paste, fconf, topicColors_repo } =
+    var { sconf, nspaste, fconf, topicColors_repo } =
         window.b$l.apptree({ ssFExportList: { init_conf } });
     return;
 
@@ -308,8 +308,8 @@
         //making size to better fit lemma's diagram
         fconf.LETTER_FONT_SIZE_PER_1000 = 30;
 
-        paste(sconf,
-            paste(to_sconf,
+        nspaste(sconf,
+            nspaste(to_sconf,
             {
                 //double back step ../../ is to reuse this path in code for twin-lemma
                 mediaBgImage: "../../b1sec1lemma9/img/lemma9-original.png",

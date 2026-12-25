@@ -1,5 +1,5 @@
 (function () {
-    var { ns, $$, userOptions, fconf, has, haz, nsconf } = window.b$l.apptree({});
+    var { ns, $$, userOptions, fconf, has, haz } = window.b$l.apptree({});
     const LATIN = "latin",
           USE_BG_IMAGE = "use-background-image";
     //whether to show the force graph on pages that have one; it's kept in

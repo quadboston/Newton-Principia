@@ -1,7 +1,7 @@
 // Draws the diagram, or updates it, when the model or the view changes.
 (function () {
     const {
-        ns, haz, haff, eachprop,
+        ns, haz, eachprop,
         sconf, ssF, sDomF, amode, stdMod, rg, essays,
     } = window.b$l.apptree({
         ssFExportList: {
@@ -21,7 +21,7 @@
         // letters stay hidden while the book's diagram is shown;
         // a lemma's media_upcreate___before_basic may override this
         rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
-        haff(stdMod, 'media_upcreate___before_basic');
+        stdMod.media_upcreate___before_basic?.();
 
         updatesSubessay();
         ssF.toogle_detectablilitySliderPoints4Tools();
@@ -34,7 +34,7 @@
             const [[name, lineConf]] = Object.entries(namedConf);
             ssF.drawsConfiguredLine(name, lineConf);
         });
-        haff(stdMod, 'media_upcreate___part_of_medupcr_basic');
+        stdMod.media_upcreate___part_of_medupcr_basic?.();
         ssF.drawsPoints();
 
         if (ssF.mediaModelInitialized) {
@@ -42,7 +42,7 @@
         }
         updatesLegend();
 
-        haff(stdMod, 'media_upcreate___after_basic');
+        stdMod.media_upcreate___after_basic?.();
         ssF.mediaModelInitialized = true;
     }
 

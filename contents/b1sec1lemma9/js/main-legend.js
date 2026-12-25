@@ -50,8 +50,8 @@
     function doCreateTable_proof(mlegend) {
         mlegend.tb = mlegend.tb || {};
         var tb = mlegend.tb.proof = $$
-            .c('table')
-            .cls('main-legend proof')
+            .create('table')
+            .addClass('main-legend proof')
             .to(stdMod.legendRoot$)
             ();
 
@@ -59,7 +59,7 @@
         // //\\ first row
         //===================
         //:Abd Ace
-        AbdAce_row$ = $$.c('tr')
+        AbdAce_row$ = $$.create('tr')
             .addClass('tostroke')
             .to(tb);
         var row = AbdAce_row$();
@@ -72,7 +72,7 @@
         //===================
         // //\\ second row
         //===================
-        var row = $$.c('tr')
+        var row = $$.create('tr')
                     .addClass('tostroke')
                     .to(tb)();
         makeCl(row, 'AD2PerAE2', 'AD² : AE²');
@@ -100,15 +100,15 @@
     function doCreateTable_claim(mlegend) {
         mlegend.tb = mlegend.tb || {};
         var tb = mlegend.tb.claim = $$
-            .c('table')
-            .cls('main-legend claim')
+            .create('table')
+            .addClass('main-legend claim')
             .to(stdMod.legendRoot$)
             ();
 
         //===================
         // //\\ vanishing areas
         //===================
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tb)();
         makeCl(row, 'ABDPerACE', '△ABD : △ACE');
@@ -117,7 +117,7 @@
         //===================
 
         //:sides row
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .addClass('tostroke')
             .to(tb)();
         makeCl(row, 'AD2PerAE2', 'AD² : AE²');
@@ -143,18 +143,18 @@
     ///Input:  mname = magnitude name
     function makeClBoth(row, mname, mcaption, spanIx, spanVal, claim0proof) {
         var cssName = sDomF.toCssIdentifier(mname);
-        var c$ = $$.c('td')
+        var c$ = $$.create('td')
                    .html(mcaption || mname)
                    .addClass('tostroke tocolor tobold tp-' + cssName)
                    .to(row);
 
-        if (spanIx === 0) { c$.a('colspan', ''+spanVal); }
+        if (spanIx === 0) { c$.attr('colspan', ''+spanVal); }
 
-        var c$ = $$.c('td')
-                   .cls('value')
-                   .cls('tostroke tocolor tobold tp-'+cssName)
+        var c$ = $$.create('td')
+                   .addClass('value')
+                   .addClass('tostroke tocolor tobold tp-'+cssName)
                    .to(row);
-        if (spanIx === 2) { c$.a('colspan', ''+spanVal); }
+        if (spanIx === 2) { c$.attr('colspan', ''+spanVal); }
         if (claim0proof === 'claim') {
             clustersToUpdate_claim[mname] = c$();
         } else {

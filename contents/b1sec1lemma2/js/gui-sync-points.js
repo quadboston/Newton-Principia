@@ -177,7 +177,7 @@
             rg.f.undisplay = undisplay || l2;
             rg.AF.undisplay = undisplay || l2;
             //majorant bar:
-            $$.$(dr.faaf).css('display', undisplay ? 'none' : 'block');
+            $$.wrap(dr.faaf).css('display', undisplay ? 'none' : 'block');
         }
         //--------------------------------------
         // \\// majorant
