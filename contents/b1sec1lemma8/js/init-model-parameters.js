@@ -200,7 +200,7 @@
 
         rg.RAB = { area: getTriangleArea('AB', 'AR', 'RB') };
         rg.RAD = { area: getTriangleArea('AD', 'AR', 'RD') };
-        rg.RACB = { area: getArcArea('AB', 'AR', 'RB', 'A', 'B', 'C') };
+        rg.RACB = { area: rg.RAB.area + getArcSegmentArea() };
 
         rg.RACB_RAB = { ratio: rg.RACB.area / rg.RAB.area };
         rg.RAD_RAB = { ratio: rg.RAD.area / rg.RAB.area };
@@ -213,14 +213,6 @@
             return calcTriangleArea(A, B, C);
         }
 
-        function getArcArea(A, B, C, p1, p2, p3) {
-            const triangleArea = calcTriangleArea(A, B, C);
-            const points = [rg[p1].pos, rg[p2].pos, rg[p3].pos];
-            const curveArea = calcBezierArea(points, 100);
-            const area = triangleArea + curveArea;
-            return area;
-        }
-
         function calcTriangleArea(A, B, C) {
             const a = rg[A].abs;
             const b = rg[B].abs;
@@ -230,33 +222,19 @@
             return area;
         }
 
-        function calcBezierArea(points, steps = 100) {
-            const [p0, p1, p2] = points;
-
-            // Quadratic Bézier formula
-            function bezierPoint(t) {
-                const x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t ** 2 * p2[0];
-                const y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t ** 2 * p2[1];
-                return [x, y];
-            }
-
-            // Trapezoidal integration
+        // Area between the arc ACB and its chord AB: each short step along the arc
+        // makes a thin triangle with A, and their areas add up to it.
+        function getArcSegmentArea(steps = 100) {
+            const curve = ssD.repoConf[ssD.repoConf.customFunction].fun;
+            const [Ax, Ay] = rg.A.pos;
             let area = 0;
-            let prevPoint = bezierPoint(0); // Starting point at t = 0
-
+            let [x, y] = rg.A.pos;
             for (let i = 1; i <= steps; i++) {
-                const t = i / steps; // Incrementally move along the curve
-                const currPoint = bezierPoint(t);
-
-                // Approximate the area of the trapezoid
-                const width = currPoint[0] - prevPoint[0];
-                const height = (currPoint[1] + prevPoint[1]) / 2;
-                area += width * height;
-
-                prevPoint = currPoint;
+                const [nextX, nextY] = curve(rg.B.unrotatedParameterX * i / steps);
+                area += ((x - Ax) * (nextY - Ay) - (nextX - Ax) * (y - Ay)) / 2;
+                [x, y] = [nextX, nextY];
             }
-
-            return Math.abs(area); // Ensure the area is positive
+            return Math.abs(area);
         }
 
         rg.AB.arcLen = mat.integral.curveLength({
