@@ -20,6 +20,8 @@
         createsRow('speed', 'velocity');
         createsRow('SP', 'perpendicular');
         createsRow('vp', 'velocity × perpendicular');
+        // before the first layout of the page, which makes room for the table
+        updateTableDisplay();
     }
 
     // topicId: the topic with which the row is highlighted
@@ -38,7 +40,10 @@
         valueCells.speed.innerHTML = velocity;
         valueCells.SP.innerHTML = perpendicular.toFixed(3);
         valueCells.vp.innerHTML = (perpendicular * velocity).toFixed(2);
+        updateTableDisplay();
+    }
 
+    function updateTableDisplay() {
         const isShown = amode.logic_phase === 'corollary' && amode.subessay === 'cor-1';
         table.style.display = isShown ? 'table' : 'none';
     }
