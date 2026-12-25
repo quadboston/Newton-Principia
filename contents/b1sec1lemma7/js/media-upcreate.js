@@ -1,6 +1,6 @@
 (function () {
     var {
-        $$, haz, ssF, ssD, amode, rg, toreg,
+        ssF, ssD, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
             media_upcreate___part_of_medupcr_basic,
@@ -13,36 +13,6 @@
     // //\\ lemma custom addons
     //=========================================================
     function media_upcreate___part_of_medupcr_basic() {
-        //=================================================
-        // //\\ manages legend CSS-visibility by essay-state
-        //      called each time page state changes (tab button clicked, corollary chosen from list)
-        //=================================================
-        var rgMainLegend = haz(rg, 'main-legend'); //haz returns param 2 from param 1
-        if (rgMainLegend) {
-            var rgTeoTab = rgMainLegend[amode.logic_phase];
-            //console.log(amode.logic_phase)
-            if (amode.logic_phase === 'corollary') {
-                //console.log(amode.subessay); // "cor-1", "cor-2", "cor-3"
-                const rows = rgTeoTab.tableDom.querySelectorAll('tr');
-                let visibleRows = [];
-                switch (amode.subessay) {
-                    // defined in main-legend.js as the array lemma7Data.corollary
-                    case 'cor-1': visibleRows = [0, 1, 2, 3]; break;
-                    case 'cor-2': visibleRows = [4, 5, 6, 7, 8, 9, 10, 11]; break;
-                    case 'cor-3': visibleRows = [12, 13, 14, 15, 16, 17]; break;
-                    default: break;
-                }
-                rows.forEach((row, index) => {
-                    row.style.display = visibleRows.includes(index) ? 'table-row' : 'none';
-                });
-            } else {
-                $$.wrap(rgTeoTab.tableDom).removeClass('hidden');
-            }
-        }
-        //=================================================
-        // \\// manages legend CSS-visibility
-        //=================================================
-
         //: analytical derivative dy/dx
         var cfun = ssD.repoConf[ssD.repoConf.customFunction];
 

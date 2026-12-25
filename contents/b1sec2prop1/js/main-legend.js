@@ -12,7 +12,7 @@
 
     // called by the shared code when the page loads
     function createsLegend() {
-        toreg('main-legend');
+        const legend = toreg('main-legend');
         if (fconf.sappId === 'b1sec2prop2') return;
         table = $$.create('table')
             .addClass('main-legend corollary')
@@ -20,7 +20,8 @@
         createsRow('speed', 'velocity');
         createsRow('SP', 'perpendicular');
         createsRow('vp', 'velocity × perpendicular');
-        // before the first layout of the page, which makes room for the table
+        // the page layout calls this before it makes room for the table
+        legend('corollary', { updatesTableDisplay: updateTableDisplay });
         updateTableDisplay();
     }
 

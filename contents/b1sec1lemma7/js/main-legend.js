@@ -1,6 +1,6 @@
 (function () {
     var {
-        rg, ssF, sconf,
+        rg, ssF, sconf, amode,
     } = window.b$l.apptree({
         stdModExportList: {
             createsLegend,
@@ -37,17 +37,15 @@
             [arcACB_AB, ['proofRatio', 'arc A𝑐𝑏 : A𝑏', ratio(arcLength('Ab'), length('Ab'), 1)]],
         ];
 
-        // the rows of all three corollaries;
-        // media-upcreate.js shows only those of the selected one
-        const corollary = [
-            //corollary 1
+        const corollary1 = [
             // "proofData" keeps BF from highlighting along with the line
             [['proofData', 'BF', length('BF')], empty],
             [arcACB, empty],
             [spacer, empty],
             [['givenData', 'BF : arc ACB', ratio(length('BF'), arcLength('AB'))], empty],
+        ];
 
-            //corollary 2
+        const corollary2 = [
             [AD, empty],
             [['AE', 'AE', length('AE')], empty],
             [AB, empty],
@@ -56,8 +54,9 @@
             [['proofData', 'AE : AD', ratio(length('AE'), length('AD'))], empty],
             [['givenData', 'AB : AD', ratio(length('AB'), length('AD'))], empty],
             [['givenData', 'arc ACB : AD', ratio(arcLength('AB'), length('AD'))], empty],
+        ];
 
-            //corollary 3
+        const corollary3 = [
             [AB, empty],
             [AD, AD_AB],
             [arcACB, arcACB_AB],
@@ -68,7 +67,22 @@
 
         ssF.createsLegendTable({ logic_phase: 'claim', rows: claim });
         ssF.createsLegendTable({ logic_phase: 'proof', rows: proof });
-        ssF.createsLegendTable({ logic_phase: 'corollary', rows: corollary });
+        createCorollaryTable({
+            'cor-1': corollary1,
+            'cor-2': corollary2,
+            'cor-3': corollary3,
+        });
+    }
+
+    // the corollaries share one table, which shows the rows of the chosen one
+    function createCorollaryTable(rowsById) {
+        const subessayOfRow = Object.entries(rowsById)
+            .flatMap(([id, rows]) => rows.map(() => id));
+        ssF.createsLegendTable({
+            logic_phase: 'corollary',
+            rows: Object.values(rowsById).flat(),
+            isRowVisible: rowIx => subessayOfRow[rowIx] === amode.subessay,
+        });
     }
 
     //---------------------------------------------------------
