@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         nsmethods,
         nssvg,
         eachprop,
@@ -18,11 +18,11 @@
             dimX,   //svg inner width in svg-ViewBox
             dimY,   //svg inner height in svg-ViewBox
     }) {
-        var graphFM_self = { gmedia$: null };
+        const graphFM_self = { gmedia$: null };
         const clipPathId = 'graph-plot-area-' + (++graphsCreated);
         creates_svgDomEl();
 
-        var plotIx2plotSvg = graphFM_self.plotIx2plotSvg = [];
+        const plotIx2plotSvg = graphFM_self.plotIx2plotSvg = [];
         graphFM_self.drawGraph              = drawGraph;
         return graphFM_self;
 
@@ -58,13 +58,13 @@
                 brightenGrid,
         }) {
             graphFM_self.gmedia$.html('');
-            var polylines = [];
-            var find_xMin = typeof xMin === 'undefined';
-            var find_xMax = typeof xMax === 'undefined';
-            var find_yMin = typeof yMin === 'undefined';
-            var find_yMax = typeof yMax === 'undefined';
-            var find_y    = find_yMin || find_yMax;
-            var doFind    = find_xMin || find_xMax || find_y;
+            const polylines = [];
+            const find_xMin = typeof xMin === 'undefined';
+            const find_xMax = typeof xMax === 'undefined';
+            const find_yMin = typeof yMin === 'undefined';
+            const find_yMax = typeof yMax === 'undefined';
+            const find_y    = find_yMin || find_yMax;
+            const doFind    = find_xMin || find_xMax || find_y;
             //----------------------------------------
             // //\\ autosets x and y ranges preventing
             //      x and y to go outside dimX, dimY
@@ -118,9 +118,9 @@
             }
             if (typeof yMin === 'undefined') return; //bs of empty array
             //todm patch
-            var rangeX = xMax - xMin;
-            var rangeY = yMax - yMin;
-            var SMALLNESS = 1e-150;
+            let rangeX = xMax - xMin;
+            let rangeY = yMax - yMin;
+            const SMALLNESS = 1e-150;
             if (Math.abs(rangeX) < SMALLNESS) {
                 rangeX =  rangeX < 0 ? -SMALLNESS : SMALLNESS;
                 xMax = xMin + rangeX;
@@ -135,10 +135,10 @@
 
             const { left, right, top, bottom } = margins;
             //marginX and marginY are the plot's left and top edges
-            var marginY = top;
-            var marginX = left;
-            var dimY_withMarg = dimY - top - bottom;
-            var dimX_withMarg = dimX - left - right;
+            const marginY = top;
+            const marginX = left;
+            const dimY_withMarg = dimY - top - bottom;
+            const dimX_withMarg = dimX - left - right;
 
             //==================================================
             // //\\ converts graphArray to polylines
@@ -148,7 +148,7 @@
             ///note: this must work for sparse array too
             const asymptotes = [];
             graphArray.forEach((points) => {
-                var mediaX = marginX + (points.x - xMin) / rangeX * dimX_withMarg;
+                const mediaX = marginX + (points.x - xMin) / rangeX * dimX_withMarg;
                 //masks makes polylines[ yix ] undefined where yix has empty mask
                 points.y.forEach((pointY, yix) => {
                     //creates holes in polylines array
@@ -161,7 +161,7 @@
                     if (pointY === Infinity) {
                         asymptotes.push({ mediaX, yix });
                     }
-                    var mediaY = marginY + dimY_withMarg -
+                    let mediaY = marginY + dimY_withMarg -
                                  (pointY - yMin) / rangeY * dimY_withMarg;
                     //keeps points within ten plot heights of the plot,
                     //because Firefox leaves out parts of a polyline that
@@ -208,22 +208,21 @@
             //======================================================
             // //\\ draws svg-plots from polylines
             //======================================================
-            let gMedia = graphFM_self.gmedia$();
+            const gMedia = graphFM_self.gmedia$();
             //hides parts of plots outside xMin..xMax, yMin..yMax, such as
             //values above a capped yMax
             nsmethods.setsPlotAreaClip(gMedia, clipPathId, marginX, marginY,
                                        dimX_withMarg, dimY_withMarg);
             polylines.forEach((pl, plix) => {
                 if (!pl) return;
-                let svg = plotIx2plotSvg[plix];
-                svg = plotIx2plotSvg[plix] = nssvg.polyline({
-                    svgel: svg,
+                const plotSvg = plotIx2plotSvg[plix] = nssvg.polyline({
+                    svgel: plotIx2plotSvg[plix],
                     pivots: pl,
                     parent: gMedia,
                     style: { stroke: colorThreadArray[plix] },
                     'stroke-width': 2,
                 });
-                svg.setAttribute('clip-path', 'url(#' + clipPathId + ')');
+                plotSvg.setAttribute('clip-path', 'url(#' + clipPathId + ')');
             });
             nsmethods.drawsAsymptotes(gMedia, asymptotes, colorThreadArray,
                                       marginX, marginY, dimX_withMarg, dimY_withMarg);
@@ -251,7 +250,7 @@
         // //\\ builds svg-graph-container
         //==================================================
         function creates_svgDomEl() {
-            var g$ = graphFM_self.gmedia$ = $$.svg()
+            const g$ = graphFM_self.gmedia$ = $$.svg()
                 .to(parent)
                 .css('display', 'block')
                 ;
@@ -301,14 +300,14 @@
         //==================================================
         function drawsLegendl({ legend, offset }) {
             offset = offset || { x: 0, y: 0 };
-            let med = graphFM_self.gmedia$();
+            const med = graphFM_self.gmedia$();
             legend.forEach(subLeg => {
-                var sstyle = subLeg.style;
+                const sstyle = subLeg.style;
                 if (subLeg.text.match(/^\s*<text>/)) {
-                        let html = subLeg.text.replace(/<text>/, '').replace(/<\/text>/, '');
+                        const html = subLeg.text.replace(/<text>/, '').replace(/<\/text>/, '');
                         const x = offset.x + subLeg.x;
                         const y = offset.y + subLeg.y;
-                        var t = $$.cNS('text')
+                        const t = $$.cNS('text')
                             .to(med)
                             .aNS('x', x)
                             .aNS('y', y)
@@ -357,12 +356,12 @@
         dimA,
         markerLineStyle,
     }) {
-        var graphElement = graphArray[Math.floor(abscissaIxValue)];
+        const graphElement = graphArray[Math.floor(abscissaIxValue)];
         if (!graphElement) return;
 
         const lineX = typeof abscissaX === 'number' ? abscissaX : graphElement.x;
-        var l_media = marginX + (lineX - xMin) / rangeX * dimA;
-        var pivots = [[l_media, marginY], [l_media, marginY + dimB],];
+        const l_media = marginX + (lineX - xMin) / rangeX * dimA;
+        const pivots = [[l_media, marginY], [l_media, marginY + dimB],];
 
         //======================================================
         // //\\ prints marker line

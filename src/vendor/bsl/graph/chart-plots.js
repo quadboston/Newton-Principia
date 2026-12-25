@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         nsmethods,
     } = window.b$l.nstree();
     nsmethods.setsPlotAreaClip = setsPlotAreaClip;

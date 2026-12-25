@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         nsmethods, nssvg,
     } = window.b$l.nstree();
     nsmethods.drawGrid8Axes = drawGrid8Axes;
@@ -100,13 +100,13 @@
             dimA,
             rangeA,
         }) {
-            var decUnitlog     = Math.max(
+            const decUnitlog     = Math.max(
                 Math.floor(Math.log10(rangeA)),
                 Math.floor(Math.log10(Math.abs(minA)) - 13),
             );
-            var decUnit    = Math.pow(10, decUnitlog);
+            let decUnit    = Math.pow(10, decUnitlog);
             decUnit        = decUnit > rangeA * 0.5 ? decUnit * 0.1 : decUnit;
-            var style = {
+            const style = {
                 stroke: 'rgba( 0,0,0, ' + (brightenGrid.toFixed(3)) + ')',
             };
 
@@ -117,20 +117,20 @@
             return;
 
             function drawGrid8Axes_aux({ prnAxisDigits }) {
-                var linesStart = Math.ceil(minA / decUnit) * decUnit;
+                const linesStart = Math.ceil(minA / decUnit) * decUnit;
 
                 //:for dence x labels protection:
                 //:makes caliber sparser
-                var gcount = 0;
-                var labelCountEstimation = Math.floor((maxA - linesStart) / decUnit);
+                let gcount = 0;
+                const labelCountEstimation = Math.floor((maxA - linesStart) / decUnit);
 
-                for (var gline = linesStart; gline <= maxA; gline += decUnit) {
+                for (let gline = linesStart; gline <= maxA; gline += decUnit) {
                     //======================================================
                     // //\\ prepares grid and axes params
                     //======================================================
                     //l_media is a value of static-part of the grid line:
                     //for "gridAlongX", the line is horizontal, and l_media is an y-coordinate
-                    var l_media = (gline - minA) / rangeA * dimA;
+                    let l_media = (gline - minA) / rangeA * dimA;
 
                     if (gridAlongY) {
                         l_media = marginY + dimA - l_media;
@@ -142,13 +142,13 @@
                     //labeled whenever it's on the axis; x labels skip the
                     //first gridline and alternate from there
                     const isOddStepFromZero = Math.round(gline / decUnit) % 2 !== 0;
-                    var labelForbidden = labelCountEstimation > 3 &&
+                    const labelForbidden = labelCountEstimation > 3 &&
                         (gridAlongY ? isOddStepFromZero : !(gcount%2));
 
                     //dimB is live len, no any margins or idle fields,
                     //gridAlongY: paint horizontal lines indexed along axis y
-                    var horizontAxisEndX = marginX + dimB;
-                    var pivots = gridAlongY ?
+                    const horizontAxisEndX = marginX + dimB;
+                    const pivots = gridAlongY ?
                             [[marginX, l_media], [horizontAxisEndX, l_media],]
                             :
                             [[l_media, marginY], [l_media, marginY + dimB],]
@@ -176,14 +176,15 @@
                     //======================================================
                     ///forbids too dence marks along axis x
                     if (prnAxisDigits && !labelForbidden) {
+                        let x, y;
                         if (gridAlongY) {
                             ////we have horiz. line, putting a serie of dig.
                             ///at its end,
-                            var x = pivots[0][0] + axisA.fontShiftX;
-                            var y = pivots[0][1] + axisA.fontShiftY;
+                            x = pivots[0][0] + axisA.fontShiftX;
+                            y = pivots[0][1] + axisA.fontShiftY;
                         } else {
-                            var x = pivots[1][0] + axisA.fontShiftX;
-                            var y = pivots[1][1] + axisA.fontShiftY;
+                            x = pivots[1][0] + axisA.fontShiftX;
+                            y = pivots[1][1] + axisA.fontShiftY;
                         }
                         //an axis's decimalDigits is a minimum: labels
                         //get as many digits as the gridline spacing
@@ -191,7 +192,7 @@
                         //same label
                         const stepDigits =
                             Math.max(0, Math.round(-Math.log10(decUnit)));
-                        var decimalDigits =
+                        const decimalDigits =
                             Math.max(axisA.decimalDigits, stepDigits);
                         nssvg.printText({
                             text: gline.toFixed(decimalDigits),

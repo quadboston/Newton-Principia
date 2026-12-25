@@ -4,10 +4,10 @@
 // Any number of graphs can be created.
 
 (function () {
-    var { $$, sDomF, nsmethods, globalCss, stdMod, topicColors_repo,
+    const { $$, sDomF, nsmethods, globalCss, stdMod, topicColors_repo,
           userOptions, wrkwin, }
         = window.b$l.apptree({ stdModExportList: { createsGraph, }, });
-    var GLOBAL_CSS_APPENDED = false;
+    let GLOBAL_CSS_APPENDED = false;
     //the space around the plot, in the graph's viewBox, which is 1000 by
     //580: the left side holds the y labels, up to 7 characters, and the
     //upright "Force" label; the bottom holds the x labels and, below them,
@@ -26,7 +26,7 @@
         customXLegend,
     }) {
         const graph = {};
-        var colorThreadArray = defaultPlotColors();
+        const colorThreadArray = defaultPlotColors();
 
         //===========================================
         // //\\ fills graph object
@@ -69,7 +69,7 @@
             yMin,
             yMax,
         }) {
-            var { legendText, legendX } = customXLegend ?
+            const { legendText, legendX } = customXLegend ?
                 customXLegend() :
                 { legendText: 'Distance from force (SP)', legendX: -560 };
             const { textColor, axisYLegend, axisXLegend, } =
@@ -230,7 +230,7 @@
     }
 
     function defaultPlotColors() {
-        let colorThreadArray = [
+        const colorThreadArray = [
             sDomF.getFixedColor('force'),
             sDomF.getFixedColor('estimatedForceColor'),
         ];
@@ -271,8 +271,8 @@
         //==================================================
         // //\\ calls api
         //==================================================
-        var textColor      = 'var(--color-medium-grey)';
-        var axisYLegend = [
+        const textColor      = 'var(--color-medium-grey)';
+        const axisYLegend = [
             {
                 //together, tobold hover-width and tostroke can be redundant
                 text: '<text><tspan class="tofill tobold hover-width"' +
@@ -312,7 +312,7 @@
                 },
             },
         ];
-        var axisXLegend = [
+        const axisXLegend = [
             {
                 //x and y are from the plot's bottom right corner; the
                 //baseline is low enough to clear the x labels
