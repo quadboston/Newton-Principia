@@ -218,7 +218,9 @@
     $name_of_copy = "$version-$folder_to_zip$archive_postfix";
     $rsync = "$folder_to_zip/ $name_of_copy/";
 
-    $skipper = '';
+    //the slash means only the ones in the project's root folder;
+    //"npm install" recreates node_modules
+    $skipper = ' --exclude \'/excluded\' --exclude \'/node_modules\'';
     if( !$add_git_repo ) {
         //.excludes .git from zip if requested
         $skipper .= ' --exclude \'.git\'';

@@ -6,6 +6,9 @@
 # in brief: the resulted zip-archive will be
 # a sibling of project-root-folder
 #
+# the folders "excluded" and "node_modules" in the root folder
+# are left out
+#
 # the reason for this tool is that
 # sometimes two groups of files must be backed up
 #
