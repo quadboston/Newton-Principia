@@ -27,9 +27,10 @@
     return;
 
 
-    // shows or hides each legend table by its isVisible;
+    // shows or hides each legend table by its isVisible, and the table's rows
+    // by isRowVisible;
     // the resize pass calls this before it measures the legend, so a
-    // hidden table takes no space
+    // hidden table or row takes no space
     function updatesLegendTablesDisplay() {
         Object.values(haz(rg, 'main-legend') || {}).forEach(table => {
             table?.updatesTableDisplay?.();
@@ -38,10 +39,13 @@
 
 
     // Creates the table shown in the given logic phase.
-    //   isVisible    function; by default, the table always shows in its phase
-    //   isMonospace  shows the values in a monospace font
+    //   isVisible     function; by default, the table always shows in its phase
+    //   isRowVisible  function of the row's index; by default, all rows show
+    //   isMonospace   shows the values in a monospace font
     // Records it in rg['main-legend'][logic_phase].
-    function createsLegendTable({ logic_phase, rows, isVisible, isMonospace }) {
+    function createsLegendTable({
+        logic_phase, rows, isVisible, isRowVisible, isMonospace,
+    }) {
         const tableDom = $$.create('table')
             .to(stdMod.legendRoot$)
             .addClass('main-legend ' + logic_phase)
@@ -78,6 +82,11 @@
                 // '' leaves display to CSS, which hides tables
                 // of other logic phases
                 tableDom.style.display = isVisible() ? '' : 'none';
+            }
+            if (isRowVisible) {
+                [...tableDom.rows].forEach((row, rowIx) => {
+                    row.style.display = isRowVisible(rowIx) ? '' : 'none';
+                });
             }
         }
     }

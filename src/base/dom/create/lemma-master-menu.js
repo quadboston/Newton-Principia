@@ -383,21 +383,11 @@
 
             //.todm code proliferation ... model runs twice?
             wrkwin.laysOutPage();
-        }
 
-        //**********************************************************************************
-        //todo patch: this is a vital patch, without it to appear legend needs
-        //second resize event, the reason for the bug is unknown,
-        //only needed for L7, P1 corollaries
-        if (fconf.sappId === 'b1sec1lemma7' || fconf.sappId === 'b1sec2prop1') {
-            setTimeout(
-                function () {
-                    wrkwin.laysOutPage();
-                },
-                100
-            );
+            // laysOutPage draws the diagram a moment later; drawing it now
+            // keeps the old diagram from showing in the new tab
+            stdMod.media_upcreate();
         }
-        //**********************************************************************************
     }
 
     //reveals subessay in menu and in text

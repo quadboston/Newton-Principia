@@ -61,6 +61,7 @@
     // Each tab and corollary starts with the book's diagram, if that is turned
     // on. After the reader has moved something, the two no longer match.
     function subessayLaunch_definedInLemma_after_model_upcreate() {
+        if (!stdMod.imgRk.hasImage) return;
         sDomF.detected_user_interaction_effect(!rg.isMovedByReader);
     }
 })();
