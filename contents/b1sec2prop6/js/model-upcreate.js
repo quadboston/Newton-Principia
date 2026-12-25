@@ -158,7 +158,7 @@
             //neither force is plotted if the orbit is unsolvable, as its
             //data is then invalid, and the y axis keeps its range from
             //when the orbit was last solvable
-            const mask = stdMod.graph.graphArrayMask;
+            const mask = stdMod.graph.shownPlots;
             mask[0] = solvable && mask[0];
             mask[1] = solvable && mask[1];
             if (solvable) {

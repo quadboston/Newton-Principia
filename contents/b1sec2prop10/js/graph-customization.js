@@ -1,13 +1,13 @@
 (function () {
     var { stdMod, }
-        = window.b$l.apptree({ stdModExportList: { customXLegend, }, });
+        = window.b$l.apptree({ stdModExportList: { customXTitle, }, });
     return;
 
 
-    function customXLegend() {
+    function customXTitle() {
         return {
-            legendText: 'Distance from force (CP)',
-            legendX: -560,
+            xTitle: 'Distance from force (CP)',
+            xTitleX: -560,
         }
     }
 })();

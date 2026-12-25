@@ -5,7 +5,7 @@
         eachprop,
         $$,
     } = window.b$l.nstree();
-    nsmethods.createsGraphFramework = createsGraphFramework;
+    nsmethods.createsChart = createsChart;
     let graphsCreated = 0;
     return;
 
@@ -13,31 +13,31 @@
     ///==========================================
     /// API engine
     ///==========================================
-    function createsGraphFramework({
+    function createsChart({
             parent,
-            dimX,   //svg inner width in svg-ViewBox
-            dimY,   //svg inner height in svg-ViewBox
+            chartWidth,   //svg inner width in svg-ViewBox
+            chartHeight,   //svg inner height in svg-ViewBox
     }) {
-        const graphFM_self = { gmedia$: null };
+        const chart = { svg$: null };
         const clipPathId = 'graph-plot-area-' + (++graphsCreated);
-        creates_svgDomEl();
+        createsSvg();
 
-        const plotIx2plotSvg = graphFM_self.plotIx2plotSvg = [];
-        graphFM_self.drawGraph              = drawGraph;
-        return graphFM_self;
+        const plotSvgs = chart.plotSvgs = [];
+        chart.drawsChart              = drawsChart;
+        return chart;
 
 
         ///==========================================
         /// API engine
         ///==========================================
-        function drawGraph({
+        function drawsChart({
                 //first array mast be enabled
-                graphArrayMask,
+                shownPlots,
 
                 //first index along the path, next=number of plots
-                graphArray,
+                columns,
 
-                colorThreadArray,
+                plotColors,
 
                 //optional, if not set will be found,
                 //does not find yMin, yMax for each single function y(x), finds
@@ -50,14 +50,14 @@
                 margins,    //{ left, right, top, bottom }, the space on each
                             //side of the plot in viewBox units
 
-                axisX,      //style of the axis labels
-                axisY,
-                axisYLegend,
-                axisXLegend,
+                xLabels,      //style of the axis labels
+                yLabels,
+                yTitles,
+                xTitles,
                 markerLine,
-                brightenGrid,
+                gridOpacity,
         }) {
-            graphFM_self.gmedia$.html('');
+            chart.svg$.html('');
             const polylines = [];
             const find_xMin = typeof xMin === 'undefined';
             const find_xMax = typeof xMax === 'undefined';
@@ -67,10 +67,10 @@
             const doFind    = find_xMin || find_xMax || find_y;
             //----------------------------------------
             // //\\ autosets x and y ranges preventing
-            //      x and y to go outside dimX, dimY
+            //      x and y to go outside chartWidth, chartHeight
             //----------------------------------------
             if (doFind) {
-                graphArray.forEach((points) => {
+                columns.forEach((points) => {
                     if (find_xMin) {
                         if (typeof xMin === 'undefined') {
                             xMin = points.x;
@@ -99,8 +99,8 @@
                     }
 
                     if (find_y) {
-                        points.y.forEach((pointY, yix) => {
-                            if (!graphArrayMask[yix]) return;
+                        points.y.forEach((pointY, plotIndex) => {
+                            if (!shownPlots[plotIndex]) return;
                             //null: this plot has no value at this x;
                             //Infinity: it has a vertical asymptote here
                             if (pointY === null || pointY === Infinity) {
@@ -134,114 +134,114 @@
             //----------------------------------------
 
             const { left, right, top, bottom } = margins;
-            //marginX and marginY are the plot's left and top edges
-            const marginY = top;
-            const marginX = left;
-            const dimY_withMarg = dimY - top - bottom;
-            const dimX_withMarg = dimX - left - right;
+            //plotLeft and plotTop are the plot's left and top edges
+            const plotTop = top;
+            const plotLeft = left;
+            const plotHeight = chartHeight - top - bottom;
+            const plotWidth = chartWidth - left - right;
 
             //==================================================
-            // //\\ converts graphArray to polylines
+            // //\\ converts columns to polylines
             //==================================================
             ///effective polylines - masked lines are erased,
             ///
             ///note: this must work for sparse array too
             const asymptotes = [];
-            graphArray.forEach((points) => {
-                const mediaX = marginX + (points.x - xMin) / rangeX * dimX_withMarg;
-                //masks makes polylines[ yix ] undefined where yix has empty mask
-                points.y.forEach((pointY, yix) => {
+            columns.forEach((points) => {
+                const mediaX = plotLeft + (points.x - xMin) / rangeX * plotWidth;
+                //masks makes polylines[ plotIndex ] undefined where plotIndex has empty mask
+                points.y.forEach((pointY, plotIndex) => {
                     //creates holes in polylines array
-                    if (!graphArrayMask[yix]) return;
+                    if (!shownPlots[plotIndex]) return;
 
                     //null: this plot has no value at this x
                     if (pointY === null) return;
                     //Infinity: the plot runs to the top of the graph here,
                     //and gets an asymptote line
                     if (pointY === Infinity) {
-                        asymptotes.push({ mediaX, yix });
+                        asymptotes.push({ mediaX, plotIndex });
                     }
-                    let mediaY = marginY + dimY_withMarg -
-                                 (pointY - yMin) / rangeY * dimY_withMarg;
+                    let mediaY = plotTop + plotHeight -
+                                 (pointY - yMin) / rangeY * plotHeight;
                     //keeps points within ten plot heights of the plot,
                     //because Firefox leaves out parts of a polyline that
                     //has points millions of pixels away; the clip path
                     //hides everything outside the plot
-                    const farY = 10 * dimY_withMarg;
-                    mediaY = Math.max(marginY - farY,
-                        Math.min(marginY + dimY_withMarg + farY, mediaY));
+                    const farY = 10 * plotHeight;
+                    mediaY = Math.max(plotTop - farY,
+                        Math.min(plotTop + plotHeight + farY, mediaY));
                     //makes holes in array:
-                    polylines[yix] = polylines[yix] || [];
-                    polylines[yix].push([mediaX, mediaY]);
+                    polylines[plotIndex] = polylines[plotIndex] || [];
+                    polylines[plotIndex].push([mediaX, mediaY]);
                 });
             });
             //==================================================
-            // \\// converts graphArray to polylines
+            // \\// converts columns to polylines
             //==================================================
 
-            nsmethods.drawGrid8Axes({
-                graphFM_self,
-                marginX,
-                marginY,
+            nsmethods.drawsGrid({
+                chart,
+                plotLeft,
+                plotTop,
                 rangeY,
                 rangeX,
-                axisX,
-                axisY,
+                xLabels,
+                yLabels,
                 yMax,
                 yMin,
                 xMax,
                 xMin,
-                dimX_withMarg,
-                dimY_withMarg,
-                brightenGrid,
+                plotWidth,
+                plotHeight,
+                gridOpacity,
             });
-            drawGraphLegend({
-                graphFM_self,
-                axisXLegend,
-                axisYLegend,
-                dimX_withMarg,
-                marginX,
-                dimY_withMarg,
-                marginY,
+            drawsTitles({
+                chart,
+                xTitles,
+                yTitles,
+                plotWidth,
+                plotLeft,
+                plotHeight,
+                plotTop,
             });
 
             //======================================================
             // //\\ draws svg-plots from polylines
             //======================================================
-            const gMedia = graphFM_self.gmedia$();
+            const svg = chart.svg$();
             //hides parts of plots outside xMin..xMax, yMin..yMax, such as
             //values above a capped yMax
-            nsmethods.setsPlotAreaClip(gMedia, clipPathId, marginX, marginY,
-                                       dimX_withMarg, dimY_withMarg);
-            polylines.forEach((pl, plix) => {
-                if (!pl) return;
-                const plotSvg = plotIx2plotSvg[plix] = nssvg.polyline({
-                    svgel: plotIx2plotSvg[plix],
-                    pivots: pl,
-                    parent: gMedia,
-                    style: { stroke: colorThreadArray[plix] },
+            nsmethods.setsPlotAreaClip(svg, clipPathId, plotLeft, plotTop,
+                                       plotWidth, plotHeight);
+            polylines.forEach((polyline, plotIndex) => {
+                if (!polyline) return;
+                const plotSvg = plotSvgs[plotIndex] = nssvg.polyline({
+                    svgel: plotSvgs[plotIndex],
+                    pivots: polyline,
+                    parent: svg,
+                    style: { stroke: plotColors[plotIndex] },
                     'stroke-width': 2,
                 });
                 plotSvg.setAttribute('clip-path', 'url(#' + clipPathId + ')');
             });
-            nsmethods.drawsAsymptotes(gMedia, asymptotes, colorThreadArray,
-                                      marginX, marginY, dimX_withMarg, dimY_withMarg);
+            nsmethods.drawsAsymptotes(svg, asymptotes, plotColors,
+                                      plotLeft, plotTop, plotWidth, plotHeight);
             //======================================================
             // \\// draws svg-plots from polylines
             //======================================================
 
-            drawMarkerLine({
-                graphFM_self,
-                graphArray,
-                marginX,
-                marginY,
+            drawsMarkerLine({
+                chart,
+                columns,
+                plotLeft,
+                plotTop,
                 rangeX,
                 xMin,
-                dimB: dimY_withMarg,
-                dimA: dimX_withMarg,
-                markerLineStyle: markerLine.markerLineStyle,
-                abscissaIxValue: markerLine.abscissaIxValue,
-                abscissaX: markerLine.abscissaX,
+                lengthB: plotHeight,
+                lengthA: plotWidth,
+                lineStyle: markerLine.lineStyle,
+                columnIndex: markerLine.columnIndex,
+                valueX: markerLine.valueX,
             });
         }
 
@@ -249,17 +249,17 @@
         //==================================================
         // //\\ builds svg-graph-container
         //==================================================
-        function creates_svgDomEl() {
-            const g$ = graphFM_self.gmedia$ = $$.svg()
+        function createsSvg() {
+            const svg$ = chart.svg$ = $$.svg()
                 .to(parent)
                 .css('display', 'block')
                 ;
-            g$.aNS(
+            svg$.aNS(
                 'viewBox', '0 0 ' +
-                dimX + ' ' +
-                dimY
+                chartWidth + ' ' +
+                chartHeight
             );
-            g$.aNS('preserveAspectRatio', "xMidYMid meet");
+            svg$.aNS('preserveAspectRatio', "xMidYMid meet");
         }
         //==================================================
         // \\// builds svg-graph-container
@@ -270,27 +270,27 @@
     ///==========================================
     /// API engine
     ///==========================================
-    function drawGraphLegend({
-        graphFM_self,
-        axisXLegend,
-        axisYLegend,
-        dimX_withMarg,
-        marginX,
-        dimY_withMarg,
-        marginY,
+    function drawsTitles({
+        chart,
+        xTitles,
+        yTitles,
+        plotWidth,
+        plotLeft,
+        plotHeight,
+        plotTop,
     }) {
         //======================================================
-        // //\\ draws legend
+        // //\\ draws titles
         //======================================================
-        drawsLegendl({ legend: axisYLegend });
+        drawsTitleList({ titles: yTitles });
         //the x legend's positions are from the plot's bottom right corner
-        drawsLegendl({ legend: axisXLegend,
+        drawsTitleList({ titles: xTitles,
             offset: {
-                x: dimX_withMarg + marginX,
-                y: dimY_withMarg + marginY,
+                x: plotWidth + plotLeft,
+                y: plotHeight + plotTop,
         } });
         //======================================================
-        // \\// draws legend
+        // \\// draws titles
         //======================================================
         return;
 
@@ -298,37 +298,37 @@
         //==================================================
         // //\\ draws x and y axes legends
         //==================================================
-        function drawsLegendl({ legend, offset }) {
+        function drawsTitleList({ titles, offset }) {
             offset = offset || { x: 0, y: 0 };
-            const med = graphFM_self.gmedia$();
-            legend.forEach(subLeg => {
-                const sstyle = subLeg.style;
-                if (subLeg.text.match(/^\s*<text>/)) {
-                        const html = subLeg.text.replace(/<text>/, '').replace(/<\/text>/, '');
-                        const x = offset.x + subLeg.x;
-                        const y = offset.y + subLeg.y;
+            const svg = chart.svg$();
+            titles.forEach(title => {
+                const style = title.style;
+                if (title.text.match(/^\s*<text>/)) {
+                        const html = title.text.replace(/<text>/, '').replace(/<\/text>/, '');
+                        const x = offset.x + title.x;
+                        const y = offset.y + title.y;
                         const t = $$.cNS('text')
-                            .to(med)
+                            .to(svg)
                             .aNS('x', x)
                             .aNS('y', y)
                             ();
                         //optional: degrees to turn the text about its x, y;
                         //-90 runs it upward
-                        if (subLeg.rotate) {
+                        if (title.rotate) {
                             t.setAttribute('transform',
-                                `rotate(${subLeg.rotate} ${x} ${y})`);
+                                `rotate(${title.rotate} ${x} ${y})`);
                         }
                         t.innerHTML = html;
-                        eachprop(sstyle, (prop, pname) => {
+                        eachprop(style, (prop, pname) => {
                            t.style[pname] = prop;
                         });
                 } else {
                     nssvg.printText({
-                        text: subLeg.text,
-                        x: offset.x + subLeg.x,
-                        y: offset.y + subLeg.y,
-                        parent: med,
-                        style: sstyle,
+                        text: title.text,
+                        x: offset.x + title.x,
+                        y: offset.y + title.y,
+                        parent: svg,
+                        style: style,
                     });
                 }
             });
@@ -341,35 +341,35 @@
 
     ///======================================================
     /// draws a vertical marker line at a graph column, or at
-    /// abscissaX when given
+    /// valueX when given
     ///======================================================
-    function drawMarkerLine({
-        graphFM_self,
-        graphArray,
-        abscissaIxValue,
-        abscissaX, //optional: the line's x, in place of the column's x
-        marginX,
-        marginY,
+    function drawsMarkerLine({
+        chart,
+        columns,
+        columnIndex,
+        valueX, //optional: the line's x, in place of the column's x
+        plotLeft,
+        plotTop,
         rangeX,
         xMin,
-        dimB,
-        dimA,
-        markerLineStyle,
+        lengthB,
+        lengthA,
+        lineStyle,
     }) {
-        const graphElement = graphArray[Math.floor(abscissaIxValue)];
+        const graphElement = columns[Math.floor(columnIndex)];
         if (!graphElement) return;
 
-        const lineX = typeof abscissaX === 'number' ? abscissaX : graphElement.x;
-        const l_media = marginX + (lineX - xMin) / rangeX * dimA;
-        const pivots = [[l_media, marginY], [l_media, marginY + dimB],];
+        const x = typeof valueX === 'number' ? valueX : graphElement.x;
+        const position = plotLeft + (x - xMin) / rangeX * lengthA;
+        const pivots = [[position, plotTop], [position, plotTop + lengthB],];
 
         //======================================================
         // //\\ prints marker line
         //======================================================
         nssvg.polyline({
             pivots,
-            parent: graphFM_self.gmedia$(),
-            style: markerLineStyle,
+            parent: chart.svg$(),
+            style: lineStyle,
         });
         //======================================================
         // \\// prints marker line

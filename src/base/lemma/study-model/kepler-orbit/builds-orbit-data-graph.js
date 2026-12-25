@@ -39,7 +39,7 @@
         const IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX =
             sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX;
         const dataPeriod = Math.max(1, Math.floor(Q_STEPS/DATA_GRAPH_STEPS));
-        stdMod.graph.graphArray = graphArray;
+        stdMod.graph.columns = graphArray;
         graphArray.length = 0;
         ///prepares averages and placeholder for data graphs
         //The graph covers the whole orbit, and shows the estimated force
@@ -199,7 +199,7 @@
 
         ///this is a common graph lines, but this mask can be
         ///overriden in model_upcreate()
-        stdMod.graph.graphArrayMask = [
+        stdMod.graph.shownPlots = [
             'force',
             'estimatedForce',
         ];

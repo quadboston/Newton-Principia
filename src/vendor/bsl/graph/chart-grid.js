@@ -2,36 +2,36 @@
     const {
         nsmethods, nssvg,
     } = window.b$l.nstree();
-    nsmethods.drawGrid8Axes = drawGrid8Axes;
+    nsmethods.drawsGrid = drawsGrid;
     return;
 
 
     ///==========================================
     /// API engine
     ///==========================================
-    function drawGrid8Axes({
-        graphFM_self,
-        marginX,
-        marginY,
+    function drawsGrid({
+        chart,
+        plotLeft,
+        plotTop,
 
         rangeY,
         rangeX,
-        axisX,      //style of the labels, see the defaults below
-        axisY,
+        xLabels,      //style of the labels, see the defaults below
+        yLabels,
         yMax,
         yMin,
         xMax,
         xMin,
-        dimX_withMarg,
-        dimY_withMarg,
-        brightenGrid,   //opacity of the grid lines, from 0 to 1
+        plotWidth,
+        plotHeight,
+        gridOpacity,   //opacity of the grid lines, from 0 to 1
     }) {
         //======================================================
-        // //\\ axisX, axisY API
+        // //\\ xLabels, yLabels API
         //      todo NEED function in bsl
         //      npaste only first level props
         //------------------------------------------------------
-        axisX = Object.assign(
+        xLabels = Object.assign(
             {
                 'font-size': '20px',
                 'font-weight': 'normal',
@@ -42,9 +42,9 @@
                 fill: 'black', //optional
                 'stroke-width': '0.2',   //optional
             },
-            axisX,
+            xLabels,
         );
-        axisY = Object.assign(
+        yLabels = Object.assign(
             {
                 'font-size': '20px',
                 'font-weight': 'normal',
@@ -55,31 +55,31 @@
                 fill: 'black', //optional
                 'stroke-width': '0.2',   //optional
             },
-            axisY,
+            yLabels,
         );
         //------------------------------------------------------
-        // \\// axisX, axisY API
+        // \\// xLabels, yLabels API
         //------------------------------------------------------
 
         if (rangeY > 1e-100) {
-            drawX0Ygrid({
+            drawsAxisGrid({
                 gridAlongY: true,
-                axisA: axisY,
+                labels: yLabels,
                 maxA: yMax,
                 minA: yMin,
-                dimB: dimX_withMarg,
-                dimA: dimY_withMarg,
+                lengthB: plotWidth,
+                lengthA: plotHeight,
                 rangeA: rangeY,
             });
         }
         if (rangeX > 1e-100) {
-            drawX0Ygrid({
+            drawsAxisGrid({
                 gridAlongY: false,
-                axisA: axisX,
+                labels: xLabels,
                 maxA: xMax,
                 minA: xMin,
-                dimB: dimY_withMarg,
-                dimA: dimX_withMarg,
+                lengthB: plotHeight,
+                lengthA: plotWidth,
                 rangeA: rangeX,
             });
         }
@@ -89,69 +89,69 @@
         ///======================================================
         /// generic: draws x or y grid and axes
         ///======================================================
-        function drawX0Ygrid({
+        function drawsAxisGrid({
             //A - main direction, like Y
             //B - secondary direction, like X
             gridAlongY,
-            axisA,
+            labels,
             maxA,
             minA,
-            dimB,
-            dimA,
+            lengthB,
+            lengthA,
             rangeA,
         }) {
-            const decUnitlog     = Math.max(
+            const stepLog10     = Math.max(
                 Math.floor(Math.log10(rangeA)),
                 Math.floor(Math.log10(Math.abs(minA)) - 13),
             );
-            let decUnit    = Math.pow(10, decUnitlog);
-            decUnit        = decUnit > rangeA * 0.5 ? decUnit * 0.1 : decUnit;
+            let step    = Math.pow(10, stepLog10);
+            step        = step > rangeA * 0.5 ? step * 0.1 : step;
             const style = {
-                stroke: 'rgba( 0,0,0, ' + (brightenGrid.toFixed(3)) + ')',
+                stroke: 'rgba( 0,0,0, ' + (gridOpacity.toFixed(3)) + ')',
             };
 
-            drawGrid8Axes_aux({ prnAxisDigits: true });
-            decUnit = decUnit * 0.1;
-            style.stroke = 'rgba( 0,0,0, ' + (0.2*brightenGrid.toFixed(3)) + ')';
-            drawGrid8Axes_aux({ prnAxisDigits: false });
+            drawsLines({ printsLabels: true });
+            step = step * 0.1;
+            style.stroke = 'rgba( 0,0,0, ' + (0.2*gridOpacity.toFixed(3)) + ')';
+            drawsLines({ printsLabels: false });
             return;
 
-            function drawGrid8Axes_aux({ prnAxisDigits }) {
-                const linesStart = Math.ceil(minA / decUnit) * decUnit;
+            function drawsLines({ printsLabels }) {
+                const firstValue = Math.ceil(minA / step) * step;
 
                 //:for dence x labels protection:
                 //:makes caliber sparser
-                let gcount = 0;
-                const labelCountEstimation = Math.floor((maxA - linesStart) / decUnit);
+                let lineCount = 0;
+                const labelCount = Math.floor((maxA - firstValue) / step);
 
-                for (let gline = linesStart; gline <= maxA; gline += decUnit) {
+                for (let value = firstValue; value <= maxA; value += step) {
                     //======================================================
                     // //\\ prepares grid and axes params
                     //======================================================
-                    //l_media is a value of static-part of the grid line:
-                    //for "gridAlongX", the line is horizontal, and l_media is an y-coordinate
-                    let l_media = (gline - minA) / rangeA * dimA;
+                    //position is a value of static-part of the grid line:
+                    //for "gridAlongX", the line is horizontal, and position is an y-coordinate
+                    let position = (value - minA) / rangeA * lengthA;
 
                     if (gridAlongY) {
-                        l_media = marginY + dimA - l_media;
+                        position = plotTop + lengthA - position;
                     } else {
-                        l_media += marginX;
+                        position += plotLeft;
                     }
                     //when labels are thinned to every other gridline, y labels
                     //go on gridlines an even number of steps from 0, so 0 is
                     //labeled whenever it's on the axis; x labels skip the
                     //first gridline and alternate from there
-                    const isOddStepFromZero = Math.round(gline / decUnit) % 2 !== 0;
-                    const labelForbidden = labelCountEstimation > 3 &&
-                        (gridAlongY ? isOddStepFromZero : !(gcount%2));
+                    const isOddStepFromZero = Math.round(value / step) % 2 !== 0;
+                    const skipsLabel = labelCount > 3 &&
+                        (gridAlongY ? isOddStepFromZero : !(lineCount%2));
 
-                    //dimB is live len, no any margins or idle fields,
+                    //lengthB is live len, no any margins or idle fields,
                     //gridAlongY: paint horizontal lines indexed along axis y
-                    const horizontAxisEndX = marginX + dimB;
+                    const plotRight = plotLeft + lengthB;
                     const pivots = gridAlongY ?
-                            [[marginX, l_media], [horizontAxisEndX, l_media],]
+                            [[plotLeft, position], [plotRight, position],]
                             :
-                            [[l_media, marginY], [l_media, marginY + dimB],]
+                            [[position, plotTop], [position, plotTop + lengthB],]
                             ;
                     //======================================================
                     // \\// prepares grid and axes params
@@ -163,7 +163,7 @@
                     //======================================================
                     nssvg.polyline({
                         pivots,
-                        parent: graphFM_self.gmedia$(),
+                        parent: chart.svg$(),
                         style,
                     });
                     //======================================================
@@ -175,44 +175,44 @@
                     // //\\ prints axes digits
                     //======================================================
                     ///forbids too dence marks along axis x
-                    if (prnAxisDigits && !labelForbidden) {
+                    if (printsLabels && !skipsLabel) {
                         let x, y;
                         if (gridAlongY) {
                             ////we have horiz. line, putting a serie of dig.
                             ///at its end,
-                            x = pivots[0][0] + axisA.fontShiftX;
-                            y = pivots[0][1] + axisA.fontShiftY;
+                            x = pivots[0][0] + labels.fontShiftX;
+                            y = pivots[0][1] + labels.fontShiftY;
                         } else {
-                            x = pivots[1][0] + axisA.fontShiftX;
-                            y = pivots[1][1] + axisA.fontShiftY;
+                            x = pivots[1][0] + labels.fontShiftX;
+                            y = pivots[1][1] + labels.fontShiftY;
                         }
                         //an axis's decimalDigits is a minimum: labels
                         //get as many digits as the gridline spacing
                         //needs, so close gridlines don't print the
                         //same label
                         const stepDigits =
-                            Math.max(0, Math.round(-Math.log10(decUnit)));
+                            Math.max(0, Math.round(-Math.log10(step)));
                         const decimalDigits =
-                            Math.max(axisA.decimalDigits, stepDigits);
+                            Math.max(labels.decimalDigits, stepDigits);
                         nssvg.printText({
-                            text: gline.toFixed(decimalDigits),
+                            text: value.toFixed(decimalDigits),
                             x,
                             y,
-                            parent: graphFM_self.gmedia$(),
+                            parent: chart.svg$(),
                             style: {
-                                'font-size': axisA['font-size'],
-                                'font-weight': axisA['font-weight'],
-                                'stroke-width': axisA['stroke-width'],
-                                'stroke': axisA['stroke'],
-                                'fill': axisA['fill'],
+                                'font-size': labels['font-size'],
+                                'font-weight': labels['font-weight'],
+                                'stroke-width': labels['stroke-width'],
+                                'stroke': labels['stroke'],
+                                'fill': labels['fill'],
                                 //optional: "end" puts the
                                 //label's right edge at x
-                                ...(axisA['text-anchor'] &&
-                                    { 'text-anchor': axisA['text-anchor'] }),
+                                ...(labels['text-anchor'] &&
+                                    { 'text-anchor': labels['text-anchor'] }),
                             },
                         });
                     }
-                    gcount++;
+                    lineCount++;
                     //======================================================
                     // \\// prints axes digits
                     //======================================================

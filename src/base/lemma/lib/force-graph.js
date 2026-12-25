@@ -1,5 +1,5 @@
 // Creates a lemma graph: a wrapper over the bsl chart
-// (nsmethods.createsGraphFramework) which adds the lemma's
+// (nsmethods.createsChart) which adds the lemma's
 // legends, plot colors, and CSS.
 // Any number of graphs can be created.
 
@@ -7,7 +7,7 @@
     const { $$, sDomF, nsmethods, globalCss, stdMod, topicColors_repo,
           userOptions, wrkwin, }
         = window.b$l.apptree({ stdModExportList: { createsGraph, }, });
-    let GLOBAL_CSS_APPENDED = false;
+    let cssIsAdded = false;
     //the space around the plot, in the graph's viewBox, which is 1000 by
     //580: the left side holds the y labels, up to 7 characters, and the
     //upright "Force" label; the bottom holds the x labels and, below them,
@@ -23,10 +23,10 @@
     //**************************************************
     function createsGraph({
         parentDom$,
-        customXLegend,
+        customXTitle,
     }) {
         const graph = {};
-        const colorThreadArray = defaultPlotColors();
+        const plotColors = defaultPlotColors();
 
         //===========================================
         // //\\ fills graph object
@@ -36,13 +36,13 @@
         graph.setsGraphVisible = setsGraphVisible;
         const showGraph = createsShowGraphCheckbox(parentDom$);
         ///creates graph dom container
-        const { container$, graph_dimX, graph_dimY } =
+        const { container$, chartWidth, chartHeight } =
             createsGraphContainer(parentDom$);
         ///creates low tier api
-        graph.chart = nsmethods.createsGraphFramework({
+        graph.chart = nsmethods.createsChart({
             parent: container$,
-            dimX: graph_dimX,
-            dimY: graph_dimY,
+            chartWidth: chartWidth,
+            chartHeight: chartHeight,
         });
         //===========================================
         // \\// fills graph object
@@ -56,7 +56,7 @@
             wrkwin.laysOutPage();
         });
 
-        appendsGraphCSS();
+        addsGraphCss();
         return graph;
 
 
@@ -69,38 +69,38 @@
             yMin,
             yMax,
         }) {
-            const { legendText, legendX } = customXLegend ?
-                customXLegend() :
-                { legendText: 'Distance from force (SP)', legendX: -560 };
-            const { textColor, axisYLegend, axisXLegend, } =
-                graphAxisLegends(legendText, legendX, graph_dimX, graph_dimY);
+            const { xTitle, xTitleX } = customXTitle ?
+                customXTitle() :
+                { xTitle: 'Distance from force (SP)', xTitleX: -560 };
+            const { textColor, yTitles, xTitles, } =
+                chartTitles(xTitle, xTitleX, chartWidth, chartHeight);
             //==================================================
             // //\\ calls api
             // //\\ calls low tier api
             //==================================================
-            graph.chart.drawGraph({
+            graph.chart.drawsChart({
                 //first array mast be enabled
-                graphArrayMask: graph.graphArrayMask,
-                graphArray: graph.graphArray,
-                colorThreadArray,
-                axisX: axisXStyle(textColor),
-                axisY: axisYStyle(textColor),
+                shownPlots: graph.shownPlots,
+                columns: graph.columns,
+                plotColors,
+                xLabels: xLabelStyle(textColor),
+                yLabels: yLabelStyle(textColor),
                 margins: PLOT_MARGINS,
-                axisYLegend,
-                axisXLegend,
-                markerLine: pLineConfig(),
-                brightenGrid: 0.3,
+                yTitles,
+                xTitles,
+                markerLine: markerLineOfP(),
+                gridOpacity: 0.3,
                 xMin,
                 xMax,
                 yMin,
                 yMax,
             });
-            graph.chart.gmedia$.addClass('graph-media');
+            graph.chart.svg$.addClass('graph-media');
             //==================================================
             // \\// calls low tier api
             //==================================================
 
-            setsGraphTpClasses(graph.chart);
+            setsTopicClasses(graph.chart);
             drawsActualForceOnTop(graph.chart);
         }
         //===================================================
@@ -108,27 +108,27 @@
         //===================================================
 
 
-        function pLineConfig() {
+        function markerLineOfP() {
             //a darker shade of P's color in the diagram, with the same hue,
             //so the line stands out from the graph's gray grid
             const P_LINE_SHADE = 0.75;
             const [red, green, blue, ...opacity] = topicColors_repo.bodyColor;
             const shade = value => Math.round(value * P_LINE_SHADE);
             return {
-                markerLineStyle: {
+                lineStyle: {
                     'stroke-width': 2,
                     'stroke': sDomF.getFixedColor(
                         [shade(red), shade(green), shade(blue), ...opacity]
                     ),
                 },
-                abscissaIxValue: stdMod.qIndexFromPointPToGraphIndex(),
+                columnIndex: stdMod.qIndexFromPointPToGraphIndex(),
                 //the line is drawn at P's own x, not at its column's
-                abscissaX: stdMod.graphXOfPointP(),
+                valueX: stdMod.graphXOfPointP(),
             };
         }
 
         ///horizontal axis x pars, font, etc,
-        function axisXStyle(textColor) {
+        function xLabelStyle(textColor) {
             return {
                 'font-size': '18px',
                 fontShiftX: -12, //in media scale
@@ -141,7 +141,7 @@
             };
         }
 
-        function axisYStyle(textColor) {
+        function yLabelStyle(textColor) {
             return {
                 'font-size': '20px',
                 //labels end this far left of the axis, so longer ones,
@@ -183,9 +183,9 @@
     ///===========================================
     /// appends graph CSS, once for all graphs
     ///===========================================
-    function appendsGraphCSS() {
-        if (GLOBAL_CSS_APPENDED) return;
-        GLOBAL_CSS_APPENDED = true;
+    function addsGraphCss() {
+        if (cssIsAdded) return;
+        cssIsAdded = true;
         globalCss.update(`
             .graph-container {
                 position: relative;
@@ -230,11 +230,11 @@
     }
 
     function defaultPlotColors() {
-        const colorThreadArray = [
+        const plotColors = [
             sDomF.getFixedColor('force'),
             sDomF.getFixedColor('estimatedForceColor'),
         ];
-        return colorThreadArray;
+        return plotColors;
     }
 
     //the "Show graph" checkbox, above the graph, which stays when the graph
@@ -257,22 +257,22 @@
                 .css('height', '230px')
         );
         //creates low tier api
-        const graph_dimX = 1000;  //innerWidth
-        const graph_dimY = 580;   //innerHeight
-        return { container$, graph_dimX, graph_dimY }
+        const chartWidth = 1000;  //innerWidth
+        const chartHeight = 580;   //innerHeight
+        return { container$, chartWidth, chartHeight }
     }
 
-    function graphAxisLegends(legendText, legendX, graph_dimX, graph_dimY) {
+    function chartTitles(xTitle, xTitleX, chartWidth, chartHeight) {
         const getFixedColor = sDomF.getFixedColor;
         const { left, right, top, bottom } = PLOT_MARGINS;
-        const plotCenterX = left + (graph_dimX - left - right) / 2;
-        const plotCenterY = top + (graph_dimY - top - bottom) / 2;
+        const plotCenterX = left + (chartWidth - left - right) / 2;
+        const plotCenterY = top + (chartHeight - top - bottom) / 2;
 
         //==================================================
         // //\\ calls api
         //==================================================
         const textColor      = 'var(--color-medium-grey)';
-        const axisYLegend = [
+        const yTitles = [
             {
                 //together, tobold hover-width and tostroke can be redundant
                 text: '<text><tspan class="tofill tobold hover-width"' +
@@ -312,12 +312,12 @@
                 },
             },
         ];
-        const axisXLegend = [
+        const xTitles = [
             {
                 //x and y are from the plot's bottom right corner; the
                 //baseline is low enough to clear the x labels
-                text: legendText,
-                x: legendX,
+                text: xTitle,
+                x: xTitleX,
                 y: 66,
                 style: {
                             'font-size': '30px',
@@ -326,7 +326,7 @@
                 },
             },
         ];
-        return { textColor, axisYLegend, axisXLegend, };
+        return { textColor, yTitles, xTitles, };
     }
 
     /**
@@ -335,8 +335,8 @@
      */
     ///this thing fails if not to synch it with mask,
     ///the unmasked indices must be the same as here:
-    function setsGraphTpClasses(chart) {
-        chart.plotIx2plotSvg.forEach((pl, pix) => {
+    function setsTopicClasses(chart) {
+        chart.plotSvgs.forEach((pl, pix) => {
             switch (pix) {
                 case 0: pl && $$.$(pl).addClass('tp-force tostroke'); break;
             }
@@ -346,7 +346,7 @@
     ///moves the actual force plot just above the estimated force plot,
     ///so where they overlap, as in the limit, the actual force shows
     function drawsActualForceOnTop(chart) {
-        const [actualPlot, estimatedPlot] = chart.plotIx2plotSvg;
+        const [actualPlot, estimatedPlot] = chart.plotSvgs;
         if (actualPlot && estimatedPlot &&
             estimatedPlot.nextSibling !== actualPlot) {
             estimatedPlot.after(actualPlot);

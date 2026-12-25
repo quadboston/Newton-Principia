@@ -28,7 +28,7 @@
         if (!sconf.omitGraph) {
             stdMod.graph = stdMod.createsGraph({
                 parentDom$: stdMod.legendRoot$,
-                customXLegend: stdMod.customXLegend,
+                customXTitle: stdMod.customXTitle,
             });
         }
         stdMod.creates_createOrUpdateOrbit();
