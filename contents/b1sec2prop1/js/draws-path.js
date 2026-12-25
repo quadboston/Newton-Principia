@@ -22,14 +22,14 @@
     // rg.freePath.pos
     ///at current ver, runs at every model_upcreate
     function path2rgModelPlaceholders__I() {
-        var S               = rg.S.pos;
-        var path            = rg.path.pos;
+        const S               = rg.S.pos;
+        const path            = rg.path.pos;
 
         //this array feels uselees, it clones path.pos into pt,
         //  it serves for pivots for "real path line segment" with
         //      'pathSegment-' + pix
-        var pathRacks       = rg.pathRacks.pathRacks;
-        var dt              = rg.rgslid_dt.val;
+        const pathRacks       = rg.pathRacks.pathRacks;
+        const dt              = rg.rgslid_dt.val;
 
         path.forEach((pt, pix) => {
             pathRacks[pix] = { pos: pt };
@@ -38,9 +38,9 @@
             // //\\ placifies keplerTriangles
             //---------------------------------------------------------
             if (pix > 0) {
-                var kix = pix-1;
-                var pkey = 'kepltr-' + kix;
-                var ktr = toreg(pkey)({ undisplay: true })();
+                const kix = pix-1;
+                const pkey = 'kepltr-' + kix;
+                const ktr = toreg(pkey)({ undisplay: true })();
                 //sets up model vertices for triangle
                 ktr.vertices = [path[pix-1], path[pix], S];
             }
@@ -53,7 +53,7 @@
         // //\\ path to spatial-model-forces
         //      and media-forces
         //---------------------------------------------------------
-        var fvectors    = rg.impulses.vectors;
+        const fvectors    = rg.impulses.vectors;
         path.forEach((pt, pix) => {
             //forces master-index offset is pi = 1 and
             //identified with key 'kepltr-' + (pi-1)
@@ -62,13 +62,13 @@
             //*****************************************
             // //\\ paints forces attached to B, C, ...
             //*****************************************
-            var kix = pix-1;
-            var fkey = 'force-' + kix;
-            var fview = toreg(fkey)();
+            const kix = pix-1;
+            const fkey = 'force-' + kix;
+            const fview = toreg(fkey)();
             //bare position at the base of force
-            var pos0 = path[pix];
+            const pos0 = path[pix];
             //applies force to pos0: just bare position
-            var pos1 = [
+            const pos1 = [
                 ////we really draw paths, not forces
                 pos0[0]+fvectors[kix][0] * dt,
                 pos0[1]+fvectors[kix][1] * dt,
@@ -109,11 +109,11 @@
 
     ///this fun. completes the split model and media code,
     function allPathRacks_2_unseenSVGs() {
-        var drawsLine = ssF.drawsLine;
-        var drawsTriangle = ssF.drawsTriangle;
+        const drawsLine = ssF.drawsLine;
+        const drawsTriangle = ssF.drawsTriangle;
 
-        var path            = rg.path.pos;
-        var pathRacks       = rg.pathRacks.pathRacks;
+        const path            = rg.path.pos;
+        const pathRacks       = rg.pathRacks.pathRacks;
         //=======================================================
         // //\\ spawns path to
         //      path "rgPoints", Kepler-triangles, free-triangles
@@ -168,17 +168,17 @@
                 //*****************************************
                 // //\\ paints forces attached to B, C, ...
                 //*****************************************
-                var kix = pix-1;
-                var fkey = 'force-' + kix;
-                var fview = toreg(fkey)();
+                const kix = pix-1;
+                const fkey = 'force-' + kix;
+                const fview = toreg(fkey)();
 
                 //----------------------------------
                 // //\\ makes red line segments for force
                 //      attached to points C, D, E, ...
                 //      not a sagittae,
                 //----------------------------------
-                var wwpname = fkey+'-applied';
-                let pcolor = sDomF.getFixedColor('forceColor')
+                const wwpname = fkey+'-applied';
+                const pcolor = sDomF.getFixedColor('forceColor')
                 toreg(wwpname)
                     ({ undisplay: true })
 
@@ -214,7 +214,7 @@
         //-------------------------------------------------
         pathRacks.forEach((prack, pix) => {
             if (pix === pathRacks.length - 1) return;
-            var wwpname = 'pathSegment-' + pix;
+            const wwpname = 'pathSegment-' + pix;
             toreg(wwpname)({ undisplay: true });
             drawsLine(
                 wwpname,

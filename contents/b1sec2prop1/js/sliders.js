@@ -14,66 +14,66 @@
     //      app model creation;
     //----------------------------------------
     function creates_sliderDomModel__4__time() {
-        var drawsPoint = ssF.drawsPoint;
-        var drawsLine = ssF.drawsLine;
+        const drawsPoint = ssF.drawsPoint;
+        const drawsLine = ssF.drawsLine;
 
         //=========================================
         // //\\ slider api pars
         //=========================================
-        var slCaption0   = 'time';
-        var sliderId    = 'time';
+        const slCaption0   = 'time';
+        const sliderId    = 'time';
 
         ///will be overridden with tp-color if any:
-        var COLOR         = sDomF.getFixedColor(sliderId);
+        const COLOR         = sDomF.getFixedColor(sliderId);
         //=========================================
         // \\// slider api pars
         //=========================================
 
         //:spawns api pars
-        var api_rgid    = 'slider_sl'   + sliderId;
+        const api_rgid    = 'slider_sl'   + sliderId;
 
         //leaving this as toolsSliders breaks sliders, needs
         //split from generic slider framework,
-        var toolsSliders_    = sn('toolsSliders_', stdMod, []);
-        var sliderIx        = toolsSliders_.length;
+        const toolsSliders_    = sn('toolsSliders_', stdMod, []);
+        const sliderIx        = toolsSliders_.length;
         toolsSliders_.push(api_rgid);
 
-        var start_rgid  = 'railsStart_' + sliderId;
-        var end_rgid    = 'railsEnd_'   + sliderId;
-        var rails_rgid  = 'slider_'     + sliderId;
-        var tpId        = sliderId;
-        var tptpId      = 'tp-' + tpId;
+        const start_rgid  = 'railsStart_' + sliderId;
+        const end_rgid    = 'railsEnd_'   + sliderId;
+        const rails_rgid  = 'slider_'     + sliderId;
+        const tpId        = sliderId;
+        const tptpId      = 'tp-' + tpId;
 
         //----------------------------------------------------------------------------
         // //\\ in model units and reference system
         //----------------------------------------------------------------------------
-        var startX            = (-sconf.originX_onPicture +
+        const startX            = (-sconf.originX_onPicture +
                                     sconf.innerMediaWidth *
                                     sconf.SLIDERS_OFFSET_X
                                 ) * sconf.inn2mod_scale;
-        var endX              = startX + sconf.innerMediaWidth *
+        const endX              = startX + sconf.innerMediaWidth *
                                             sconf.SLIDERS_LENGTH_X *
                                             sconf.inn2mod_scale;
-        var startY            = sconf.originY_onPicture
+        let startY            = sconf.originY_onPicture
                                         - sconf.innerMediaHeight
                                         + sconf.SLIDERS_OFFSET_Y
                                         - (sliderIx
                                             ) * sconf.GENERIC_SLIDER_HEIGHT_Y
                                         + sconf.SLIDERS_LEGEND_HEIGHT
                                 ;
-        var startY            =  startY * sconf.inn2mod_scale;
+        startY *= sconf.inn2mod_scale;
         //----------------------------------------------------------------------------
         // \\// in model units and reference system
         //----------------------------------------------------------------------------
 
         //:spawns api pars
-        var startPos          = [startX, startY];
-        var endPos            = [endX, startY];
+        const startPos          = [startX, startY];
+        const endPos            = [endX, startY];
 
         //--------------------------------------------------------
         // //\\ slider api
         //--------------------------------------------------------
-        var api = toreg(api_rgid)();
+        const api = toreg(api_rgid)();
         api.pos         = [startX, startY];
         api.railsLength = endX - startX; //in model units
         api.pcolor      = COLOR;
@@ -84,18 +84,18 @@
         //-------------------------------------
         toreg(start_rgid)('pos', startPos);
         toreg(end_rgid)('pos', endPos);
-        var railsStart = drawsPoint(
+        const railsStart = drawsPoint(
             start_rgid,
             { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
         );
-        var railsEnd = drawsPoint(
+        const railsEnd = drawsPoint(
             end_rgid,
             { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
         );
         ///draws rails
         ///if tpclass does exist, it apparently overrides stroke and
         ///some other styles,
-        var rails = drawsLine(
+        const rails = drawsLine(
                 rails_rgid,
                 [railsStart, railsEnd],
                 { stroke: COLOR,
@@ -113,7 +113,7 @@
         // //\\ makes svg representation of api
         //      as a point, adds medpos to api
         //-------------------------------------
-        var wwrack = drawsPoint(
+        const wwrack = drawsPoint(
             api_rgid,
             {
                 cssClass: 'tostroke',
@@ -160,7 +160,7 @@
         // \\// slider api
         //--------------------------------------------------------
 
-        var rgX = api; //rg.slider_sltime;
+        const rgX = api; //rg.slider_sltime;
         ///this sub is defined in full-app/lib/custom-slider.js module
         ssF.rgXSlider__2__dragwrap_gen_list({
             rgX,
@@ -173,10 +173,10 @@
         ///  sets slider position and
         ///  shows evolution corresponding to time;
         function upates_timeSlider8unmasksSvg() {
-            var rawTime = api.curtime;
+            const rawTime = api.curtime;
 
             //interpolates slider GUI position
-            var sliderXpos =
+            const sliderXpos =
                     railsStart.pos[0] +
                     rawTime / sconf.timeRange * api.railsLength;
             api.pos = [sliderXpos, railsStart.pos[1]];
@@ -215,12 +215,12 @@
     ///move_2_val8gui8cb
     ///todm: this sub should be automatically throttled
     function dragsTime(move_in_model) {
-        var api = this;
+        const api = this;
         amode.userControl = 'diagram';
         sDomF.detected_user_interaction_effect();
 
         //sets preliminary time:
-        var newTime = api.achieved.achieved +
+        const newTime = api.achieved.achieved +
                             move_in_model[0] /
                             api.railsLength *
                             sconf.timeRange;
@@ -233,7 +233,7 @@
     }
 
     function slTime_2_stepIndice8tCaption() {
-        var ctime    = rg.slider_sltime.curtime;
+        const ctime    = rg.slider_sltime.curtime;
 
         //*****************************************************
         // //\\ establishes master step, main step, and substep
@@ -244,7 +244,7 @@
         //*****************************************************
         //full index = master index reached in orbit and logic:
         //virtual thing, just stretches time to better subdivide stepIx
-        var stepIx4 = Math.floor(ctime * 4 / rg.rgslid_dt.val);
+        const stepIx4 = Math.floor(ctime * 4 / rg.rgslid_dt.val);
         rg.stretchedFourTimes_stIx = stepIx4;
 
         //local index = reached substep
@@ -252,7 +252,7 @@
 
         //cell index = main step of orbit =
         //number of completed orbit steps =
-        var stepIx      = (stepIx4 - rg.substepIx) / 4;
+        const stepIx      = (stepIx4 - rg.substepIx) / 4;
 
         //The following line caused some bugs, has been commented out,
         //and left for reference.  If the delta time slider is moved to the
@@ -269,7 +269,7 @@
         //*****************************************************
 
         //sets granular time display increment during last proof step
-        let nexStepDisplay = (rg.substepIx === 3 ? 1 : 0) + rg.stepIx.value;
+        const nexStepDisplay = (rg.substepIx === 3 ? 1 : 0) + rg.stepIx.value;
         rg.displayTime.value = (nexStepDisplay * rg.rgslid_dt.val).toFixed(2);
     }
 
@@ -279,64 +279,64 @@
     //      app model creation;
     //----------------------------------------
     function creates_delta_time_slider() {
-        var drawsPoint = ssF.drawsPoint;
-        var drawsLine = ssF.drawsLine;
+        const drawsPoint = ssF.drawsPoint;
+        const drawsLine = ssF.drawsLine;
 
         //=========================================
         // //\\ slider api pars
         //=========================================
-        var sliderId    = 'dt';
-        var tpId        = sliderId;
-        var tptpId      = 'tp-' + tpId;
-        var slCaption0  = '∆t';
+        const sliderId    = 'dt';
+        const tpId        = sliderId;
+        const tptpId      = 'tp-' + tpId;
+        const slCaption0  = '∆t';
 
         ///will be overridden with tp-color if any:
-        var COLOR = sDomF.getFixedColor(sliderId);
+        const COLOR = sDomF.getFixedColor(sliderId);
         //=========================================
         // \\// slider api pars
         //=========================================
 
         //:spawns api pars
-        var api_rgid    = 'rgslid_'   + sliderId;
+        const api_rgid    = 'rgslid_'   + sliderId;
 
         //leaving this as toolsSliders breaks sliders, needs
         //split from generic slider framework,
-        var toolsSliders_    = sn('toolsSliders_', stdMod, []);
-        var sliderIx        = toolsSliders_.length;
+        const toolsSliders_    = sn('toolsSliders_', stdMod, []);
+        const sliderIx        = toolsSliders_.length;
         toolsSliders_.push(api_rgid);
 
-        var api         = toreg(api_rgid)();
-        var rgX         = api;
-        var start_rgid  = 'railsStart_' + sliderId;
-        var end_rgid    = 'railsEnd_'   + sliderId;
-        var rails_rgid  = 'slider_'     + sliderId;
+        const api         = toreg(api_rgid)();
+        const rgX         = api;
+        const start_rgid  = 'railsStart_' + sliderId;
+        const end_rgid    = 'railsEnd_'   + sliderId;
+        const rails_rgid  = 'slider_'     + sliderId;
 
         //-------------------------------------------------------------------------
         // //\\ in model units and reference system
         //-------------------------------------------------------------------------
-        var startX            = (-sconf.originX_onPicture +
+        const startX            = (-sconf.originX_onPicture +
                                    sconf.innerMediaWidth *
                                    sconf.SLIDERS_OFFSET_X
                                 ) * sconf.inn2mod_scale;
-        var endX              = startX + sconf.innerMediaWidth *
+        const endX              = startX + sconf.innerMediaWidth *
                                          sconf.SLIDERS_LENGTH_X *
                                          sconf.inn2mod_scale;
-        var startY            = sconf.originY_onPicture
+        let startY            = sconf.originY_onPicture
                                         - sconf.innerMediaHeight
                                         + sconf.SLIDERS_OFFSET_Y
                                         - (sliderIx
                                           ) * sconf.GENERIC_SLIDER_HEIGHT_Y
                                         + sconf.SLIDERS_LEGEND_HEIGHT
                                 ;
-        var startY            =  startY * sconf.inn2mod_scale;
+        startY *= sconf.inn2mod_scale;
         //--------------------------------------------------------------------------
         // \\// in model units and reference system
         //--------------------------------------------------------------------------
 
 
         //:spawns api pars
-        var startPos          = [startX, startY];
-        var endPos            = [endX, startY];
+        const startPos          = [startX, startY];
+        const endPos            = [endX, startY];
         toreg(start_rgid)('pos', startPos);
         toreg(end_rgid)('pos', endPos);
 
@@ -351,18 +351,18 @@
         //-------------------------------------
         // //\\ adds helpers
         //-------------------------------------
-        var railsStart = drawsPoint(
+        const railsStart = drawsPoint(
             start_rgid,
             { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
         );
-        var railsEnd = drawsPoint(
+        const railsEnd = drawsPoint(
             end_rgid,
             { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
         );
         ///draws rails
         ///if tpclass does exist, it apparently overrides stroke and
         ///some other styles,
-        var rails = drawsLine(
+        const rails = drawsLine(
              rails_rgid,
              [railsStart, railsEnd],
              { stroke: COLOR,
@@ -443,12 +443,12 @@
         ///  sets slider position and
         ///  shows evolution corresponding to time;
         function updates_sliderGUI() {
-            var rawDeltaT = api.val;
+            const rawDeltaT = api.val;
             //-----------------------------------------------------
             // //\\ corrects pos and updates slider's GUI
             //-----------------------------------------------------
             //interpolates slider GUI position
-            var sliderXpos =
+            const sliderXpos =
                  railsStart.pos[0] +
                  rawDeltaT / sconf.initialTimieStep * api.railsLength;
             api.pos = [sliderXpos, railsStart.pos[1]];
@@ -480,11 +480,11 @@
     ///move_2_val8gui8cb
     ///todm: this sub should be automatically throttled
     function dragsDt(move_in_model) {
-        var api = this;
+        const api = this;
         sDomF.detected_user_interaction_effect();
 
         //sets preliminary time:
-        var newdt = api.achieved.achieved +
+        let newdt = api.achieved.achieved +
                             move_in_model[0] /
                             api.railsLength *
                             sconf.initialTimieStep;

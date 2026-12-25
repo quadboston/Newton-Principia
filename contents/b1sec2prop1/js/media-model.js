@@ -6,7 +6,7 @@ const { eachprop, haz,
         media_upcreate___after_basic,
         subessayLaunch_definedInLemma_after_model_upcreate,
 } });
-var zorderFixed = false;
+let zorderFixed = false;
 const lemmaP2coroll =
     ('Cprime Vprime CCprime SCprime BCprime ' +
      'CPprime VVprime BVprime SBCprime cCprime').split(' ');
@@ -66,7 +66,7 @@ function media_upcreate___before_basic() {
     //-------------------------------------------------------
     // //\\ fixes logical step to 7 for corollary of P2
     //-------------------------------------------------------
-    let CStart = rg.C.decStart;
+    const CStart = rg.C.decStart;
 
     if (fconf.sappId === 'b1sec2prop2') {
         lemmaP2coroll.forEach(pn => {
@@ -157,8 +157,6 @@ function media_upcreate___after_basic() {
 ///core functionality
 function subessayLaunch_definedInLemma_after_model_upcreate() {
     //this happens between "init_model_parameters" and "media_upcreate"
-    //var showBookDiagram = ( amode.logic_phase === 'claim' && amode.aspect !== 'model' ) ||
-    //                      ( amode.logic_phase !== 'corollary' )
     sDomF.detected_user_interaction_effect(!!"showBookDiagram");
 }
 })();

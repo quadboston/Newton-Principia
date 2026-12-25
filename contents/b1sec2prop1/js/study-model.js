@@ -30,16 +30,16 @@
         traj2decs__II();
         stdMod.trajectoryShapes_2_groups__III();
         {
-            let v = rg.speeds.vect[0];
-            var pos = mat.addV(v, rg.A.pos);
+            const v = rg.speeds.vect[0];
+            const pos = mat.addV(v, rg.A.pos);
             nspaste(rg.v.pos, pos);
         }
     }
 
     ///at current ver, runs at every model_upcreate
     function traj2decs__II() {
-        var path            = rg.path.pos;
-        var freePath        = rg.freePath.pos;
+        const path            = rg.path.pos;
+        const freePath        = rg.freePath.pos;
 
         //-----------------------------------------------------
         // //\\ allocates positions for c,d,e,f
@@ -94,7 +94,7 @@
 
     ///returns protected time
     function protects_curTime_ranges(ctime) {
-        let sl = rg.slider_sltime;
+        const sl = rg.slider_sltime;
         ctime = (ctime || ctime === 0) ? ctime : sl.curtime;
         ctime = Math.min(ctime, sconf.timeRange * 0.999999);
         sl.curtime = ctime = Math.max(
@@ -107,8 +107,8 @@
     ///points P and T do depend on time, so cannot be updated
     ///in tr2decs subroutine
     function doesPosition_PTandTheirLine() {
-        var st      = rg.stepIx.value;
-        var path    = rg.path.pos;
+        let st      = rg.stepIx.value;
+        const path    = rg.path.pos;
         //Constrain the step value as follows.  Previously
         //"if( st >= path.length -1 ) return;" was run however this caused an issue.
         //The positions for the “perpendicular” and “rectilinear tangent” lines
@@ -116,8 +116,8 @@
         //slider was at its maximum and the delta time slider was dragged to the left.
         st = Math.min(st, path.length -1);
 
-        var pos0    = path[st-1];
-        var pos1    = path[st];
+        const pos0    = path[st-1];
+        const pos1    = path[st];
         nspaste(rg.P.pos, mat.dropPerpendicular(rg.S.pos, pos0, pos1));
         nspaste(rg.T.pos, pos0);
         //rg.P.p is unit vector interface

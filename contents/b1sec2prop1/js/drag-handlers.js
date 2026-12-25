@@ -26,8 +26,8 @@ function sets_A_v_forces_sliders() {
     ///interfaces for force hanles
     ///---------------------------------------------------
     ['B', 'C', 'D', 'E', 'F'].forEach((name, ix) => {
-        let nam1 = 'VVV'+ix;
-        rgX = sn(nam1, rg);
+        const nam1 = 'VVV'+ix;
+        const rgX = sn(nam1, rg);
         rgX.acceptPos =
             function (newVPos) {
                 return V2forceParams(newVPos, ix);
@@ -41,7 +41,7 @@ function sets_A_v_forces_sliders() {
 /// resets speed direction;
 ///=============================================================
 function v2params(newPos) {
-    var path_Av = mat.subV(newPos, rg.A.pos);
+    const path_Av = mat.subV(newPos, rg.A.pos);
     toreg('speeds')('vect', [path_Av]);
     toreg('speedsAracc')('vect', [path_Av]);
     return true;
@@ -52,27 +52,27 @@ function v2params(newPos) {
 ///returns true which means newPos is allowed,
 ///=============================================================
 function V2forceParams(newVPos, fix) {
-    var tstep               = rg.rgslid_dt.val;
-    var posB                = rg[['B', 'C', 'D', 'E', 'F'][fix]].pos;
-    var posS                = rg.S.pos;
-    var newBV               = mat.unitVector(mat.subV(newVPos, posB));
-    var bvNorm              = newBV.unitVec;
-    var newForceAbs         = newBV.abs;
-    var BS                  = mat.unitVector(mat.subV(posB, posS));
-    var bsNorm              = mat.scaleV(-1, BS.unitVec);
+    const tstep               = rg.rgslid_dt.val;
+    const posB                = rg[['B', 'C', 'D', 'E', 'F'][fix]].pos;
+    const posS                = rg.S.pos;
+    const newBV               = mat.unitVector(mat.subV(newVPos, posB));
+    const bvNorm              = newBV.unitVec;
+    const newForceAbs         = newBV.abs;
+    const BS                  = mat.unitVector(mat.subV(posB, posS));
+    const bsNorm              = mat.scaleV(-1, BS.unitVec);
 
     //-------------------------------------
     // //\\ gets abs value of lawConstant A
     //-------------------------------------
     //yes, we admit here that force law can be with an arbitrary power,
     //but for simplicity, write comments here for this power = 2,
-    let lawPower = rg.force.inarray[fix].lawPower;
-    var r2 = Math.exp(
+    const lawPower = rg.force.inarray[fix].lawPower;
+    const r2 = Math.exp(
                 -lawPower * Math.log(BS.abs)
                 );
     //newForceAbs = displacement = A/r^2 * 2dt^2  => A = move * r^2 / (2dt^2)
-    var dt22                = 0.5/(tstep*tstep)
-    let forceAbs = newForceAbs * dt22;
+    const dt22                = 0.5/(tstep*tstep)
+    const forceAbs = newForceAbs * dt22;
     let lawConstant         = forceAbs * r2;
     //-------------------------------------
     // \\// gets abs value of lawConstant A
@@ -89,8 +89,8 @@ function V2forceParams(newVPos, fix) {
 /// when dragging, changes initial distance: distance from A to S
 ///==============================================================
 function A2distanceToS(newAPos) {
-    var posS    = rg.S.pos;
-    var newAS   = mat.unitVector(mat.subV(newAPos, posS));
+    const posS    = rg.S.pos;
+    const newAS   = mat.unitVector(mat.subV(newAPos, posS));
     //A is too close to S, forbid this configuration
     return newAS.abs >= 1e-20;
 }

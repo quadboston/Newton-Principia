@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         $$, sDomF, stdMod, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
@@ -7,14 +7,14 @@
             createsLegend,
         },
     });
-    var clustersToUpdate_corollary = {};
+    const clustersToUpdate_corollary = {};
     return;
 
 
     ///this function is called from common-application-library,
     ///from full-app/dom/...
     function createsLegend() {
-        var mlegend = toreg('main-legend')();
+        const mlegend = toreg('main-legend')();
         createTables(mlegend);
     }
 
@@ -24,18 +24,19 @@
     //      slider;
     //=========================================
     function updatesLegend() {
-        var wwc = clustersToUpdate_corollary;
-        var stepIx = rg.stepIx.value;
+        const wwc = clustersToUpdate_corollary;
+        const stepIx = rg.stepIx.value;
 
         // for corollary 1:
-        var speed = rg.speeds.vect[stepIx-1];
+        const speed = rg.speeds.vect[stepIx-1];
+        let velocity;
         if (speed) {
-            var vx = speed[0].toFixed(3);
-            var vy = speed[1].toFixed(3);
-            var velocity = Math.sqrt(vx*vx + vy*vy).toFixed(3);
+            const vx = speed[0].toFixed(3);
+            const vy = speed[1].toFixed(3);
+            velocity = Math.sqrt(vx*vx + vy*vy).toFixed(3);
         }
         wwc.speed.innerHTML = velocity;
-        let perpendicular = rg.P.p.abs;
+        const perpendicular = rg.P.p.abs;
         wwc.SP.innerHTML = perpendicular.toFixed(3);
         wwc.vp.innerHTML = (perpendicular*velocity).toFixed(2);
     }
@@ -47,24 +48,24 @@
         //-----------------------------------------------------
         // //\\ corollary 1
         //-----------------------------------------------------
-        var tbc = mlegend.tb.corollary = $$
+        const tbc = mlegend.tb.corollary = $$
             .create('table')
             .addClass('main-legend corollary')
             .to(stdMod.legendRoot$)
             ();
 
-        var row = $$.create('tr')
+        let row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         makeCl(row, 'speed', 'velocity');
-        var row = $$.create('tr')
+        row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         makeCl(row, 'SP', 'perpendicular');
-        var row = $$.create('tr')
+        row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
-        var row = $$.create('tr')
+        row = $$.create('tr')
             .addClass('tostroke')
             .to(tbc)();
         makeCl(row, 'vp', 'velocity × perpendicular');
@@ -82,14 +83,14 @@
     ///Input:  mname = magnitude name, just an ID of a cell and
     ///        tip for the css-class
     function makeCl(row, mname, mcaption) {
-        var cssName = sDomF.toCssIdentifier(mname);
+        const cssName = sDomF.toCssIdentifier(mname);
 
         $$.create('td')
           .html(mcaption)
           .addClass('tostroke tocolor tobold tp-' + cssName)
           .to(row);
 
-        var c$ = $$.create('td')
+        const c$ = $$.create('td')
                    .addClass('value')
                    .addClass('tostroke tocolor tobold tp-'+cssName)
                    .to(row);

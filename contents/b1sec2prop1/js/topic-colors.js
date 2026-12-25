@@ -39,7 +39,7 @@
         }
 
         ///topic names elected
-        var tpel = {
+        const tpel = {
             proofColor,
             forceColor,
             time: infoColor,                       //Time slider
@@ -148,7 +148,7 @@
 
             "v": supplementColor,
         };
-        var p2_elected = ssD.P2_topicColors_elected?.(tpel);
+        const p2_elected = ssD.P2_topicColors_elected?.(tpel);
         if (p2_elected) {
             Object.assign(tpel, p2_elected);
         }
@@ -174,10 +174,10 @@
             //generates rg for all topics,
             //this code is a substitute of expand-config.js
             toreg(tpCamel)('pname', tpCamel);
-            var tpLowKey = sDomF.toCssIdentifier(tpCamel);
+            const tpLowKey = sDomF.toCssIdentifier(tpCamel);
             //compliments topicColors_repo from stuff created in this sconf,
             //topicColors_repo are based on non-Camel id,
-            var fck = topicColors_repo[tpLowKey] = tpel[tpCamel].concat();
+            const fck = topicColors_repo[tpLowKey] = tpel[tpCamel].concat();
             //compensates missing of "extend-confib" in engine core
             topicColors_repo_camel2col[tpCamel] = fck; //based on Camel Id
         });

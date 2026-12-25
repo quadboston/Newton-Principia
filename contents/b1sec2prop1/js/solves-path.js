@@ -19,16 +19,16 @@
     ///=================================================================
     function solvesTrajectoryMath__O() {
         //:study-pars
-        var sSteps          = rg.spatialSteps = Math.floor(sconf.timeRange
+        const sSteps          = rg.spatialSteps = Math.floor(sconf.timeRange
                               / rg.rgslid_dt.val);
-        var S               = rg.S.pos;
-        var path            = rg.path.pos;
-        var pathAracc       = rg.pathAracc.pos;
-        var impulses        = rg.impulses.vectors;
-        var impulsesAracc   = rg.impulsesAracc.vectors;
-        var freePath        = rg.freePath.pos;
-        var speeds          = rg.speeds.vect;
-        var speedsAracc     = rg.speedsAracc.vect;
+        const S               = rg.S.pos;
+        const path            = rg.path.pos;
+        const pathAracc       = rg.pathAracc.pos;
+        const impulses        = rg.impulses.vectors;
+        const impulsesAracc   = rg.impulsesAracc.vectors;
+        const freePath        = rg.freePath.pos;
+        const speeds          = rg.speeds.vect;
+        const speedsAracc     = rg.speedsAracc.vect;
 
         //:fixes lenghts to synch with new sSteps
         path.length         = Math.min(path.length, sSteps);
@@ -48,16 +48,16 @@
         //      time rg.slider_sltime.... set for lemma;
         //***********************************************
         {
-            var timeStep = rg.rgslid_dt.val;
+            const timeStep = rg.rgslid_dt.val;
             //pi = path index, we start here from poinit B:
-            for (pi = 1; pi < sSteps; pi++) {
+            for (let pi = 1; pi < sSteps; pi++) {
                 //====================================================
                 // //\\ recalls current and former speed placeholders
                 //====================================================
                 //takes speed from previous step
                 //===speed at A when pi = 1
-                var speed = speeds[pi-1];
-                var speedAracc = speedsAracc[pi-1];
+                const speed = speeds[pi-1];
+                const speedAracc = speedsAracc[pi-1];
                 //====================================================
                 // \\// recalls current and former speed placeholders
                 //====================================================
@@ -67,11 +67,11 @@
                 // //\\ speeds do change positions
                 //====================================
                 //speed contributes to the path increment
-                var step = [
+                const step = [
                     speed[0]*timeStep,
                     speed[1]*timeStep,
                 ];
-                var stepAracc = [
+                const stepAracc = [
                     speedAracc[0]*timeStep,
                     speedAracc[1]*timeStep,
                 ];
@@ -94,8 +94,8 @@
                 //force is applied)
                 if (pi > 1) {
                     ////"path > B" === C, or, D, or ...
-                    let formerSpeed = speeds[pi-2];
-                    let formerPath = path[pi-1];
+                    const formerSpeed = speeds[pi-2];
+                    const formerPath = path[pi-1];
                     //this thing index shifted by two units:
                     freePath[pi-2] = [
                         formerPath[0]+formerSpeed[0]*timeStep,
@@ -111,24 +111,24 @@
                 // //\\ calculates forces
                 //====================================
                 //calculates vectors to center S
-                var x = path[pi][0];
-                var y = path[pi][1];
-                var rx = S[0] - x;
-                var ry = S[1] - y;
-                var r2 = rx*rx + ry*ry;
-                var r = Math.sqrt(r2);
-                var rux = rx/r;
-                var ruy = ry/r;
+                const x = path[pi][0];
+                const y = path[pi][1];
+                const rx = S[0] - x;
+                const ry = S[1] - y;
+                const r2 = rx*rx + ry*ry;
+                const r = Math.sqrt(r2);
+                const rux = rx/r;
+                const ruy = ry/r;
                 //calculate vector to center S
 
                 //applies force law
-                let { lawPower, lawConstant } = rg.force.inarray[pi < 6 ? pi-1 : 4];
-                var forceByDistance = Math.exp(lawPower * Math.log(r));
-                var forceAbs = lawConstant * forceByDistance;
+                const { lawPower, lawConstant } = rg.force.inarray[pi < 6 ? pi-1 : 4];
+                const forceByDistance = Math.exp(lawPower * Math.log(r));
+                const forceAbs = lawConstant * forceByDistance;
                  //speed impuls of force over double-time-step
-                var fx = forceAbs * rux
+                const fx = forceAbs * rux
                     * timeStep*2;
-                var fy = forceAbs * ruy
+                const fy = forceAbs * ruy
                     * timeStep*2;
 
                 //impulses begin with point B and, naturally,
@@ -137,10 +137,10 @@
                 {
                     //now, makes force impulsesAracc[ pi-1 ]
                     //normal to original force
-                    let orts = mat.unitAndNormal(impulses[pi-1]);
-                    let df = -forceAbs *
+                    const orts = mat.unitAndNormal(impulses[pi-1]);
+                    const df = -forceAbs *
                              rg.forceAracc.tangentialForcePerCentripetal_fraction;
-                    var fAracc = [df * orts.normal[0], df * orts.normal[1]];
+                    const fAracc = [df * orts.normal[0], df * orts.normal[1]];
 
                     //adds normal accelerating component to "legacy impulse"
                     impulsesAracc[pi-1] = [fx+fAracc[0], fy+fAracc[1]];

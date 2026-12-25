@@ -20,7 +20,7 @@ function init_conf() {
     // //\\ app view parameters
     //      ,in svg or media space,
     //----------------------------------
-    var activeAreaOffsetOnPictureY = 0;
+    const activeAreaOffsetOnPictureY = 0;
     //  lemma-model coordinate y
     //  -1 if it goes in opposite-to-screen
     //      direction starting from
@@ -53,13 +53,13 @@ function init_conf() {
     //----------------------------------------------------
     // //\\  prepares sconf data holder
     //----------------------------------------------------
-    let initialTimieStep = sconf.initialTimieStep;
-    let dtMin = 0.08;
-    let stepsRange = 14;
-    let timeRange = stepsRange*initialTimieStep;
-    let numberOfManyBases = stepsRange*2;
-    let timeStepOfManyBases = initialTimieStep/4;
-    let unitlessMinTime = 1.000001;
+    const initialTimieStep = sconf.initialTimieStep;
+    const dtMin = 0.08;
+    const stepsRange = 14;
+    const timeRange = stepsRange*initialTimieStep;
+    const numberOfManyBases = stepsRange*2;
+    const timeStepOfManyBases = initialTimieStep/4;
+    const unitlessMinTime = 1.000001;
 
     fconf.DRAGGER_TOLERANCE = 10; // distance where crosshair appears
     //affects drag hanldes in p1

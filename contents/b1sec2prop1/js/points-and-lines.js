@@ -9,9 +9,9 @@
     });
     const decor = sn('decor', stdMod);
     const shapesConf = sn('shapes', sconf);
-    var theor2corollary = fconf.sappId === 'b1sec2prop2' ?
+    const theor2corollary = fconf.sappId === 'b1sec2prop2' ?
         'logic_phase--corollary' : 'logic_phase--none';
-    var theor1corollary = fconf.sappId === 'b1sec2prop2' ?
+    const theor1corollary = fconf.sappId === 'b1sec2prop2' ?
         'logic_phase--none' : 'logic_phase--corollary';
     return;
 
@@ -27,9 +27,9 @@
         const tpel = stdMod.electsTopicColors();
 
         //lemma modes
-        var theor1proof = fconf.sappId === 'b1sec2prop2' ?
+        const theor1proof = fconf.sappId === 'b1sec2prop2' ?
             'logic_phase--none' : 'logic_phase--proof';
-        var lemmaModes = fconf.sappId === 'b1sec2prop2' ?
+        const lemmaModes = fconf.sappId === 'b1sec2prop2' ?
             'logic_phase--proof logic_phase--corollary' :
             'logic_phase--proof';
 
@@ -41,7 +41,7 @@
         //      A,B are special d8d points,
         //      in model space
         //------------------------------------
-        var firstSteps_conf = {
+        const firstSteps_conf = {
             A: { decStart: -2, decEnd: 1111111111,
                     draggableX: true, draggableY: true,
                   },
@@ -53,7 +53,7 @@
         //----------------------------------------------------
         // //\\ proof points initial settings
         //----------------------------------------------------
-        var CDEF_conf = {
+        const CDEF_conf = {
             //"rg" [ 'B', 'C', 'D', 'E', 'F' ].pos <-- path[ ix + 1 ]
             C: {
                     decStart: 6,
@@ -83,8 +83,9 @@
         //----------------------------------------------------
         // //\\ theor 2 coroll. path decor
         //----------------------------------------------------
+        let prime_conf = {};
         if (fconf.sappId === 'b1sec2prop2') {
-            var prime_conf = {
+            prime_conf = {
                 Cprime: {
                     caption: "C′",
                     decStart: decor.C.decStart,
@@ -101,14 +102,12 @@
                     cssClass: 'logic_phase--corollary',
                 },
             };
-        } else {
-            prime_conf = {};
         }
         //----------------------------------------------------
         // \\// theor 2 coroll. path decor
         //----------------------------------------------------
 
-        var middleSteps_conf = {
+        const middleSteps_conf = {
             // //\\ c,d,e,f
             c: {
                 caption: '𝑐',
@@ -145,7 +144,7 @@
         }
         // \\// c,d,e,f
 
-        var forceTip_conf = {
+        const forceTip_conf = {
             //double sagitta layed down from point B
             V: { decStart: -2, decEnd: 1111111,
                     cssClass: 'logic_phase--corollary',
@@ -161,7 +160,7 @@
                   },
         };
 
-        var mixedSteps_conf = {
+        const mixedSteps_conf = {
             S: {
                     decStart: -2,      //always visible
                     letterAngle: -90,
@@ -201,10 +200,10 @@
         };
         ['B', 'C', 'D', 'E', 'F'].forEach((pname, ix) => {
             //tips of forces
-            let nam1 = 'VVV'+ix;
+            const nam1 = 'VVV'+ix;
 
-            let doPaintPname = false;
-            let pcolor = tpel.force;
+            const doPaintPname = false;
+            const pcolor = tpel.force;
             //tips of foreces (double sagittas)
             mixedSteps_conf[nam1] = {
                 doPaintPname,
@@ -224,7 +223,7 @@
             const point = decor[propKey];
             const pointRack = originalPoints[propKey] = {};
             Object.keys(point).forEach(pointKey => {
-                let pointProp = point[pointKey];
+                const pointProp = point[pointKey];
                 pointRack[pointKey] = pointProp;
             });
         });
@@ -233,10 +232,10 @@
         // //\\ equalizing points in decor and rg
         //---------------------------------------------------
         eachprop(decor, (dec, pname) => {
-            rgElem = sn(pname, rg);
+            const rgElem = sn(pname, rg);
             rgElem.pname = pname;
             rgElem.isPoint = true;
-            var doPaintPname = has(dec, 'doPaintPname') ?
+            const doPaintPname = has(dec, 'doPaintPname') ?
                                dec.doPaintPname : true;
             Object.assign(dec, {
                 doPaintPname,
@@ -254,7 +253,7 @@
         //******************************
         // //\\ lines config
         //******************************
-        var linesConf = [
+        let linesConf = [
 
             { nam: ['A', 'v'],
               decStart: -2,
@@ -408,12 +407,12 @@
         }
 
         linesConf.forEach(ln => {
-            let linesArrElem = {};
+            const linesArrElem = {};
             sconf.linesArray.push(linesArrElem);
             const lineName = ln.nam[0]+ln.nam[1];
             const lineConf = linesArrElem[lineName] = {};
             //equalizing rg, decor elements and lineConf,
-            let rgElem = decor[lineName] = sn(lineName, rg);
+            const rgElem = decor[lineName] = sn(lineName, rg);
             rgElem.pname = lineName;
             rgElem.pivotNames = [ln.nam[0], ln.nam[1]];
             rgElem.isPoint = false;
@@ -429,10 +428,10 @@
             })
             ///if there is not explicit decStart in the line element, then
             ///decStart in extracted from the directional point of the line segment
-            var decStart = has(ln, 'decStart') ?
+            const decStart = has(ln, 'decStart') ?
                 ln.decStart : rg[ln.nam[1]].decStart;
             ///the same procedure happens with "end" setting
-            var decEnd = has(ln, 'decEnd') ?
+            const decEnd = has(ln, 'decEnd') ?
                 ln.decEnd : rg[ln.nam[1]].decEnd;
             rgElem.decStart = decStart;
             rgElem.decEnd = decEnd;
@@ -527,14 +526,14 @@
             ['A', 'B', 'C', 'V'],   //ABCV
             ['D', 'E', 'F', 'Z'],   //DEFZ
         ].forEach(pNames => {
-            var pName = pNames.join('');
-            var rgElem = shapesConf[pName] = toreg(pName)();
+            const pName = pNames.join('');
+            const rgElem = shapesConf[pName] = toreg(pName)();
             rgElem.pivotNames = pNames;
             rgElem.cssClass = 'tostroke thickable hidee ' + theor1corollary;
             rgElem.undisplay = true;
             decor[pName] = rgElem;
             //lead Point defines range and ix
-            var leadPoint = 2;
+            const leadPoint = 2;
             rgElem.decStart = rg[pNames[leadPoint]].decStart;
             rgElem.decEnd = rg[pNames[leadPoint]].decEnd;
         });
@@ -551,14 +550,14 @@
             ['S', 'D', 'e',],   //SDe
             ['S', 'E', 'f',],   //SEf
         ].forEach(pNames => {
-            var pName = pNames.join('');
-            var rgElem = shapesConf[pName] = toreg(pName)();
+            const pName = pNames.join('');
+            const rgElem = shapesConf[pName] = toreg(pName)();
             rgElem.pivotNames = pNames;
             //expands-conf.js adds "hidee" to points and lines only
             rgElem.cssClass = 'thickable tofill hidee logic_phase--proof ' + theor2corollary;
             rgElem.undisplay = true;
             decor[pName] = rgElem;
-            var lp = rg[pNames[2]];
+            const lp = rg[pNames[2]];
             rgElem.decStart = lp.decStart;
             rgElem.decEnd = lp.decEnd;
         });
@@ -568,12 +567,12 @@
         [
             ['S', 'B', 'Cprime',],  //SBCprime
         ].forEach(pNames => {
-            var pName = pNames.join('');
-            var rgElem = shapesConf[pName] = toreg(pName)();
+            const pName = pNames.join('');
+            const rgElem = shapesConf[pName] = toreg(pName)();
             rgElem.pivotNames = pNames;
             rgElem.cssClass = 'thickable tofill hidee ' + theor2corollary;
             rgElem.undisplay = true;
-            var lp = rg[pNames[pNames.length-1]];
+            const lp = rg[pNames[pNames.length-1]];
             decor[pName] = rgElem;
             rgElem.decStart = lp.decStart;
             rgElem.decEnd = lp.decEnd;
