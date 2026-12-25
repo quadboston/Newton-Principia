@@ -161,8 +161,10 @@
             //nothing is plotted while the orbit is unsolvable, so the y
             //axis keeps its range from when the orbit was last solvable
             if (solvable) {
-                lastSolvableGraphYRange =
-                    { yMin: graphArg.yMin, yMax: graphArg.yMax };
+                lastSolvableGraphYRange = {
+                    yMin: graphArg.yMin,
+                    yMax: graphArg.yMax,
+                };
             } else if (lastSolvableGraphYRange) {
                 Object.assign(graphArg, lastSolvableGraphYRange);
             }
