@@ -1,9 +1,6 @@
 // //\\// Application core-events setup
 (function () {
     var {
-        sn, $$,
-        has, haz,
-        sapp, fapp,
         fconf, sconf,
         fmethods,
         stdMod,
@@ -12,7 +9,6 @@
         ssF, ssD,
         sDomN,
         sDomF,
-        userOptions
     } = window.b$l.apptree({
     });
 
@@ -21,7 +17,6 @@
     fmethods.does_set_next_lemma_button_event    = does_set_next_lemma_button_event;
     fmethods.fullResize             = fullResize;
     fmethods.attachWeelToDomEl      = attachWeelToDomEl;
-    fmethods.executeCapturedState   = executeCapturedState;
     return;
 
 
@@ -60,8 +55,6 @@
 
         var mList = fconf.sappId2lemmaDef[fconf.sappId];
         let allowedIx = mList.allowedIx;
-        //sapp.ix
-        //todm get rid of sapp.ix; this is a poor naming;
         var next = direction === 'right' ? next = allowedIx + 1 : allowedIx - 1;
         if (next >= fconf.ix2lemmaDefAllowed.length || next < 0 ||
             fconf.ix2lemmaDefAllowed[next].sappId === 'home-pane'
@@ -69,34 +62,21 @@
             pager$.addClass('non-displayed');
         } else {
             var nextSapp = fconf.ix2lemmaDefAllowed[next];
-            var fullCaption = nextSapp.book + '. ' + nextSapp.caption;
 
             var newLoc = window.location.pathname + '?conf=' +
                 'sappId=' + nextSapp.sappId +
-                ',logic_phaseId=claim,aspectId=english';
+                ',logic_phaseId=claim,aspectId=' + ns.DEFAULT_ASPECT_ID;
 
-            if (fconf.appDecor.putTextDescriptionIntoTopNavigationArrows) {
-                var wwFullCaption = direction === 'right' ? fullCaption : fullCaption + ' ';
-            } else {
-                var wwFullCaption = '';
-            }
             pager$.html(direction === 'right' ?
                 '<img alt="forward arrow" src="' + fconf.engineImg +
-                '/right-page-triangle.svg"> ' +
-                wwFullCaption :
-                wwFullCaption + '<img alt="back arrow"' +
-                                'src="' + fconf.engineImg + '/back-arrow-link.svg">');
+                '/right-page-triangle.svg"> ' :
+                '<img alt="back arrow" src="' + fconf.engineImg +
+                '/back-arrow-link.svg">');
 
             pager$.attr('title', "Go to " + nextSapp.caption);
             pager$.removeClass('non-displayed');
-            ///this did work but anchor works better
             pager$.on('click', function () {
-                const match = newLoc.match(/sappId=([^,]+)/);
-                if (match) {
-                    newLoc = newLoc.replace(/aspectId=[^,]*/, `aspectId=${ns.DEFAULT_ASPECT_ID}`);
-                }
                 window.location = newLoc;
-                return false;
             });
         }
     }
@@ -123,7 +103,6 @@
             if (!validated) return;
 
             rg.media_scale.value = newScale;
-            rg.media_scale.stdMod = stdMod;
             ssF.setsZoom(newScale); // resets applic. state to new scale
             rg.media_scale.modPos_2_GUI();
 
@@ -209,7 +188,6 @@
 
             // apply scale same as wheelHandler
             rg.media_scale.value = newScale;
-            rg.media_scale.stdMod = stdMod;
             ssF.setsZoom(newScale);
             rg.media_scale.modPos_2_GUI();
 
@@ -252,15 +230,7 @@
 
         function stopAftershocks(ev) {
             ev.preventDefault();
-            //this.event.cancelBubble = true;
-            //historical? https://developer.mozilla.org/en-US/docs/Web/API/Event/cancelBubble
-            //very good: https://javascript.info/bubbling-and-capturing
-            if (ev.stopImmediatePropagation) {
-                ////missed on Android 2.?.?
-                ev.stopImmediatePropagation(); //IE9+
-            } else {
-                ev.stopPropagation();
-            }
+            ev.stopImmediatePropagation();
         };
     }
     ///wheel

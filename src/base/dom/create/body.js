@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, $$, haz, userOptions,
+        ns, $$, userOptions,
         fapp, sapp, sDomN, html, fconf,
     } = window.b$l.apptree({
     });
@@ -58,8 +58,6 @@
         //==========================================
 
 
-        //todm: must be appMode
-
         //==================================================
         // //\\ page master menu
         //==================================================
@@ -68,17 +66,9 @@
 
         //pageNavTopBar
         var navBar$ =
-            sDomN.pageNavTopBar$ =
             $$.create('div').addClass('page-top-nav-bar')
             .to(fapp.fappRoot$)
             ;
-        //==================================================
-        // //\\ builds home button
-        //==================================================
-        //==================================================
-        // \\// builds home button
-        //==================================================
-
         //==================================================
         // //\\ builds drop down button
         //==================================================
@@ -91,7 +81,7 @@
                 .create('div')
                 .addClass("master-pagination-btn return-to-lemma-button")
                 .on('click', function () {
-                    return landingPage8Options_click();
+                    landingPage8Options_click();
                  })
             );
         //==================================================
@@ -99,7 +89,7 @@
         //==================================================
 
         navBar$
-            .append(sDomN.middleNavBar$ = $$.create('div').addClass('middle-subnav-bar')
+            .append($$.create('div').addClass('middle-subnav-bar')
                 //==================================================
                 // //\\ site menu: builds lemmas' navigator
                 //==================================================
@@ -139,7 +129,7 @@
         // //\\ application version label
         //==================================================
         $$.create('div')
-            .to(fapp.fappRoot$) //document.body )
+            .to(fapp.fappRoot$)
             .addClass('test-version')
             .css('position', 'absolute')
             .css('bottom', '10px')
@@ -161,7 +151,7 @@
                 </div>
                 <div class="trigger-content content-list">
                    <div class='scrollable-content'> <!-- only scrolls when page is short -->
-        `;//rid content-book-title, content-book-title left-home- button
+        `;
         coreText += `<br>
                 <div>
 					<div class="lemma-item-title go-to-front-page"
@@ -187,7 +177,6 @@
     ///if not, then closes list,
     function stepUp(el) {
         if (!el || !el.className || typeof el.className !== 'string') {
-            ////c cc( 'reached the top of dom tree' );
             let b = document.body.querySelector(
                 '.master-pagination-btn.home-button div');
             $$.wrap(b).removeClass('isopen').addClass('isclosed');
@@ -227,11 +216,6 @@
 
             document.body.style.overflow = 'hidden';
             $$.wrap(document.body).removeClass('contents');
-            //todm patch
-            let sce$ = haz(sDomN, 'simSScene$');
-            if (sce$) {
-                sce$.css('display', 'inline-block');
-            }
         }
     }
 })();

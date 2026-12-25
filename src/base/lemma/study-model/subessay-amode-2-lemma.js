@@ -99,7 +99,7 @@
         }
 
         // every tab starts with the book's diagram behind the model
-        if (haz(stdMod.imgRk, 'hasImage')) {
+        if (stdMod.imgRk.hasImage) {
             sDomF.detected_user_interaction_effect('doUndetected');
         } else {
             // without the book's diagram there is nothing for interaction

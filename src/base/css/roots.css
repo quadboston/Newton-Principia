@@ -18,7 +18,6 @@
     --SHUTTLE_COLOR : rgba(150, 175, 200);
     --SHUTTLE_COLOR_FAINT : rgba(150, 175, 200, 0.4);
     --SHUTTLE_BG_COLOR : rgba(245, 245, 255);
-    --helpBoxOpacity : 1; /* todo: was fconf.appDecor.helpBox_opacity0 ? 0 : 1; but why? */
 
     --font-serif : 'Times New Roman', serif;
     --font-sans : 'Arial', sans-serif;

@@ -15,28 +15,13 @@
         //==============================================================
         // //\\ essay and media panes
         //==============================================================
-        for (wx = 0; wx < 2; wx++) {
-            if ((wx === 0 && fconf.ESSAY_PANE_IS_BEFORE_MEDIA_IN_HTML) ||
-                (wx === 1 && !fconf.ESSAY_PANE_IS_BEFORE_MEDIA_IN_HTML)) {
-                // //\\ creates essaion pane
-                //      "essaion superroot"
-                var wCls = 'bsl-text-widget';
-                if (fconf.attach_menu_to_essaion_root) {
-                    wCls += ' leftside-menuholder';
-                }
-                sDomN.essaionsRoot$ = $$.create('div')
-                    .addClass(wCls)
-                    .to(fapp.fappRoot$)
-                    ;
-                // \\// creates essaion pane
-            } else {
-                //: creates media superroot
-                sDomN.simSScene$ = $$.create('div')
-                    .addClass('bsl-sim-superscene')
-                    .to(fapp.fappRoot$)
-                    ;
-            }
-        }
+        sDomN.essaionsRoot$ = $$.create('div')
+            .addClass('bsl-text-widget leftside-menuholder')
+            .to(fapp.fappRoot$);
+        //: creates media superroot
+        sDomN.simSScene$ = $$.create('div')
+            .addClass('bsl-sim-superscene')
+            .to(fapp.fappRoot$);
         //==============================================================
         // \\// essay and media panes
         //==============================================================

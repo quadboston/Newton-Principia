@@ -1,24 +1,23 @@
 (function () {
     var {
-        ns, $$, cssp, has,
+        ns, $$,
         fapp, fconf, sconf,
         fmethods,
         sDomF, sDomN,
         amode,
         ssF,
         stdMod, rg,
-        essays, rgtools,
+        rgtools,
     } = window.b$l.apptree({});
     fmethods.populate_mediaSuperRoot = populate_mediaSuperRoot;
     fmethods.cre__medRootDetails = cre__medRootDetails;
-    var actuallyLoaded = 0;
     return;
 
 
     //=========================================================
     /// create LemmaDom
     //=========================================================
-    function populate_mediaSuperRoot(bgImagesAreLoaded_cb) {
+    function populate_mediaSuperRoot() {
         //--------------------------
         // //\\ top media controls
         //--------------------------
@@ -39,7 +38,6 @@
             .addClass('change-tools-button')
             .html("tools")
             .to(topMediaControls$())
-            //.css( 'display', 'block' )
             .on('click', () => {
                 rgtools.value = rgtools.value === 'on' ? 'off' : 'on';
                 if (rgtools.value === 'on') {
@@ -57,25 +55,6 @@
         //..........................
 
         //..........................
-        // //\\ change model data button
-        //..........................
-        if (sconf.enableDataFunctionsRepository) {
-            $$
-                .create('div')
-                .addClass('change-model-data-button')
-                .html("data options")
-                .to(topMediaControls$())
-                //.css( 'display', 'block' )
-                .on('click', () => {
-                    stdMod.toggleData?.();
-                })
-                ;
-        }
-        //..........................
-        // \\// change model data button
-        //..........................
-
-        //..........................
         // //\\ sets capture button
         //..........................
         if (sconf.enableCapture) {
@@ -84,7 +63,6 @@
                 .addClass('capture-button')
                 .html("capture")
                 .to(topMediaControls$())
-                //.css( 'display', 'block' )
                 .on('click', () => {
                     if (sDomN.captureButton$.getHtml().indexOf('capture') > -1) {
                         //------------------------------------------------
@@ -152,7 +130,7 @@
         // \\// sets studylab button
         //..........................
 
-        sDomN.idleHelpButton$ = $$
+        var idleHelpButton$ = $$
             .create('img')
             .addClass("model-help") //todm ... non-elegant ... spread of CSS
             .attr('src', fconf.engineImg + "/lightbulb.svg")
@@ -160,10 +138,10 @@
             .to(wwHelpOnTop$())
             ;
         if (ns.has(fconf.appDecor, 'idleHelpButtonTooltip')) {
-            sDomN.idleHelpButton$.attr('title', fconf.appDecor.idleHelpButtonTooltip);
+            idleHelpButton$.attr('title', fconf.appDecor.idleHelpButtonTooltip);
         }
 
-        sDomN.helpBoxText$ = $$
+        $$
             .create('span')
             .addClass("help-box__text")
             .html(fconf.appDecor.helpButtonCaption)
@@ -175,79 +153,15 @@
     }
 
 
+    //Loads the book's picture. The app start waits for it, so an empty
+    //picture is loaded where there is none.
     function cre__medRootDetails(bgImagesAreLoaded_cb) {
-        createsMediaRoot(bgImagesAreLoaded_cb);
-    }
-
-
-    function createsMediaRoot(bgImagesAreLoaded_cb) {
-        //..............................
-        // //\\ study image and submodel
-        //..............................
-        //top mode CSS: bsl-approot logic_phase--claim aspect--video
-        var imgCss = 'bsl-bg-image';
-
-        // //\\ hides all media before visualizing in relevant egreg-GUI
-        var css = `
-            .${cssp}-approot .${imgCss},
-        `;
-        // \\// hides all media before visualizing in relevant egreg-GUI
-
-        //todo img load scenarios: remove timeout from load/resize ...
-        ns.eachprop(essays, (theor, tkey) => {
-            ns.eachprop(theor, (essay, akey) => {
-                essay.subessays.forEach(() => {
-                    ///============================================================
-                    /// does images and CSS-visibility-machine for root of subessay,
-                    ///      meaningly: only for first subessay,
-                    ///============================================================
-                    var imgRk = stdMod.imgRk;
-                    if (has(imgRk, 'src')) return;
-                    imgRk.src = stdMod.imgRk.srcParsed;
-                    var cssId = imgRk.cssId;
-
-                    if (!imgRk.onloadStarted) {
-                        imgRk.onloadStarted = true;
-                        imgRk.dom$().onload = function () {
-                            if (1 === ++actuallyLoaded) {
-                                ////assumes that stdMod has bg. image to download
-                                //setTimeout( bgImagesAreLoaded_cb, 1000 );
-                                //without this call, app landing must crash:
-                                bgImagesAreLoaded_cb();
-                            }
-                        };
-                        imgRk.dom$
-                            .addClass(imgCss + ' ' + cssId)
-                            .attr('draggable', 'false')
-                            .to(stdMod.simScene)
-                            .attr('src', imgRk.src)
-                            ;
-                    }
-
-
-                    //***************************************************************
-                    // //\\ makes s ubmodel visible in relevant egreg-GUI
-                    //      the first css is for image,
-                    //      the second is for svg,
-                    //***************************************************************
-                    var ww = `.${cssp}-approot.logic_phase--${tkey}.aspect--${akey}`;
-                    css += `
-                        ${ww} .${cssId} {
-                            display :inline;
-                        }
-                    `;
-                    //***************************************************************
-                    // \\// makes s ubmodel visible in relevant egreg-GUI
-                    //***************************************************************
-                });
-            });
-        });
-        ns.globalCss.add(css);
-        //..............................
-        // \\// study image and s ubmodel
-        //..............................
-
-        //.disabled ... effect is too strong
-        //std Mod.mmedia$.e( 'mouseover', sDomF.detected_user_interaction_effect );
+        const { imgRk } = stdMod;
+        imgRk.dom$().onload = bgImagesAreLoaded_cb;
+        imgRk.dom$
+            .addClass('bsl-bg-image')
+            .attr('draggable', 'false')
+            .to(stdMod.simScene)
+            .attr('src', imgRk.src);
     }
 })();

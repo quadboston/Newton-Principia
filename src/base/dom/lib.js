@@ -1,12 +1,10 @@
 //\\// Application Entry
 (function () {
     var {
-        sn,
         $$,
-        ssF, ssD,
+        ssD,
         sDomN,
         sData,
-        stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
             createButton,
@@ -21,13 +19,13 @@
         clickCallback,          //real callback
         cssText,
     }) {
-        var butt = ssD.lastPopupButton =
+        return ssD.lastPopupButton =
             sData[buttonUniversalId] = { dom$: $$.create('div')
             .addClass(buttonUniversalId)
             .cssText(cssText)
             .to(sDomN.simSScene$)
             .on('click', (ev) => {
-                clickCallback && clickCallback(ev);
+                clickCallback(ev);
             })
             .append($$.create('div')
                    .css('position', 'relative')
@@ -36,11 +34,5 @@
                    .html(caption)
             )
         }
-
-        var unlockButton = sn('unlockButton', stdMod);
-        unlockButton[buttonUniversalId] = function (doUnlock) {
-            butt.dom$.css('display', doUnlock ? 'block' : 'none');
-        }
-        return butt;
     }
 })();

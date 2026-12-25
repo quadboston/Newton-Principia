@@ -33,7 +33,6 @@
         doDisplayPageTopNavigatMenu: true,
         lemmaHasHomeButton: true,
         homeButtonName: 'Contents',
-        logic_phaseTab_nonClickable: false,
 
         //:data
         svgNS: ns.svgNS,
@@ -60,8 +59,6 @@
         MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD: 790,
 
         model_float_dir: 'right', //vs left
-        ESSAY_PANE_IS_BEFORE_MEDIA_IN_HTML: true,
-        attach_menu_to_essaion_root: true,
 
         LEFT_SIDE_MENU_WIDTH: 40, //px
         LEFT_SIDE_MENU_OFFSET_X: 20, //px
@@ -120,11 +117,7 @@
                                         '</ul>',*/
             helpButtonCaption: 'Hover over the diagram or text to interact',
 
-            //todm: this disables functionality ... not only CSS:
-            helpBox_opacity0: false,
             idleHelpButtonTooltip: 'Get Help',
-
-            putTextDescriptionIntoTopNavigationArrows: false,
         },
     };
     //====================================================

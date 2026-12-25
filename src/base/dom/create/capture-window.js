@@ -1,8 +1,8 @@
 (function () {
     var {
         ns, $$,
-        ssF, sDomN, fapp,
-        stdMod, amode,
+        sDomN, fapp,
+        stdMod,
     } = window.b$l.apptree({
         sDomFExportList: {
             createsCaptureWindow,
@@ -73,7 +73,7 @@
                 .css('top', top + 'px')
                 ;
         };
-        var dom$ = fapp.captureWind.dom$ = $$
+        var dom$ = $$
             .create('textarea')
             .attr('disabled', '')
             .to(sDomN.topMediaControls$)
@@ -90,20 +90,5 @@
             font-size   : 11px;
             z-index     : 1111111;
         `;
-        /*
-        window.addEventListener( 'keydown', function ( event ) {
-            if( event.ctrlKey && event.shiftKey &&
-                'abcdefghijklmnopqrstuvxyz'.charAt( event.keyCode - 65 ) === 'e' ) {
-                debWind.style.display === 'none' ?
-                    debWind.style.display = 'block' :
-                    debWind.style.display = 'none';
-            }
-        });
-        ns.d( "To save this log to clipboard, try:\n" +
-              "highlight with Ctrl+A and then copy with Ctrl+C\n" +
-              "Click on this text log before highlighting it to set focus on it\n" +
-              "and to exclude irrelevant text.\n\n"
-        );
-        */
     };
 })();

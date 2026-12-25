@@ -12,15 +12,13 @@
 (function () {
     var {
         ns, $$,
-        haz,
-        sconf, fconf,
+        sconf,
         fapp,
         ssF,
         sDomF, sDomN,
         stdMod, amode,
         wrkwin,
         essays,
-        toreg,
         userOptions
     } = window.b$l.apptree({
     });
@@ -49,8 +47,6 @@
         do_select_leaf__localfun(submItem.leafRk, !'amodel2app_8_extraWork');
 
         //:sets up aspect menu
-        //skip this, possibly does duplicate job,
-        //do_select_leaf__localfun( submItem.leafRk, !!'amodel2app_8_extraWork' );
         //do only CSS job:
         let lRk = sconf.asp8theor_menus.aspect.duplicates[amode.aspect].leafRk;
         lRk.li$.addClass('chosen');
@@ -65,23 +61,15 @@
         //teaf$ is one of the top-leafs of menu
         sDomN.teafs$ = {};
 
-        if (fconf.attach_menu_to_essaion_root) {
-            var leftSide_menuRotator$ = $$.create('div')
-                .addClass('left-side-menu-rotator')
-                .to(sDomN.essaionsRoot$);
-        }
+        var leftSide_menuRotator$ = $$.create('div')
+            .addClass('left-side-menu-rotator')
+            .to(sDomN.essaionsRoot$);
 
         ['aspect', 'logic_phase'].forEach(function (mcat_id) {
             sDomN.teafs$[mcat_id] = $$.create('div')
                 .addClass('menu-teaf ' + mcat_id)
-                .to(fconf.attach_menu_to_essaion_root ?
-                    (mcat_id === 'aspect' ? leftSide_menuRotator$ : sDomN.essaionsRoot$) :
-                    sDomN.menu);
+                .to(mcat_id === 'aspect' ? leftSide_menuRotator$ : sDomN.essaionsRoot$);
         });
-
-        if (haz(fconf, 'logic_phaseTab_nonClickable')) {
-            sDomF.makes_logic_phaseTab_nonClickable();
-        }
     }
 
 
@@ -128,7 +116,6 @@
     /// builds its togglable-menu-tab;
     /// makes tab's components button;
     function make_menu_leaf__onceLocFun(leafRk) {
-        var scat_id     = leafRk.scat_id;   //sub category: logic_phase or aspect
         var mcat_id     = leafRk.mcat_id;   //main category: logic_phase or aspect
         var caption     = leafRk.caption;
         var studylab    = leafRk.studylab;
@@ -138,24 +125,19 @@
         // //\\ fluid-html part
         // //\\ video-button placeholder
         //------------------------------
-        //if( mcat_id === 'logic_phase' ) {
         ///this thing participate in creation placeholder inside
         ///logic_phase tab-tags-buttons
         var iconClass = 'videoicon-placeholder' +
             (mcat_id === 'aspect' ? '-aspect' : '');
-        var videoPlaceholder$ = toreg(iconClass)(scat_id,
-            $$
+        var videoPlaceholder$ = $$
             .create('div')
             .addClass(iconClass)
-            //:can put this css into fapp.css.js
-            //:while no specific place exist
             .css('display', 'inline-block')
             .css('position', 'relative')
             .css('top', '2px')
             .css('padding-right', '4%')
             .css('padding-left', '0%')
-            .css('height', '10px')
-        )(scat_id);
+            .css('height', '10px');
         //------------------------------
         // \\// video-button placeholder
         // \\// fluid-html part
@@ -174,9 +156,8 @@
             .on('mouseover', ()=>{ decor$.addClass('hovered') })
             .on('mouseleave', ()=>{ decor$.removeClass('hovered') })
             .on('click', function () {
-                //console.log(leafRk.mcat_id + ' ' + leafRk.scat_id);
                 let update = updateURL(leafRk.mcat_id, leafRk.scat_id)
-                if (update && (mcat_id !== 'logic_phase' || !fconf.logic_phaseTab_nonClickable)) {
+                if (update) {
                     //:todm: it is not clear why this is required, and why flag
                     //:'chosen' is not cleared up downstream automatically
                     let mid = mcat_id;
@@ -256,9 +237,6 @@
         var mcat_id         = leafRk.mcat_id;
         var decorOfShuttle$ = leafRk.decorOfShuttle$;
         var essay           = essays[amode.logic_phase][amode.aspect];
-
-        //todm: with this lemma 2 looks bad ... why? ... missed resize?
-        //if( amode[ mcat_id ] === scat_id ) return; //click is idempotent
 
         //==================================================
         // does cleanup before change

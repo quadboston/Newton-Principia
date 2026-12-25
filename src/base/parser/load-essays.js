@@ -144,9 +144,8 @@
         } else {
             rg.detected_user_interaction_effect_DONE = true;
         }
-        imgRk.cssId = 'bg0';
         imgRk.hasImage = !!image;
-        imgRk.srcParsed = image ?
+        imgRk.src = image ?
             `${fconf.pathToContentSite}/contents/${fconf.sappId}/img/${image}` :
             fconf.engineImg + '/empty.png';
     }
