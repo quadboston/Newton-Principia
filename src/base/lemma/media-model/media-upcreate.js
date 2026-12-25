@@ -6,6 +6,7 @@
     } = window.b$l.apptree({
         ssFExportList: {
             media_upcreate_generic,
+            updatesSubessay,
         },
     });
     return;
