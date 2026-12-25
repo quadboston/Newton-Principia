@@ -8,8 +8,9 @@
     return;
 
 
-    // Sets rg.speeds.vect, the velocities after A, B, C, ..., and
+    // Sets
     //   rg.solution.path       points A, B, C, ...
+    //   rg.solution.speeds     velocities after A, B, C, ...
     //   rg.solution.freePath   points c, d, ...: where the body would be
     //                          instead of C, D, ... without the last impulse
     //   rg.solution.impulses   changes of the velocity at B, C, ...
@@ -21,7 +22,7 @@
         const moves = (point, velocity) => mat.addV(point, mat.scaleV(timeStep, velocity));
 
         const path = [rg.A.pos];
-        const speeds = [rg.speeds.vect[0]];
+        const speeds = [rg.linkVelocity.value || rg.startVelocity.value];
         const freePath = [];
         const impulses = [];
         const forceTips = [];
@@ -37,8 +38,7 @@
             forceTips.push(moves(point, impulse));
             speeds.push(mat.addV(speeds[ix - 1], impulse));
         }
-        rg.speeds.vect = speeds;
-        rg.solution = { path, freePath, impulses, forceTips };
+        rg.solution = { path, speeds, freePath, impulses, forceTips };
     }
 
     // the force toward S; if the constant is negative, away from S

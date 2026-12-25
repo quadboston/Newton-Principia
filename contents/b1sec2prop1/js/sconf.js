@@ -35,13 +35,17 @@
         sconf.modorInPicX = 47;
         sconf.modorInPicY = 611;
 
-        // the unit of the model is the length of AB
+        // the start of the motion; the unit of the model is the length of AB
         const A = [531, 613];
         const B = [582, 425];
         const AB = [B[0] - A[0], B[1] - A[1]];
         sconf.mod2inn_scale = Math.sqrt(AB[0] * AB[0] + AB[1] * AB[1]);
         // y points up in the model, and down in the picture
         sconf.vectorAB = [AB[0] / sconf.mod2inn_scale, -AB[1] / sconf.mod2inn_scale];
+        sconf.positionA = [
+            (A[0] - sconf.modorInPicX) / sconf.mod2inn_scale,
+            -(A[1] - sconf.modorInPicY) / sconf.mod2inn_scale,
+        ];
     }
 
     function setsLook() {

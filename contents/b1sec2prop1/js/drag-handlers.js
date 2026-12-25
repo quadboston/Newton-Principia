@@ -3,7 +3,7 @@
 // returns true, the point goes there and the model is calculated again.
 (function () {
     const {
-        sn, mat, rg, toreg,
+        sn, mat, rg,
     } = window.b$l.apptree({ ssFExportList: { setsDragHandlers } });
     return;
 
@@ -19,11 +19,15 @@
 
     // the force has no direction if the body is at S
     function acceptsStartingPoint(newPos) {
-        return mat.unitVector(mat.subV(newPos, rg.S.pos)).abs >= 1e-20;
+        if (mat.unitVector(mat.subV(newPos, rg.S.pos)).abs < 1e-20) return false;
+        rg.isMovedByReader = true;
+        return true;
     }
 
     function acceptsVelocity(newPos) {
-        toreg('speeds')('vect', [mat.subV(newPos, rg.A.pos)]);
+        rg.startVelocity.value = mat.subV(newPos, rg.A.pos);
+        rg.linkVelocity.value = null;
+        rg.isMovedByReader = true;
         return true;
     }
 
@@ -38,6 +42,7 @@
         const timeStep = rg.dtSlider.value;
         const force = displacement / (2 * timeStep * timeStep);
         forceLaw.constant = force / Math.pow(distance, forceLaw.power);
+        rg.isMovedByReader = true;
         return true;
     }
 })();

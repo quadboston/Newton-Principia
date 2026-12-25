@@ -41,6 +41,9 @@ What happens when the reader does something
                               media_upcreate draws the diagram.
     clicks a link or a tab    The link's captured state is copied to the
                               registry rg, then the same as in dragging.
+                              It sets the time and Δt. What the reader has
+                              dragged stays: A, the velocity, the forces and
+                              the diagram as a whole.
 
 
 "doc/Decoration Visibility Mainly P1.txt" tells how to change when a shape
