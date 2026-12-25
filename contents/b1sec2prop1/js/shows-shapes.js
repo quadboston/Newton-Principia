@@ -44,6 +44,6 @@
 
         const hasV = logic_phase === 'corollary' &&
             subessay !== 'cor-1' && subessay !== 'cor-6';
-        decor.V.showsFrom = hasV ? 2 : Infinity;
+        decor.V.showsFrom = hasV ? 7 : Infinity;
     }
 })();

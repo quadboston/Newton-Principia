@@ -17,7 +17,7 @@
 //   quartersDone          stepsDone * 4 + quarter
 (function () {
     const {
-        nspaste, mat, fconf, sconf, amode, toreg, rg, ssF, stdMod,
+        nspaste, mat, fconf, sconf, toreg, rg, ssF, stdMod,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -52,8 +52,6 @@
         setsTime(rg.timeSlider.value);
         ssF.solvesPath();
         placesPoints();
-        // see draws-path.js
-        rg.forcesShowEarlier = amode.userControl === 'text';
     }
 
 
