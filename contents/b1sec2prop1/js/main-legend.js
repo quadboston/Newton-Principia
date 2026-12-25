@@ -1,8 +1,9 @@
 // The table of corollary 1: the velocity is inversely as the perpendicular
-// from S to the tangent, so their product stays the same.
+// from S to the tangent, so their product stays the same. Proposition 2 has
+// no table.
 (function () {
     const {
-        $$, sDomF, mat, amode, stdMod, rg, toreg,
+        $$, sDomF, mat, amode, fconf, stdMod, rg, toreg,
     } = window.b$l.apptree({ stdModExportList: { createsLegend, updatesLegend } });
     const valueCells = {};
     let table;
@@ -12,6 +13,7 @@
     // called by the shared code when the page loads
     function createsLegend() {
         toreg('main-legend');
+        if (fconf.sappId === 'b1sec2prop2') return;
         table = $$.create('table')
             .addClass('main-legend corollary')
             .to(stdMod.legendRoot$)();
@@ -29,6 +31,7 @@
     }
 
     function updatesLegend() {
+        if (!table) return;
         const [vx, vy] = rg.solution.speeds[rg.stepsDone - 1].map(v => v.toFixed(3));
         const velocity = Math.sqrt(vx * vx + vy * vy).toFixed(3);
         const perpendicular = mat.p1_to_p2(rg.S.pos, rg.P.pos).abs;
