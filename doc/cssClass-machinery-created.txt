@@ -9,7 +9,7 @@ Other changes should be formattings or minor fixes.
 
 1) implement cssClass control in core code:
 
-src/base/parser/LANDING-VI-exegs2frags.js - principal css. Hides all and unhides when parent and child-svg-shape classes do correlate.
+src/base/parser/essay-html.js - principal css. Hides all and unhides when parent and child-svg-shape classes do correlate.
 
 principal:
 src/base/lemma/study-model/subessay-amode-2-lemma.js  - for svg-scene to enable parent-child classes correlation in css for correct visiblity.

@@ -1,7 +1,7 @@
 (function () {
     const {
         ns, sn, nspaste, has, haz, haff, eachprop,
-        sapp, fapp, sconf, fconf, arios, ssF, sDomF, sDomN, ssD, exegs,
+        sapp, fapp, sconf, fconf, ssF, sDomF, sDomN, ssD,
         stdMod, amode, rg,
     } = window.b$l.apptree({
         setModule
@@ -78,21 +78,6 @@
         //on Dec 4, 2021, this is only for lem. 20,21,5
         haff(stdMod, 'populates__cust_draggers_list');
 
-        {
-            ////for "sites" which have user-guiding-scenarios
-            var parsesTopicScenarios = haz(ssF, 'parsesTopicScenarios');
-            if (parsesTopicScenarios) {
-                //apparently, this completes assembling of scripts among
-                //them own: pieces are merged to be later parsed with
-                //parsesTopicScenarios()
-                arios.forEach(as => { as(); });
-
-                //apparently, pieces are parsed now
-                haff(ssF, 'parsesTopicScenarios');
-                haff(ssF, 'doInitTopicScenarioCss');
-            }
-        }
-
         ssF.in_subessay_launch____amode2lemma();
         haff(stdMod, 'sliders_value2pos');
 
@@ -112,21 +97,6 @@
             stdMod.media_upcreate();
             stdMod.initDragModel(stdMod.medD8D)
         }
-        //=======================================================
-        // //\\ executes "lesson-guide-scenario" from start-event
-        //=======================================================
-        eachprop(exegs[amode.logic_phase][amode.aspect].subessay2subexeg,
-                    (subessayRack, sname) => {
-            if (haz(subessayRack, 'stateId2state')) {
-                subessayRack.scenario_stateId = 'start';
-                //user activity in every subessay becomes aware about
-                //beginning of the lesson
-                // ssF.executesTopicScenario( 'lesson-start', sname );
-            }
-        });
-        //=======================================================
-        // \\// executes "lesson-guide-scenario" from start-event
-        //=======================================================
 
         if (has(stdMod, 'model8media_upcreate')) {
             ////to=200 feels choppy,

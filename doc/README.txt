@@ -68,14 +68,12 @@ correcspondingly in code. These string are keys in Book-text segments in form:
 ...
 
 
-exegs - array of compiled essays of lemma
-//its structure is seen from the following itetrator:
-//==============================================
-// //\\ sapwns script-embedded-in-text to html
-//==============================================
-eachprop( exegs, ( logic_phaseAspects, logic_phase_id ) => {
-    eachprop( logic_phaseAspects, ( exAspect, aspect_id ) => {
-        exAspect.subexegs.forEach( ( subexeg, exegId ) => {
+essays - compiled essays of lemma, built in src/base/parser/load-essays.js:
+essays[ logic_phase_id ][ aspect_id ] = {
+    subessays        - array of { id, header, script, ... }
+    subessaysById    - the same subessays by id
+    defaultSubessay
+}
 
 
 
@@ -148,7 +146,7 @@ Lemma can have few study-models (submodels),
     default submodel is "common"
 
 topic-engine-css
-    <script src="src/base/parser/topics-media-glocss.js"></script>
+    <script src="src/base/parser/topic-css.js"></script>
 
 
 ********************************************

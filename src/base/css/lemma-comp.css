@@ -322,33 +322,9 @@ div.leftside-menuholder div.original-text.chosen {
 }
 
 .subessay-toggler.subexeg-toggler-chosen,
-.subessay-toggler.user-untouched:hover,
 .subessay-toggler:hover {
     color           : #444444;
     background-color: #cccccc;
-}
-
-.subessay-toggler.user-untouched {
-    color           : #888888;
-    background-color: white;
-}
-
-/* ///from "essaion-pane.css.js"
-///relates to activity-scenario,
-///keeps some divs hidden until user clicks on activity,
-///
-///.subessay-had-user-clicked is a state of subessay,
-///
-///problem is that at least one activity is defined by default,
-///which is non-permitted for some tutorials,
-/// */
-
-.user-clicked-sensitive {
-    display : none;
-}
-
-.subessay-had-user-clicked .user-clicked-sensitive {
-    display : inline-block;
 }
 
 

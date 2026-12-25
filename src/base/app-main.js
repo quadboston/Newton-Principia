@@ -4,9 +4,9 @@
 const {
         ns, sn, $$, cssp, eachprop, nspaste, haff, has, haz, nsmethods, html,
         userOptions, fapp, sapp, fconf, sconf, engCssMs, fmethods, sDomF, sDomN,
-    topicColors_repo_camel2col, srg_modules, amode,
+    srg_modules, amode,
         //:nearly a patch
-        stdMod, ssD, ssF, wrkwin, lowtpid_2_glocss8anchorRack,
+        stdMod, ssD, ssF, wrkwin,
 } = window.b$l.apptree({});
 
     //======================================================
@@ -218,32 +218,9 @@ const {
                     sDomF.cre_simscene8svg8legendIIslider();
 
                     ///loads Book
-                    ssF.LANDING_V___loads_professorList8cont_8_buildsSubexegs(
+                    ssF.loadsEssays(
                         function () {
-                            ////exegs are ready now,
-
-                            //this place looks like
-                            //the best to establish initial topics,
-                            //then additional topics will be extracted from exegs
-                            var wwCase = sDomF.toCssIdentifier;
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-                            // //\\ central step
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-                            //pastes ssD['fixed-colors'] into l caseId2allLemTopics
-                            //ssD['fixed-colors'] - goes from JS-code and book's text,
-                            //l caseId2allLemTopics is empty at this moment,
-                            eachprop(topicColors_repo_camel2col, (colorArray, camelId) => {
-                                var low_tpID = wwCase(camelId);
-                                lowtpid_2_glocss8anchorRack[low_tpID] = {
-                                    //todo why tpcolarr
-                                    'tpcolarr': colorArray,
-                                    camelId,
-                                    low_tpID,
-                                };
-                            });
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
-                            // \\// central step
-                            //pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+                            ////essays are ready now,
 
                             ////executes loaded "proferssor's scripts"
                             //=======================================
@@ -265,7 +242,7 @@ const {
                                 ///this callback goes to final event of
                                 ///loading all media-bg-images:
                                 () => {
-                                    LANDING_VI___exegs_2_frags8majorInit();
+                                    LANDING_VI___buildsEssays8majorInit();
                                     LANDING_VII___landingFlag_8_nextLemmaButtons();
                                     ns.doScrollToHash();
                                 }
@@ -277,10 +254,9 @@ const {
         }
     }
 
-    //does: exegs__2__frags_dom_css_mjax_tpanch_initapp_menu_evs_capture
-    function LANDING_VI___exegs_2_frags8majorInit() {
-        ssF.exegs_2_frags(); //to active-areas
-        ssF.frags__2__dom_css_mjax_tpanchors();
+    //does: builds the essays, then sets up the app, its menu and its events
+    function LANDING_VI___buildsEssays8majorInit() {
+        ssF.buildsEssays();
 
         ///inits effective or empty astate_2_.... functions
         sapp.init_astate2sapp();

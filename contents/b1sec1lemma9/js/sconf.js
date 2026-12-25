@@ -51,7 +51,6 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        sconf.TP_OPACITY_FROM_fixed_colors = true;
         default_tp_stroke_width = Math.floor(6 * controlsScale),
         defaultLineWidth        = Math.floor(1 * controlsScale),
         handleRadius            = Math.floor(4 * controlsScale),
@@ -59,7 +58,7 @@
         sconf.pointDecoration.r = handleRadius;
 
         // //\\ principal tp-css pars
-        //      see: topics-media-glocss.js
+        //      see: src/base/parser/topic-css.js
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));

@@ -19,7 +19,7 @@
         sDomF, sDomN,
         stdMod, amode,
         wrkwin,
-        exegs,
+        essays,
         toreg,
         userOptions
     } = window.b$l.apptree({
@@ -36,7 +36,7 @@
     //====================================
     // //\\ populate menu
     //      creates menu from config list,
-    //      at this moment, exegs are built,
+    //      at this moment, essays are built,
     //====================================
     function populateMenu(
     ) {
@@ -272,7 +272,7 @@
         var scat_id         = leafRk.scat_id;
         var mcat_id         = leafRk.mcat_id;
         var decorOfShuttle$ = leafRk.decorOfShuttle$;
-        var exAspect        = exegs[amode.logic_phase][amode.aspect];
+        var essay           = essays[amode.logic_phase][amode.aspect];
 
         //todm: with this lemma 2 looks bad ... why? ... missed resize?
         //if( amode[ mcat_id ] === scat_id ) return; //click is idempotent
@@ -287,14 +287,14 @@
         fapp.fappRoot$.removeClass('logic_phase--' + amode.logic_phase +
             ' aspect--' + amode.aspect);
         //sets content-text visibility
-        if (userOptions.shouldShowSubessayMenu(exAspect)) {
-            exAspect.subessayMenuContainer$.removeClass('chosen');
+        if (userOptions.shouldShowSubessayMenu(essay)) {
+            essay.menu$.removeClass('chosen');
         }
-        exAspect.subexegs.forEach(subexeg => {
+        essay.subessays.forEach(subessay => {
             //book's text
-            $$.removeClass('chosen', subexeg.domEl);
-            (userOptions.shouldShowSubessayMenu(exAspect)) &&
-              subexeg.subessayMenuItem$.removeClass('chosen');
+            subessay.domEl$.removeClass('chosen');
+            (userOptions.shouldShowSubessayMenu(essay)) &&
+              subessay.menuItem$.removeClass('chosen');
         });
 
 
@@ -304,16 +304,16 @@
         //**************************************************************
         //**************************************************************
         amode[mcat_id]    = scat_id;
-        var exAspect        = exegs[amode.logic_phase][amode.aspect];
+        var essay           = essays[amode.logic_phase][amode.aspect];
         //on page load, keeps the subessay already chosen (eg from the URL),
         //so the first layout measures what is shown; otherwise selects the
         //default, or the first essay if there is no default
-        var subexeg0        = exAspect.subexegs[0];
-        var chosenSubexeg   = !amodel2app_8_extraWork &&
-                              ns.haz(exAspect.subessay2subexeg, amode.subessay);
-        var subexeg         = chosenSubexeg || ns.haz(exAspect, "default") ||
-                              subexeg0;
-        amode.subessay      = subexeg.essayHeader.subessay;
+        var firstSubessay   = essay.subessays[0];
+        var chosenSubessay  = !amodel2app_8_extraWork &&
+                              ns.haz(essay.subessaysById, amode.subessay);
+        var subessay        = chosenSubessay || essay.defaultSubessay ||
+                              firstSubessay;
+        amode.subessay      = subessay.id;
         //**************************************************************
         //**************************************************************
         // \\// makes model change
@@ -330,17 +330,17 @@
         );
 
         //flag to content-text-components
-        if (userOptions.shouldShowSubessayMenu(exAspect)) {
+        if (userOptions.shouldShowSubessayMenu(essay)) {
             //vital: makes an entire subessays-menu visible ...
             //       misleading wording "chosen"
-            exAspect.subessayMenuContainer$.addClass('chosen');
+            essay.menu$.addClass('chosen');
 
-            exAspect.subexegs.forEach(subexeg => {
-                subexeg.subessayMenuItem$.addClass('chosen');
+            essay.subessays.forEach(subessay => {
+                subessay.menuItem$.addClass('chosen');
             });
         } else {
             //adds 'chosen' to book's text
-            $$.addClass('chosen', subexeg0.domEl);
+            firstSubessay.domEl$.addClass('chosen');
         }
 
         //flag to menu
@@ -349,11 +349,11 @@
         //flag to shuttle
         decorOfShuttle$.a('class', 'litem shuttle shuttle-'+leafRk.ix);
         if (mcat_id === 'logic_phase') {
-            ns.eachprop(exegs[amode.logic_phase], (exegAsp, aspId) => {
+            ns.eachprop(essays[amode.logic_phase], (essay, aspId) => {
                 //updates left menu caption for logic_phases with omitted aspect texts
                 var menItem = sconf.asp8theor_menus.aspect.duplicates[aspId];
                 menItem.leafRk.mItemCaptionHtml$.html(
-                    exegAsp.subexegs[0].essayHeader.menuCaption ||
+                    essay.subessays[0].header.menuCaption ||
                     menItem.caption //where this came from?
                                     // ... where theoreon caption comes?
                                     // ... theoreonCaption ?
@@ -418,16 +418,16 @@
     }
 
     //reveals subessay in menu and in text
-    function addsChosenCSSCls_to_subessay8menuSubitem({ exAspect, subexeg, }) {
-        exAspect.subexegs.forEach(subexeg => {
-            subexeg.domEl$.removeClass('chosen');
-            if (userOptions.shouldShowSubessayMenu(exAspect, subexeg)) {
-                subexeg.subessayMenuItem$.removeClass('subexeg-toggler-chosen');
+    function addsChosenCSSCls_to_subessay8menuSubitem({ essay, subessay, }) {
+        essay.subessays.forEach(subessay => {
+            subessay.domEl$.removeClass('chosen');
+            if (userOptions.shouldShowSubessayMenu(essay)) {
+                subessay.menuItem$.removeClass('subexeg-toggler-chosen');
             }
         });
-        subexeg.domEl$.addClass('chosen');
-        if (userOptions.shouldShowSubessayMenu(exAspect, subexeg)) {
-            subexeg.subessayMenuItem$.addClass('subexeg-toggler-chosen');
+        subessay.domEl$.addClass('chosen');
+        if (userOptions.shouldShowSubessayMenu(essay)) {
+            subessay.menuItem$.addClass('subexeg-toggler-chosen');
         }
     }
 })();

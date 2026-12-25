@@ -1,6 +1,6 @@
 (function () {
 const { ns, sn, haz, haff, $$, eachprop,
-        sconf, ssF, ssD, sDomN, sDomF, amode, stdMod, rg, exegs, } =
+        sconf, ssF, ssD, sDomN, sDomF, amode, stdMod, rg, essays, } =
       window.b$l.apptree({ ssFExportList: {
             media_upcreate_generic,
         },
@@ -28,8 +28,8 @@ const { ns, sn, haz, haff, $$, eachprop,
         var subessayId = ns.getSubessayIdFromURL(); // returns 0 if none
 
         //:updates subessay menu
-        var exAspect = exegs[amode.logic_phase][amode.aspect];
-        if (subessayId && haz(exAspect.subessay2subexeg, subessayId)) {
+        var essay = essays[amode.logic_phase][amode.aspect];
+        if (subessayId && haz(essay.subessaysById, subessayId)) {
             // selected subessay persists when toggling tabs
             amode.subessay = subessayId;
         }
@@ -46,8 +46,8 @@ const { ns, sn, haz, haff, $$, eachprop,
             }
             window.history.replaceState({}, '', url);
         }
-        var subexeg = exAspect.subessay2subexeg[amode.subessay];
-        sDomF.addsChosenCSSCls_to_subessay8menuSubitem({ exAspect, subexeg })
+        var subessay = essay.subessaysById[amode.subessay];
+        sDomF.addsChosenCSSCls_to_subessay8menuSubitem({ essay, subessay })
 
         ssF.toogle_detectablilitySliderPoints4Tools();//"optional"
         {

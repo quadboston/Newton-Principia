@@ -40,7 +40,7 @@
         sconf.pointDecoration.r = handleRadius;
 
         // //\\ principal tp-css pars
-        //      see: topics-media-glocss.js
+        //      see: src/base/parser/topic-css.js
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         //sconf.nonhover_width = 4;

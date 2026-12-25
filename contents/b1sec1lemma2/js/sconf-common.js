@@ -10,8 +10,6 @@
 
         //as of Ap/13 2023 sets data in preset-data.js
 
-        //sconf.TP_OPACITY_FROM_fixed_colors = true;
-
 
         //----------------------------------
         //:app view parameters

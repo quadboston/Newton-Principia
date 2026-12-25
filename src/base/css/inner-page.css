@@ -251,6 +251,16 @@
     text-decoration: underline;
 }
 
+/* anchors that are real links (*href*URL) are underlined on hover, which
+   tells them from anchors that only highlight topics */
+.bsl-text-widget a.has-href {
+    text-decoration : none;
+}
+.bsl-text-widget a.has-href:hover,
+.bsl-text-widget a.has-href:focus-visible {
+    text-decoration : underline;
+}
+
 /* ///?hidden? delayed anchor */
 .bsl-text-widget .delayed-far,
 .bsl-text-widget .delayed-anchor {

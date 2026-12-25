@@ -20,8 +20,6 @@
         buttonUniversalId,      //must be safe for JavaScript and CSS
         clickCallback,          //real callback
         cssText,
-        noTopicScenario,
-            scenarioEventOnClick,   //aka 'graph-is-plotted'
     }) {
         var butt = ssD.lastPopupButton =
             sData[buttonUniversalId] = { dom$: $$.c('div')
@@ -30,7 +28,6 @@
             .to(sDomN.simSScene$)
             .e('click', (ev) => {
                 clickCallback && clickCallback(ev);
-                // !noTopicScenario && ssF.executesTopicScenario( scenarioEventOnClick );
             })
             .ch($$.c('div')
                    .css('position', 'relative')

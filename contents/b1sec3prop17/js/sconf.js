@@ -38,7 +38,7 @@
         sconf.pointDecoration.r = handleRadius;
         sconf.default_tp_lightness = 30;
 
-        // principal tp-css pars; see: topics-media-glocss.js
+        // principal tp-css pars; see: src/base/parser/topic-css.js
         // this makes hanle's border nicely thin
         sconf.nonhover_width = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width    = Math.max(2, Math.floor(7*controlsScale/1.6));

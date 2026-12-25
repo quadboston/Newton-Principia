@@ -115,8 +115,7 @@
             //***************************************************
             // //\\ tp color
             //===================================================
-            //takes precedence in: ssF.colorArray_2_rgba
-            //                     ssF.lowtpid__2__glocss8anchorRack
+            //takes precedence in: ssF.setsTopicStyles
 
             //this solution is not good:
             //some lemmas need bright red, but
@@ -134,8 +133,7 @@
             //---------------------------------------------------
             // //\\ tp color opacity
             //---------------------------------------------------
-            //affects only ssF.lowtpid__2__glocss8anchorRack and
-            //ssF.colorArray_2_rgba
+            //affects only ssF.setsTopicStyles
             //does not affect text anchor colors, but does affect both model and table together
             TP_OPACITY_LOW: 0.5, // applied to 'topicColors_elected' in page's sconf.js
 
@@ -153,14 +151,8 @@
             SVG_IMAGE_TOPIC_NON_HOVERED_OPACITY: 0.6,
             default_tp_stroke_opacity: 0.5, //2, todotodo bug everywhere
 
-            ANCHOR_OPACITY_LOW: '0.7',
-            ANCHOR_OPACITY_HIGH: '1',
-
             // todo: test if ANCHOR_DEFAULT_COLOR is needed
             ANCHOR_DEFAULT_COLOR: 'rgba( 0, 255, 255, 1 )', //'rgba( 150, 0, 150, 1 )',
-
-            //affects only anchor colors in Book text,
-            TP_OPACITY_FROM_fixed_colors: true,
             //---------------------------------------------------
             // \\// tp color opacity
             // \\// tp color
@@ -171,7 +163,6 @@
             //---------------------------------------------------------------
             ANCHOR_TOPIC_OPACITY_NOT_IN_FOCUS: 0.8,
             ANCHOR_TOPIC__OPACITY_IN_FOCUS: 1.0,
-            ITEM_BASE_COLOR_TO_ANCHOR: false, //for anchor-text, sets tpcolarr opacity to 1
             //---------------------------------------------------------------
             // \\// anchor control
             //---------------------------------------------------------------

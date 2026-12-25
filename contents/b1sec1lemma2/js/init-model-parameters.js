@@ -27,11 +27,9 @@
                 caption:
                     'Newton\'s logic applies to monotonic curves',
                 buttonUniversalId: pid,
-                //scenarioEventOnClick    : 'graph-is-plotted',
                 clickCallback: () => {
                     sData[pid].dom$.css('display', 'none');
                 },
-                noTopicScenario: true,
                 cssText: `
                     position            : absolute;
                     width               : 330px;
