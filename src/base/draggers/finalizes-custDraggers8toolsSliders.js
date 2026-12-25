@@ -57,7 +57,7 @@
         stdMod.customDraggers_list.forEach(dcreator => { dcreator(medD8D); });
         ssF.inits_tools_sliders(medD8D,);
         ///***********************************************************************
-        ns.globalCss.update(); //for decorator
+        ns.globalCss.add(); //for decorator
 
         ///******************************************************
         /// todm,

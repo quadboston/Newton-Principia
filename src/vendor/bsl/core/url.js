@@ -1,13 +1,13 @@
 // //\\// Reads the page's address.
 (function () {
     const ns = window.b$l;
-    ns.doScrollToHash = doScrollToHash;
+    ns.scrollsToHash = scrollsToHash;
 
 
     //=========================================================
     // //\\ configures from URL
     //=========================================================
-    ns.url2conf = function (conf) {
+    ns.readsConfigFromUrl = function (conf) {
         //      if supplied, it overrides internal application conf
         //      format: ...index.html?conf=a.b.c.d=4,a.b.e=5
         const urlPars     = window.location.search || '';
@@ -42,7 +42,7 @@
                         return;
                     }
                 }
-                ns.dots2object(cc[0], cc[1], conf)
+                ns.setsPropertyByPath(cc[0], cc[1], conf)
             });
         }
         return conf;
@@ -73,7 +73,7 @@
 
     ///updates properties of object obj from single key-value
     ///pair "name, value"
-    ns.dots2object = function (name, value, obj) {
+    ns.setsPropertyByPath = function (name, value, obj) {
         const tokens	= name.split('.');
         const len		= tokens.length;
         const len1	= len - 1;
@@ -95,7 +95,7 @@
 
 
     ///enables this scroll for html-created in late-loaded-scripts
-    function doScrollToHash() {
+    function scrollsToHash() {
         const hash = window.location.hash;
         if (!hash || hash.length < 2) return;
         const search = 'a[name=' + hash.substring(1) + ']';

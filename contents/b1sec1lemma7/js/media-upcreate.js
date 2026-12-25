@@ -36,7 +36,7 @@
                     row.style.display = visibleRows.includes(index) ? 'table-row' : 'none';
                 });
             } else {
-                $$.$(rgTeoTab.tableDom).removeClass('hidden');
+                $$.wrap(rgTeoTab.tableDom).removeClass('hidden');
             }
         }
         //=================================================

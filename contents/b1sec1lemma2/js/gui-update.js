@@ -69,7 +69,7 @@
             const posT = stdMod.xy_2_Txy(dr, mp[ix]);
             mpRounded.push([posT[0].toFixed(2), posT[1].toFixed(2)]);
         }
-        dr.curve_middle$.a("points", mpRounded.join(" "));
+        dr.curve_middle$.attr("points", mpRounded.join(" "));
 
 
         //:paints axes
@@ -113,12 +113,12 @@
                 const pos = stdMod.xy_2_Txy(dr,  mp[ix]);
                 past_Rounded.push([pos[0].toFixed(2), pos[1].toFixed(2)]);
             }
-            dr.curve_pre$.a("points", pre_Rounded.join(" "));
-            dr.curve_past$.a("points", past_Rounded.join(" "));
+            dr.curve_pre$.attr("points", pre_Rounded.join(" "));
+            dr.curve_past$.attr("points", past_Rounded.join(" "));
         } else {
             ////hides red branches
-            dr.curve_pre$.a("points", '');
-            dr.curve_past$.a("points", '');
+            dr.curve_pre$.attr("points", '');
+            dr.curve_past$.attr("points", '');
         }
 
         if (appstate.showRectPts) {

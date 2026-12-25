@@ -22,14 +22,14 @@
         cssText,
     }) {
         var butt = ssD.lastPopupButton =
-            sData[buttonUniversalId] = { dom$: $$.c('div')
+            sData[buttonUniversalId] = { dom$: $$.create('div')
             .addClass(buttonUniversalId)
-            .csst(cssText)
+            .cssText(cssText)
             .to(sDomN.simSScene$)
-            .e('click', (ev) => {
+            .on('click', (ev) => {
                 clickCallback && clickCallback(ev);
             })
-            .ch($$.c('div')
+            .append($$.create('div')
                    .css('position', 'relative')
                    .css('top', '50%')
                    .css('transform',  'translate(0%,-50%)')

@@ -20,7 +20,7 @@
                 fgroup.forEach((paintee, mix) => {
                     //paintee.undisplay = true;
                     //todm ... make following line to follow from above line
-                    paintee?.svgel && $$.$(paintee.svgel).addClass('undisplay');
+                    paintee?.svgel && $$.wrap(paintee.svgel).addClass('undisplay');
                     let tipArrow$ = haz(paintee, 'vectorArrowSvg$');
                     tipArrow$ && tipArrow$.addClass('undisplay');
                 });
@@ -34,7 +34,7 @@
         //"unmasks-visible-path-svg.js").
         rg?.pathRacks?.pathRacks?.forEach((prack, index) => {
             const paintee = rg['kepltr-' + (index)];
-            paintee && $$.$(paintee.svgel).addClass('undisplay');
+            paintee && $$.wrap(paintee.svgel).addClass('undisplay');
         });
     }
 })();

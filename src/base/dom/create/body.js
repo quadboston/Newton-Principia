@@ -16,7 +16,7 @@
         var fappRoot$ =
             fapp.fappRoot$ = $$
               .div()
-              .cls('bsl-approot appid-' + fconf.sappIdUnCamel)
+              .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
               .to(document.body);
         //===================================
         // \\// creates application root
@@ -39,7 +39,7 @@
         //==========================================
         fapp.homePage$ = $$
               .div()
-              .cls('bsl-home-pane is-hidden')
+              .addClass('bsl-home-pane is-hidden')
               .to(fappRoot$);
         //==========================================
         // \\// creates home page behind the scenes
@@ -49,8 +49,8 @@
         //==========================================
         // //\\ creates basic css
         //==========================================
-        ns.globalCss.update('', 'home'); //seems vital ...why?
-        ns.globalCss.update();             //seems vital ...why?
+        ns.globalCss.add('', 'home'); //seems vital ...why?
+        ns.globalCss.add();             //seems vital ...why?
         //==========================================
         // \\// creates basic css
         //==========================================
@@ -81,12 +81,12 @@
         // //\\ builds drop down button
         //==================================================
         navBar$
-            .ch(sDomN.homeButton$ = $$
+            .append(sDomN.homeButton$ = $$
                 .dc("master-pagination-btn home-button")
             )
-            .ch(sDomN.returnToLemmaButton$ = $$
+            .append(sDomN.returnToLemmaButton$ = $$
                 .dc("master-pagination-btn return-to-lemma-button")
-                .e('click', function () {
+                .on('click', function () {
                     return landingPage8Options_click();
                  })
             );
@@ -95,27 +95,27 @@
         //==================================================
 
         navBar$
-            .ch(sDomN.middleNavBar$ = $$.dc('middle-subnav-bar')
+            .append(sDomN.middleNavBar$ = $$.dc('middle-subnav-bar')
                 //==================================================
                 // //\\ site menu: builds lemmas' navigator
                 //==================================================
-                .ch(
+                .append(
                     sDomN.leftButton$ = $$
                     .dc("master-pagination-btn left")
-                    .a('title', 'Previous item of site content.')
+                    .attr('title', 'Previous item of site content.')
                 )
-                .ch(
+                .append(
                     sDomN.midddleButton$ = $$
                     .dc("master-pagination-btn current-lemma")
-                    .a('title', 'Current content')
+                    .attr('title', 'Current content')
                     //todo hard problem: why border is still black?
                     .css('border', '3px solid rgba(150, 175, 200, 1)')
                     .html(caption)
                 )
-                .ch(
+                .append(
                     sDomN.rightButton$ = $$
                     .dc("master-pagination-btn right")
-                    .a('title', 'Next item of site content.')
+                    .attr('title', 'Next item of site content.')
                 )
                 //==================================================
                 // \\// site menu: builds lemmas' navigator
@@ -133,7 +133,7 @@
         //==================================================
         $$.div()
             .to(fapp.fappRoot$) //document.body )
-            .cls('test-version')
+            .addClass('test-version')
             .css('position', 'absolute')
             .css('bottom', '10px')
             .css('right', '10px')
@@ -170,7 +170,7 @@
                 </div>
             </div>
         `;
-        fapp.fappRoot$.e('click', function (event) {
+        fapp.fappRoot$.on('click', function (event) {
             stepUp(event.target)
         });
         return coreText;
@@ -183,7 +183,7 @@
             ////c cc( 'reached the top of dom tree' );
             let b = document.body.querySelector(
                 '.master-pagination-btn.home-button div');
-            $$.$(b).removeClass('isopen').addClass('isclosed');
+            $$.wrap(b).removeClass('isopen').addClass('isclosed');
             return;
         }
         if (el.className.indexOf('trigger-option') < 0) {
@@ -203,14 +203,14 @@
             //(I) this replaces "erased css", whish was erased before,
             //this creates exceptionally strong separation of styles of
             //front-page-pane and lemma-pane without reloading the application,
-            ns.globalCss.update('', 'home');
+            ns.globalCss.add('', 'home');
 
             fapp.homePage$.removeClass('is-hidden');
             sDomN.returnToLemmaButton$.removeClass('non-displayed');
 
             fapp.fappRoot$.css('overflow', 'visible');
             document.body.style.overflow = 'visible';
-            $$.$(document.body).addClass('contents');
+            $$.wrap(document.body).addClass('contents');
             sDomN.homeButton$.addClass('non-visible');
         } else {
             //(I) this erases css of front-page-pane
@@ -221,7 +221,7 @@
             sDomN.homeButton$.removeClass('non-visible');
 
             document.body.style.overflow = 'hidden';
-            $$.$(document.body).removeClass('contents');
+            $$.wrap(document.body).removeClass('contents');
             //todm patch
             let sce$ = haz(sDomN, 'simSScene$');
             if (sce$) {

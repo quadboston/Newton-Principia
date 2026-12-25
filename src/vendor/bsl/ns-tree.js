@@ -35,16 +35,15 @@
             sn,
             $$: ns.$$,
             haz: ns.haz,
-            has: ns.h,
+            has: ns.has,
             haf: ns.haf,
             hafa: ns.hafa,
             haff: ns.haff,
             hafff: ns.hafff,
             hafb: ns.hafb,
             globalCss: ns.globalCss,
-            url2conf: ns.url2conf,
+            readsConfigFromUrl: ns.readsConfigFromUrl,
             eachprop: ns.eachprop,
-            paste: ns.paste,           //todm: remove
             nspaste: ns.paste,
             svgNS: ns.svgNS,
 

@@ -10,11 +10,11 @@
 
     //repo is a set of style-apartments handled separately,
     //style-apartment is called "rack",
-    const repo                = {};
+    const styleTags           = {};
 
     //:methods
-    globalCss.update               = update;
-    globalCss.updateIfKeyDifferent = updateIfKeyDifferent;
+    globalCss.add           = add;
+    globalCss.addOnce       = addOnce;
     globalCss.replace       = replace;
     globalCss.clearStyleTag = clearStyleTag;
 
@@ -24,18 +24,18 @@
 
     ///rack is a fully decorated style-tag-unit,
     ///generates rack or returns rack if exists,
-    ///rack is an apartment in repo,
+    ///rack is an apartment in styleTags,
     ///input:
-    ///         htmlkey - name or rack, css-class-friendly
-    function key2rack(htmlkey) {
-        htmlkey = htmlkey || DEFAULT_KEY;
-        let ret = ns.haz(repo, htmlkey);
+    ///         styleName - name or rack, css-class-friendly
+    function getsStyleTag(styleName) {
+        styleName = styleName || DEFAULT_KEY;
+        let ret = ns.haz(styleTags, styleName);
         if (!ret) {
-            ret = repo[htmlkey] = {
+            ret = styleTags[styleName] = {
                 cssText: '',
                 cssDom$: ns.$$
                     .style()
-                    .cls(toCssIdentifier(htmlkey))
+                    .addClass(toCssIdentifier(styleName))
                     .to(document.head)
                     ,
             };
@@ -45,29 +45,29 @@
 
 
     ///adds text with changing html-tag
-    ///for example:     globalCss.update( cssTxt, 'my-css' )
-    function update(moreText, htmlkey) {
-        const rack = key2rack(htmlkey);
-        if (moreText) { rack.cssText += moreText; }
-        rack.cssDom$.html(rack.cssText);
+    ///for example:     globalCss.add( cssTxt, 'my-css' )
+    function add(moreText, styleName) {
+        const styleTag = getsStyleTag(styleName);
+        if (moreText) { styleTag.cssText += moreText; }
+        styleTag.cssDom$.html(styleTag.cssText);
     };
-    ///replaces CSS-text in rack and updates it immediately
-    function replace(rtext, htmlkey) {
-        const rack = key2rack(htmlkey);
-        rack.cssText = rtext;
-        rack.cssDom$.html(rack.cssText);
+    ///replaces CSS-text in the style tag and updates it immediately
+    function replace(cssText, styleName) {
+        const styleTag = getsStyleTag(styleName);
+        styleTag.cssText = cssText;
+        styleTag.cssDom$.html(styleTag.cssText);
     };
-    ///updates if htmlkey is not found
-    function updateIfKeyDifferent(rtext, htmlkey) {
-        htmlkey = htmlkey || DEFAULT_KEY;
-        if (ns.h(repo, htmlkey)) return;
-        const rack = key2rack(htmlkey);
-        rack.cssText = rtext;
-        rack.cssDom$.html(rack.cssText);
+    ///adds text if styleName is not found
+    function addOnce(cssText, styleName) {
+        styleName = styleName || DEFAULT_KEY;
+        if (ns.has(styleTags, styleName)) return;
+        const styleTag = getsStyleTag(styleName);
+        styleTag.cssText = cssText;
+        styleTag.cssDom$.html(styleTag.cssText);
     };
-    function clearStyleTag(htmlkey) {
-        const rack = key2rack(htmlkey);
-        rack.cssDom$.html('\n.dummy-style { .dummy-class : dummy-value; }\n ');
+    function clearStyleTag(styleName) {
+        const styleTag = getsStyleTag(styleName);
+        styleTag.cssDom$.html('\n.dummy-style { .dummy-class : dummy-value; }\n ');
     };
 
 

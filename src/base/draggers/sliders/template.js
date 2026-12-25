@@ -99,7 +99,7 @@
                 cssClass: 'tofill tostroke',
              },
         );
-        $$.$(slider_rg.svgel).cls('tp-' + magnit);
+        $$.wrap(slider_rg.svgel).addClass('tp-' + magnit);
         //----------------------------------------------------------------------------
         // \\// slider object
         //----------------------------------------------------------------------------
@@ -145,7 +145,7 @@
             stroke: SUGGESTED_COLOR,
             fill: SUGGESTED_COLOR,
         });
-        $$.$(magnit_api.text_svg).cls('tp-' + magnit);
+        $$.wrap(magnit_api.text_svg).addClass('tp-' + magnit);
         //-------------------------------------------------
         // \\// text_svg
         // \\// slider api
@@ -220,7 +220,7 @@
         api = api || this;
         var stdMod = api.stdMod;
         api.medpos = ssF.modelToUnzoomedMedia(api.pos,);
-        sv.u({
+        sv.createsOrUpdates({
             svgel: api.svgel,
             parent: stdMod.mmedia,
             cx: api.medpos[0],

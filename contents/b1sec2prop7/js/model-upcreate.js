@@ -94,7 +94,7 @@
             //todo nearly bug: why create svg and set cls every time?
             const CCName = 'curvatureCircle';
             var rgCC = toreg(CCName)();
-            rgCC.svgel = nssvg.u({
+            rgCC.svgel = nssvg.createsOrUpdates({
                 svgel: rgCC.svgel,
                 parent: stdMod.mmedia,
                 type: 'circle',
@@ -105,7 +105,7 @@
                 cy: RCmedpos[1],
                 r: RRmedpos,
             });
-            $$.$(rgCC.svgel).addClass(
+            $$.wrap(rgCC.svgel).addClass(
                 'tp-' + nsmethods.toCssIdentifier(CCName) +
                 ' tostroke'
             );

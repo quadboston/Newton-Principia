@@ -110,7 +110,7 @@
     //degrees to turn the text clockwise about its x, y
     function drawsTitles(svg, titles) {
         titles.forEach(({ html, x, y, rotate, style }) => {
-            const text = nssvg.u({
+            const text = nssvg.createsOrUpdates({
                 type: 'text',
                 parent: svg,
                 x,

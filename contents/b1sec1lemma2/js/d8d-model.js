@@ -68,7 +68,7 @@
             });
 
             //for decorator ... todm very easy to forget and be in pain ...
-            globalCss.update();
+            globalCss.add();
         }
 
 

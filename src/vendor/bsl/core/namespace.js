@@ -20,13 +20,13 @@
 
 
     function setAppNamespace() {
-        const uniqueEarthWide = 'iamniquelks8e00w-e9jalknfnaegha;s[snfs=sieuhba;fkleub92784bna';
-        const shortcutInClosure_for_speed = Object.prototype.hasOwnProperty;
+        const libraryMark = 'iamniquelks8e00w-e9jalknfnaegha;s[snfs=sieuhba;fkleub92784bna';
+        const hasOwn = Object.prototype.hasOwnProperty;
         const undef = (function (und) { return und; })();
 
         let ns = window[APP_NAME];
         if (ns) {
-            if (ns[uniqueEarthWide]) { return ns; }
+            if (ns[libraryMark]) { return ns; }
             //.lets community to take care about this app
             throw new Error(
                  'global name collision: the window["' + APP_NAME +
@@ -34,7 +34,7 @@
             );
         } else {
             ns = window[APP_NAME] = {};
-            ns[uniqueEarthWide] = true;
+            ns[libraryMark] = true;
             ns.sn = sn;
 
             ns.CSS_PREFIX = APP_NAME.replace(/\$/g, 's');
@@ -46,7 +46,7 @@
             ns.haff = haff;
             ns.hafff = hafff;
             ns.haz = haz; //returns own prop if any
-            ns.h = has;
+            ns.has = has;
             return ns;
         }
 
@@ -54,13 +54,13 @@
         ///Otherwise, returns object of type "undefined".
         function haz(obj, property) {
             if (!obj) return undef;
-            return shortcutInClosure_for_speed.call(obj, property) ?
+            return hasOwn.call(obj, property) ?
                    obj[property] : undef;
         };
 
         ///Returns object's property if property does exist. Otherwise, returns empty function.
         function haf(obj, property) {
-            return shortcutInClosure_for_speed.call(obj, property) ?
+            return hasOwn.call(obj, property) ?
                    obj[property] : ()=>{};
         };
 
@@ -69,14 +69,14 @@
         ///"Property" is supposed to be of function type.
         ///todm this function should replace haf,
         function hafa(obj, property) {
-            return obj && shortcutInClosure_for_speed.call(obj, property) ?
+            return obj && hasOwn.call(obj, property) ?
                    obj[property] : ()=>{};
         };
 
 
         ///Returns function bound to object
         function hafb(obj, property) {
-            return shortcutInClosure_for_speed.call(obj, property) ?
+            return hasOwn.call(obj, property) ?
                    obj[property].bind(obj) : ()=>{};
         };
 
@@ -84,7 +84,7 @@
         ///               returns function's return.
         ///Otherwise,     returns 'undefined' value.
         function haff(obj, property) {
-            if (shortcutInClosure_for_speed.call(obj, property)) {
+            if (hasOwn.call(obj, property)) {
                 if (typeof obj[property] === 'function') {
                     const ret = obj[property]();
                     return ret;
@@ -99,7 +99,7 @@
         function hafff(obj, property) {
             let ret = null;
             if (obj && typeof obj === 'object') {
-                if (shortcutInClosure_for_speed.call(obj, property)) {
+                if (hasOwn.call(obj, property)) {
                     if (typeof obj[property] === 'function') {
                         ret = obj[property]();
                     }
@@ -111,7 +111,7 @@
         ///Returns parent object only if own property exists. Otherwise, returns false.
         function has(obj, property) {
             if (!obj) return false;
-            return shortcutInClosure_for_speed.call(obj, property) &&
+            return hasOwn.call(obj, property) &&
                    typeof obj[property] !== 'undefined' ? obj : false;
         };
 
@@ -125,7 +125,7 @@
         ) {
             parentNS = parentNS || ns;
             if (
-                shortcutInClosure_for_speed.call(parentNS, subname) &&
+                hasOwn.call(parentNS, subname) &&
                 typeof parentNS[subname] !== 'undefined'
             ) {
                 return parentNS[subname];
@@ -178,7 +178,7 @@
     //
     //	Results in:		changed wall properties.
     //	Returns:		combined clone of paper to wall.
-    const paste_non_arrays = ns.paste = function (wall, paper, level) {
+    const nspaste = ns.paste = function (wall, paper, level) {
         level = level || 0;
         const t = typeof paper;
 
@@ -207,7 +207,7 @@
                 throw new Error("copying array to object with" +
                                 " existing object.length property");
             }
-            paste_non_arrays(wall, wall_preserved, level);
+            nspaste(wall, wall_preserved, level);
         };
 
         ///Now both wall and paper are objects of the same type. Pasting their properties.
@@ -216,18 +216,18 @@
             if (hasOwn.call(paper, p)) { //when works on arrays, then not fails on 'length'? bs "length" is notOwnProperty
                 if (p !== 'length') {
                     //paper[ p ];
-                        const theValue = paste_non_arrays(wall[p], paper[p], level+1);
+                        const theValue = nspaste(wall[p], paper[p], level+1);
 
                         if (!(isArrayPaper && typeof theValue === 'undefined')) {
                             wall[p]		= theValue;
                         }
                 } else {
                     throw new Error(
-                        'The subroutine, paste_non_arrays,' +
+                        'The subroutine, nspaste,' +
                         'does not allow to copy property "length".');
                 }
             }
         }
         return wall;
-    };// ...paste_non_arrays=function...
+    };// ...nspaste=function...
 })();

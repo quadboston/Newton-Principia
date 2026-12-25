@@ -108,8 +108,8 @@
                     //todm patch
                     //this condition indicates we are in module "study-model.js" now,
                     //assuming this is a most indicative property,
-                    ns.h(stdModExportList, 'model_upcreate') &&
-                    !ns.h(stdModExportList, 'model8media_upcreate')
+                    ns.has(stdModExportList, 'model_upcreate') &&
+                    !ns.has(stdModExportList, 'model8media_upcreate')
                 ) {
                     stdMod.model8media_upcreate = () => {
                         //called once on page load and again any

@@ -10,7 +10,7 @@
         // //\\ media root
         //..........................
         var simScene$ = $$
-            .c('div')
+            .create('div')
             .addClass('bsl-simscene highlight-text-disabled')
             .addClass('model')
             .to(sDomN.simSScene$)
@@ -44,8 +44,8 @@
                  //in_subessay_launch____amode2lemma:
                  //.a( 'class', 'bsl--svgscene' )
 
-                .a('preserveAspectRatio', "xMidYMid meet")
-                .a('draggable', "false")
+                .attr('preserveAspectRatio', "xMidYMid meet")
+                .attr('draggable', "false")
                 .to(stdMod.simScene)
         )();
 
@@ -87,7 +87,7 @@
     }
 
     function addBasesSliderGroup() {
-        sDomN.sliderGroup$ = $$.c('div')
+        sDomN.sliderGroup$ = $$.create('div')
             .addClass("slider-group")
             .to(stdMod.simScene)
             .html(`

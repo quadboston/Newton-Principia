@@ -117,7 +117,7 @@
     //the checkbox is above the graph, and stays when the graph is hidden;
     //returns the input
     function createsShowGraphCheckbox(parent$) {
-        const label$ = $$.c('label')
+        const label$ = $$.create('label')
             .addClass('show-graph')
             .to(parent$)
             .html('<input type="checkbox">Show graph');

@@ -21,15 +21,15 @@
 
     function createsDivider() {
         const divider = $$
-            .c('div')
-            .a('class', cssp +'-resizable-handle')
-            .a('id', cssp +'-resizable-handle')
+            .create('div')
+            .attr('class', cssp +'-resizable-handle')
+            .attr('id', cssp +'-resizable-handle')
             .to(sDomN.simSScene$)
             ();
         //only this image can be dragged; its cursor is set in subroots.css
         const handle = $$
-            .c('img')
-            .a('src', fconf.engineImg + '/vertical.png')
+            .create('img')
+            .attr('src', fconf.engineImg + '/vertical.png')
             .to(divider)
             ();
 

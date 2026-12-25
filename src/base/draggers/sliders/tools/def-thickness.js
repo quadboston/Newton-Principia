@@ -37,7 +37,7 @@
         //todm ... this pollutes css by stacking the same keys
         //         on top of each other: (the last-one takes an effect) and
         //         interferes with other slieder css
-        globalCss.update(`
+        globalCss.add(`
             .tofill.tostroke.thickable,
             .thickable.tostroke {
                 stroke-width : ${newValue.toFixed()};

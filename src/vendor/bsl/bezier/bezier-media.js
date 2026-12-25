@@ -62,7 +62,7 @@
         // //\\ paints bezier-pivot-lines
         //--------------------------------------------------------
         if (blines) {
-            mediael.paintedLines = nssvg.u({
+            mediael.paintedLines = nssvg.createsOrUpdates({
                 svgel: mediael.paintedLines,
                 parent: parentSVG,
                 type: 'polyline',
@@ -102,7 +102,7 @@
                 },
                 ''
             );
-            mediael.paintedCurve = nssvg.u({
+            mediael.paintedCurve = nssvg.createsOrUpdates({
                 svgel: mediael.paintedCurve,
                 parent: parentSVG,
                 type: 'path',
@@ -147,7 +147,7 @@
                 mpm.ix      = pix;
                 mpm.point   = resultBPoints_model[pix];
                 mediael.points[pix].svgel =
-                    nssvg.u({
+                    nssvg.createsOrUpdates({
                         svgel: mp.svgel,
                         parent: parentSVG,
                         type: 'circle',
@@ -175,7 +175,7 @@
                                              { ix: pix, medpos: point };
                 mediael.pivotPoints[pix].medpos = point;
                 mediael.pivotPoints[pix].svgel =
-                    nssvg.u({
+                    nssvg.createsOrUpdates({
                         svgel: mediael.pivotPoints[pix].svgel,
                         parent: parentSVG,
                         type: 'circle',

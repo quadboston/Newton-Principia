@@ -47,7 +47,7 @@
            .css('position', 'absolute')
            .css('visibility', 'hidden');
 
-        //we can use globalCss.update(,
+        //we can use globalCss.add(,
         //but like "vanilla js solution" and
         //don't like named style tag
         $$.style()

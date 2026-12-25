@@ -48,20 +48,20 @@
     function doCreateTable_proof(mlegend) {
         mlegend.tb = mlegend.tb || {};
         var tb = mlegend.tb.proof = $$
-            .c('table')
-            .cls('main-legend proof')
+            .create('table')
+            .addClass('main-legend proof')
             .to(stdMod.legendRoot$)
             ();
 
         //===================
         // //\\
         //===================
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             //.addClass('tostroke')
             .to(tb)();
         makeCl(row, 'eta', 'angle BCM', 'eta');
 
-        var row = $$.c('tr')
+        var row = $$.create('tr')
             .to(tb)();
         makeCl(row, 'alpha', 'angle ACB', 'angle-alpha');
         makeCl(row, 'beta', 'angle ABC', 'angle-beta');
@@ -86,14 +86,14 @@
         cssName = sDomF.toCssIdentifier(cssName || mname);
 
         if (mcaption !== ']no caption[') {
-            var c$ = $$.c('td')
+            var c$ = $$.create('td')
                        .html(mcaption || mname)
                        .addClass('tostroke tocolor tobold tp-' + cssName)
                        .to(row);
         }
-        var c$ = $$.c('td')
-                   .cls('value')
-                   .cls('tostroke tocolor tobold tp-'+cssName)
+        var c$ = $$.create('td')
+                   .addClass('value')
+                   .addClass('tostroke tocolor tobold tp-'+cssName)
                    .to(row);
 
         clustersToUpdate[mname] = c$(); //updateeCell;

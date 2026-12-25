@@ -26,7 +26,7 @@
         // //\\ header
         //==================================================
         function buildHeader() {
-            $$.c('header').addClass("default").to(fapp.homePage$()).html(`
+            $$.create('header').addClass("default").to(fapp.homePage$()).html(`
             <div class="hp-section-wrap">
                 <div class="landing-text">
                     <h1 class="landing-title">${fconf.appDecor.homePageCaption}</h1>
@@ -49,7 +49,7 @@
         //==================================================
         function buildTableOfContents() {
             var coreText = '<h2 id="model-list">Table of contents</h2>' + buildListOfLemmas(true);
-            $$.c('div').addClass('landing-table-of-contents hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('landing-table-of-contents hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -110,7 +110,7 @@
 
                 </div>
             </div>`;
-            $$.c('div').addClass('how-to').to(fapp.homePage$())
+            $$.create('div').addClass('how-to').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -132,7 +132,7 @@
                             Latin tabs (experimental)<br>
                     </p>
                 </div>`;
-            $$.c('div').addClass('options hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('options hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -163,7 +163,7 @@
                         <span class="dd-label"><a href="changelog/changelog.html">What's New</a></span> 
                     </p>
                 </div>`;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -182,7 +182,7 @@
                         This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
                     </p>
                 </div>`;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -211,7 +211,7 @@
                         In some cases, elements of both translations are combined.
                     </p>
                 </div>`;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -231,7 +231,7 @@
                     src='https://storage.ko-fi.com/cdn/kofi1.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
                 </div>
                 `;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -247,7 +247,7 @@
         function padBottom() {
             // todm fix this by css not by markup
             var coreText = `<div class="hp-text-section"></div>`;
-            $$.c('div').to(fapp.homePage$())
+            $$.create('div').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================

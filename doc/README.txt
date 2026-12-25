@@ -103,7 +103,7 @@ aspect-menu submenu: subessays - vertical
 ********************************************
 menu-dom-structure
     fapp.fappRoot$.addClass( 'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect );
-        sDomN.essaionsRoot$ = $$.div().cls( bsl-text-widget leftside-menuholder )
+        sDomN.essaionsRoot$ = $$.div().addClass( bsl-text-widget leftside-menuholder )
             leftSide_menuRotator$ = $$.dct( 'left-side-menu-rotator', ||| made in build_menu_top_leafs_placeholders()
                 sDomN.teafs$[ mcat_id ] = $$.dct( 'menu-teaf ' + mcat_id, ||| build_menu_top_leafs_placeholders()
                     var teaf$ = sDomN.teafs$[ mcat_id ];
@@ -115,11 +115,11 @@ menu-dom-structure
                          /// subcatsMenu.list.forEach( function( mitem, mitemIx ) {
                          //leafRk.itemShadow$ = $$.dct( 'shadow shape', ||| make_menu_leaf__onceLocFun()
                     li$ = leafRk.li$ = $$.dct( 'shape litem',   ||| make_menu_leaf__onceLocFun()
-                            .e('click', function( event ) {}
-                            .ch([
+                            .on('click', function( event ) {}
+                            .append([
                                 $$
                                     .dc( 'caption' )
-                                    .ch( 
+                                    .append( 
                                         [   videoPlaceholder$,
                                             leafRk.mItemCaptionHtml$ = $$.span().html( caption )
                                         ]

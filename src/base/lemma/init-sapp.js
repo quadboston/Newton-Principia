@@ -66,7 +66,7 @@
         //sDomN.simSScene$$().offsetTop=500;
         //sDomN.medRoot$().offsetTop=550;
         //fapp.homePage$().offsetTop=0;
-        sDomN.midddleButton$.a('tabindex', '0');
+        sDomN.midddleButton$.attr('tabindex', '0');
         //breaks border's color: sDomN.midddleButton$().focus();
         //==============================================================
         // \\// shifted-landing-frames-fix-patch

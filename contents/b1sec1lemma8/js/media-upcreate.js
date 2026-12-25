@@ -25,9 +25,9 @@
         if (rgMainLegend) {
             var rgTeoTab = rgMainLegend[amode.logic_phase];
             if (amode.logic_phase === 'corollary' && amode.aspect === 'model') {
-                $$.$(rgTeoTab.tableDom).addClass('hidden');
+                $$.wrap(rgTeoTab.tableDom).addClass('hidden');
             } else {
-                $$.$(rgTeoTab.tableDom).removeClass('hidden');
+                $$.wrap(rgTeoTab.tableDom).removeClass('hidden');
             }
         }
         //=================================================
@@ -169,15 +169,15 @@
         function paintArea(areaId, fullMode, topicGroup_decapitalized) {
             var area = rg[areaId];
 
-            area.mediael = nssvg.u({
+            area.mediael = nssvg.createsOrUpdates({
                 svgel: area.mediael,
                 type: 'path',
                 d: area.dd,
                 parent: stdMod.mmedia
             });
 
-            $$.$(area.mediael)
-                .cls(`tp-${topicGroup_decapitalized} tofill`)
+            $$.wrap(area.mediael)
+                .addClass(`tp-${topicGroup_decapitalized} tofill`)
                 .toggleClass('undisplay', haz(area, 'undisplay'));
         }
 

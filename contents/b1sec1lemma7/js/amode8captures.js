@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, paste, capture, nspaste, sDomF, ssD, amode, rg,
+        ns, nspaste, capture, nspaste, sDomF, ssD, amode, rg,
     } = window.b$l.apptree({
         ssFExportList: {
             amode2rgstate,
@@ -39,7 +39,7 @@
 
 
     function setCapture() {
-        paste(capture,
+        nspaste(capture,
         {
             "reset-to-origin": {
                     curveRotationAngle: Object.assign(ANGLE_AUTH),

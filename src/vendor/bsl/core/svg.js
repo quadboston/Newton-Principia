@@ -1,6 +1,6 @@
 (function () {
     const ns	  = window.b$l;
-    const has     = ns.h;
+    const has     = ns.has;
     const haz     = ns.haz;
     const $$      = ns.$$;
     const svgNS   = ns.svgNS;
@@ -21,7 +21,7 @@
     ///     arg.style
     ///     and other attributes in form "key"-"value"
     ///Returns new or updated svgel - svg element
-    nssvg.u = function (arg) {
+    nssvg.createsOrUpdates = function (arg) {
         let svgel = haz(arg, 'svgel');
         ///protects from repeating construction
         if (!svgel) {
@@ -34,7 +34,7 @@
             ///then do it
             if (haz(arg, 'rgX')) {
                 arg.rgX.svgel = svgel;
-                arg.rgX.svgel$ = $$.$(svgel);
+                arg.rgX.svgel$ = $$.wrap(svgel);
             }
         } else if (!svgel.parentNode && has(arg, 'parent')) {
             //todm perhaps this condition is non relilable:
@@ -133,7 +133,7 @@
         /// 2. then extend like arg.XXX = arg.XXXX || ....
         ///this thing must paste arg into arg, not to manually
         ///reassign props., misleading and error prone,
-        return nssvg.u({
+        return nssvg.createsOrUpdates({
             rgX: arg.rgX,
             svgel: arg.svgel,
             parent: arg.parent,
@@ -174,7 +174,7 @@
 
 
     ///input parameters are in model namespace,
-    nssvg.branch2svg = function (arg, doClose) {
+    nssvg.modelPolyline = function (arg, doClose) {
         const pivots = arg.pivots = [];
         const points = arg.points;
         const len = points.length;
@@ -281,7 +281,7 @@
     ///Returns: svg-element
     nssvg.printText = function (arg) {
         arg.type = 'text';
-        const svgEl = nssvg.u(arg);
+        const svgEl = nssvg.createsOrUpdates(arg);
         if (arg.text) {
             svgEl.textContent = arg.text;
         }

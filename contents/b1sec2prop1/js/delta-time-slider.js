@@ -111,7 +111,7 @@
                cssClass: 'tofill tostroke',
              }
         );
-        $$.$(rails.svgel).cls(tptpId);
+        $$.wrap(rails.svgel).addClass(tptpId);
         //-------------------------------------
         // \\// adds helpers
         //-------------------------------------
@@ -150,8 +150,8 @@
             },
         });
         //todmm ... patch ... adds tp dimming machinery
-        $$.$(api.text_svg).addClass(tptpId);
-        globalCss.update(`
+        $$.wrap(api.text_svg).addClass(tptpId);
+        globalCss.add(`
                 .bsl-simscene svg text.${tptpId} {
                     stroke          : ${COLOR};
                     fill            : ${COLOR};

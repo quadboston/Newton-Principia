@@ -47,8 +47,8 @@
             'stroke-width': 1,
         });
         const topicClass = 'tp-' + sDomF.toCssIdentifier(vertex.pname);
-        angle.svgel$ = $$.$(angle.svgel)
-            .cls(topicClass + ' tofill')
+        angle.svgel$ = $$.wrap(angle.svgel)
+            .addClass(topicClass + ' tofill')
             .toggleClass('undisplay', haz(vertex, 'undisplay'));
 
         if (caption) {
@@ -85,7 +85,7 @@
                 'line-height': '1',
             },
         });
-        $$.$(angle.pnameLabelsvg)
+        $$.wrap(angle.pnameLabelsvg)
             .toggleClass('undisplay', haz(vertex, 'undisplay'))
             .addClass('tostroke tobold tofill ' + topicClass);
     }

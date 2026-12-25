@@ -73,7 +73,7 @@
         //todo nearly bug: why create svg and set cls every time?
         var curvatureCircleName = 'curvatureCircle';
         var rgCurvatureCircle = toreg(curvatureCircleName)();
-        rgCurvatureCircle.svgel = nssvg.u({
+        rgCurvatureCircle.svgel = nssvg.createsOrUpdates({
             svgel: rgCurvatureCircle.svgel,
             parent: stdMod.mmedia,
             type: 'circle',
@@ -83,7 +83,7 @@
             cy: RCmedpos[1],
             r: RRmedpos,
         });
-        $$.$(rgCurvatureCircle.svgel).addClass(
+        $$.wrap(rgCurvatureCircle.svgel).addClass(
             //tostroke thickable ... what is thickable
             'tostroke tp-' + nsmethods.toCssIdentifier(curvatureCircleName)
         );

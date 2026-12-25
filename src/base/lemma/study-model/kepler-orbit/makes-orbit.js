@@ -146,7 +146,7 @@
                     parent: stdMod.svgScene,
                 });
                 if (!has(rgXX, 'polylineSvgA$')) {
-                    rgXX.polylineSvgA$ = $$.$(polylineSvgA);
+                    rgXX.polylineSvgA$ = $$.wrap(polylineSvgA);
                 }
                 rgXX.polylineSvgA$.removeClass('hidden');
                 rgXX.polylineSvgA$.addClass('tostroke thickable tp-' + lowname);
@@ -157,7 +157,7 @@
                     parent: stdMod.svgScene,
                 });
                 if (!has(rgXX, 'polylineSvg$')) {
-                    rgXX.polylineSvg$ = $$.$(polylineSvg);
+                    rgXX.polylineSvg$ = $$.wrap(polylineSvg);
                 }
                 rgXX.polylineSvg$.addClass('tostroke thickable tp-' + lowname);
             } else {
@@ -168,7 +168,7 @@
                     parent: stdMod.svgScene,
                 });
                 if (!has(rgXX, 'polylineSvg$')) {
-                    rgXX.polylineSvg$ = $$.$(polylineSvg);
+                    rgXX.polylineSvg$ = $$.wrap(polylineSvg);
                 }
                 rgXX.polylineSvg$.addClass('tostroke thickable tp-' + lowname);
                 if (rgXX.polylineSvgA$) {
@@ -184,7 +184,7 @@
                     parent: stdMod.svgScene,
                 });
                 if (!has(rgXX, 'polylineSvg2$')) {
-                    rgXX.polylineSvg2$ = $$.$(polylineSvg2);
+                    rgXX.polylineSvg2$ = $$.wrap(polylineSvg2);
                 }
                 rgXX.polylineSvg$.addClass('tostroke thickable tp-trace');
                 rgXX.polylineSvg2$.addClass('tostroke thickable tp-' + lowname);

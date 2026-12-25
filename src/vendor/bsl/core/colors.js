@@ -102,7 +102,7 @@
     ///input/output
     ///     falsy ---> rgba(0,0,0,1)
     ///     missed opacity ---> 1
-    ns.arr2rgba = function (arr) {
+    ns.colorToRgba = function (arr) {
         if (!arr || !Array.isArray(arr)) return "rgba(0,0,0,1)";
         let op = (typeof arr[3] !== 'undefined') ? arr[3] : 1;
         const r = Math.floor(arr[0]);

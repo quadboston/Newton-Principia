@@ -54,7 +54,7 @@
         //do only CSS job:
         let lRk = sconf.asp8theor_menus.aspect.duplicates[amode.aspect].leafRk;
         lRk.li$.addClass('chosen');
-        lRk.decorOfShuttle$.a('class', 'litem shuttle shuttle-'+lRk.ix);
+        lRk.decorOfShuttle$.attr('class', 'litem shuttle shuttle-'+lRk.ix);
     }
     //====================================
     // \\// populate menu
@@ -102,8 +102,8 @@
         //makes shuttle non-chosen and its position undefined
         decorOfShuttle$ = $$.dct('litem shuttle', teaf$);
         /*
-                            .ch( $$.dc( 'shuttle-oval-body' ) )
-                            .ch( $$.dc( 'shuttle-shadow' ) )
+                            .append( $$.dc( 'shuttle-oval-body' ) )
+                            .append( $$.dc( 'shuttle-shadow' ) )
                             ;
         */
         //------------------------------------
@@ -153,7 +153,7 @@
         var videoPlaceholder$ = toreg(iconClass)(scat_id,
             $$
             .div()
-            .cls(iconClass)
+            .addClass(iconClass)
             //:can put this css into fapp.css.js
             //:while no specific place exist
             .css('display', 'inline-block')
@@ -174,9 +174,9 @@
         let decor$ = $$.dct('decorated litem litem-'+leafRk.ix, teaf$)
         var li$ = leafRk.li$ = $$
             .dct('litem litem-'+leafRk.ix, teaf$)
-            .e('mouseover', ()=>{ decor$.addClass('hovered') })
-            .e('mouseleave', ()=>{ decor$.removeClass('hovered') })
-            .e('click', function () {
+            .on('mouseover', ()=>{ decor$.addClass('hovered') })
+            .on('mouseleave', ()=>{ decor$.removeClass('hovered') })
+            .on('click', function () {
                 //console.log(leafRk.mcat_id + ' ' + leafRk.scat_id);
                 let update = updateURL(leafRk.mcat_id, leafRk.scat_id)
                 if (update && (mcat_id !== 'logic_phase' || !fconf.logic_phaseTab_nonClickable)) {
@@ -189,10 +189,10 @@
                     do_select_leaf__localfun(leafRk, !!'amodel2app_8_extraWork');
                 }
             })
-            .ch([
+            .append([
                 $$
                     .dc('caption')
-                    .ch(
+                    .append(
                         [videoPlaceholder$,
                             leafRk.mItemCaptionHtml$ = $$.span().html(caption)
                         ]
@@ -347,7 +347,7 @@
         //menu "button"
         leafRk.li$.addClass('chosen'); //todm redundant state-flag, but fails if omitted
         //flag to shuttle
-        decorOfShuttle$.a('class', 'litem shuttle shuttle-'+leafRk.ix);
+        decorOfShuttle$.attr('class', 'litem shuttle shuttle-'+leafRk.ix);
         if (mcat_id === 'logic_phase') {
             ns.eachprop(essays[amode.logic_phase], (essay, aspId) => {
                 //updates left menu caption for logic_phases with omitted aspect texts

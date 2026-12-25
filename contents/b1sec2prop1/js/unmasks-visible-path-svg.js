@@ -45,9 +45,9 @@ function unmasksVisib() {
     //--------------------------------------
     // always shows first Kepler's triangle to show
     // all other Kepler's triangles are equal to it
-    $$.$(rg['kepltr-' + 0].svgel).removeClass('undisplay');
+    $$.wrap(rg['kepltr-' + 0].svgel).removeClass('undisplay');
     //Also show the path segment.
-    $$.$(rg['pathSegment-' + 0].svgel).removeClass('undisplay');
+    $$.wrap(rg['pathSegment-' + 0].svgel).removeClass('undisplay');
     //rg[ 'VVV0' ].undisplay = false;
     //--------------------------------------
     // \\// picture drawing began
@@ -82,7 +82,7 @@ function unmasksVisib() {
         if (indexSubstep > -1) {
             fgroups[indexSubstep].forEach((paintee) => {
                 //paintee?.pname === 'VVV0' && ccc(index,indexSubstep,paintee)
-                paintee?.svgel && $$.$(paintee.svgel).removeClass('undisplay');
+                paintee?.svgel && $$.wrap(paintee.svgel).removeClass('undisplay');
                 paintee?.vectorArrowSvg$?.removeClass('undisplay');
                 paintee && (paintee.undisplay = false);
             });

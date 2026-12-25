@@ -98,6 +98,6 @@
         const color = typeof topicOrArray === 'string' ?
             haz(topicColors_repo, nsmethods.toCssIdentifier(topicOrArray)) :
             topicOrArray;
-        return ns.arr2rgba(color && makeOpacity1 ? [...color.slice(0, 3), 1] : color);
+        return ns.colorToRgba(color && makeOpacity1 ? [...color.slice(0, 3), 1] : color);
     }
 })();

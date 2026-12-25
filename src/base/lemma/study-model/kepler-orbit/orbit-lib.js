@@ -45,7 +45,7 @@
             });
             const lowname = sDomF.toCssIdentifier('orbit');
             //sets tp-machine
-            $$.$(output).addClass('tostroke thickable tp-'+lowname);
+            $$.wrap(output).addClass('tostroke thickable tp-'+lowname);
             return output;
         }
 

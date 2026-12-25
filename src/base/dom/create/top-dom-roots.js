@@ -25,14 +25,14 @@
                     wCls += ' leftside-menuholder';
                 }
                 sDomN.essaionsRoot$ = $$.div()
-                    .cls(wCls)
+                    .addClass(wCls)
                     .to(fapp.fappRoot$)
                     ;
                 // \\// creates essaion pane
             } else {
                 //: creates media superroot
                 sDomN.simSScene$ = $$.div()
-                    .cls('bsl-sim-superscene')
+                    .addClass('bsl-sim-superscene')
                     .to(fapp.fappRoot$)
                     ;
             }

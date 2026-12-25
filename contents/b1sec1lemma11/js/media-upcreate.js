@@ -45,7 +45,7 @@
             var rgCircle = toreg(circleName)();
             const centerPos = ssF.modelToMedia(rg.J.pos);
             const radius = sconf.mod2inn_scale * calcRadius();
-            rgCircle.svgel = nssvg.u({
+            rgCircle.svgel = nssvg.createsOrUpdates({
                 svgel: rgCircle.svgel,
                 parent: stdMod.mmedia,
                 type: 'circle',
@@ -56,7 +56,7 @@
                 cy: centerPos[1],
                 r: radius,
             });
-            $$.$(rgCircle.svgel).addClass(
+            $$.wrap(rgCircle.svgel).addClass(
                 'tp-' + nsmethods.toCssIdentifier(circleName) +
                 ' tostroke'
             );

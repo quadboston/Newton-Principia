@@ -140,7 +140,7 @@ function media_upcreate___before_basic() {
             });
             ['B', 'C', 'D', 'E'].forEach(id => {
                 rg[id + 'title'] = $$
-                    .cNS('title')
+                    .createSvg('title')
                     .to(rg[id].svgel)
                     .addClass('tpstroke')
                     .addClass('tpfill')

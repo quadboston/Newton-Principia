@@ -46,14 +46,14 @@
         for (var ib = 0; ib < bN; ib++) {
             const br = brs[ib];
             if (has(br, 'svgel')) {
-                nssvg.branch2svg(br, bN === 1);
+                nssvg.modelPolyline(br, bN === 1);
             } else {
                 ////makes ellipse first to put point over it later
                 br.parent = stdMod.mmedia;
                 br['stroke-width'] = 5;
-                br.stroke = ns.arr2rgba(topicColors_repo["ellipse"]);
-                br.svgel = nssvg.branch2svg(br, bN === 1);
-                $$.$(br.svgel).cls('tp-ellipse tostroke thickable');
+                br.stroke = ns.colorToRgba(topicColors_repo["ellipse"]);
+                br.svgel = nssvg.modelPolyline(br, bN === 1);
+                $$.wrap(br.svgel).addClass('tp-ellipse tostroke thickable');
             }
         }
     }

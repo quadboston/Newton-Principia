@@ -69,7 +69,7 @@ const {
             //// home. apparently does not do any modules landing-load
             LANDING_VII___landingFlag_8_nextLemmaButtons();
             sDomN.landingPage8Options_click(!!'goToFrontPage');
-            ns.doScrollToHash();
+            ns.scrollsToHash();
         } else {
             sDomN.landingPage8Options_click(!'goToFrontPage');
             if (!haz(fconf, 'lemmaHasHomeButton')) {
@@ -201,9 +201,9 @@ const {
                         sconf.originalMod2inn_scale = sconf.mod2inn_scale;
                         //can add this here: doesImproveSconf();
                         ssF.doExpandConfig();
-                        ns.url2conf(sconf);
+                        ns.readsConfigFromUrl(sconf);
                     }
-                    ns.url2conf(fconf); //overriding url-query one more time
+                    ns.readsConfigFromUrl(fconf); //overriding url-query one more time
                     //URLs without tabs, such as links between essays,
                     //open the tab the site's own links open
                     sn('logic_phaseId', fconf, 'claim');
@@ -244,7 +244,7 @@ const {
                                 () => {
                                     LANDING_VI___buildsEssays8majorInit();
                                     LANDING_VII___landingFlag_8_nextLemmaButtons();
-                                    ns.doScrollToHash();
+                                    ns.scrollsToHash();
                                 }
                             );
                         }

@@ -21,9 +21,9 @@
         if (rgMainLegend) {
             var rgTeoTab = rgMainLegend[amode.logic_phase];
             if (amode.logic_phase === 'corollary' && amode.aspect === 'model') {
-                $$.$(rgTeoTab.tableDom).addClass('hidden');
+                $$.wrap(rgTeoTab.tableDom).addClass('hidden');
             } else {
-                $$.$(rgTeoTab.tableDom).removeClass('hidden');
+                $$.wrap(rgTeoTab.tableDom).removeClass('hidden');
             }
         }
         //=================================================

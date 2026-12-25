@@ -53,10 +53,10 @@
 
         makes_rects(dr.differenceRects, "tp-difference difference");
         /*
-        $$.$(dr.differenceRects.list[0]).addClass( 'tp-a--_k--b--l' );
-        $$.$(dr.differenceRects.list[1]).addClass( 'tp-b--_l--c--m' );
-        $$.$(dr.differenceRects.list[2]).addClass( 'tp-c--_m--d--n' );
-        $$.$(dr.differenceRects.list[3]).addClass( 'tp-d--e--p--o' );
+        $$.wrap(dr.differenceRects.list[0]).addClass( 'tp-a--_k--b--l' );
+        $$.wrap(dr.differenceRects.list[1]).addClass( 'tp-b--_l--c--m' );
+        $$.wrap(dr.differenceRects.list[2]).addClass( 'tp-c--_m--d--n' );
+        $$.wrap(dr.differenceRects.list[3]).addClass( 'tp-d--e--p--o' );
         */
     }
     //listWrap can hold an empt arry

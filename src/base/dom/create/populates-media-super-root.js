@@ -22,11 +22,11 @@
         //--------------------------
         // //\\ top media controls
         //--------------------------
-        var topMediaControls$ = sDomN.topMediaControls$ = $$.c('div')
+        var topMediaControls$ = sDomN.topMediaControls$ = $$.create('div')
             .addClass('top-media-controls highlight-text-disabled')
             .to(sDomN.simSScene$)
             ;
-        var wwHelpOnTop$ = sDomN.helpBoxAboveMedia$ = $$.c('div')
+        var wwHelpOnTop$ = sDomN.helpBoxAboveMedia$ = $$.create('div')
             .addClass('help-box')
             .to(topMediaControls$())
             ;
@@ -35,12 +35,12 @@
         // //\\ change-tools button
         //..........................
         $$
-            .c('div')
+            .create('div')
             .addClass('change-tools-button')
             .html("tools")
             .to(topMediaControls$())
             //.css( 'display', 'block' )
-            .e('click', () => {
+            .on('click', () => {
                 rgtools.value = rgtools.value === 'on' ? 'off' : 'on';
                 if (rgtools.value === 'on') {
                     fapp.fappRoot$.addClass('rgtools');
@@ -66,12 +66,12 @@
         //..........................
         if (sconf.enableDataFunctionsRepository) {
             $$
-                .c('div')
+                .create('div')
                 .addClass('change-model-data-button')
                 .html("data options")
                 .to(topMediaControls$())
                 //.css( 'display', 'block' )
-                .e('click', () => {
+                .on('click', () => {
                     ns.haf(stdMod, 'toggleData')();
                 })
                 ;
@@ -85,13 +85,13 @@
         //..........................
         if (sconf.enableCapture) {
             sDomN.captureButton$ = $$
-                .c('div')
+                .create('div')
                 .addClass('capture-button')
                 .html("capture")
                 .to(topMediaControls$())
                 //.css( 'display', 'block' )
-                .e('click', () => {
-                    if (sDomN.captureButton$._html().indexOf('capture') > -1) {
+                .on('click', () => {
+                    if (sDomN.captureButton$.getHtml().indexOf('capture') > -1) {
                         //------------------------------------------------
                         // //\\ do wrap into capture-method or refactor
                         //------------------------------------------------
@@ -136,14 +136,14 @@
         //..........................
         if (sconf.enableStudylab) {
             sDomN.enableStudylab$ = $$
-                .c('div')
+                .create('div')
                 .addClass('studylab-button')
-                .a('title', 'tools and theory to study and experiment')
+                .attr('title', 'tools and theory to study and experiment')
                 .html("lab")
                 .to(topMediaControls$())
                 .css('display', 'block')
-                .e('click', () => {
-                    if (sDomN.enableStudylab$._html().indexOf('close lab') === -1) {
+                .on('click', () => {
+                    if (sDomN.enableStudylab$.getHtml().indexOf('close lab') === -1) {
                         sDomN.enableStudylab$.html('close lab');
                         fapp.fappRoot$.addClass('studylab');
                     } else {
@@ -158,18 +158,18 @@
         //..........................
 
         sDomN.idleHelpButton$ = $$
-            .c('img')
+            .create('img')
             .addClass("model-help") //todm ... non-elegant ... spread of CSS
-            .a('src', fconf.engineImg + "/lightbulb.svg")
-            .a('alt', "Hover over the diagram to interact")
+            .attr('src', fconf.engineImg + "/lightbulb.svg")
+            .attr('alt', "Hover over the diagram to interact")
             .to(wwHelpOnTop$())
             ;
-        if (ns.h(fconf.appDecor, 'idleHelpButtonTooltip')) {
-            sDomN.idleHelpButton$.a('title', fconf.appDecor.idleHelpButtonTooltip);
+        if (ns.has(fconf.appDecor, 'idleHelpButtonTooltip')) {
+            sDomN.idleHelpButton$.attr('title', fconf.appDecor.idleHelpButtonTooltip);
         }
 
         sDomN.helpBoxText$ = $$
-            .c('span')
+            .create('span')
             .addClass("help-box__text")
             .html(fconf.appDecor.helpButtonCaption)
             .to(wwHelpOnTop$())
@@ -222,10 +222,10 @@
                             }
                         };
                         imgRk.dom$
-                            .cls(imgCss + ' ' + cssId)
-                            .a('draggable', 'false')
+                            .addClass(imgCss + ' ' + cssId)
+                            .attr('draggable', 'false')
                             .to(stdMod.simScene)
-                            .a('src', imgRk.src)
+                            .attr('src', imgRk.src)
                             ;
                     }
 
@@ -249,7 +249,7 @@
         });
         //todm: don't delay update ... bs makes code less readable
         //ns.globalCss.addText( css );
-        ns.globalCss.update(css);
+        ns.globalCss.add(css);
         //..............................
         // \\// study image and s ubmodel
         //..............................
