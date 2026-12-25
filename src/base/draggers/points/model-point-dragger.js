@@ -2,8 +2,8 @@
 
 (function () {
     var {
-        ns, $$, haz, haff,
-        ssF, sconf,
+        ns, sn, $$, haz, haff,
+        sconf, toreg,
         stdMod, sDomF,
     } = window.b$l.apptree({
         setModule,
@@ -43,7 +43,8 @@
     }) {
         //ccc( pname + ' adds to list in common' );
         pos                     = pos || ns.haz(sconf.pname2point, pname) || [];
-        var rgX                 = ssF.upcreate__pars2rgShape({ pname, pos, })
+        var rgX                 = toreg(pname)('pname', pname)('pos', pos)();
+        sn('pname2point', sconf)[pname] = pos;
         rgX.acceptPos           = acceptPos || (_=>true);
         rgX.move_2_updates      = sDomF.move_2_updates;
         //premature?: rgX.processDownEvent    = processDownEvent ||
@@ -121,8 +122,8 @@
             this.hideD8Dpoint = false;
             $$.$(this.svgel).toggleClass('undisplay', false);
 
-            var mscale = sDomF.out2inn();
-            this.medpos = sDomF.outparent2inn(arg.point_on_dragSurf);
+            var mscale = sDomF.mediaUnitsPerCssPixel();
+            this.medpos = sDomF.cssToMedia(arg.point_on_dragSurf);
             this.svgel.setAttributeNS(null, 'cx', this.medpos[0]);
             this.svgel.setAttributeNS(null, 'cy', this.medpos[1]);
             if (ns.haz(arg.dragWrap, 'decPoint')) {

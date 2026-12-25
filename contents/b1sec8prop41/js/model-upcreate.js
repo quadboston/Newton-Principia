@@ -199,7 +199,7 @@
         fill0stroke = fill0stroke || 'stroke';
 
         //fills media pivots
-        var pivots = rgX.pivots.map(p => ssF.mod2inn(p, stdMod));
+        var pivots = rgX.pivots.map(p => ssF.modelToMedia(p));
 
         //draws svg
         nssvg.polyline({

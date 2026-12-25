@@ -15,8 +15,8 @@
     //      app model creation;
     //----------------------------------------
     function creates_delta_time_slider() {
-        var pos2pointy    = ssF.pos2pointy;
-        var pivots_2_svgLineInRg = ssF.pivots_2_svgLineInRg;
+        var drawsPoint = ssF.drawsPoint;
+        var drawsLine = ssF.drawsLine;
 
         //=========================================
         // //\\ slider api pars
@@ -91,18 +91,18 @@
         //-------------------------------------
         // //\\ adds helpers
         //-------------------------------------
-        var railsStart = pos2pointy(
+        var railsStart = drawsPoint(
             start_rgid,
             { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
         );
-        var railsEnd = pos2pointy(
+        var railsEnd = drawsPoint(
             end_rgid,
             { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
         );
         ///draws rails
         ///if tpclass does exist, it apparently overrides stroke and
         ///some other styles,
-        var rails = pivots_2_svgLineInRg(
+        var rails = drawsLine(
              rails_rgid,
              [railsStart, railsEnd],
              { stroke: COLOR,
@@ -121,7 +121,7 @@
         // //\\ makes svg representation of api
         //      as a point, adds medpos to api
         //-------------------------------------
-        pos2pointy(
+        drawsPoint(
             api_rgid,
             {
                 cssClass: 'tostroke',

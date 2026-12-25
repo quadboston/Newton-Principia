@@ -46,7 +46,7 @@
                         var newDy   = Math.min(
                                         Ey * claimRatio_max,
                                         startDy - arg.surfMove[1] * sconf.inn2mod_scale *
-                                        sDomF.out2inn()
+                                        sDomF.mediaUnitsPerCssPixel()
                                       );
                         newDy = Math.max(newDy, Ey*0.01); //todm make ranges in conf
                         ssD.claimRatio = newDy/Ey;
@@ -88,7 +88,7 @@
                         const modC = bezier.parT2point(ssD.tC, modCurvPivots);
 
                         //Dragger offset in y direction relative to initial dragger position (note dragger offset and diagram use different scales).
-                        const yOffset = sDomF.out2inn() * sconf.inn2mod_scale * arg.surfMove[1] * yflip;
+                        const yOffset = sDomF.mediaUnitsPerCssPixel() * sconf.inn2mod_scale * arg.surfMove[1] * yflip;
 
                         //Calculate and constrain the new tiltAngle (angle of line EC from perspective of E)
                         const newEy = ach.achieved[1] + yOffset;
@@ -133,7 +133,7 @@
                              var startCx = bezier.parT2point(
                                            ach.achieved, modCurvPivots)[0];
                              var newCx = startCx + arg.surfMove[0] *
-                                         sconf.inn2mod_scale * sDomF.out2inn();
+                                         sconf.inn2mod_scale * sDomF.mediaUnitsPerCssPixel();
                              newCx = Math.max(newCx, Cx_min);
 
                              var newTC = ssF.x0y_2_t(newCx, 0);
@@ -185,7 +185,7 @@
                         break;
                         case 'move':
                             //Dragger offset in x direction relative to initial dragger position (note dragger offset and diagram use different scales).
-                            const wwMed = sDomF.out2inn();
+                            const wwMed = sDomF.mediaUnitsPerCssPixel();
                             const xOffset = wwMed * sconf.inn2mod_scale * arg.surfMove[0];
 
                             //Calculate the new bezier middle pivot, ensure it's on line ec.
@@ -227,7 +227,7 @@
                                  sDomF.detected_user_interaction_effect();
                     break;
                     case 'move':
-                        var wwMed = sDomF.out2inn();
+                        var wwMed = sDomF.mediaUnitsPerCssPixel();
                         var mx = wwMed * sconf.inn2mod_scale * arg.surfMove[0];
                         var my = wwMed * sconf.inn2mod_scale * arg.surfMove[1] * yflip;
 
@@ -274,7 +274,7 @@
     //====================
     // //\\ finds draggee
     //====================
-    ///Uses:    sDomF.outparent2inn( testPoint );
+    ///Uses:    sDomF.cssToMedia( testPoint );
     ///
     ///Returns: point drag Wrap
     ///         which is closest to testPoint.
@@ -293,7 +293,7 @@
         //.the bigger is priority, the more "choicable" is the drag Wrap point
         var closestDragPriority = 0;
 
-        var testMedpos = sDomF.outparent2inn( testPoint );
+        var testMedpos = sDomF.cssToMedia( testPoint );
         var testMediaX = testMedpos[0];
         var testMediaY = testMedpos[1];
 

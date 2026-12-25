@@ -42,7 +42,7 @@
         rgX.unfound     = true;
         rgX.pcolor      = 'transparent';
 
-        ssF.pos2pointy(
+        ssF.drawsPoint(
             'diagram-panner',
             {
                 'fill': 'transparent',

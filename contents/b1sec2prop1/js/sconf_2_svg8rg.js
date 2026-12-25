@@ -24,8 +24,8 @@
         toreg('path')('pos', [rg.A.pos]);
         toreg('pathAracc')('pos', [rg.A.pos]);
         Object.keys(shapesConf).forEach(key => {
-            ssF.namesArr_2_svgpoly.apply(
-                null, shapesConf[key].initArgs);
+            const { pivotNames, cssClass } = shapesConf[key];
+            ssF.drawsPolygon(pivotNames, cssClass);
         });
     }
 
@@ -94,12 +94,9 @@
         ].forEach(pNames => {
             var pName = pNames.join('');
             var rgElem = shapesConf[pName] = toreg(pName)();
-            rgElem.initArgs = [
-                pNames,
-                'tostroke hidee '+theor1corollary,
-                null,
-                !!'undisplay',
-            ];
+            rgElem.pivotNames = pNames;
+            rgElem.cssClass = 'tostroke thickable hidee ' + theor1corollary;
+            rgElem.undisplay = true;
             decor[pName] = rgElem;
             //lead Point defines range and ix
             var leadPoint = 2;
@@ -121,19 +118,10 @@
         ].forEach(pNames => {
             var pName = pNames.join('');
             var rgElem = shapesConf[pName] = toreg(pName)();
-            rgElem.initArgs = [
-                pNames,
-                //no dice
-                //'theor1proof theor2proof tofill theor2corollary tp-triangle_green',
-
-                //must make green:
-                //adding "hidee" is a trick because of these triangles
-                //do not pass though expands-conf.jz machine,
-                'tofill hidee logic_phase--proof ' + theor2corollary,
-                null,
-                !!'undisplay',
-                !'tostroke',
-            ];
+            rgElem.pivotNames = pNames;
+            //expands-conf.js adds "hidee" to points and lines only
+            rgElem.cssClass = 'thickable tofill hidee logic_phase--proof ' + theor2corollary;
+            rgElem.undisplay = true;
             decor[pName] = rgElem;
             var lp = rg[pNames[2]];
             rgElem.decStart = lp.decStart;
@@ -147,13 +135,9 @@
         ].forEach(pNames => {
             var pName = pNames.join('');
             var rgElem = shapesConf[pName] = toreg(pName)();
-            rgElem.initArgs = [
-                pNames,
-                'tofill hidee ' + theor2corollary,
-                null,
-                !!'undisplay',
-                !'tostroke',
-            ];
+            rgElem.pivotNames = pNames;
+            rgElem.cssClass = 'thickable tofill hidee ' + theor2corollary;
+            rgElem.undisplay = true;
             var lp = rg[pNames[pNames.length-1]];
             decor[pName] = rgElem;
             rgElem.decStart = lp.decStart;

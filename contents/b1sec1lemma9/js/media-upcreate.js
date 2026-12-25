@@ -6,13 +6,11 @@
     } = window.b$l.apptree({
         setModule,
     });
-    var pivots_2_svgLineInRg;
     return;
 
 
     function setModule() {
         stdMod.media_upcreate___part_of_medupcr_basic = media_upcreate___part_of_medupcr_basic;
-        pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
     }
 
     //=========================================================
@@ -27,13 +25,11 @@
         //:run-time-pars
         var tB              = ssF.tB;
 
-        //var medCurvPivots      = modCurvPivots.map( mod2innCustom );
-        //var medRemoteCurPivots = ssD.modRemoteCurPivots.map( mod2innCustom );
         var medCurvPivots      = modCurvPivots.map(pos => {
-            return ssF.mod2inn(pos, stdMod);
+            return ssF.modelToMedia(pos);
         });
         var medRemoteCurPivots = ssD.modRemoteCurPivots.map(pos => {
-            return ssF.mod2inn(pos, stdMod);
+            return ssF.modelToMedia(pos);
         });
 
         var pointA     = rg.A;
@@ -64,16 +60,16 @@
             parentSVG: stdMod.mmedia,
             pivots: medCurvPivots,
             bcurve: {
-                'stroke-width': 1 * sconf.thickness
+                'stroke-width': 1
             },
             //Ensure second paint pivot is hidden.  Otherwise a small dot will be in its location for the claim tab, since the point that would
             //cover it for other tabs is hidden.
             paintPivots: {
                 topaint: [null, null, true],
                 attrs: {
-                    'stroke-width': 1 * sconf.thickness,
-                    //r : 4 * sconf.thickness
-                    r: 0.7 * sconf.thickness
+                    'stroke-width': 1,
+                    //r : 4
+                    r: 0.7
                 }
             }
         });
@@ -107,7 +103,7 @@
             pivots: medRemoteCurPivots,
             bcurve: {
                 stroke: 'transparent', //todm add to bsl core
-                'stroke-width': 1 * sconf.thickness
+                'stroke-width': 1
             }
         });
         $$.$(remoteCurve.mediael.paintedCurve)
@@ -156,7 +152,7 @@
         //==========================
         // //\\ prints areas values
         //==========================
-        ssF.upcreate_mainLegend();
+        ssF.updatesLegend();
         //==========================
         // \\// prints areas values
         //==========================
@@ -226,7 +222,7 @@
         function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized, stroke0fill) {
             var area = rg[areaId];
             var vertices = area.vertices.map(pos => {
-                return ssF.mod2inn(pos, stdMod);
+                return ssF.modelToMedia(pos);
             });
             area.mediael = nssvg.polyline({
                 pivots: vertices,

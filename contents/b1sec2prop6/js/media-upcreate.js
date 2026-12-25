@@ -17,21 +17,19 @@
         // entire green curve
         //todm this is a redundant step, graphArray is already
         //built and can be used
-        let rgX = ssF.paintsCurve({
-            mmedia: stdMod.svgScene,
+        let rgX = ssF.drawsCurve({
             fun: stdMod.q2xy,
-            rgName: 'orbitcurve',
-            start: 0,      //existence is a flag
+            name: 'orbitcurve',
+            start: 0,
             step: 0.0125,
             stepsCount: 81,
         });
         rgX.svgel$.addClass('tp-orbit');
 
         // curve from P to Q
-        ssF.paintsCurve({
-            mmedia: stdMod.svgScene,
+        ssF.drawsCurve({
             fun: stdMod.q2xy,
-            rgName: 'QP',
+            name: 'QP',
             stepsCount: 101,
             start: rg.P.q,
             step: (rg.Q.q - rg.P.q) / 100,
@@ -41,10 +39,9 @@
         //todm this is a redundant step, graphArray is already
         //built and can be used
         //arc updates
-        ssF.paintsCurve({
-            mmedia: stdMod.svgScene,
+        ssF.drawsCurve({
             fun: stdMod.q2xy,
-            rgName: 'timearc',
+            name: 'timearc',
             stepsCount: 101,
             start: rg.Q.q_minus,
             step: (rg.Q.q - rg.Q.q_minus) / 100,
@@ -53,10 +50,9 @@
         // curve from A to Q
         //todm this is a redundant step, graphArray is already
         //built and can be used
-        ssF.paintsCurve({
-            mmedia: stdMod.svgScene,
+        ssF.drawsCurve({
             fun: stdMod.q2xy,
-            rgName: 'APQ',
+            name: 'APQ',
             stepsCount: 101,
             start: 0,
             step: rg.Q.q / 100,

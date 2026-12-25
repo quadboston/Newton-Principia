@@ -13,7 +13,7 @@ return;
 ///      as of Aug11,2021 does not run alone, but attached to
 ///      slider maintenance,
 ///      apparently, this function uses outdated engine design because of
-///      it does not use: doPaintLetter8kernel( pname )
+///      it does not use: points.js::drawsPoints()
 ///**********************************************************************
 function unmasksVisib() {
     //===================================================

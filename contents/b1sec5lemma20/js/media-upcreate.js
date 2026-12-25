@@ -8,22 +8,9 @@
             //media_upcreate,
             media_upcreate___part_of_medupcr_basic,
         },
-        setModule,
     });
-    var mod2inn;
-    var pivots_2_svgLineInRg;
-    var pos2pointy;
-    var paintTriangle;
-    var ellipseColor;
     return;
 
-
-    function setModule() {
-        mod2inn         = ssF.mod2inn;
-        pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
-        pos2pointy      = ssF.pos2pointy;
-        paintTriangle   = ssF.paintTriangle;
-    }
 
     //=========================================================
     // //\\ updates and creates media
@@ -33,7 +20,7 @@
         if (ssF.mediaModelInitialized) {
             stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
         }
-        ssF.upcreate_mainLegend(); //placed into "slider"
+        ssF.updatesLegend(); //placed into "slider"
         {
             const e = sData.polar_ell_model.e;
             let cap;

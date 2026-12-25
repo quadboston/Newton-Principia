@@ -35,7 +35,7 @@
             findDraggee: findDraggee,
             dragSurface: stdMod.simScene,
             decPoint_parentClasses: fconf.dragPointDecoratorClasses,
-            inn2outparent: sDomF.inn2outparent,
+            inn2outparent: sDomF.mediaToCss,
             doCreateDynamicSpinners: true,
         });
         //no need, done in media-model.js:  update_decPoint( decPoint )
@@ -81,7 +81,7 @@
     // //\\ finds draggee
     //      overrides default finder
     //====================
-    ///Uses:    sDomF.outparent2inn( testPoint );
+    ///Uses:    sDomF.cssToMedia( testPoint );
     ///
     ///Returns: point drag Wrap
     ///         which is closest to testPoint.
@@ -102,7 +102,7 @@
         //.the bigger is priority, the more "choicable" is the drag Wrap point
         var closestDragPriority = 0;
 
-        var testMedpos = sDomF.outparent2inn(pOnS);
+        var testMedpos = sDomF.cssToMedia(pOnS);
         var testMediaX = testMedpos[0];
         var testMediaY = testMedpos[1];
 

@@ -55,7 +55,7 @@
                     //ns.d('mv: comm-tools');
 
                     sDomF.detected_user_interaction_effect();
-                    var mscale = sDomF.out2inn() / sconf.originalMod2inn_scale;
+                    var mscale = sDomF.mediaUnitsPerCssPixel() / sconf.originalMod2inn_scale;
                     var move_in_model = [ //move in model units
                             arg.surfMove[0] * mscale,
                             arg.surfMove[1] * mscale,

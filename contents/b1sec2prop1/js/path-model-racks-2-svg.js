@@ -6,9 +6,9 @@
 
     ///this fun. completes the split model and media code,
     function allPathRacks_2_unseenSVGs() {
-        var pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
-        var rg8pos_2_svg    = ssF.rgPos2rgMedia;
-        var paintTriangle   = ssF.paintTriangle;
+        var drawsLine = ssF.drawsLine;
+        var drawsPoint = ssF.drawsPoint;
+        var drawsTriangle = ssF.drawsTriangle;
 
         var path            = rg.path.pos;
         var pathRacks       = rg.pathRacks.pathRacks;
@@ -23,7 +23,7 @@
             //---------------------------------------------------------
             var pkey = 'path-' + pix;
             pathRacks[pix].undisplay = true;
-            rg8pos_2_svg(
+            drawsPoint(
                 pkey,
                   {
                     'fill': 'transparent',
@@ -58,13 +58,12 @@
 
                 //sets up model vertices for triangle
                 // paints Kepler's triangles rg[pkey] along the path:
-                // /media-model/linears.js::ssF.paintTriangle()
+                // /media-model/polygons.js::ssF.drawsTriangle()
                 // based on "triang = rg[ pkey ]"
-                paintTriangle(
-                    pkey,       //triangleId
+                drawsTriangle(
+                    pkey,
                     cssCls,
                     tpclass,
-                    '', //rgba( 100,100,255,0.2)'    //for svgarg.fill = defaultFill
                 );
             }
             //---------------------------------------------------------
@@ -92,11 +91,11 @@
                 toreg(ffkey0)({ undisplay: true })();
                 toreg(ffkey1)({ undisplay: true })();
 
-                rg8pos_2_svg(ffkey0, {
+                drawsPoint(ffkey0, {
                     fill: 'transparent',
                     tpclass: 'force-_move hidden',
                 });
-                rg8pos_2_svg(ffkey1, {
+                drawsPoint(ffkey1, {
                     cssClass: 'tofill',
                     tpclass: 'force-_move hidden',
                     r: 6, //this is circle's radius
@@ -118,7 +117,7 @@
                     ('pcolor', pcolor)
                     ('tipFill', pcolor)
                     ();
-                let forceShape = pivots_2_svgLineInRg(
+                let forceShape = drawsLine(
                     wwpname,
                     fview.pivots,
                     {
@@ -145,10 +144,10 @@
         pathRacks.forEach((prack, pix) => {
             if (pix === pathRacks.length - 1) return;
             var wwpname = 'pathSegment-' + pix;
-            toreg(wwpname)({ undisplay: true })();
-            pivots_2_svgLineInRg(
+            const segment = toreg(wwpname)({ undisplay: true })();
+            drawsLine(
                 wwpname,
-                false,
+                segment.pivots,
                 {
                     cssClass: 'tostroke',
                     tpclass: 'bodyColor',

@@ -1,6 +1,6 @@
 (function () {
     var {
-        $$, haz, fconf, ssF, ssD, sconf, amode, stdMod, rg, toreg,
+        $$, haz, ssF, ssD, amode, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             media_upcreate___part_of_medupcr_basic,
@@ -39,8 +39,8 @@
         //must be in synch with rotation of AL
         //pointB      : rg.B,
 
-        ssF.paintsCurve({
-                //rgName    : will become 'arc-AB',
+        ssF.drawsCurve({
+                //name    : will become 'arc-AB',
                 fun: cfun.fun,
                 pointA: rg.A,
                 pointB: rg.B,
@@ -56,12 +56,11 @@
                 // \\// apparently this fixes
                 //-----------------------------------------
 
-                mmedia: stdMod.mmedia,
                 addToStepCount: 1,
         });
 
-        ssF.paintsCurve({
-                rgName: 'curve-AB',
+        ssF.drawsCurve({
+                name: 'curve-AB',
                 fun: cfun.fun,
 
                 //this makes curve's beginning tail going up - not good
@@ -70,18 +69,16 @@
                 pointA: rg.A,
 
                 pointB: rg.curveEnd,
-                mmedia: stdMod.mmedia,
                 addToStepCount: 1,
         });
 
         ///left branch of original curve is a reflection against axis y
-        ssF.paintsCurve({
-                rgName: 'left-curve-AB',
+        ssF.drawsCurve({
+                name: 'left-curve-AB',
                 fun: ssD.repoConf[2].fun,
 
                 pointA: rg.A,
                 pointB: rg.curveLeftEnd,
-                mmedia: stdMod.mmedia,
                 addToStepCount: 1,
         });
         //-------------------------------------------------

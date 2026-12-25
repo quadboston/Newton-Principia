@@ -16,7 +16,7 @@
             stdMod.pointsArr_2_doubledDividedDifferences();
 
         var curvePoints = trange2points({ tStart:0, tEnd:9, stepsCount:180 });
-        var medpoints = curvePoints.map( cp => ssF.mod2inn( cp, ) );
+        var medpoints = curvePoints.map( cp => ssF.modelToMedia( cp, ) );
         var psvg = nssvg.polyline({
             pivots  : medpoints,
             svgel   : psvg,
@@ -30,7 +30,7 @@
     ///Does:   all at once: approximates and paints and
     ///        ready for calculation at any poit,
     ///Inputs: sconf.originalPoints.curvePivots
-    ///Avoids: using "traditional way" curves.js::ssF.paintsCurve
+    ///Avoids: using "traditional way" curves.js::ssF.drawsCurve
     ///        which uses function as input,
     ///*********************************************************
     function pointsArr_2_singleDividedDifferences(
@@ -156,7 +156,7 @@
 
         function buildsPlot() {
             var medpoints = curvePoints.map(cp => {
-                return ssF.mod2inn(cp,);
+                return ssF.modelToMedia(cp,);
             });
             var polylineSvg = rgX.polylineSvg = nssvg.polyline({
                 pivots: medpoints,

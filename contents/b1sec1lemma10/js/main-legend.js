@@ -1,13 +1,13 @@
 (function () {
     var { $$, sconf, fconf, sDomF, ssD, stdMod, rg, toreg, }
-        = window.b$l.apptree({ ssFExportList: { upcreate_mainLegend, create_digital_legend, }, });
+        = window.b$l.apptree({ ssFExportList: { updatesLegend, createsLegend, }, });
     var clustersToUpdate = [];
     var clustersToUpdate_claim = [];
     var AbdAce_row$;
     return;
 
 
-    function create_digital_legend() {
+    function createsLegend() {
         var mlegend = toreg('main-legend')();
         doCreateTable_claim(mlegend);
         doCreateTable_proof(mlegend);
@@ -16,7 +16,7 @@
     //=========================================
     // //\\ updates values during simulation
     //=========================================
-    function upcreate_mainLegend() {
+    function updatesLegend() {
         //********************************************
         // takes values not from registry rg, but from
         var calcA = ssD.calculatedAreas;

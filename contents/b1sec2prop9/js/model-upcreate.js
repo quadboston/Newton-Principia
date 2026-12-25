@@ -67,7 +67,7 @@
         rg.Y.pos[0] = projectionOfCenterOnTangent[0];
         rg.Y.pos[1] = projectionOfCenterOnTangent[1];
 
-        var RCmedpos = ssF.mod2inn(centerOfCurvature, stdMod);
+        var RCmedpos = ssF.modelToMedia(centerOfCurvature);
         var RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
 
         //todo nearly bug: why create svg and set cls every time?
@@ -104,12 +104,11 @@
         Qrev.pos[0] = qQ; //adjusted values to ensure arc lines up with points
         Prev.pos[0] = qP;
 
-        ssF.paintsCurve({
-                //rgName    : will become 'arc-QP',
+        ssF.drawsCurve({
+                //name    : will become 'arc-QP',
                 fun: cfun,
                 pointA: Qrev,
                 pointB: Prev,
-                mmedia: stdMod.mmedia,
         });
         //================================================
         // \\// highlightable arc PQ

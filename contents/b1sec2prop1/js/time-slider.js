@@ -15,8 +15,8 @@ return;
 //      app model creation;
 //----------------------------------------
 function creates_sliderDomModel__4__time() {
-    var pos2pointy    = ssF.pos2pointy;
-    var pivots_2_svgLineInRg = ssF.pivots_2_svgLineInRg;
+    var drawsPoint = ssF.drawsPoint;
+    var drawsLine = ssF.drawsLine;
 
     //=========================================
     // //\\ slider api pars
@@ -95,18 +95,18 @@ function creates_sliderDomModel__4__time() {
     //-------------------------------------
     toreg(start_rgid)('pos', startPos);
     toreg(end_rgid)('pos', endPos);
-    var railsStart = pos2pointy(
+    var railsStart = drawsPoint(
         start_rgid,
         { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
     );
-    var railsEnd = pos2pointy(
+    var railsEnd = drawsPoint(
         end_rgid,
         { fill: COLOR, tpclass: tpId, cssClass: 'tofill tostroke', }
     );
     ///draws rails
     ///if tpclass does exist, it apparently overrides stroke and
     ///some other styles,
-    var rails = pivots_2_svgLineInRg(
+    var rails = drawsLine(
             rails_rgid,
             [railsStart, railsEnd],
             { stroke: COLOR,
@@ -124,7 +124,7 @@ function creates_sliderDomModel__4__time() {
     // //\\ makes svg representation of api
     //      as a point, adds medpos to api
     //-------------------------------------
-    var wwrack = pos2pointy(
+    var wwrack = drawsPoint(
         api_rgid,
         {
             cssClass: 'tostroke',
@@ -211,7 +211,7 @@ function creates_sliderDomModel__4__time() {
 
         //at the end of job, runs application-provided callback
         stdMod.unmasksVisib();
-        stdMod.upcreate_mainLegend();
+        stdMod.updatesLegend();
         if (ssF.mediaModelInitialized) {
             stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
         }

@@ -588,8 +588,6 @@ function sconf_points8lines() {
             'caption',
             'captionShiftNorm',
             'undisplay',
-            'zOrderAfter',
-            'notp',
             'vectorTipIx',
             'stroke-width',
             'fontSize',

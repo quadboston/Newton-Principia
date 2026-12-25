@@ -130,7 +130,7 @@
 
             rg.media_scale.value = newScale;
             rg.media_scale.stdMod = stdMod;
-            ssF.scaleValue2app(newScale); // resets applic. state to new scale
+            ssF.setsZoom(newScale); // resets applic. state to new scale
             rg.media_scale.modPos_2_GUI();
 
             var svgEl = document.querySelector('svg');
@@ -216,7 +216,7 @@
             // apply scale same as wheelHandler
             rg.media_scale.value = newScale;
             rg.media_scale.stdMod = stdMod;
-            ssF.scaleValue2app(newScale);
+            ssF.setsZoom(newScale);
             rg.media_scale.modPos_2_GUI();
 
             // use the original midpoint as zoom center

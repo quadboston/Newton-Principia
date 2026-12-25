@@ -4,19 +4,11 @@
         sconf, ssF, rg, toreg,
         stdMod, amode,
     } = window.b$l.apptree({
-        setModule,
         ssFExportList: {
-            scaleValue2app,
             createSliderPlaceholder_media_scale,
         },
     });
-    var pivots_2_svgLineInRg;
     return;
-
-
-    function setModule() {
-        pivots_2_svgLineInRg   = ssF.pivots_2_svgLineInRg;
-    }
 
 
     ///----------------------------------------
@@ -47,14 +39,7 @@
         //magnit_api.value = newValue * fullLength;
 
         magnit_api.value = newValue;
-        scaleValue2app(magnit_api.value,);
+        ssF.setsZoom(magnit_api.value,);
         // \\// todm: fullLength patch
-    }
-
-
-    function scaleValue2app(svalue,) {
-        var sc = sconf;
-        sc.mod2inn_scale = sc.originalMod2inn_scale * svalue;
-        sc.inn2mod_scale = 1 / sc.mod2inn_scale;
     }
 })();

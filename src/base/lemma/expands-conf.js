@@ -17,8 +17,6 @@ function doExpandConfig() {
     var {
         topicColors_elected,
         originalPoints,
-        lines,
-        linesArray,
 
         //required, part of sf api,
         //done in picture-system y-coord:
@@ -64,7 +62,6 @@ function doExpandConfig() {
     modorInPicY = originY_onPicture;
 
     //allocates missed placeholders
-    lines = lines || sn('lines', sf, []);
     originalPoints = originalPoints || sn('originalPoints', sf);
     Object.assign(sf.originalPoints, originalPoints);
 
@@ -179,15 +176,11 @@ function doExpandConfig() {
         //----------------------------------
         // //\\ expands lines placeholders
         //----------------------------------
-        linesArray = haz(sf, 'linesArray');
-        ///equalizes lines and linesArray from linesArray into lines:
-        if (linesArray) {
-            lines = {};
-            linesArray.forEach((lineConf) => {
-                var lname = Object.keys(lineConf)[0];
-                lines[lname] = lineConf[lname];
-            });
-        }
+        const lines = {};
+        sf.linesArray.forEach((lineConf) => {
+            var lname = Object.keys(lineConf)[0];
+            lines[lname] = lineConf[lname];
+        });
 
         ///apparently non-unified with shapes-points, points have more properties
         eachprop(lines, (gshape, pname) => {
@@ -203,8 +196,6 @@ function doExpandConfig() {
                 'caption',
                 'captionShiftNorm',
                 'undisplay',
-                'zOrderAfter',
-                'notp',
                 'vectorTipIx',
                 'tipFraction',
                 'tipFill',
@@ -220,12 +211,8 @@ function doExpandConfig() {
                 }
             });
 
-            //todm: mess: lines array elements attributes go into
-            //line-maker in lemma-linerars-machine lineAttr
-            //, but this is done via "str2line" which ignores "everything" except
-            //stroke, 'stroke-width', and 'caption'
-            //here we create even more mess because adding alternative stream for
-            //pcolor
+            //drawsConfiguredLine() passes these settings to drawsLine(), too;
+            //pcolor is converted to a css color here
             if (has(gshape, 'pcolor')) {
                 var tk = sDomF.toCssIdentifier(pname);
                 //concat() separates generic color-arrays from
@@ -283,9 +270,7 @@ function doExpandConfig() {
                     (pictureP[1] - originY_onPicture) * factor,
                 ];
             //creates rgX or reuses existing one
-            var rgX = op.rgX = ssF.declareGeomtric({
-                pname, pos, caption: haz(op, 'caption'),
-            });
+            var rgX = op.rgX = ssF.registersPoint({ pname, pos });
 
             //in some weird lemmas, rgX.draggableX is defined
             //in sf.js, don't erase it:
@@ -369,28 +354,22 @@ function doExpandConfig() {
 
                 'fill',
                 'individual_zindex',
-                //an extra "fake" disk over dragger,
-                'noKernel',
                 // \\// dragging
 
-                'notp',
                 'undisplayAlways',
                 'displayAlways',
                 'showsWhileLettersHidden',
-                //initialR is simply a point-disk radius
-                //before multiplication by initialR * sf.thickness,
+                //radius of the point's circle
                 'initialR',
                 'unscalable',
             ].forEach(propname => {
                 has(op, propname) && (rgX[propname] = op[propname]);
             });
             [
-                'caption', //todm conflict with declare Geometric?
+                'caption',
                 'title',
-                'hideCaption',
                 'conditionalDrag',
                 'style',
-                'textLineTurn',
             ].forEach(propname => {
                 rgX[propname] = haz(op, propname);
             });
@@ -405,8 +384,6 @@ function doExpandConfig() {
     //----------------------------------------------------
     sn('hideProofSlider', sf, true);
     Object.assign(sf, {
-        //model-view parameter
-        thickness: 1,
         //:scenario
         hideProofSlider: true,
         enableCapture: true,

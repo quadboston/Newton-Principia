@@ -102,7 +102,6 @@ function init_conf() {
 
         default_tp_lightness: 30,
         mediaBgImage: "../js/img/b1s2p1t1.png",
-        thickness: 1,
         default_tp_stroke_width: 10,
 
         //0.5 is good for areas, bad for lines,
