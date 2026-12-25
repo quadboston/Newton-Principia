@@ -12,21 +12,17 @@
     // called by b1sec2prop1/js/sconf.js
     function setsProp2Settings() {
         const timeStep = sconf.initialTimeStep;
-        const positionA = { pos: [2.4846663769760875, -0.010267216433785486] };
         sconf.mediaBgImage = '../../b1sec2prop1/js/img/b1s2p1t1.png';
 
         // see b1sec2prop1/js/captured-states.js
         nspaste(capture, {
             'initial-state': {
                 timeSlider: { value: 5.0001 * timeStep },
-                A: positionA,
             },
             corollary: {
                 detected_user_interaction_effect_DONE: true,
                 timeSlider: { value: 7.0001 / 4 * timeStep },
                 dtSlider: { value: timeStep },
-                'diagram-panner': { achieved: { achieved: [47, 611] } },
-                A: positionA,
             },
             __amode2rgstate: [
                 // the first one is for a page which opens at the proof

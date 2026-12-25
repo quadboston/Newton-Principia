@@ -3,8 +3,12 @@
 //
 // In the registry rg,
 //   A.pos                 the body's starting point
-//   speeds.vect[0]        its velocity there
+//   startVelocity.value   its velocity there
+//   linkVelocity.value    a velocity to use instead, or null; a link in the
+//                         text sets it, see captured-states.js
 //   forceLaws             the laws of the forces at B, C, D, E and F
+//   isMovedByReader       true after the reader has dragged A, the velocity
+//                         or a force; these stay when a tab opens
 //   dtSlider.value        Δt, the time step
 //   timeSlider.value      the time since A
 //
@@ -29,8 +33,9 @@
     // called once, when the page loads
     function init_model_parameters() {
         const timeStep = sconf.initialTimeStep;
-        const velocity = mat.scaleV(1 / timeStep, sconf.vectorAB);
-        toreg('speeds')('vect', [velocity]);
+        toreg('A')('pos', sconf.positionA);
+        toreg('startVelocity')('value', mat.scaleV(1 / timeStep, sconf.vectorAB));
+        toreg('linkVelocity')('value', null);
         rg.forceLaws = [0, 1, 2, 3, 4].map(() => ({
             power: sconf.lawPower,
             constant: sconf.lawConstant,
@@ -77,8 +82,8 @@
     // //\\ points
     //==============================================
     function placesPoints() {
-        const { path, freePath, forceTips } = rg.solution;
-        nspaste(rg.v.pos, mat.addV(rg.speeds.vect[0], rg.A.pos));
+        const { path, speeds, freePath, forceTips } = rg.solution;
+        nspaste(rg.v.pos, mat.addV(speeds[0], rg.A.pos));
         ['B', 'C', 'D', 'E', 'F'].forEach((name, stepIx) => {
             nspaste(rg[name].pos, path[stepIx + 1]);
             nspaste(rg['forceTip-' + stepIx].pos, forceTips[stepIx]);

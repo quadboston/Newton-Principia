@@ -10,18 +10,16 @@
     // A state lists new values of registered objects: a link with the class
     // "id-1-0" in the text copies the values of the state "1-0" to rg.
     // showsFrom and showsUntil tell when a shape shows, see shows-shapes.js.
+    // A, the velocity at A and the forces are the reader's: they stay as they
+    // are, so that the reader can take a changed orbit to other tabs.
     function setsProp1CapturedStates() {
         const timeStep = sconf.initialTimeStep;
-        const positionA = { pos: [2.4846663769760875, -0.010267216433785486] };
-        const speeds = {
-            vect: [[0.2618140190615299 / timeStep, 0.9651183447758357 / timeStep]],
-        };
         const shown = { showsFrom: 0, showsUntil: Infinity };
         const hidden = { showsFrom: Infinity, showsUntil: -1 };
 
         nspaste(capture, {
             // "the first part of the time" and the texts after it
-            '1-0': { ...atTime(1.01), A: positionA, speeds },
+            '1-0': atTime(1.01),
             '1-1': atTime(1.26),
             '1-2': atTime(1.51),
             '1-3': atTime(1.751),
@@ -29,11 +27,12 @@
             '1-D': atTime(4.01),
             '1-E': atTime(5.01),
             'more-triangles': {
-                speeds: {
-                    vect: [[
+                // brings more of the triangles into view
+                linkVelocity: {
+                    value: [
                         0.15653007129470273 / timeStep,
                         0.9876731933086345 / timeStep,
-                    ]],
+                    ],
                 },
                 dtSlider: { value: sconf.manyTrianglesTimeStep },
                 timeSlider: {
@@ -41,20 +40,16 @@
                 },
             },
 
-            'initial-state': { ...atTime(5.01), A: positionA, speeds },
+            'initial-state': atTime(5.01),
             'corollary-1': {
                 ...atTime(4),
-                A: positionA,
-                'diagram-panner': { achieved: { achieved: [47, 611] } },
                 // the perpendicular to the tangent
                 P: shown, T: shown, SP: shown, TP: shown,
             },
-            'corollary-2': { ...atTime(2.9897076114077104), A: positionA, speeds },
-            'corollary-3': { ...atTime(5.1), A: positionA, speeds },
+            'corollary-2': atTime(2.9897076114077104),
+            'corollary-3': atTime(5.1),
             'corollary-4': {
                 ...atTime(5.3),
-                A: positionA,
-                speeds,
                 // the chords and the sagittas
                 AC: { showsFrom: 10, showsUntil: Infinity },
                 BU: { showsFrom: 10, showsUntil: Infinity },
@@ -98,6 +93,7 @@
         return {
             timeSlider: { value: steps * sconf.initialTimeStep },
             dtSlider: { value: sconf.initialTimeStep },
+            linkVelocity: { value: null },
         };
     }
 })();

@@ -29,7 +29,7 @@
     }
 
     function updatesLegend() {
-        const [vx, vy] = rg.speeds.vect[rg.stepsDone - 1].map(v => v.toFixed(3));
+        const [vx, vy] = rg.solution.speeds[rg.stepsDone - 1].map(v => v.toFixed(3));
         const velocity = Math.sqrt(vx * vx + vy * vy).toFixed(3);
         const perpendicular = mat.p1_to_p2(rg.S.pos, rg.P.pos).abs;
         valueCells.speed.innerHTML = velocity;
