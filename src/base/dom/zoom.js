@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         sconf,
         fmethods,
         stdMod,
@@ -21,35 +21,36 @@
             stopAftershocks(ev);
             sDomF.detected_user_interaction_effect(!'not-moved');
 
-            var oldScale = rg.media_scale.value;
+            const oldScale = rg.media_scale.value;
 
-            var newScale =
+            const newScale =
                 Math.exp(
                     Math.log(oldScale) +
                     ev.deltaY * WHEEL_SCALE_FOR_SCROLL_MODE
                 );
 
-            var validated = rg.media_scale.value2validate2pos(newScale);
+            const validated = rg.media_scale.value2validate2pos(newScale);
             if (!validated) return;
 
             rg.media_scale.value = newScale;
             ssF.setsZoom(newScale); // resets applic. state to new scale
             rg.media_scale.modPos_2_GUI();
 
-            var svgEl = document.querySelector('svg');
-            var pt = svgEl.createSVGPoint();
+            const svgEl = document.querySelector('svg');
+            const pt = svgEl.createSVGPoint();
             pt.x = ev.clientX;
             pt.y = ev.clientY;
-            var ctm = svgEl.getScreenCTM();
+            const ctm = svgEl.getScreenCTM();
+            let mousePicX, mousePicY;
             if (!ctm) {
                 // fallback to bounding rect if CTM not available
-                var rect = svgEl.getBoundingClientRect();
-                var mousePicX = ev.clientX - rect.left;
-                var mousePicY = ev.clientY - rect.top;
+                const rect = svgEl.getBoundingClientRect();
+                mousePicX = ev.clientX - rect.left;
+                mousePicY = ev.clientY - rect.top;
             } else {
-                var svgP = pt.matrixTransform(ctm.inverse());
-                var mousePicX = svgP.x;
-                var mousePicY = svgP.y;
+                const svgP = pt.matrixTransform(ctm.inverse());
+                mousePicX = svgP.x;
+                mousePicY = svgP.y;
             }
 
             pansToKeepZoomCenter(oldScale, newScale, mousePicX, mousePicY);
@@ -58,6 +59,7 @@
 
         // pinch to zoom
         let startDist = 0;
+        let pinchCenterPicX, pinchCenterPicY;
         const PINCH_SCALE_FACTOR = 0.015;
         domel$.on('touchstart', pinchStart);
         domel$.on('touchmove', pinchZoom);
@@ -135,18 +137,18 @@
 
         // moves model so zoom is around mouse
         function pansToKeepZoomCenter(oldScale, newScale, mousePicX, mousePicY) {
-            var originX = sconf.modorInPicX;
-            var originY = sconf.modorInPicY;
+            const originX = sconf.modorInPicX;
+            const originY = sconf.modorInPicY;
 
-            var r = newScale / oldScale;
+            const r = newScale / oldScale;
 
             // vector from model origin to mouse in picture coords
-            var dx = mousePicX - originX;
-            var dy = mousePicY - originY;
+            const dx = mousePicX - originX;
+            const dy = mousePicY - originY;
 
             // compute dragMove so the model point under the mouse stays fixed
-            var dragMoveX = (1 - r) * dx;
-            var dragMoveY = (1 - r) * dy;
+            const dragMoveX = (1 - r) * dx;
+            const dragMoveY = (1 - r) * dy;
 
             sconf.modorInPicX += dragMoveX;
             sconf.modorInPicY += dragMoveY;

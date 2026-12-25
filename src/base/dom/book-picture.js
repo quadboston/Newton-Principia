@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         fconf, sconf,
         fmethods,
         sDomF,

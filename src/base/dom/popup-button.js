@@ -1,6 +1,6 @@
 //\\// Application Entry
 (function () {
-    var {
+    const {
         $$,
         ssD,
         sDomN,

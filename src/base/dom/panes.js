@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$,
         fapp, fconf, sconf,
         sDomF, sDomN,
@@ -33,16 +33,16 @@
 
 
     function createsTopMediaControls() {
-        var topMediaControls$ = sDomN.topMediaControls$ = $$.create('div')
+        const topMediaControls$ = sDomN.topMediaControls$ = $$.create('div')
             .addClass('top-media-controls highlight-text-disabled')
             .to(sDomN.simSScene$)
             ;
-        var wwHelpOnTop$ = sDomN.helpBoxAboveMedia$ = $$.create('div')
+        const wwHelpOnTop$ = sDomN.helpBoxAboveMedia$ = $$.create('div')
             .addClass('help-box')
             .to(topMediaControls$())
             ;
 
-        var idleHelpButton$ = $$
+        const idleHelpButton$ = $$
             .create('img')
             .addClass("model-help") //todm ... non-elegant ... spread of CSS
             .attr('src', fconf.engineImg + "/lightbulb.svg")
@@ -66,13 +66,13 @@
         //..........................
         // //\\ media root
         //..........................
-        var simScene$ = $$
+        const simScene$ = $$
             .create('div')
             .addClass('bsl-simscene highlight-text-disabled')
             .addClass('model')
             .to(sDomN.simSScene$)
             ;
-        var simScene        = simScene$();
+        const simScene        = simScene$();
         stdMod.simScene$ = simScene$;
         stdMod.simScene  = simScene;
         sDomN.medRoot  = simScene;

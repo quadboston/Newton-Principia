@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         fmethods,
         stdMod,
         ssD,
@@ -15,9 +15,9 @@
     ///  "captured reference" can be found in essay text
     ///===================================================
     function setupCapturerEvents() {
-        var links = document.querySelectorAll('.captured-reference');
+        const links = document.querySelectorAll('.captured-reference');
         links.forEach(link => {
-            var match = link.getAttribute('class').match(/\sid-(\S+)/);
+            const match = link.getAttribute('class').match(/\sid-(\S+)/);
             link.setAttribute('title', 'click to go to episode');
             link.addEventListener('click', function () {
                 executeCapturedState(match[1]);

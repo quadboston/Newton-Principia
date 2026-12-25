@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$,
         sDomN, fapp,
         stdMod,
@@ -16,33 +16,33 @@
         /// api: capturePoint - count of currently captured states
         ///      captured -
         ///      pix in code below - id of captured data in string form
-        var cap = fapp.captureWind = { capturePoint: 0, captured: {} };
+        const cap = fapp.captureWind = { capturePoint: 0, captured: {} };
 
         ///establishes capture
         fapp.captureState = function (captureData) {
             captureData = ns.paste({}, captureData);
 
             cap.captured[''+cap.capturePoint] = captureData;
-            var captureText = JSON.stringify(cap.captured, null, '    ');
+            const captureText = JSON.stringify(cap.captured, null, '    ');
             dom$.html(captureText);
             dom$().scrollTop = dom$().scrollHeight;
             cap.capturePoint++;
 
             ///apparently texts is an essay which is currently chosen,
             ///           texts will append captured bookmarks
-            var texts = document.querySelectorAll('.original-text.chosen');
-            for (var ix = 0, len = texts.length; ix < len; ix++) {
-                var etext = texts[ix];
+            const texts = document.querySelectorAll('.original-text.chosen');
+            for (let ix = 0, len = texts.length; ix < len; ix++) {
+                const etext = texts[ix];
                 ns.eachprop(cap.captured, (prop, pix) => {
-                    var stateMark = 'captured-state-'+pix;
-                    var capturedEl = etext.querySelector('.'+stateMark);
+                    const stateMark = 'captured-state-'+pix;
+                    const capturedEl = etext.querySelector('.'+stateMark);
 
                     ///adds new capture link
                     if (!capturedEl) {
                         if (pix === '0') {
                             etext.appendChild($$.create('pre').html('\ncaptures:\n')());
                         }
-                        capturedEl$ = $$.create('a')
+                        const capturedEl$ = $$.create('a')
                             .attr('href', '#')
                             .attr('title', 'click to go to bookmark ' + pix)
                             .addClass(stateMark)
@@ -67,18 +67,18 @@
             dom$.css('display', 'none');
         };
         fapp.captureWind.openWindow = function () {
-            var top = sDomN.captureButton$.box().top - sDomN.topMediaControls$.box().top + 50;
+            const top = sDomN.captureButton$.box().top - sDomN.topMediaControls$.box().top + 50;
             dom$
                 .css('display', 'block')
                 .css('top', top + 'px')
                 ;
         };
-        var dom$ = $$
+        const dom$ = $$
             .create('textarea')
             .attr('disabled', '')
             .to(sDomN.topMediaControls$)
             ;
-        var top = sDomN.captureButton$.box().top - sDomN.topMediaControls$.box().top + 50;
+        const top = sDomN.captureButton$.box().top - sDomN.topMediaControls$.box().top + 50;
         dom$().style.cssText = `
             position    : absolute;
             display     : none;

@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$,
         fapp, sconf,
         sDomF, sDomN,
@@ -52,10 +52,10 @@
                         //------------------------------------------------
                         // //\\ do wrap into capture-method or refactor
                         //------------------------------------------------
-                        var ast = {};
+                        const ast = {};
                         ///non-rg property: media center:
                         ///todm: legalize;
-                        var mcenter = ns.haz(rg, 'diagram-panner');
+                        const mcenter = ns.haz(rg, 'diagram-panner');
                         if (mcenter) {
                             ns.paste(ast, {
                                 'diagram-panner': { achieved: mcenter.achieved },

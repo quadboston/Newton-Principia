@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns,
         fconf,
         fmethods,
@@ -11,20 +11,20 @@
 
 
     function does_set_next_lemma_button_event(direction) {
-        var pager$ = direction === 'right' ? sDomN.rightButton$ :
+        const pager$ = direction === 'right' ? sDomN.rightButton$ :
                      sDomN.leftButton$;
 
-        var mList = fconf.sappId2lemmaDef[fconf.sappId];
-        let allowedIx = mList.allowedIx;
-        var next = direction === 'right' ? next = allowedIx + 1 : allowedIx - 1;
+        const mList = fconf.sappId2lemmaDef[fconf.sappId];
+        const allowedIx = mList.allowedIx;
+        const next = direction === 'right' ? allowedIx + 1 : allowedIx - 1;
         if (next >= fconf.ix2lemmaDefAllowed.length || next < 0 ||
             fconf.ix2lemmaDefAllowed[next].sappId === 'home-pane'
         ) {
             pager$.addClass('non-displayed');
         } else {
-            var nextSapp = fconf.ix2lemmaDefAllowed[next];
+            const nextSapp = fconf.ix2lemmaDefAllowed[next];
 
-            var newLoc = window.location.pathname + '?conf=' +
+            const newLoc = window.location.pathname + '?conf=' +
                 'sappId=' + nextSapp.sappId +
                 ',logic_phaseId=claim,aspectId=' + ns.DEFAULT_ASPECT_ID;
 

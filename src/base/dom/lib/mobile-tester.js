@@ -7,7 +7,7 @@
     The test-method can be called from JavaScript.
 */
 (function () {
-    var {
+    const {
         ns, cssp, $$,
         fconf,
     } = window.b$l.apptree({
@@ -35,10 +35,10 @@
     /// (Creates media query and test-method.)
     ///=========================================================
     function create_mobile_tester(domElToAttachTo, mediaThreshold) {
-        var thresId = ''+mediaThreshold;
+        const thresId = ''+mediaThreshold;
         if (ns.widthThresholds[thresId]) return;
-        var cls = cssp+'-mobile-width-detector-'+mediaThreshold;
-        var tester = $$
+        const cls = cssp+'-mobile-width-detector-'+mediaThreshold;
+        const tester = $$
            .create('div')
            .addClass(cls)
            .to(domElToAttachTo)

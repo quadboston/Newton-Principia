@@ -1,5 +1,5 @@
 (function () {
-    var {
+    const {
         ns, $$, userOptions,
         fapp, sapp, sDomN, html, fconf,
     } = window.b$l.apptree({
@@ -13,7 +13,7 @@
         //===================================
         // //\\ creates application root
         //===================================
-        var fappRoot$ =
+        const fappRoot$ =
             fapp.fappRoot$ = $$
               .create('div')
               .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
@@ -61,11 +61,11 @@
         //==================================================
         // //\\ page master menu
         //==================================================
-        var ww = fconf.sappId2lemmaDef[fconf.sappId];
-        let caption = ww.caption;
+        const ww = fconf.sappId2lemmaDef[fconf.sappId];
+        const caption = ww.caption;
 
         //pageNavTopBar
-        var navBar$ =
+        const navBar$ =
             $$.create('div').addClass('page-top-nav-bar')
             .to(fapp.fappRoot$)
             ;
@@ -143,7 +143,7 @@
     }
     ///inserts itself into sDomN.homeButton$.html
     function fillsLemmasList() {
-        var coreText =
+        let coreText =
         `
             <div class="lemma-list-opener isclosed" style="position:absolute; text-align:left;">
                 <div class="trigger-option" style="text-align:left;">
@@ -177,7 +177,7 @@
     ///if not, then closes list,
     function stepUp(el) {
         if (!el || !el.className || typeof el.className !== 'string') {
-            let b = document.body.querySelector(
+            const b = document.body.querySelector(
                 '.master-pagination-btn.home-button div');
             $$.wrap(b).removeClass('isopen').addClass('isclosed');
             return;
