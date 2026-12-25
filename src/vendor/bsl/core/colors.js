@@ -1,5 +1,5 @@
 (function () {
-    var ns	= window.b$l;
+    const ns	= window.b$l;
 
     //reg. ex for string aka rgba(4,4,4,0.1) to array
     ns.hslo_2_rgba_low8high = hslo_2_rgba_low8high;
@@ -7,15 +7,15 @@
 
     //was: function getRandomColor()
     ns.pars2colors = function (HUE, SATURATION, LIGHTNESS, OPACITY) {
-        var DARKER = 0.8;
+        const DARKER = 0.8;
 
         //:gets pars
-        var hue   = typeof HUE        === 'undefined' ? Math.random() * 359 : HUE;
-        var satur = typeof SATURATION === 'undefined' ? 100                 : SATURATION;
-        var light = typeof LIGHTNESS  === 'undefined' ? 50                  : LIGHTNESS;
-        var opas  = typeof OPACITY    === 'undefined' ? 1                   : OPACITY;
+        const hue   = typeof HUE        === 'undefined' ? Math.random() * 359 : HUE;
+        let satur = typeof SATURATION === 'undefined' ? 100                 : SATURATION;
+        const light = typeof LIGHTNESS  === 'undefined' ? 50                  : LIGHTNESS;
+        const opas  = typeof OPACITY    === 'undefined' ? 1                   : OPACITY;
 
-        var resultColor = makeColor(light);
+        const resultColor = makeColor(light);
         resultColor.darkColor = makeColor(light * DARKER);
 
         //:never used and tested
@@ -24,25 +24,25 @@
 
         ///does the job
         function makeColor(light) {
-            var ligthStr = light.toFixed(2);
+            const ligthStr = light.toFixed(2);
 
-            var opasS = (opas === 1 && '1') || opas.toFixed(3);
+            const opasS = (opas === 1 && '1') || opas.toFixed(3);
 
-            var hueS = hue.toFixed()
-            var hsla = 'hsla( ' + hueS + ', ' + satur + '%, ' + ligthStr + '%, ' + opasS + ')';
-            var hsl0 = 'hsla( ' + hueS + ', ' + satur + '%, ' + ligthStr + '%, 0 )'; //for gradients with 0 opacity at one stop
+            const hueS = hue.toFixed()
+            const hsla = 'hsla( ' + hueS + ', ' + satur + '%, ' + ligthStr + '%, ' + opasS + ')';
+            const hsl0 = 'hsla( ' + hueS + ', ' + satur + '%, ' + ligthStr + '%, 0 )'; //for gradients with 0 opacity at one stop
 
-            var rgb = ns.hsl2rgb(hue, satur * 0.01, light * 0.01);
-            var rr = 254.999 * rgb[0];
-            var gg = 254.999 * rgb[1];
-            var bb = 254.999 * rgb[2];
-            var rrS = rr.toFixed();
-            var ggS = gg.toFixed();
-            var bbS = bb.toFixed();
-            var ww = rrS + ',' +  ggS + ',' +  bbS;
-            var rgb = 'rgb(' + ww + ')';
-            var rgba = 'rgba(' + ww + ',' + opasS + ')';
-            var rgbaCSS = rrS + '-' +  ggS + '-' +  bbS + '-' + opasS;
+            const rgbArr = ns.hsl2rgb(hue, satur * 0.01, light * 0.01);
+            const rr = 254.999 * rgbArr[0];
+            const gg = 254.999 * rgbArr[1];
+            const bb = 254.999 * rgbArr[2];
+            const rrS = rr.toFixed();
+            const ggS = gg.toFixed();
+            const bbS = bb.toFixed();
+            const ww = rrS + ',' +  ggS + ',' +  bbS;
+            const rgb = 'rgb(' + ww + ')';
+            const rgba = 'rgba(' + ww + ',' + opasS + ')';
+            const rgbaCSS = rrS + '-' +  ggS + '-' +  bbS + '-' + opasS;
 
             return {
                 hsl0: hsl0,
@@ -70,10 +70,10 @@
     /// https://en.wikipedia.org/wiki/HSL_and_HSV#From_HSL
     /// credit: https://codepen.io/frantic1048/pen/LGGxZP   , but it has a mistake: "* 60"
     ns.hsl2rgb = function (hh, ss, ll) {
-      var cc = (1 - Math.abs(2 * ll - 1)) * ss;
-      var hue = hh / 60;
-      var xx = cc * (1 - Math.abs(hue % 2 - 1));
-      var rgb;
+      const cc = (1 - Math.abs(2 * ll - 1)) * ss;
+      const hue = hh / 60;
+      const xx = cc * (1 - Math.abs(hue % 2 - 1));
+      let rgb;
 
       if (hue >= 0 && hue <= 1) {
         rgb = [cc, xx, 0];
@@ -91,7 +91,7 @@
         rgb = [0, 0, 0];
       }
 
-      var mm = ll - 0.5 * cc;
+      const mm = ll - 0.5 * cc;
       return [rgb[0] + mm, rgb[1] + mm, rgb[2] + mm];
     };
 
@@ -104,23 +104,23 @@
     ///     missed opacity ---> 1
     ns.arr2rgba = function (arr) {
         if (!arr || !Array.isArray(arr)) return "rgba(0,0,0,1)";
-        var op = (typeof arr[3] !== 'undefined') ? arr[3] : 1;
-        var r = Math.floor(arr[0]);
-        var g = Math.floor(arr[1]);
-        var b = Math.floor(arr[2]);
-        var op = op.toFixed(4);
+        let op = (typeof arr[3] !== 'undefined') ? arr[3] : 1;
+        const r = Math.floor(arr[0]);
+        const g = Math.floor(arr[1]);
+        const b = Math.floor(arr[2]);
+        op = op.toFixed(4);
         return 'rgba('+r+','+g+','+b+','+op+')';
     }
     //input: arr[0],arr[1],arr[2] must be integers
     ns.arr2rgb_rgba = function (arr) {
         if (!arr || !Array.isArray(arr)) return "rgba(0,0,0,1)";
-        var op = (typeof arr[3] !== 'undefined') ? arr[3] : 1;
-        var r = Math.floor(arr[0]);
-        var g = Math.floor(arr[1]);
-        var b = Math.floor(arr[2]);
-        var op = op.toFixed(4);
-        var rgb = 'rgb('+r+','+g+','+b+')';
-        var rgba = 'rgba('+r+','+g+','+b+','+op+')';
+        let op = (typeof arr[3] !== 'undefined') ? arr[3] : 1;
+        const r = Math.floor(arr[0]);
+        const g = Math.floor(arr[1]);
+        const b = Math.floor(arr[2]);
+        op = op.toFixed(4);
+        const rgb = 'rgb('+r+','+g+','+b+')';
+        const rgba = 'rgba('+r+','+g+','+b+','+op+')';
         return { rgb, rgba };
     }
 
@@ -131,11 +131,11 @@
     ///        highOpacity goes to rgba_high,
     function hslo_2_rgba_low8high(hue, sat, light, lowOpacity, highOpacity) {
         highOpacity = typeof highOpacity === 'undefined' ? 1 : highOpacity;
-        var corRack     = ns.pars2colors(hue, sat, light, lowOpacity);
-        let rgb         = corRack.rgb;
-        let rgba_low    = corRack.rgba;
-        var corRack     = ns.pars2colors(hue, sat, light, highOpacity);
-        let rgba_high   = corRack.rgba;
+        let corRack     = ns.pars2colors(hue, sat, light, lowOpacity);
+        const rgb         = corRack.rgb;
+        const rgba_low    = corRack.rgba;
+        corRack         = ns.pars2colors(hue, sat, light, highOpacity);
+        const rgba_high   = corRack.rgba;
         return { rgb, rgba_low, rgba_high, lowOpacity, highOpacity };
     }
 })();

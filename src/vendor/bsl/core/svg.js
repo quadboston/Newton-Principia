@@ -9,8 +9,8 @@
     const mat     = sn('mat');
 
     const fapp      = sn('fapp');
-    var ss          = sn('ss', fapp);
-    var ssF         = sn('ssFunctions', ss);
+    const ss          = sn('ss', fapp);
+    const ssF         = sn('ssFunctions', ss);
 
     ///Updates svg-shape. Svg-shape creates before update if arg.svgel
     ///is missed in arg.
@@ -22,10 +22,10 @@
     ///     and other attributes in form "key"-"value"
     ///Returns new or updated svgel - svg element
     nssvg.u = function (arg) {
-        var svgel = haz(arg, 'svgel');
+        let svgel = haz(arg, 'svgel');
         ///protects from repeating construction
         if (!svgel) {
-            var svgel = document.createElementNS(svgNS, arg.type);
+            svgel = document.createElementNS(svgNS, arg.type);
             ///enables freedom of attachment
             if (has(arg, 'parent')) {
                 arg.parent.appendChild(svgel);
@@ -62,9 +62,9 @@
             // //\\ sets syle properties and leaves
             //-------------------------------------
             if (key === 'style') {
-                var style = arg.style;
+                const style = arg.style;
                 if (style) {
-                    var stl = svgel.style;
+                    const stl = svgel.style;
                     Object.keys(style).forEach(function (key) {
                         stl[key] = style[key];
                     });
@@ -78,7 +78,7 @@
             //-------------------------------------
             // //\\ sets remaining attributes
             //-------------------------------------
-            var val = arg[key];
+            let val = arg[key];
             if (val || val === 0) {
                 // //\\ adds a piece of sugar into CSS:
                 //      removes excessive digits from CSS:
@@ -105,24 +105,24 @@
 
     ///Input: arg.pivots are pivot points
     nssvg.polyline = function (arg) {
-        var regExp = /(\d)0+$/; //removes trailing zeros from numbers for svg
-        var pivotsStr = arg.pivots.reduce(function (acc, point, ix) {
+        const regExp = /(\d)0+$/; //removes trailing zeros from numbers for svg
+        const pivotsStr = arg.pivots.reduce(function (acc, point, ix) {
                 if (acc) { acc += ' '; }
 
-                var p1 = point[0];
-                var m1 = Math.abs(p1);
+                let p1 = point[0];
+                const m1 = Math.abs(p1);
                 //removes exponential JS notation from svg
                 if (m1 < 0.00000000000001) p1 = 0;
                 if (m1 > 10000000000000) p1 = 10000000000000;
                 //todm: very crude zero-remover, do fine work:
-                var p1S = p1.toFixed(3).replace(regExp, rep); //'$2' );
+                const p1S = p1.toFixed(3).replace(regExp, rep); //'$2' );
 
-                var p2 = point[1];
-                var m2 = Math.abs(p2);
+                let p2 = point[1];
+                const m2 = Math.abs(p2);
                 if (m2 < 0.00000000000001) p2 = 0;
                 if (m2 > 10000000000000) p2 = 10000000000000;
-                var p2S = p2.toFixed(3).replace(regExp, rep); //'$2' );
-                var res = p1S + ',' + p2S;
+                const p2S = p2.toFixed(3).replace(regExp, rep); //'$2' );
+                const res = p1S + ',' + p2S;
                 return acc += res;
             },
             ''
@@ -159,10 +159,10 @@
         svgel,
         strokeWidth,
     }) {
-        var pivotsStr = '';
-        var len = pivots.length;
-        for (var pix = 0; pix < len; pix++) {
-            var point = pivots[pix];
+        let pivotsStr = '';
+        const len = pivots.length;
+        for (let pix = 0; pix < len; pix++) {
+            const point = pivots[pix];
             if (pivotsStr) {
                 pivotsStr += ' ';
             }
@@ -178,7 +178,7 @@
         const pivots = arg.pivots = [];
         const points = arg.points;
         const len = points.length;
-        for (var ii = 0; ii < len; ii++) {
+        for (let ii = 0; ii < len; ii++) {
             pivots.push(ssF.modelToMedia(points[ii]));
         }
         //makes branch closed:
@@ -191,7 +191,7 @@
     ///                 or: r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
     ///returns: svg-element;
     nssvg.ellipseSector = function (arg) {
-        var {
+        const {
             stepsCount,
             a,
             b,
@@ -200,11 +200,12 @@
             t0,                 //start angle
             t1,                 //end angle
         } = arg;
-        var cpivots = arg.pivots = [];
-        var step = (t1 - t0) / stepsCount;
+        const cpivots = arg.pivots = [];
+        const step = (t1 - t0) / stepsCount;
         cpivots.push([x0, y0]);
-        for (var ii = 0; ii <= stepsCount; ii++) {
-            var ell = mat.pointOnEllipse({
+        let xx, yy;
+        for (let ii = 0; ii <= stepsCount; ii++) {
+            const ell = mat.pointOnEllipse({
                 t: step * ii,
                 a,
                 b,
@@ -212,8 +213,8 @@
                 y0,
                 t0,
             });
-            var xx = ell.x;
-            var yy = ell.y;
+            xx = ell.x;
+            yy = ell.y;
             cpivots.push([xx, yy]);
         }
         cpivots.push([xx, yy]);
@@ -248,13 +249,14 @@
                     //x,y are in media inner space ready for svg,
         } = arg;
 
-        var stepsLim    = stepsCount + (addToStepCount || 0);
-        var polyline    = arg.pivots = [];
+        const stepsLim    = stepsCount + (addToStepCount || 0);
+        const polyline    = arg.pivots = [];
         const notArr    = !Array.isArray(curve(start));
-        for (var ii = 0; ii < stepsLim; ii++) {
-            var curv = curve(start + step * ii);
+        let curv;
+        for (let ii = 0; ii < stepsLim; ii++) {
+            curv = curve(start + step * ii);
             if (notArr) {
-                var curv = [curv.x, curv.y];
+                curv = [curv.x, curv.y];
             }
             polyline.push(curv);
         }
@@ -279,7 +281,7 @@
     ///Returns: svg-element
     nssvg.printText = function (arg) {
         arg.type = 'text';
-        var svgEl = nssvg.u(arg);
+        const svgEl = nssvg.u(arg);
         if (arg.text) {
             svgEl.textContent = arg.text;
         }

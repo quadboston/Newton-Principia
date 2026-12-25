@@ -1,6 +1,6 @@
 // //\\// Adds ns.$$ - lite weight dom wrap.
 (function () {
-    var ns = window.b$l;
+    const ns = window.b$l;
     setDomWrap(ns);
     return;
 
@@ -16,16 +16,16 @@
         //      for chains
         //      simple jQuery replacement, which
         //      can coexist with jQuery,
-        var $$ = ns.$$ =
+        const $$ = ns.$$ =
         (function () {
             ///syntax sugar to supply object in two forms: wrapped into $$ or naked
             function alt(obj) {
                 return (typeof obj === 'function' ? obj() : obj);
             }
 
-            var gen = function () {
-                var ctxEl = null;
-                var methods = {
+            const gen = function () {
+                let ctxEl = null;
+                const methods = {
                     //.wraps flat-dom-object-into-platform
                     $: function (obj)                 { ctxEl = obj                                            },
 
@@ -94,7 +94,7 @@
                                                //element is still created to save
                                                //the "chain" of $$ calls
                         if (!text) return; //sugar, saves extra "if"
-                        var clss = text.split(/\s+/);
+                        const clss = text.split(/\s+/);
                         if (clss.length > 1) {
                             ////many classes are supplied ...
                             ////processes each of them
@@ -104,14 +104,14 @@
                             return;
                         }
 
-                        var at = ctxEl.getAttribute('class'); //className is not for SVG
+                        let at = ctxEl.getAttribute('class'); //className is not for SVG
                         if (!at) {
                             //https://stackoverflow.com/questions/41195397/how-to-assign-a-class-to-an-svg-element
                             ctxEl.setAttribute('class', text); //For SVG
                             return;
                         }
-                        var ats = ' ' + at + ' ';
-                        var testee = ' ' + text + ' ';
+                        const ats = ' ' + at + ' ';
+                        const testee = ' ' + text + ' ';
                         if (ats.indexOf(testee) === -1) {
                             //c onsole.log( 'adding=' + text + ' to ' + at);
                             if (at.length > 0 && text) {
@@ -133,7 +133,7 @@
 
                         //c onsole.log( 'removing=' + text );
                         ctxEl = obj || ctxEl;
-                        var clss = text.split(/\s+/);
+                        const clss = text.split(/\s+/);
                         if (clss.length > 1) {
                             ////many classes are supplied ...
                             ////processes each of them
@@ -143,15 +143,15 @@
                             return;
                         }
 
-                        var at = ctxEl.getAttribute('class');
+                        let at = ctxEl.getAttribute('class');
                         if (!at) {
                             ////nothing to remove ... leaving the task
                             return;
                         }
-                        var ats = ' ' + at + ' ';
-                        var testee = ' ' + text + ' ';
+                        const ats = ' ' + at + ' ';
+                        const testee = ' ' + text + ' ';
                         if (ats.indexOf(testee) > -1) {
-                            var re = new RegExp('(?:^|\\s)' + text + '(?:\\s|$)', 'g');
+                            const re = new RegExp('(?:^|\\s)' + text + '(?:\\s|$)', 'g');
                             //var match = at.match( re );
                             //c onsole.log( 'match=', match );
                             at = at.replace(re, ' ');
@@ -196,11 +196,11 @@
                                         methods.removeClass(cls);
                                     }
                 };
-                var wrap = function () { return ctxEl; };
+                const wrap = function () { return ctxEl; };
                 Object.keys(methods).forEach(function (key) {
-                    var method = methods[key];
+                    const method = methods[key];
                     wrap[key] = function () {
-                        var res = method.apply({}, arguments);
+                        const res = method.apply({}, arguments);
                         ///if method is of "process type", then the framework wrap ($$) is returned
                         ///if method is of "give information type", then this information is returned
                         return typeof res === 'undefined' ? wrap : res;
@@ -209,8 +209,8 @@
                 return wrap;
             };
 
-            var sample = gen();
-            var masterGen = {};
+            const sample = gen();
+            const masterGen = {};
             Object.keys(sample).forEach(function (key) { //todm ... works for functions ? not only for objects?
                 masterGen[key] = function () { return gen()[key].apply({}, arguments); };
             });

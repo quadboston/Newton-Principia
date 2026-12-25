@@ -3,14 +3,14 @@
 ///as page loads at landing
 ///keeping css in one html-style-element;
 (function () {
-    var DEFAULT_KEY         = 'default-style-tag-class';
-    var ns                  = window.b$l;
-    var globalCss           = ns.sn('globalCss');
-    var nsmethods           = ns.sn('methods');
+    const DEFAULT_KEY         = 'default-style-tag-class';
+    const ns                  = window.b$l;
+    const globalCss           = ns.sn('globalCss');
+    const nsmethods           = ns.sn('methods');
 
     //repo is a set of style-apartments handled separately,
     //style-apartment is called "rack",
-    var repo                = {};
+    const repo                = {};
 
     //:methods
     globalCss.update               = update;
@@ -29,7 +29,7 @@
     ///         htmlkey - name or rack, css-class-friendly
     function key2rack(htmlkey) {
         htmlkey = htmlkey || DEFAULT_KEY;
-        var ret = ns.haz(repo, htmlkey);
+        let ret = ns.haz(repo, htmlkey);
         if (!ret) {
             ret = repo[htmlkey] = {
                 cssText: '',
@@ -47,27 +47,26 @@
     ///adds text with changing html-tag
     ///for example:     globalCss.update( cssTxt, 'my-css' )
     function update(moreText, htmlkey) {
-        var rack = key2rack(htmlkey);
+        const rack = key2rack(htmlkey);
         if (moreText) { rack.cssText += moreText; }
         rack.cssDom$.html(rack.cssText);
     };
     ///replaces CSS-text in rack and updates it immediately
     function replace(rtext, htmlkey) {
-        var rack = key2rack(htmlkey);
+        const rack = key2rack(htmlkey);
         rack.cssText = rtext;
         rack.cssDom$.html(rack.cssText);
     };
     ///updates if htmlkey is not found
     function updateIfKeyDifferent(rtext, htmlkey) {
         htmlkey = htmlkey || DEFAULT_KEY;
-        var rack = ns.h(repo, htmlkey);
-        if (rack) return;
-        var rack = key2rack(htmlkey);
+        if (ns.h(repo, htmlkey)) return;
+        const rack = key2rack(htmlkey);
         rack.cssText = rtext;
         rack.cssDom$.html(rack.cssText);
     };
     function clearStyleTag(htmlkey) {
-        var rack = key2rack(htmlkey);
+        const rack = key2rack(htmlkey);
         rack.cssDom$.html('\n.dummy-style { .dummy-class : dummy-value; }\n ');
     };
 

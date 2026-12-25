@@ -1,6 +1,6 @@
 // //\\// Reads the page's address.
 (function () {
-    var ns = window.b$l;
+    const ns = window.b$l;
     ns.doScrollToHash = doScrollToHash;
 
 
@@ -10,9 +10,9 @@
     ns.url2conf = function (conf) {
         //      if supplied, it overrides internal application conf
         //      format: ...index.html?conf=a.b.c.d=4,a.b.e=5
-        var urlPars     = window.location.search || '';
-        var urlConfRe   = /(?:&|\\?)conf=([^&]+)/i;
-        var urlConf     = urlPars.match(urlConfRe);
+        const urlPars     = window.location.search || '';
+        const urlConfRe   = /(?:&|\\?)conf=([^&]+)/i;
+        let urlConf     = urlPars.match(urlConfRe);
         if (urlConf) {
             urlConf = urlConf[1].split(',');
             urlConf.forEach(function (opt) {
@@ -20,7 +20,7 @@
                 //but no need to escape if char has no reserved purpose
                 //https://en.wikipedia.org/wiki/
                 //  Percent-encoding#Reserved_characters
-                var cc = opt.split('=');
+                let cc = opt.split('=');
                 if (cc[1]) {
                     ////parameter x exists after sign "=" in expression p=x
                     //let user to say "yes" or "no"
@@ -30,7 +30,7 @@
                     ////*****************************
                     //// syntax: ...,x~floatValue,...
                     ////*****************************
-                    var cc = opt.split('~');
+                    cc = opt.split('~');
                     if (cc[1]) {
                         ////parameter x exists after sign "~" in expression p~x
                         ////and has float semantic
@@ -56,7 +56,7 @@
     //=========================================================
     ns.getAspectId = function (sappId) {
         // todo: return current aspect only for pages that have it
-        var aspectId = 'english';
+        const aspectId = 'english';
         return aspectId;
     }
     //=========================================================
@@ -64,9 +64,9 @@
     //=========================================================
 
     ns.getSubessayIdFromURL = function () {
-        var url = window.location.href;
+        const url = window.location.href;
         const match = url.match(/subessayId=([^,&]*)/);
-        subessayId = match ? match[1] : 0;
+        const subessayId = match ? match[1] : 0;
         return subessayId;
     }
 
@@ -74,15 +74,15 @@
     ///updates properties of object obj from single key-value
     ///pair "name, value"
     ns.dots2object = function (name, value, obj) {
-        var tokens	= name.split('.');
-        var len		= tokens.length;
-        var len1	= len - 1;
+        const tokens	= name.split('.');
+        const len		= tokens.length;
+        const len1	= len - 1;
         if (len1 < 0) {
             obj[name] = value;
             return obj;
         }
-        var prop	= tokens[0];
-        for (var ii = 0; ii < len1; ii++) {
+        let prop	= tokens[0];
+        for (let ii = 0; ii < len1; ii++) {
             //:: appends objects if missed
             if (!obj[prop] || typeof obj[prop] !== 'object') obj[prop] = {};
             obj = obj[prop];
@@ -96,12 +96,11 @@
 
     ///enables this scroll for html-created in late-loaded-scripts
     function doScrollToHash() {
-        var hash = window.location.hash;
+        const hash = window.location.hash;
         if (!hash || hash.length < 2) return;
-        var hash = hash.substring(1);
-        var search = 'a[name=' + hash + ']';
+        const search = 'a[name=' + hash.substring(1) + ']';
         //https://stackoverflow.com/questions/265774/programmatically-scroll-to-an-anchor-tag
-        var found = document.querySelector(search);
+        const found = document.querySelector(search);
         if (!found) return;
         found.scrollIntoView(true);
     }

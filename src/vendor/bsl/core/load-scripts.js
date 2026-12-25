@@ -1,7 +1,7 @@
 (function () {
-    var ns          = window.b$l;
-    var sn          = ns.sn;
-    var methods     = sn('methods');
+    const ns          = window.b$l;
+    const sn          = ns.sn;
+    const methods     = sn('methods');
     methods.loadScripts = loadScripts;
     return;
 
@@ -26,10 +26,10 @@
     //             lastCb - optional callback called when all scripts loaded
     //===============================================================================
     function loadScripts(scriptList, lastCb) {
-        var completionCount = 0;
+        let completionCount = 0;
 
         scriptList.forEach(function (scriptItem) {
-            var scrip = document.createElement('script');
+            const scrip = document.createElement('script');
             // runs scripts in list order, so a lemma's own scripts can
             // replace the exports of the lemma whose code it reuses
             scrip.async = false;

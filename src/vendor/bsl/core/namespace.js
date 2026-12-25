@@ -13,18 +13,18 @@
 
 
 (function () {
-    var APP_NAME        = 'b$l';
+    const APP_NAME        = 'b$l';
 
-    var ns = setAppNamespace();
+    const ns = setAppNamespace();
     return;
 
 
     function setAppNamespace() {
-        var uniqueEarthWide = 'iamniquelks8e00w-e9jalknfnaegha;s[snfs=sieuhba;fkleub92784bna';
-        var shortcutInClosure_for_speed = Object.prototype.hasOwnProperty;
-        var undef = (function (und) { return und; })();
+        const uniqueEarthWide = 'iamniquelks8e00w-e9jalknfnaegha;s[snfs=sieuhba;fkleub92784bna';
+        const shortcutInClosure_for_speed = Object.prototype.hasOwnProperty;
+        const undef = (function (und) { return und; })();
 
-        var ns = window[APP_NAME];
+        let ns = window[APP_NAME];
         if (ns) {
             if (ns[uniqueEarthWide]) { return ns; }
             //.lets community to take care about this app
@@ -86,7 +86,7 @@
         function haff(obj, property) {
             if (shortcutInClosure_for_speed.call(obj, property)) {
                 if (typeof obj[property] === 'function') {
-                    var ret = obj[property]();
+                    const ret = obj[property]();
                     return ret;
                 }
             }
@@ -97,7 +97,7 @@
         ///If call to prop succedes, then returns a result of this call.
         ///Otherwise, returns null.
         function hafff(obj, property) {
-            var ret = null;
+            let ret = null;
             if (obj && typeof obj === 'object') {
                 if (shortcutInClosure_for_speed.call(obj, property)) {
                     if (typeof obj[property] === 'function') {
@@ -130,7 +130,7 @@
             ) {
                 return parentNS[subname];
             }
-            var sns = parentNS[subname] = typeof emptyTemplate !== 'undefined' ?
+            const sns = parentNS[subname] = typeof emptyTemplate !== 'undefined' ?
                                             emptyTemplate : {};
             return sns;
         }
@@ -139,12 +139,12 @@
 
 
 (function () {
-    var ns = window.b$l;
+    const ns = window.b$l;
 
 
     ///sugar for Object.keys( obj ).forEach ...
     ns.eachprop = function (obj, callBack) {
-        var keys = Object.keys(obj);
+        const keys = Object.keys(obj);
         keys.forEach(function (key, kix) {
             callBack(obj[key], key, kix, keys.length);
         });
@@ -178,9 +178,9 @@
     //
     //	Results in:		changed wall properties.
     //	Returns:		combined clone of paper to wall.
-    var paste_non_arrays = ns.paste = function (wall, paper, level) {
+    const paste_non_arrays = ns.paste = function (wall, paper, level) {
         level = level || 0;
-        var t = typeof paper;
+        const t = typeof paper;
 
         //.Arguments sugar: pasting nothing does not change wall
         if (!level && (t === 'undefined' || paper === null)) return wall;
@@ -195,10 +195,10 @@
             wall = {};
         }
 
-        var isArrayPaper = Array.isArray(paper);
+        const isArrayPaper = Array.isArray(paper);
         if (isArrayPaper && !Array.isArray(wall)) {
             ////Paper is array and wall is not. Morthing wall to array but preserve its properties.
-            var wall_preserved = wall;
+            const wall_preserved = wall;
             wall = [];
             //.Returns preserved wall's properties to wall-as-array.
             if (typeof wall_preserved.length !== 'undefined') {
@@ -211,12 +211,12 @@
         };
 
         ///Now both wall and paper are objects of the same type. Pasting their properties.
-        var hasOwn	= Object.prototype.hasOwnProperty;
-        for (var p in paper) {
+        const hasOwn	= Object.prototype.hasOwnProperty;
+        for (const p in paper) {
             if (hasOwn.call(paper, p)) { //when works on arrays, then not fails on 'length'? bs "length" is notOwnProperty
                 if (p !== 'length') {
                     //paper[ p ];
-                        var theValue = paste_non_arrays(wall[p], paper[p], level+1);
+                        const theValue = paste_non_arrays(wall[p], paper[p], level+1);
 
                         if (!(isArrayPaper && typeof theValue === 'undefined')) {
                             wall[p]		= theValue;

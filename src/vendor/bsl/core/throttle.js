@@ -1,6 +1,6 @@
 // //\\//   attaches library function to b$l
 (function () {
-    var ns	= window.b$l;
+    const ns	= window.b$l;
     ns.throttle = throttle;
     return;
 
@@ -14,12 +14,12 @@
     ///                       times out to wait, since last call.
     ///          fun        - throttlee,
     function throttle(fun, wait) {
-        var timeout = null;
-        var timeStart = null;
+        let timeout = null;
+        let timeStart = null;
         return function () {
-            var time    = Date.now();
+            const time    = Date.now();
             timeStart   = timeStart === null ? time : timeStart;
-            var elapsed = time - timeStart;
+            const elapsed = time - timeStart;
 
             if (elapsed > wait) {
                 fun();
