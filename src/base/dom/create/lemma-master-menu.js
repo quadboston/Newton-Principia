@@ -11,7 +11,7 @@
 
 (function () {
     var {
-        ns, $$, haff,
+        ns, $$,
         haz,
         sconf, fconf,
         fapp,
@@ -66,19 +66,17 @@
         sDomN.teafs$ = {};
 
         if (fconf.attach_menu_to_essaion_root) {
-            var leftSide_menuRotator$ = $$.dct(
-                'left-side-menu-rotator',
-                sDomN.essaionsRoot$
-            );
+            var leftSide_menuRotator$ = $$.create('div')
+                .addClass('left-side-menu-rotator')
+                .to(sDomN.essaionsRoot$);
         }
 
         ['aspect', 'logic_phase'].forEach(function (mcat_id) {
-            sDomN.teafs$[mcat_id] = $$.dct(
-                'menu-teaf ' + mcat_id,
-                fconf.attach_menu_to_essaion_root ?
+            sDomN.teafs$[mcat_id] = $$.create('div')
+                .addClass('menu-teaf ' + mcat_id)
+                .to(fconf.attach_menu_to_essaion_root ?
                     (mcat_id === 'aspect' ? leftSide_menuRotator$ : sDomN.essaionsRoot$) :
-                    sDomN.menu
-            );
+                    sDomN.menu);
         });
 
         if (haz(fconf, 'logic_phaseTab_nonClickable')) {
@@ -100,12 +98,7 @@
         // shuttle
         //------------------------------------
         //makes shuttle non-chosen and its position undefined
-        decorOfShuttle$ = $$.dct('litem shuttle', teaf$);
-        /*
-                            .append( $$.dc( 'shuttle-oval-body' ) )
-                            .append( $$.dc( 'shuttle-shadow' ) )
-                            ;
-        */
+        decorOfShuttle$ = $$.create('div').addClass('litem shuttle').to(teaf$);
         //------------------------------------
         // builds mencat own tree
         //------------------------------------
@@ -152,7 +145,7 @@
             (mcat_id === 'aspect' ? '-aspect' : '');
         var videoPlaceholder$ = toreg(iconClass)(scat_id,
             $$
-            .div()
+            .create('div')
             .addClass(iconClass)
             //:can put this css into fapp.css.js
             //:while no specific place exist
@@ -171,9 +164,13 @@
         //-------------------------------------------------------------------
         // //\\ builds clickable dom element to toggle essay-texts-menu-items
         //-------------------------------------------------------------------
-        let decor$ = $$.dct('decorated litem litem-'+leafRk.ix, teaf$)
+        let decor$ = $$.create('div')
+            .addClass('decorated litem litem-'+leafRk.ix)
+            .to(teaf$);
         var li$ = leafRk.li$ = $$
-            .dct('litem litem-'+leafRk.ix, teaf$)
+            .create('div')
+            .addClass('litem litem-'+leafRk.ix)
+            .to(teaf$)
             .on('mouseover', ()=>{ decor$.addClass('hovered') })
             .on('mouseleave', ()=>{ decor$.removeClass('hovered') })
             .on('click', function () {
@@ -191,10 +188,11 @@
             })
             .append([
                 $$
-                    .dc('caption')
+                    .create('div')
+                    .addClass('caption')
                     .append(
                         [videoPlaceholder$,
-                            leafRk.mItemCaptionHtml$ = $$.span().html(caption)
+                            leafRk.mItemCaptionHtml$ = $$.create('span').html(caption)
                         ]
                     )
             ]);
@@ -231,21 +229,6 @@
             }
         } else if (mcat === 'aspect') { // vertcial tabs
             params["aspectId"] = scat;
-
-            // update aspect of all links so it persists when changing pages
-            const links = document.querySelectorAll('.lemma-item-title');
-            links.forEach((link) => {
-                // extract sappId from the link
-                let sappId = null;
-                if (link.href) {
-                    const match = link.href.match(/sappId=([^,]+)/);
-                    if (match) {
-                        sappId = match[1];
-                        var aspect = ns.getAspectId(sappId);
-                        link.href.replace(/aspectId=[^,]*/, `aspectId=${aspect}`);
-                    }
-                }
-            });
         } else {
             // todo: are there more?
             console.log('unhandled: ' + mcat + ' ' + scat);
@@ -393,7 +376,7 @@
             // we need to run again here when switching tabs to update model
             ssF.in_subessay_launch____amode2lemma(amodel2app_8_extraWork);
 
-            haff(stdMod, 'sliders_value2pos');
+            stdMod.sliders_value2pos?.();
 
             //Tab (text or video) changed so load the following.
             wrkwin.loadsDividerPosition();

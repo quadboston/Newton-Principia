@@ -62,7 +62,7 @@
             })
             .replace(/\*anch-color\*([^\s/]+)/, (match, colorName) => {
                 const color = haz(topicColors_repo, colorName);
-                link.color = color && ns.arr2rgb_rgba(color).rgb;
+                link.color = color && ns.colorToRgb(color);
                 return '';
             });
         const topicIds = topics.split(/[\s/]+/).filter(Boolean).map(nsmethods.toCssIdentifier);

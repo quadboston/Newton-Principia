@@ -43,15 +43,13 @@
     function setsGeneratedColorStyle(style, index, topicsCount) {
         const half = Math.floor(index / 2);
         const position = index % 2 ? half : half + Math.floor(topicsCount / 2);
-        const { rgb, rgba_low } = ns.hslo_2_rgba_low8high(
+        const color = ns.hslToColor(
             359 / topicsCount * position,
             sconf.DEFAULT_TP_SATUR,
-            sconf.default_tp_lightness,
-            sconf.TP_OPACITY_LOW,
-            sconf.TP_OPACITY_HIGH,
+            sconf.default_tp_lightness ?? 50,
         );
-        style.ownColor = rgba_low;
-        style.linkColor = rgb;
+        style.ownColor = ns.colorToRgba([...color, sconf.TP_OPACITY_LOW]);
+        style.linkColor = ns.colorToRgb(color);
         style.lowOpacity = sconf.TP_OPACITY_LOW;
         style.highOpacity = sconf.TP_OPACITY_HIGH;
     }
@@ -60,11 +58,10 @@
     //the opacities are optional.
     function setsFixedColorStyle(style) {
         const [, , , opacity, highOpacity] = style.fixedColor;
-        const { rgb, rgba } = ns.arr2rgb_rgba(style.fixedColor);
-        style.linkColor = rgb;
-        style.ownColor = rgba;
+        style.linkColor = ns.colorToRgb(style.fixedColor);
+        style.ownColor = ns.colorToRgba(style.fixedColor);
         if (typeof highOpacity === 'number') {
-            style.ownColor = rgb;
+            style.ownColor = style.linkColor;
             style.lowOpacity = opacity;
             style.highOpacity = highOpacity;
         } else if (fconf.sappId === 'b1sec2prop1' || fconf.sappId === 'b1sec2prop2') {

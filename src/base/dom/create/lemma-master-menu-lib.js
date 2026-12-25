@@ -1,6 +1,6 @@
 (function () {
     var {
-        sn, $$, haff,
+        sn, $$,
         globalCss,
         eachprop, haz,
         sDomF, sDomN,

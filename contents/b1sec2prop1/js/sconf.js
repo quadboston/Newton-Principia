@@ -1,6 +1,6 @@
 (function () {
 const {
-    sn, haff, has,
+    sn, has,
     stdMod, fconf, sconf, ssF,
 } = window.b$l.apptree({ ssFExportList: { init_conf } });
 const linesArray = sn('linesArray', sconf, []);
@@ -180,7 +180,7 @@ function init_conf() {
     ssF.setsCommonT1andT2capture();
     //this comes from theorem P2; this does not exist in P1;
     if (has(ssF, 'init_conf_addon')) {
-        haff(ssF, 'init_conf_addon');
+        ssF.init_conf_addon();
     } else {
         ssF.makesProfessorsCaptureFootnotes();
     }

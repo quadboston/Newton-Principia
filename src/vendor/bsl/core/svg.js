@@ -1,290 +1,146 @@
+// Draws SVG shapes. The functions of nssvg take { svgel, parent, ... }: they
+// update the element svgel, or create it in parent if svgel is missing, and
+// return the element. "Pivots" are the points [x, y] of a polyline, in the units
+// of the svg.
 (function () {
-    const ns	  = window.b$l;
-    const has     = ns.has;
-    const haz     = ns.haz;
-    const $$      = ns.$$;
-    const svgNS   = ns.svgNS;
-    const sn      = ns.sn;
-    const nssvg   = sn('svg');
-    const mat     = sn('mat');
+    const ns = window.b$l;
+    const { $$, sn } = ns;
+    const mat = sn('mat');
+    //functions of the lemma, which are added after this file runs
+    const ssF = sn('ssFunctions', sn('ss', sn('fapp')));
+    //far outside of the diagram
+    const MAX_COORDINATE = 1e13;
 
-    const fapp      = sn('fapp');
-    const ss          = sn('ss', fapp);
-    const ssF         = sn('ssFunctions', ss);
+    Object.assign(sn('svg'), {
+        createsOrUpdates,
+        polyline,
+        updatePolyline,
+        modelPolyline,
+        ellipseSector,
+        curve,
+        printText,
+    });
+    return;
 
-    ///Updates svg-shape. Svg-shape creates before update if arg.svgel
-    ///is missed in arg.
-    ///Optional Input:
-    ///     arg.svgel - element to be updated
-    ///     arg.parent
-    ///     arg.type
-    ///     arg.style
-    ///     and other attributes in form "key"-"value"
-    ///Returns new or updated svgel - svg element
-    nssvg.createsOrUpdates = function (arg) {
-        let svgel = haz(arg, 'svgel');
-        ///protects from repeating construction
+
+    //  type: SVG tag; required to create the element
+    //  style: { CSS property: value, ... }
+    //  rgX: optional; an object to store a new element in, as rgX.svgel and,
+    //      in a $$ chain, as rgX.svgel$
+    //  text: the job of printText()
+    //  attributes: the other arguments; those without a value are skipped
+    function createsOrUpdates({ svgel, parent, type, style, rgX, text, ...attributes }) {
         if (!svgel) {
-            svgel = document.createElementNS(svgNS, arg.type);
-            ///enables freedom of attachment
-            if (has(arg, 'parent')) {
-                arg.parent.appendChild(svgel);
+            svgel = document.createElementNS(ns.svgNS, type);
+            if (rgX) {
+                rgX.svgel = svgel;
+                rgX.svgel$ = $$.wrap(svgel);
             }
-            ///if registry placeholder, rgX, is provided to store svgel,
-            ///then do it
-            if (haz(arg, 'rgX')) {
-                arg.rgX.svgel = svgel;
-                arg.rgX.svgel$ = $$.wrap(svgel);
-            }
-        } else if (!svgel.parentNode && has(arg, 'parent')) {
-            //todm perhaps this condition is non relilable:
-            //parent node can exist, but be removed and svgel will be "lost"
-            //as similar case happened with graph's marker line:
-            arg.parent.appendChild(svgel);
         }
-        Object.keys(arg).forEach(function (key) {
-            //--------------------------------------
-            // //\\ ignores 'parent' and 'type'
-            //      properties which were used above
-            //      and leaves the loop
-            //--------------------------------------
-            //.ignores these properties
-            if (key === 'parent' || key === 'type' ||
-                key === 'text' || key === 'rgX' ||
-                key === 'svgel' || //bug fixed, May 5, 2021
-                key === 'tpclass' //bug patch, May 5, 2021 ... todm wrong design
-            ) return;
-            //--------------------------------------
-            // \\// ignores 'parent' and 'type'
-            //--------------------------------------
-
-            //-------------------------------------
-            // //\\ sets syle properties and leaves
-            //-------------------------------------
-            if (key === 'style') {
-                const style = arg.style;
-                if (style) {
-                    const stl = svgel.style;
-                    Object.keys(style).forEach(function (key) {
-                        stl[key] = style[key];
-                    });
-                }
-                return;
-            }
-            //-------------------------------------
-            // \\// sets syle properties and leaves
-            //-------------------------------------
-
-            //-------------------------------------
-            // //\\ sets remaining attributes
-            //-------------------------------------
-            let val = arg[key];
-            if (val || val === 0) {
-                // //\\ adds a piece of sugar into CSS:
-                //      removes excessive digits from CSS:
-                //      assuming that scale of svg will be > 100px
-                if (arg.type === 'circle') {
-                    if ((key === 'cx' || key === 'cy' || key === 'r') &&
-                        typeof val === 'number'
-                    ) {
-                        val = val.toFixed(3);
-                    }
-                }
-                // \\// adds a piece of sugar into CSS
-                //// val is not '' and not undefined
-
-                svgel.setAttributeNS(null, key, val);
-            }
-            //-------------------------------------
-            // \\// sets remaining attributes
-            //-------------------------------------
+        if (parent && !svgel.parentNode) {
+            parent.appendChild(svgel);
+        }
+        Object.assign(svgel.style, style);
+        ns.eachprop(attributes, (value, name) => {
+            if (!value && value !== 0) return;
+            const isCircleSize = type === 'circle' && ['cx', 'cy', 'r'].includes(name);
+            svgel.setAttribute(name, isCircleSize && typeof value === 'number' ?
+                value.toFixed(3) : value);
         });
         return svgel;
-    };
+    }
 
 
-    ///Input: arg.pivots are pivot points
-    nssvg.polyline = function (arg) {
-        const regExp = /(\d)0+$/; //removes trailing zeros from numbers for svg
-        const pivotsStr = arg.pivots.reduce(function (acc, point, ix) {
-                if (acc) { acc += ' '; }
-
-                let p1 = point[0];
-                const m1 = Math.abs(p1);
-                //removes exponential JS notation from svg
-                if (m1 < 0.00000000000001) p1 = 0;
-                if (m1 > 10000000000000) p1 = 10000000000000;
-                //todm: very crude zero-remover, do fine work:
-                const p1S = p1.toFixed(3).replace(regExp, rep); //'$2' );
-
-                let p2 = point[1];
-                const m2 = Math.abs(p2);
-                if (m2 < 0.00000000000001) p2 = 0;
-                if (m2 > 10000000000000) p2 = 10000000000000;
-                const p2S = p2.toFixed(3).replace(regExp, rep); //'$2' );
-                const res = p1S + ',' + p2S;
-                return acc += res;
-            },
-            ''
-        );
-
-        ///todm
-        /// 1. first paste
-        /// 2. then extend like arg.XXX = arg.XXXX || ....
-        ///this thing must paste arg into arg, not to manually
-        ///reassign props., misleading and error prone,
-        return nssvg.createsOrUpdates({
+    //================================================
+    // //\\ lines and curves
+    //================================================
+    //draws a line through arg.pivots
+    function polyline(arg) {
+        return createsOrUpdates({
             rgX: arg.rgX,
             svgel: arg.svgel,
             parent: arg.parent,
             type: 'polyline',
-            points: pivotsStr,
+            points: arg.pivots.map(([x, y]) =>
+                formatsCoordinate(x) + ',' + formatsCoordinate(y)).join(' '),
             style: arg.style,
             stroke: arg.stroke || 'rgba( 0,0,0, 1 )',
-                //must be transparent bs stroke or fill are often exclusive
-
             fill: arg.fill || 'transparent',
             'stroke-width': arg['stroke-width'] || 1,
             'stroke-linecap': 'round',
         });
-
-        function rep(match1, match2) {
-            return match2;
-        }
-    };
-
-    ///this sub should work slightly faster than nssvg.polyline
-    nssvg.updatePolyline = function ({
-        pivots,
-        svgel,
-        strokeWidth,
-    }) {
-        let pivotsStr = '';
-        const len = pivots.length;
-        for (let pix = 0; pix < len; pix++) {
-            const point = pivots[pix];
-            if (pivotsStr) {
-                pivotsStr += ' ';
-            }
-            pivotsStr += point[0].toFixed(2) + ',' + point[1].toFixed(2);
-        }
-        svgel.setAttributeNS(null, 'points', pivotsStr);
-        strokeWidth && svgel.setAttributeNS(null, 'stroke-width', strokeWidth);
     }
 
-
-    ///input parameters are in model namespace,
-    nssvg.modelPolyline = function (arg, doClose) {
-        const pivots = arg.pivots = [];
-        const points = arg.points;
-        const len = points.length;
-        for (let ii = 0; ii < len; ii++) {
-            pivots.push(ssF.modelToMedia(points[ii]));
+    function formatsCoordinate(value) {
+        if (Math.abs(value) > MAX_COORDINATE) {
+            value = MAX_COORDINATE;
         }
-        //makes branch closed:
-        doClose && pivots.push(pivots[0]);
-        return nssvg.polyline(arg);
-    };
+        //removes trailing zeros
+        return value.toFixed(3).replace(/(\d)0+$/, '$1');
+    }
 
-    ///"manually" created polyline which formes ellipse's sector,
-    ///input: ellipse = (x-x0)^2/a^2 + (y-y0)^2/b^2 = 1;
-    ///                 or: r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ];
-    ///returns: svg-element;
-    nssvg.ellipseSector = function (arg) {
-        const {
-            stepsCount,
-            a,
-            b,
-            x0,
-            y0,
-            t0,                 //start angle
-            t1,                 //end angle
-        } = arg;
-        const cpivots = arg.pivots = [];
+    //moves an existing polyline; quicker than polyline()
+    function updatePolyline({ pivots, svgel, strokeWidth }) {
+        svgel.setAttribute('points', pivots.map(([x, y]) =>
+            x.toFixed(2) + ',' + y.toFixed(2)).join(' '));
+        if (strokeWidth) {
+            svgel.setAttribute('stroke-width', strokeWidth);
+        }
+    }
+
+    //like polyline(), but takes arg.points, which are in the model's units;
+    //sets arg.pivots
+    function modelPolyline(arg, isClosed) {
+        arg.pivots = arg.points.map(point => ssF.modelToMedia(point));
+        if (isClosed) {
+            arg.pivots.push(arg.pivots[0]);
+        }
+        return polyline(arg);
+    }
+
+    //Draws a sector of the ellipse x = x0 + a cos(t), y = y0 + b sin(t), from
+    //t = t0 to t = t1. Sets arg.pivots.
+    function ellipseSector(arg) {
+        const { stepsCount, a, b, x0, y0, t0, t1 } = arg;
         const step = (t1 - t0) / stepsCount;
-        cpivots.push([x0, y0]);
-        let xx, yy;
+        const center = [x0, y0];
+        const pivots = arg.pivots = [center];
         for (let ii = 0; ii <= stepsCount; ii++) {
-            const ell = mat.pointOnEllipse({
-                t: step * ii,
-                a,
-                b,
-                x0,
-                y0,
-                t0,
-            });
-            xx = ell.x;
-            yy = ell.y;
-            cpivots.push([xx, yy]);
+            const { x, y } = mat.pointOnEllipse({ t: step * ii, a, b, x0, y0, t0 });
+            pivots.push([x, y]);
         }
-        cpivots.push([xx, yy]);
-        //makes sector closed:
-        //todm not good:  use arg...
-        cpivots.push(cpivots[0]);
-        return nssvg.polyline(arg);
-    };
+        pivots.push(center);
+        return polyline(arg);
+    }
 
-    ///"manually" creates polyline which formes curve,
-    ///signature:           nssvg.curve({ stepsCount, step, curve:function })
-    ///signature of
-    ///callback "curve":    curvePar => ({x:x, y:y} or [x,y])
-    ///                                 x,y are in media frame of reference
-    ///
-    ///autocloses unless    arg.dontClose = true,
-    ///returns:             svg-element
-    nssvg.curve = function (arg) {
-        const {
-            dontClose,
-
-            //integer type parameter, how many add beyond "normal" last point,
-            //this parameter added later to draw function graph on the end point,
-            //it is similar of adding "=" in loop limit aka index <= addToStepCount,
-            addToStepCount,
-
-            stepsCount,
-            start,  //of independent variable t in model space,
-            step,   //of independent variable t in model space,
-            curve,  //a    function( t ) : t |-> [x,y],
-                    //  or function( t ) : t |-> { x:..., y:... },
-                    //x,y are in media inner space ready for svg,
-        } = arg;
-
-        const stepsLim    = stepsCount + (addToStepCount || 0);
-        const polyline    = arg.pivots = [];
-        const notArr    = !Array.isArray(curve(start));
-        let curv;
-        for (let ii = 0; ii < stepsLim; ii++) {
-            curv = curve(start + step * ii);
-            if (notArr) {
-                curv = [curv.x, curv.y];
-            }
-            polyline.push(curv);
+    //Draws the curve of a function. Sets arg.pivots.
+    //  curve: function of the parameter t; returns [x, y] or { x, y }
+    //  start, step, stepsCount: the values of t are start, start + step, ...
+    //  addToStepCount: optional; number of steps after the last one
+    //  dontClose: if falsy, a line joins the curve's ends
+    function curve(arg) {
+        const { start, step, stepsCount, addToStepCount = 0, dontClose } = arg;
+        const pivots = arg.pivots = [];
+        for (let ii = 0; ii < stepsCount + addToStepCount; ii++) {
+            const point = arg.curve(start + step * ii);
+            pivots.push(Array.isArray(point) ? point : [point.x, point.y]);
         }
-        polyline.push(curv); //todm why repeating last el?
-        //makes curve closed:
         if (!dontClose) {
-            polyline.push(polyline[0]);
+            pivots.push(pivots[0]);
         }
-        return nssvg.polyline(arg);
-    };
+        return polyline(arg);
+    }
+    //================================================
+    // \\// lines and curves
+    //================================================
 
-    ///====================================
-    ///Creates or updates svg-text element
-    ///====================================
-    ///Optional Input:
-    ///     arg.svgel   //creates if missed
-    ///     arg.parent  //attaches to if supplied
-    ///     arg.text
-    ///     arg.x
-    ///     arg.y
-    ///     arg.style
-    ///Returns: svg-element
-    nssvg.printText = function (arg) {
-        arg.type = 'text';
-        const svgEl = nssvg.createsOrUpdates(arg);
+
+    //x and y are the text's left end and baseline, unless its style differs
+    function printText(arg) {
+        const svgel = createsOrUpdates({ ...arg, type: 'text' });
         if (arg.text) {
-            svgEl.textContent = arg.text;
+            svgel.textContent = arg.text;
         }
-        return svgEl;
+        return svgel;
     }
 })();

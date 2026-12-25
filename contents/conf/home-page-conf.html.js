@@ -280,10 +280,9 @@
                 coreText += '<div' + cls2 + '><div' + cls  + `><ul>`;
             }
             let chosen = sappItem.sappId === fconf.sappId ? ' chosen' : '';
-            //when navigating to a new page, vertical tab persists, horizontal tab reset to claim
-            let aspectId = ns.getAspectId(sappItem.sappId);
+            //links open the page's English claim, whichever tabs are open now
             coreText += `
-                <li><a href="${landingPath}?conf=sappId=${sappItem.sappId},logic_phaseId=claim,aspectId=${aspectId}"
+                <li><a href="${landingPath}?conf=sappId=${sappItem.sappId},logic_phaseId=claim,aspectId=${ns.DEFAULT_ASPECT_ID}"
                     class="lemma-item-title ${chosen}">&nbsp;&nbsp;&nbsp;${sappItem.caption}
                     </a>
                 </li>`;

@@ -1,74 +1,56 @@
-///global css manager;
-///gradually adds and updates global css
-///as page loads at landing
-///keeping css in one html-style-element;
+// Adds globalCss, which manages the style tags that the app creates in the
+// page's head. Each style tag has a name. CSS added without a name goes to a
+// common style tag.
 (function () {
-    const DEFAULT_KEY         = 'default-style-tag-class';
-    const ns                  = window.b$l;
-    const globalCss           = ns.sn('globalCss');
-    const nsmethods           = ns.sn('methods');
+    const ns = window.b$l;
+    const DEFAULT_NAME = 'default-style-tag-class';
+    //by name; an item is { text, element$ }
+    const styleTags = {};
 
-    //repo is a set of style-apartments handled separately,
-    //style-apartment is called "rack",
-    const styleTags           = {};
-
-    //:methods
-    globalCss.add           = add;
-    globalCss.addOnce       = addOnce;
-    globalCss.replace       = replace;
-    globalCss.clearStyleTag = clearStyleTag;
-
-    nsmethods.toCssIdentifier = toCssIdentifier;
+    Object.assign(ns.sn('globalCss'), { add, addOnce, replace, disable, enable });
+    ns.sn('methods').toCssIdentifier = toCssIdentifier;
     return;
 
 
-    ///rack is a fully decorated style-tag-unit,
-    ///generates rack or returns rack if exists,
-    ///rack is an apartment in styleTags,
-    ///input:
-    ///         styleName - name or rack, css-class-friendly
-    function getsStyleTag(styleName) {
-        styleName = styleName || DEFAULT_KEY;
-        let ret = ns.haz(styleTags, styleName);
-        if (!ret) {
-            ret = styleTags[styleName] = {
-                cssText: '',
-                cssDom$: ns.$$
-                    .style()
-                    .addClass(toCssIdentifier(styleName))
-                    .to(document.head)
-                    ,
+    //gets the style tag, after creating it if it doesn't exist
+    function getsStyleTag(name) {
+        if (!ns.has(styleTags, name)) {
+            styleTags[name] = {
+                text: '',
+                element$: ns.$$.create('style')
+                    .addClass(toCssIdentifier(name))
+                    .to(document.head),
             };
         }
-        return ret;
+        return styleTags[name];
     }
 
+    //adds CSS after the CSS that the style tag already has
+    function add(text, name = DEFAULT_NAME) {
+        replace(getsStyleTag(name).text + text, name);
+    }
 
-    ///adds text with changing html-tag
-    ///for example:     globalCss.add( cssTxt, 'my-css' )
-    function add(moreText, styleName) {
-        const styleTag = getsStyleTag(styleName);
-        if (moreText) { styleTag.cssText += moreText; }
-        styleTag.cssDom$.html(styleTag.cssText);
-    };
-    ///replaces CSS-text in the style tag and updates it immediately
-    function replace(cssText, styleName) {
-        const styleTag = getsStyleTag(styleName);
-        styleTag.cssText = cssText;
-        styleTag.cssDom$.html(styleTag.cssText);
-    };
-    ///adds text if styleName is not found
-    function addOnce(cssText, styleName) {
-        styleName = styleName || DEFAULT_KEY;
-        if (ns.has(styleTags, styleName)) return;
-        const styleTag = getsStyleTag(styleName);
-        styleTag.cssText = cssText;
-        styleTag.cssDom$.html(styleTag.cssText);
-    };
-    function clearStyleTag(styleName) {
-        const styleTag = getsStyleTag(styleName);
-        styleTag.cssDom$.html('\n.dummy-style { .dummy-class : dummy-value; }\n ');
-    };
+    //adds CSS unless the style tag already exists
+    function addOnce(text, name) {
+        if (!ns.has(styleTags, name)) {
+            replace(text, name);
+        }
+    }
+
+    function replace(text, name) {
+        getsStyleTag(name).text = text;
+        enable(name);
+    }
+
+    //stops the style tag's CSS from having an effect, until it's enabled
+    function disable(name) {
+        getsStyleTag(name).element$.html('');
+    }
+
+    function enable(name) {
+        const { text, element$ } = getsStyleTag(name);
+        element$.html(text);
+    }
 
 
     /**
@@ -85,8 +67,8 @@
      * toCssIdentifier('A,B') // returns '_a_-_b'
      */
     function toCssIdentifier(camelId) {
-        return camelId.replace(/([A-Z,])/g,
-            (match, key1) => (key1 === ',' ? '_-' : '_' + key1.toLowerCase())
-        );
+        return camelId
+            .replace(/,/g, '_-')
+            .replace(/[A-Z]/g, letter => '_' + letter.toLowerCase());
     }
 })();

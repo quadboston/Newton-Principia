@@ -116,7 +116,7 @@
                         //time the model/data changes
                         //console.log('model and media upcreate');
                         stdMod.model_upcreate();
-                        ns.haff(stdMod, 'media_upcreate');
+                        stdMod.media_upcreate?.();
                     }
                 }
             }

@@ -5,25 +5,25 @@ Often used variables.
 ********************************************
 
 
-//possibly redundant constants
-ns.APP_NAME = 'b$l';
-cssp = ns.CSS_PREFIX = bsl //used in CSS names to secure their separation from other vendors
+cssp = 'bsl' //used in CSS names to secure their separation from other vendors
 
-//Top application object. No application objects are outside of it.
-//In other words, top application namespace.
-ns = window[ APP_NAME ]
+ns = window.b$l
+     Top application object. No application objects are outside of it.
+     In other words, top application namespace.
      should be used rarely to avoid name conflicts,
      do use or create sub-namespaces returned/imported by window.b$l.apptree
 
 $$ - This is a home made jquery. Once there was a client who forbade using jquery. Because of it is hard to use dom objects directly, this object wraps basic calls to dom.
      It is constructed in file src/vendor/bsl/core/dom.js.
 
-sn - handy function, sn( string, object, default ) returns 
-        a) object[ string ] if it does exist,
-        b) othewise, assigns to object[ string ] = default and returns it,
-           if optional default is omitted, then default={} is used.
+These handy functions are explained in src/vendor/bsl/core/namespace.js:
+sn( string, object, default ) - gets object[ string ], creating it if it's missing;
         main purpose of this function is make extension of namespaces independent on
         module execution order in index.html, ajax calls, and function calls.
+haz( object, string ) - gets own property of an object which may be missing
+has( object, string ) - tells if that property is defined
+nspaste( target, source ) - copies properties at every depth
+eachprop( object, callback ) - calls callback for each property
 
 These names are remnants of original overengineering:
 fconf - "full config", namespace for full-application,
@@ -32,22 +32,6 @@ sconf - "subapplication config", namespace for lemma,
 
 //they are storages of configuration: fconf, full config is intended for framework switches,
 //sconf - for lemma; just to ease name conflicts;
-
-haff - conveniece function, for example
-    see comment in src/vendor/bsl/core/namespace.js
-        ///If prop exist, executes it as a function with empty args, and
-        ///               returns function's return.
-        ///Otherwise,     returns 'undefined' value.
-        function haff( obj, property ) {
-similar idea have functions
-    ns.hae = hae;
-    ns.haf = haf;
-    ns.hafa = hafa;
-    ns.hafb = hafb;
-    ns.haff = haff;
-    ns.hafff = hafff;
-    ...
-
 
 sDomF, sDomN, - additional namespaces for lemma model; F stands for functions, N stands for data
 ssF, ssD, - the same for them; possibly redundant constructs;
@@ -103,25 +87,25 @@ aspect-menu submenu: subessays - vertical
 ********************************************
 menu-dom-structure
     fapp.fappRoot$.addClass( 'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect );
-        sDomN.essaionsRoot$ = $$.div().addClass( bsl-text-widget leftside-menuholder )
-            leftSide_menuRotator$ = $$.dct( 'left-side-menu-rotator', ||| made in build_menu_top_leafs_placeholders()
-                sDomN.teafs$[ mcat_id ] = $$.dct( 'menu-teaf ' + mcat_id, ||| build_menu_top_leafs_placeholders()
+        sDomN.essaionsRoot$ = $$.create('div').addClass( bsl-text-widget leftside-menuholder )
+            leftSide_menuRotator$ = $$.create('div').addClass( 'left-side-menu-rotator' ) ||| made in build_menu_top_leafs_placeholders()
+                sDomN.teafs$[ mcat_id ] = $$.create('div').addClass( 'menu-teaf ' + mcat_id ) ||| build_menu_top_leafs_placeholders()
                     var teaf$ = sDomN.teafs$[ mcat_id ];
                     //------------------------------------
                     // shuttle
                     //------------------------------------
-                    decorationsContainer$ = $$.dct( 'tleaf-decorations-container',   ||| build_teaf__localfun( mcat_id, subcatsMenu,
-                         decorOfShuttle$ = $$.dc( 'shuttle shape' )
+                    decorationsContainer$ = $$.create('div').addClass( 'tleaf-decorations-container' )   ||| build_teaf__localfun( mcat_id, subcatsMenu,
+                         decorOfShuttle$ = $$.create('div').addClass( 'shuttle shape' )
                          /// subcatsMenu.list.forEach( function( mitem, mitemIx ) {
-                         //leafRk.itemShadow$ = $$.dct( 'shadow shape', ||| make_menu_leaf__onceLocFun()
-                    li$ = leafRk.li$ = $$.dct( 'shape litem',   ||| make_menu_leaf__onceLocFun()
+                         //leafRk.itemShadow$ = $$.create('div').addClass( 'shadow shape' ) ||| make_menu_leaf__onceLocFun()
+                    li$ = leafRk.li$ = $$.create('div').addClass( 'shape litem' )   ||| make_menu_leaf__onceLocFun()
                             .on('click', function( event ) {}
                             .append([
                                 $$
-                                    .dc( 'caption' )
+                                    .create('div').addClass( 'caption' )
                                     .append( 
                                         [   videoPlaceholder$,
-                                            leafRk.mItemCaptionHtml$ = $$.span().html( caption )
+                                            leafRk.mItemCaptionHtml$ = $$.create('span').html( caption )
                                         ]
                                     )
                             ]);    

@@ -42,7 +42,7 @@
                   anslider.css(cssp, sliderClassId, railsLegend,
                                 ancestorClassToHideSlider, sconf.hideProofSlider
                   );
-        $$.style()
+        $$.create('style')
             .html(css)
             .to(document.head);
         //-------------------------------

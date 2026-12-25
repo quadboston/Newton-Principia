@@ -43,14 +43,16 @@
         if (ns.widthThresholds[thresId]) return;
         var cls = cssp+'-mobile-width-detector-'+mediaThreshold;
         var tester = $$
-           .dct(cls, domElToAttachTo)
+           .create('div')
+           .addClass(cls)
+           .to(domElToAttachTo)
            .css('position', 'absolute')
            .css('visibility', 'hidden');
 
         //we can use globalCss.add(,
         //but like "vanilla js solution" and
         //don't like named style tag
-        $$.style()
+        $$.create('style')
            .to(document.head)
            .html(`
                 .${cls} {

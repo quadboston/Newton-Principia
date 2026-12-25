@@ -12,11 +12,11 @@
     //holds the labels and titles.
     function createsChart({ parent$, width, height, margins }) {
         const clipPathId = 'graph-plot-area-' + (++chartsCreated);
-        const svg$ = $$.svg()
+        const svg$ = $$.createSvg('svg')
             .to(parent$)
             .css('display', 'block')
-            .aNS('viewBox', `0 0 ${width} ${height}`)
-            .aNS('preserveAspectRatio', 'xMidYMid meet');
+            .attr('viewBox', `0 0 ${width} ${height}`)
+            .attr('preserveAspectRatio', 'xMidYMid meet');
         return { svg$, drawsChart };
 
 

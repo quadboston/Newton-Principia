@@ -11,7 +11,7 @@
 //  |<- bgImgOffset ->|<----- bgImgW ----->|
 //                    the book's picture
 (function () {
-    const { ns, haff, wrkwin, fconf, sconf, ssF, sDomN, stdMod }
+    const { ns, wrkwin, fconf, sconf, ssF, sDomN, stdMod }
         = window.b$l.apptree({});
     wrkwin.laysOutPage = laysOutPage;
     wrkwin.sizesDiagram = sizesDiagram;
@@ -33,7 +33,7 @@
         } else {
             wrkwin.laysOutDesktop(dividerMove);
         }
-        haff(stdMod, 'model8media_upcreate');
+        stdMod.model8media_upcreate?.();
     }
 
 

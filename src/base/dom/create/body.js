@@ -15,7 +15,7 @@
         //===================================
         var fappRoot$ =
             fapp.fappRoot$ = $$
-              .div()
+              .create('div')
               .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
               .to(document.body);
         //===================================
@@ -38,7 +38,7 @@
         // //\\ creates home page behind the scenes
         //==========================================
         fapp.homePage$ = $$
-              .div()
+              .create('div')
               .addClass('bsl-home-pane is-hidden')
               .to(fappRoot$);
         //==========================================
@@ -49,8 +49,10 @@
         //==========================================
         // //\\ creates basic css
         //==========================================
-        ns.globalCss.add('', 'home'); //seems vital ...why?
-        ns.globalCss.add();             //seems vital ...why?
+        //creates these two style tags before the others, since a later style
+        //tag's rules win over an earlier one's
+        ns.globalCss.add('', 'home');
+        ns.globalCss.add('');
         //==========================================
         // \\// creates basic css
         //==========================================
@@ -67,7 +69,7 @@
         //pageNavTopBar
         var navBar$ =
             sDomN.pageNavTopBar$ =
-            $$.dc('page-top-nav-bar')
+            $$.create('div').addClass('page-top-nav-bar')
             .to(fapp.fappRoot$)
             ;
         //==================================================
@@ -82,10 +84,12 @@
         //==================================================
         navBar$
             .append(sDomN.homeButton$ = $$
-                .dc("master-pagination-btn home-button")
+                .create('div')
+                .addClass("master-pagination-btn home-button")
             )
             .append(sDomN.returnToLemmaButton$ = $$
-                .dc("master-pagination-btn return-to-lemma-button")
+                .create('div')
+                .addClass("master-pagination-btn return-to-lemma-button")
                 .on('click', function () {
                     return landingPage8Options_click();
                  })
@@ -95,18 +99,20 @@
         //==================================================
 
         navBar$
-            .append(sDomN.middleNavBar$ = $$.dc('middle-subnav-bar')
+            .append(sDomN.middleNavBar$ = $$.create('div').addClass('middle-subnav-bar')
                 //==================================================
                 // //\\ site menu: builds lemmas' navigator
                 //==================================================
                 .append(
                     sDomN.leftButton$ = $$
-                    .dc("master-pagination-btn left")
+                    .create('div')
+                    .addClass("master-pagination-btn left")
                     .attr('title', 'Previous item of site content.')
                 )
                 .append(
                     sDomN.midddleButton$ = $$
-                    .dc("master-pagination-btn current-lemma")
+                    .create('div')
+                    .addClass("master-pagination-btn current-lemma")
                     .attr('title', 'Current content')
                     //todo hard problem: why border is still black?
                     .css('border', '3px solid rgba(150, 175, 200, 1)')
@@ -114,7 +120,8 @@
                 )
                 .append(
                     sDomN.rightButton$ = $$
-                    .dc("master-pagination-btn right")
+                    .create('div')
+                    .addClass("master-pagination-btn right")
                     .attr('title', 'Next item of site content.')
                 )
                 //==================================================
@@ -131,7 +138,7 @@
         //==================================================
         // //\\ application version label
         //==================================================
-        $$.div()
+        $$.create('div')
             .to(fapp.fappRoot$) //document.body )
             .addClass('test-version')
             .css('position', 'absolute')
@@ -200,10 +207,9 @@
         ////it does always click on landing of pure home page when
         ////no lemmas called
         if (goToFrontPage) {
-            //(I) this replaces "erased css", whish was erased before,
-            //this creates exceptionally strong separation of styles of
-            //front-page-pane and lemma-pane without reloading the application,
-            ns.globalCss.add('', 'home');
+            //keeps the styles of the home page and of the lemma apart: the
+            //home page's are only enabled while it's shown
+            ns.globalCss.enable('home');
 
             fapp.homePage$.removeClass('is-hidden');
             sDomN.returnToLemmaButton$.removeClass('non-displayed');
@@ -213,8 +219,7 @@
             $$.wrap(document.body).addClass('contents');
             sDomN.homeButton$.addClass('non-visible');
         } else {
-            //(I) this erases css of front-page-pane
-            ns.globalCss.clearStyleTag('home');
+            ns.globalCss.disable('home');
 
             fapp.homePage$.addClass('is-hidden');
             sDomN.returnToLemmaButton$.addClass('non-displayed');

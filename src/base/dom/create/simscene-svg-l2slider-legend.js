@@ -30,7 +30,7 @@
         //      , placing it before media
         //..........................
         stdMod.imgRk = {};
-        stdMod.imgRk.dom$ = $$.img().to(stdMod.simScene);
+        stdMod.imgRk.dom$ = $$.create('img').to(stdMod.simScene);
         stdMod.imgRk.onloadStarted = false;
         //..........................
         // \\// bgimage
@@ -38,7 +38,7 @@
 
         stdMod.mmedia = stdMod.svgScen = stdMod.svgScene =
         (stdMod.mmedia$ = stdMod.svgScen$ = stdMod.svgScene$ =
-            $$.svg()
+            $$.createSvg('svg')
 
                  //reserved, will be overriden in
                  //in_subessay_launch____amode2lemma:
@@ -80,7 +80,9 @@
         }
 
         stdMod.legendRoot$ = $$
-            .dct('bsl-legend-root', stdMod.simScene);
+            .create('div')
+            .addClass('bsl-legend-root')
+            .to(stdMod.simScene);
         if (sconf.ADD_BASES_SLIDER) {
             stdMod.legendRoot$.css('padding-bottom', '15px');
         }

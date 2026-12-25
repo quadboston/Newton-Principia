@@ -47,12 +47,7 @@
                 } else {
                     fapp.fappRoot$.removeClass('rgtools');
                 }
-                var wwsm = ns.haf(stdMod, 'model8media_upcreate');
-                if (wwsm) {
-                    wwsm();
-                } else {
-                    ns.haf(ssF, 'model8media_upcreate')();
-                }
+                stdMod.model8media_upcreate?.();
             })
             ;
             rgtools.value = 'off'
@@ -72,7 +67,7 @@
                 .to(topMediaControls$())
                 //.css( 'display', 'block' )
                 .on('click', () => {
-                    ns.haf(stdMod, 'toggleData')();
+                    stdMod.toggleData?.();
                 })
                 ;
         }
@@ -247,8 +242,6 @@
                 });
             });
         });
-        //todm: don't delay update ... bs makes code less readable
-        //ns.globalCss.addText( css );
         ns.globalCss.add(css);
         //..............................
         // \\// study image and s ubmodel

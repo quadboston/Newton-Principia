@@ -1,6 +1,6 @@
 (function () {
     var {
-        sn, haff, haz, nspaste, mat, nssvg,
+        sn, haz, nspaste, mat, nssvg,
         sconf, sDomF, ssF, ssD, toreg, rg,
         amode,
     } = window.b$l.apptree({

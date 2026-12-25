@@ -1,50 +1,28 @@
-// //\\//   attaches library function to b$l
+// Limits how often a function runs.
 (function () {
-    const ns	= window.b$l;
-    ns.throttle = throttle;
+    window.b$l.throttle = throttle;
     return;
 
 
-    ///This is a throttler not bouncer.
-    ///
-    ///Useful for resize event
-    ///Input:    wait       - how much to wait till call,
-    ///                       Fires if called at elapsed > wait.
-    ///                       If not called this way, then
-    ///                       times out to wait, since last call.
-    ///          fun        - throttlee,
+    //Returns a function that runs fun after wait milliseconds. Calls made during
+    //the wait are covered by that run. If the browser is too busy to run fun in
+    //time, the next call runs it.
     function throttle(fun, wait) {
-        let timeout = null;
-        let timeStart = null;
-        return function () {
-            const time    = Date.now();
-            timeStart   = timeStart === null ? time : timeStart;
-            const elapsed = time - timeStart;
-
-            if (elapsed > wait) {
-                fun();
-
-                if (timeout !== null) clearTimeout(timeout);
-
-                timeout = null;
-                timeStart = null;
-                return;
+        let timer = null;
+        let startTime;
+        return () => {
+            if (timer === null) {
+                startTime = Date.now();
+                timer = setTimeout(runs, wait);
+            } else if (Date.now() - startTime > wait) {
+                clearTimeout(timer);
+                runs();
             }
-            //.this statement prevents program from extension of the term
-            //.in contrary to bouncer which extends the term
-            if (timeout !== null) {
-                return;
-            }
-
-            timeout = setTimeout(
-                function () {
-                    fun();
-                    timeout = null;
-                    timeStart = null;
-                },
-                wait
-            );
-            timeStart = time;
         };
-    };
+
+        function runs() {
+            timer = null;
+            fun();
+        }
+    }
 })();

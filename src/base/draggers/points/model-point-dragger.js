@@ -2,7 +2,7 @@
 
 (function () {
     var {
-        ns, sn, $$, haz, haff,
+        ns, sn, $$, haz,
         sconf, toreg,
         stdMod, sDomF,
     } = window.b$l.apptree({
@@ -142,7 +142,7 @@
 
         //already done on low level of d8d-framework
         //$$.wrap( arg.dragWrap.decPoint ).addClass( 'grabbing' );
-        haff(this, 'processOwnDownEvent');
+        this.processOwnDownEvent?.();
     }
 
     function processUpEvent(arg) {
@@ -168,7 +168,7 @@
         //possibly good to make dynamic coursor change
         //$$.wrap( this.svgel ).removeClass( 'grabbing' ); //seems redundant
 
-        haff(this, 'processOwnUpEvent');
+        this.processOwnUpEvent?.();
         stdMod.model8media_upcreate(); //capital update, todo: check
     }
 })();

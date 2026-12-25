@@ -1,5 +1,5 @@
 (function () {
-const { sn, eachprop, has, haf,
+const { sn, eachprop, has,
         fconf, sconf, toreg, rg, ssD, sDomF, stdMod,
         topicColors_repo, topicColors_repo_camel2col, originalPoints,
 } = window.b$l.apptree({ stdModExportList: { sconf_points8lines, }, });
@@ -156,7 +156,7 @@ function sconf_points8lines() {
 
         "v": supplementColor,
     };
-    var p2_elected = haf(ssD, 'P2_topicColors_elected')(tpel);
+    var p2_elected = ssD.P2_topicColors_elected?.(tpel);
     if (p2_elected) {
         Object.assign(tpel, p2_elected);
     }

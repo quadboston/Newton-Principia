@@ -2,7 +2,7 @@
 //     recommended: /doc/landing-code-overview.txt
 (function () {
 const {
-        ns, sn, $$, cssp, eachprop, nspaste, haff, has, haz, nsmethods, html,
+        ns, sn, $$, cssp, eachprop, nspaste, has, haz, nsmethods, html,
         userOptions, fapp, sapp, fconf, sconf, engCssMs, fmethods, sDomF, sDomN,
     srg_modules, amode,
         //:nearly a patch
@@ -13,7 +13,7 @@ const {
     // //\\ establishes landing-start-state
     //======================================================
     document.documentElement.className += 'non-loaded';
-    $$.style()
+    $$.create('style')
         .to(document.head)
         .html(
             "html.non-loaded body { \n" +
@@ -76,7 +76,7 @@ const {
                 sDomN.homeButton$.css('display', 'none');
             }
             /// removed LANDING_II___main_lemma() bc it was just making redundant calls
-            ns.globalCss.clearStyleTag('home')
+            ns.globalCss.disable('home');
             LANDING_III___config8run_lemmaModules(); //no home-pane modules
         }
     }
@@ -195,7 +195,7 @@ const {
                         userOptions.usingBackgroundImage() ? fconf.timeToShowOriginalDiagram : 1;
 
                     {
-                        haff(stdMod, 'init_conf');
+                        stdMod.init_conf?.();
                         //expansion patch: todm: make function for this:
                         //unscaled mediaSize = originalMod2inn_scale * modelSize,
                         sconf.originalMod2inn_scale = sconf.mod2inn_scale;
@@ -207,7 +207,7 @@ const {
                     //URLs without tabs, such as links between essays,
                     //open the tab the site's own links open
                     sn('logic_phaseId', fconf, 'claim');
-                    sn('aspectId', fconf, ns.getAspectId(fconf.sappId));
+                    sn('aspectId', fconf, ns.DEFAULT_ASPECT_ID);
                     //==========================================================
                     // \\// init_conf for models
                     //==========================================================
@@ -263,8 +263,8 @@ const {
 
         // init legends here to ensure they are in DOM when layout it calculated
         // todo: some pages use stdMod, others ssF - should be same
-        ns.haff(stdMod, 'createsLegend');
-        ns.haff(ssF, 'createsLegend');
+        stdMod.createsLegend?.();
+        ssF.createsLegend?.();
 
         //======================================================
         // //\\ stdModPatch
@@ -291,7 +291,7 @@ const {
         sapp.init_sapp();
 
         sDomF.populateMenu();
-        ns.haff(sapp, 'finish_sapp_UI');
+        sapp.finish_sapp_UI?.();
         nsmethods.establishesContentTriggers();
         sapp.isInitialized = true;
 

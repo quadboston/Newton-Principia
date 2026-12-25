@@ -20,39 +20,39 @@
 
 
     function constructsCurve8Area(dr) {
-        var svg = stdMod.mmedia$.aNS('id', 'illus')();
+        var svg = stdMod.mmedia$.attr('id', 'illus')();
         dr.curve_pre$ = $$.createSvg('polyline')
-            .aNS('class', "outline-cls")
+            .attr('class', "outline-cls")
             .css('stroke', 'red')
             .to(svg);
         dr.curve_past$ = $$.createSvg('polyline')
-            .aNS('class', "outline-cls")
+            .attr('class', "outline-cls")
             .css('stroke', 'red')
             .to(svg);
 
         const lowname = stdMod.generateCurveName?.(dr);
         const classCurve = lowname ? `tp-${lowname} ` : "";
         dr.curve_middle$ = $$.createSvg('polyline')
-            .aNS('class', classCurve + "tp-figure-color tp-curve figure" +
+            .attr('class', classCurve + "tp-figure-color tp-curve figure" +
                 ` outline-cls tostroke`)
             .to(svg);
 
         dr.figureInternalArea$ = $$.createSvg('polyline')
-            .aNS('class', "tp-figure-area tofill hidden tohidden")
+            .attr('class', "tp-figure-area tofill hidden tohidden")
             .to(svg);
         dr.figureInternalArea = dr.figureInternalArea$();
     }
 
 
     function continue_create_8_prepopulate_svg(dr) {
-        var svg = stdMod.mmedia$.aNS('id', 'illus')();
+        var svg = stdMod.mmedia$.attr('id', 'illus')();
 
         //====================================================================
         // //\\ paints preliminary elements
         //====================================================================
         //creates "shallow axis line" (line that extends entire base of figure)
         dr.baseAxis = $$.createSvg('line')
-            .aNS('class', "tp-figure-color tp-base figure outline-cls tostroke")
+            .attr('class', "tp-figure-color tp-base figure outline-cls tostroke")
             .to(svg)
             ();
         //====================================================================

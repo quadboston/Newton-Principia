@@ -85,9 +85,7 @@
             //tr( 'pivotPoint'+w0, 'svgel', ww );
         }
         */
-        $$.addClass('tostroke', mainCurve.mediael.paintedCurve)
-          .addClass('tp-' + '_a_b_c')
-          ;
+        $$.wrap(mainCurve.mediael.paintedCurve).addClass('tostroke tp-_a_b_c');
         rg['pivotPoint1'].doWhiteKernel = true;
         rg['pivotPoint2'].doWhiteKernel = true;
         nspaste(rg.pivotPoint1.pos, modCurvPivots[1]);

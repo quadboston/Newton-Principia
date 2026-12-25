@@ -186,8 +186,8 @@
         const y = (start[1] + end[1]) / 2 - normal[1] * shift -
             NOMINAL_FONT_SIZE * liftInFontSizes;
         line.pnameLabelsvg$
-            .aNS('x', x.toFixed() + 'px')
-            .aNS('y', y.toFixed() + 'px')
+            .attr('x', x.toFixed() + 'px')
+            .attr('y', y.toFixed() + 'px')
             .toggleClass('undisplay', haz(rg, 'allLettersAreHidden') || isHidden);
     }
     //==============================================

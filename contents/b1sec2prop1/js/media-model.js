@@ -1,5 +1,5 @@
 (function () {
-const { sn, $$, eachprop, has, haz, hafff, fmethods,
+const { sn, $$, eachprop, has, haz, fmethods,
         fconf, sconf, ssF, sDomF, rg,  amode, stdMod,
 } = window.b$l.apptree({ stdModExportList: {
         media_upcreate___before_basic,
@@ -107,8 +107,8 @@ function media_upcreate___before_basic() {
     //***********************************************************
     //wraps remained tasks into d8d slider
     //if slider is already created ...
-    hafff(rg.slider_sltime, 'upates_timeSlider8unmasksSvg');
-    hafff(rg.rgslid_dt, 'updates_sliderGUI');
+    rg.slider_sltime?.upates_timeSlider8unmasksSvg?.();
+    rg.rgslid_dt?.updates_sliderGUI?.();
     //***********************************************************
 
     //----------------------------------------------------

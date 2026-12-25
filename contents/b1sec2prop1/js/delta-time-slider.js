@@ -1,6 +1,6 @@
 (function () {
     var {
-        sn, $$, sv, hafff, globalCss,
+        sn, $$, sv, globalCss,
         sconf, sDomF, ssF, ssD, toreg, rg,
         amode, stdMod,
     } = window.b$l.apptree({

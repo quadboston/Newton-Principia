@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, $$, hafa,
+        ns, $$,
         ssF, sDomN, fapp,
         stdMod, amode,
     } = window.b$l.apptree({
@@ -53,7 +53,7 @@
                             .on('click', ()=> {
                                 ////prevents code-crash if subapp does
                                 //// not define "appState__2..."
-                                hafa(stdMod, 'astate_2_rg8model8media')(
+                                stdMod.astate_2_rg8model8media?.(
                                         cap.captured[pix],);
                                 })
                             .html(pix + ' ')

@@ -2,7 +2,7 @@
 (function () {
     var {
         sn, $$,
-        has, haz, haf, hafa,
+        has, haz,
         sapp, fapp,
         fconf, sconf,
         fmethods,
@@ -44,9 +44,7 @@
 
     function executeCapturedState(captureKeyName) {
         sDomF.detected_user_interaction_effect();
-        //match[1] is astateKey
-        //was: hafa( stdMod, 'astate_2_rg8model8media' )( ... match[1] ], match[1] );
-        hafa(stdMod, 'astate_2_rg8model8media')(ssD.capture[captureKeyName]);
+        stdMod.astate_2_rg8model8media?.(ssD.capture[captureKeyName]);
     }
 
     function setupEvents() {
@@ -97,9 +95,7 @@
             pager$.on('click', function () {
                 const match = newLoc.match(/sappId=([^,]+)/);
                 if (match) {
-                    var sappId = match[1];
-                    var aspect = ns.getAspectId(sappId);
-                    newLoc = newLoc.replace(/aspectId=[^,]*/, `aspectId=${aspect}`);
+                    newLoc = newLoc.replace(/aspectId=[^,]*/, `aspectId=${ns.DEFAULT_ASPECT_ID}`);
                 }
                 window.location = newLoc;
                 return false;

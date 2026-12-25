@@ -247,7 +247,6 @@
         //.........................................
         // \\// moves bezier end pivot
         //.........................................
-        ns.globalCss.add(); //for decorator
         return;
 
 

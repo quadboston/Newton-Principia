@@ -112,10 +112,10 @@
     ///         forEach( function( methodName ) ....
     ///====================================================================
     function createsLegend() {
-        sDomN.digitalLegend$ = $$.dict(
-            "areadesk",
-            "areas dull desc default-content main-legend",
-            stdMod.legendRoot$)
+        sDomN.digitalLegend$ = $$.create('div')
+            .attr('id', "areadesk")
+            .addClass("areas dull desc default-content main-legend")
+            .to(stdMod.legendRoot$)
             .html(`
 
                 <div class="line"></div>

@@ -52,9 +52,9 @@
     //  shownPlots: [shows actual force, shows estimated force]
     function createsGraph(parent$) {
         const showGraph = createsShowGraphCheckbox(parent$);
-        const graphParent$ = $$.div().addClass('graph-parent').to(parent$);
+        const graphParent$ = $$.create('div').addClass('graph-parent').to(parent$);
         const chart = nsmethods.createsChart({
-            parent$: $$.div().addClass('graph-container').to(graphParent$),
+            parent$: $$.create('div').addClass('graph-container').to(graphParent$),
             width: WIDTH,
             height: HEIGHT,
             margins: PLOT_MARGINS,

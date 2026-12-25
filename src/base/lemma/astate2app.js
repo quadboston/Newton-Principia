@@ -1,6 +1,6 @@
 (function () {
     var {
-        nspaste, eachprop, haff, haz,
+        nspaste, eachprop, haz,
         sconf, sapp, ssF, rg,
         stdMod, amode,
     } = window.b$l.apptree({
@@ -23,9 +23,8 @@
         ///seems wrong approach, should be model upcreate
         function astate_2_rg8model8media(astate4rg,) {
             astate_2_rg8model(astate4rg);
-            haff(stdMod, 'sliders_value2pos');
-            //haff is for lemmas from the past: l1, l2, ...
-            haff(stdMod, 'media_upcreate'); //todm swap to ...generic
+            stdMod.sliders_value2pos?.();
+            stdMod.media_upcreate?.(); //todm swap to ...generic
         }
 
         ///poor name, should be capture_2_rg8modelUpcreate
@@ -53,7 +52,7 @@
                     amode.subessay = subessay;
                 }
             }
-            !dontRun_model_upcreate && haff(stdMod, 'model_upcreate');
+            !dontRun_model_upcreate && stdMod.model_upcreate?.();
         }
     }
 })();

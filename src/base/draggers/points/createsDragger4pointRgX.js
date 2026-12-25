@@ -79,11 +79,11 @@
         switch (arg.down_move_up) {
             case 'down':
                 //**rgX optionally can have processDownEvent method:
-                ns.hafb(pWrap, 'processDownEvent')(arg);
+                pWrap.processDownEvent?.(arg);
                 break;
             case 'up':
                 //**rgX optionally can have processUpEvent method:
-                ns.hafb(pWrap, 'processUpEvent')(arg);
+                pWrap.processUpEvent?.(arg);
                 break;
             case 'move':
 
