@@ -9,37 +9,32 @@
     //===============================================================================
     // //\\ microAPI to load list of contents for html-element-scripts
     //
-    //      Loads scripts from list and calls callbacks per
+    //      Loads scripts from list and calls callback per
             //****************************************************
             // "scripts" mean html-tag
             //      <script ...
             // not text of authoring engine script ... and
             // not any kind of text written in custom-language ...
             //****************************************************
-    //      scripts and per list-completion
+    //      list-completion
     //
     //      Every time this function is called it manages new scripts list separately
     //      from other calls lists
     //
     //      Input: scriptList
     //                  scriptItem.src - link or path
-    //                  scriptItem.cb - optional callback for individual script load
     //             lastCb - optional callback called when all scripts loaded
     //===============================================================================
     function loadScripts(scriptList, lastCb) {
         var completionCount = 0;
 
-        scriptList.forEach(function (scriptItem, ix) {
-            //https://developer.mozilla.org/en-US/docs/Web/HTTP/
-            //      Basics_of_HTTP/MIME_types#JavaScript_types
-            type = scriptItem.type || 'text/javascript';
+        scriptList.forEach(function (scriptItem) {
             var scrip = document.createElement('script');
             // runs scripts in list order, so a lemma's own scripts can
             // replace the exports of the lemma whose code it reuses
             scrip.async = false;
             scrip.onload = function () {
                 completionCount++;
-                scriptItem.cb && scriptItem.cb(loadedItem);
                 checkCompletion();
             }
             document.head.appendChild(scrip);

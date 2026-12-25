@@ -75,7 +75,7 @@
         topicStyles[topicId] = {};
         const { href } = window.location;
         if (!href.includes('glossary') && !href.includes('conics')) {
-            ccc(`Helper: text topic "${topicId}" is missed in js-code. `);
+            console.log(`Helper: text topic "${topicId}" is missed in js-code. `);
         }
     }
 

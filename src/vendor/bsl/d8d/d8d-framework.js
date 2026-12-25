@@ -422,7 +422,6 @@
                     //ns.d('down: fw=' + fw.frameworkId );
 
                     if (selectedElement_flag) {
-                        ns.d('bug ' + down_move_up + '"');
                         ////possible bug
                         ////ns.d(ww);
                         return true;

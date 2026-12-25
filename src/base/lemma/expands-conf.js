@@ -2,7 +2,7 @@
 //"unifies" and normalizes them,
 (function () {
     const {
-        sn, haz, has, eachprop, own,
+        sn, haz, has, eachprop,
         rg, fconf, sf, ssF, sDomF, topicColors_repo,
         topicColors_repo_camel2col,
         toreg,
@@ -252,8 +252,7 @@ function doExpandConfig() {
             //todo ... non-readable: it tranfers properties from
             //??original points to here,
             //      this must be clearly written in code,
-            op.own          = own;
-            var pictureP    = op.own('pos');  //=media pos
+            var pictureP    = haz(op, 'pos');  //=media pos
 
             //at the moment for missing flag, doPaintPname === true,
 

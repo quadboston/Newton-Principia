@@ -16,10 +16,6 @@
 (function () {
     var APP_NAME        = 'b$l';
 
-    //.optional property: comment this definition out if not needed
-    //.purpose is only to short manual typing for development debug
-    window.ccc          = window.console.log;
-
     var ns = setAppNamespace();
     setDomWrap(ns);
     return;
@@ -29,18 +25,6 @@
         var uniqueEarthWide = 'iamniquelks8e00w-e9jalknfnaegha;s[snfs=sieuhba;fkleub92784bna';
         var shortcutInClosure_for_speed = Object.prototype.hasOwnProperty;
         var undef = (function (und) { return und; })();
-
-        ///if prop does not exist, returns primitive-value of undefined type,
-        ///if exists, returns this prop,
-        ///this funct. will be attached to object-like JS-entity,
-        function returnOwnPropertyIfExist() {
-            var wwHas = shortcutInClosure_for_speed;
-            var und = undef;
-            return (function (pname) {
-                return wwHas.call(this, pname) ? this[pname] : und;
-            });
-        }
-
 
         var ns = window[APP_NAME];
         if (ns) {
@@ -53,41 +37,20 @@
         } else {
             ns = window[APP_NAME] = {};
             ns[uniqueEarthWide] = true;
-            ns.uniqueEarthWide = uniqueEarthWide;
-
-            ns.own = returnOwnPropertyIfExist();
             ns.sn = sn;
 
-            ns.APP_NAME = APP_NAME;
             ns.CSS_PREFIX = APP_NAME.replace(/\$/g, 's');
 
             //:more good goodies
-            ns.hae = hae;
             ns.haf = haf;
             ns.hafa = hafa;
             ns.hafb = hafb;
             ns.haff = haff;
             ns.hafff = hafff;
-            ns.hob = hob;
             ns.haz = haz; //returns own prop if any
-            ns.hazz = hazz;
             ns.h = has;
-            ns.ha = ha; //has or adds new
-            ns.han = ha; //returns "existent" or default if missed
-
-            //very very misleading:
-            //ns.has = function( prop ) { return has( ns, prop ); };
             return ns;
         }
-
-        ///Returns own property if property does exist. Otherwise, returns defaultProperty.
-        ///The difference from "sn" is that ha does not create missed property.
-        function ha(obj, property, defaultProperty) {
-            return shortcutInClosure_for_speed.call(obj, property) &&
-                   typeof obj[property] !== 'undefined'  ?
-                   obj[property] : defaultProperty;
-        };
-
 
         ///Returns own property if property does exist.
         ///Otherwise, returns object of type "undefined".
@@ -95,27 +58,6 @@
             if (!obj) return undef;
             return shortcutInClosure_for_speed.call(obj, property) ?
                    obj[property] : undef;
-        };
-
-        ///Returns own property if property does exist. Otherwise, returns undef.
-        ///Protects obj from being non-object-like.
-        function hazz(obj, property) {
-            return ((typeof obj === 'object' && obj !== null) ||
-                     typeof obj === 'function') &&
-                     shortcutInClosure_for_speed.call(obj, property
-                   ) ?
-                     obj[property] :
-                     undef;
-        };
-
-
-        ///If property exists, returns function which takes callback to be executed
-        ///on this this property.
-        ///Otherwise, returns empty function.
-        function hae(obj, property) {
-            return shortcutInClosure_for_speed.call(obj, property) &&
-                    typeof obj[property] !== 'undefined' ?
-                    (fun) => { fun(obj[property]) } : () => {};
         };
 
         ///Returns object's property if property does exist. Otherwise, returns empty function.
@@ -168,14 +110,6 @@
             return ret;
         }
 
-        ///if property does not exist, returns empty object;
-        //    otherwise, returns property which is intended to be object
-        function hob(obj, property) {
-            return shortcutInClosure_for_speed.call(obj, property) &&
-                    typeof obj[property] !== 'undefined' ?
-                    obj[property] : {};
-        };
-
         ///Returns parent object only if own property exists. Otherwise, returns false.
         function has(obj, property) {
             if (!obj) return false;
@@ -200,29 +134,7 @@
             }
             var sns = parentNS[subname] = typeof emptyTemplate !== 'undefined' ?
                                             emptyTemplate : {};
-            //collide with Object.keys forEach
-            //sns.owned = returnOwnPropertyIfExist();
-            /*
-                var fun = {};
-                fun.prototype = { own : returnOwnPropertyIfExist() };
-                sns = new fun();
-            */
             return sns;
-
-            /*
-            //proposes even deeper property conflict detection with JS native objects in
-            //prototype-tree depths
-            var sns = parentNS[ subname ];
-            if( sns ) {
-                if( sns[ uniqueEarthWide ] ) return sns;
-                //.lets community to take care about this app
-                throw 'object property name collision: the parentNS["' + subname +
-                '"] already exists in web-browser';
-            }
-            var sns = parentNS[ subname ] = {};
-            sns[ uniqueEarthWide ] = true;
-            return sns;
-            */
         }
     }
 
@@ -233,26 +145,6 @@
     function setDomWrap(ns) {
         // //\\ helpers
         ns.svgNS = "http://www.w3.org/2000/svg";
-
-        ///https://css-tricks.com/snippets/javascript/loop-queryselectorall-matches/
-        ns.callOn = function (selector, parent, callback) {
-            parent = parent || document;
-            var els = parent.querySelectorAll(selector);
-            for (var ii = 0; ii < els.length; ii++) {
-                callback(els[ii], ii);
-            }
-        };
-
-        ///converts event pos to domelem-css-pos
-        ns.event_pos_2_css_pos = function (event, domelem) {
-            //	https://developer.mozilla.org/en-US/docs/Web/API/Element.getBoundingClientRect
-            //	Feature 	Chrome 	Firefox (Gecko) 	Internet Explorer 	Opera 	Safari
-            //	Basic support 	1.0 	3.0 (1.9) 	4.0 	(Yes) 	4.0
-            var box	= domelem.getBoundingClientRect();
-            var loc	= [Math.round(event.clientX - box.left), Math.round(event.clientY - box.top)];
-            return loc;
-        };
-
 
         // //\\ DOM wrap
         //      for chains
@@ -282,13 +174,6 @@
                     },
 
                     c: function (type)                { ctxEl =                document.createElement(type); },
-                    //.gets single by id
-                    g: function (id)                  { ctxEl =                document.getElementById(id); },
-                    //.gets single
-                    q: function (selector, parent)    { ctxEl =                (parent || document.body).querySelector(selector); },
-                    //.gets array of all
-                    qa: function (selector, parent)    { ctxEl =                (parent || document.body).querySelectorAll(selector); },
-
 
                     // //\\ information providers
                     box: function (obj)                 { obj = obj || null;
@@ -299,73 +184,6 @@
                                                               ctxEl = obj || ctxEl;
                                                               return ctxEl && ctxEl.innerHTML;
                                                             },
-                    _css: function (prop, obj)           { obj = obj || null;
-                                                              ctxEl = obj || ctxEl;
-                                                              return ctxEl && ctxEl.style[prop];
-                                                            },
-
-                    //does update css-value only if it is different
-                    css_: function (name, value, obj)    {
-                                                               ctxEl = obj || ctxEl;
-                                                               if (!ctxEl) return;
-                                                               var cssProp = ctxEl.style[name];
-                                                               if (cssProp !== value) {
-                                                                    ctxEl.style[name] = value;
-                                                               }
-                                                            },
-
-
-                    _a: function (prop, obj)           { obj = obj || null;
-                                                              ctxEl = obj || ctxEl;
-                                                              return ctxEl && ctxEl.getAttribute(prop);
-                                                            },
-
-                    // //\\ not tested
-                    //does update attr only if it is different
-                    /*
-                    a_:    function( prop, value, obj )     { obj = obj || null;
-                                                              ctxEl = obj || ctxEl;
-                                                              if( !ctxEl ) return ctxEl;
-                                                              var attr = ctxEl.getAttribute( prop );
-                                                              //was this bug: if( prop !== attr ) {
-                                                              if( value !== attr ) {
-                                                                setAttribute( prop, value );
-                                                              }
-                                                            },
-
-                    */
-                    /*
-                    //does update for prefixless attributes of svg-elements (null is used for name s.)
-                    aNS_:  function( prop, value, obj )     { obj = obj || null;
-                                                              ctxEl = obj || ctxEl;
-                                                              if( !ctxEl ) return ctxEl;
-                                                              var attr = ctxEl.getAttributeNS( null, prop );
-                                                              //was this bug: if( prop !== attr ) {
-                                                              if( value !== attr ) {
-                                                                ctxEl.setAttributeNS( null, prop, value );
-                                                              }
-                                                            },
-                    */
-                    // \\// not tested
-
-
-                    _cls: function (obj)           { obj = obj || null;
-                                                              ctxEl = obj || ctxEl;
-                                                              return ctxEl && ctxEl.getAttribute('class');
-                                                            },
-                hascls: function (cls, obj)          { obj = obj || null;
-                                                          ctxEl = obj || ctxEl;
-                                                          var doesContainCls = false;
-                                                          if (ctxEl) {
-                                                            var cls_ = ctxEl.getAttribute('class');
-                                                            if (cls_) {
-                                                                var re = new RegExp('(?:^|\\s)' + cls + '(?:\\s|$)', 'g');
-                                                                doesContainCls = cls_.match(re);
-                                                            }
-                                                          }
-                                                          return doesContainCls;
-                                                        },
-
                     // \\// information providers
 
                     svg: function ()                      { ctxEl =                document.createElementNS(ns.svgNS, 'svg'); },
@@ -484,25 +302,15 @@
                 //:here JavaScript writer can look which additional shortcuts do exist
                 //:here we can add more dependent shortcuts
                 methods.cls = methods.addClass;
-                methods.id = function (text, obj) { methods.a('id', text, obj); }; //.adds id
-                methods.src = function (text, obj) { methods.a('src', text, obj); }; //.adds src
-                methods.href = function (text, obj) { methods.a('href', text, obj); }; //.adds src
                 methods.div = function (obj) { methods.c('div', obj); }; //.creates div
                 methods.img = function (obj) { methods.c('img', obj); }; //.creates img
                 methods.span = function (obj) { methods.c('span', obj); }; //.creates span
                 methods.style = function (obj) { methods.c('style', obj); }; //.creates style
-                methods.$ul = function (obj) { methods.c('ul', obj); }; //.creates ul
-                methods.$li = function (obj) { methods.c('li', obj); }; //.creates li
-                methods.$a = function (obj) { methods.c('a', obj); }; //.creates a
 
-                methods.di = function (id, obj) { methods.c('div', obj); methods.a('id', id); }; //.creates div, sets id
                 methods.dc = function (cls, obj) { methods.c('div', obj); methods.addClass(cls); }; //.creates div, sets class
-                methods.dic = function (id, cls, obj) {
-                                methods.di(id, obj);
-                                methods.addClass(cls);
-                }; //.creates div, sets id and class
                 methods.dict = function (id, cls, to, obj) {
-                                methods.di(id, obj);
+                                methods.c('div', obj);
+                                methods.a('id', id);
                                 methods.addClass(cls);
                                 methods.to(to);
                 }; //.creates div, sets id and class, and appends to "to"
@@ -511,28 +319,11 @@
                                 methods.to(to);
                 }; //.creates div, sets class, and appends to "to"
 
-                ///toggles class if ctxEl is detected
-                methods.togcls = function (cls, obj) {
-                                    obj = obj || null;
-                                    ctxEl = obj || ctxEl;
-                                    if (!ctxEl) return;
-                                    if (methods.hascls(cls, obj)) {
-                                        methods.removeClass(cls);
-                                    } else {
-                                        methods.addClass(cls);
-                                    }
-                };
-                ///toggles css-class conditionally
-                ///input:    condition - optional truthy, if arguments.length === 1
-                ///                      then toggling will be made,
-                ///                      otherwise, "condition" controls cls setting
+                ///adds or removes css-class, depending on condition
                 methods.toggleClass = function (cls, condition, obj) {
                                     obj = obj || null;
                                     ctxEl = obj || ctxEl;
                                     if (!ctxEl) return;
-                                    if (arguments.length === 1) {
-                                        condition = !methods.hascls(cls, obj);
-                                    }
                                     if (condition) {
                                         methods.addClass(cls);
                                     } else {
@@ -560,30 +351,6 @@
             return masterGen;
         })();
         // \\// DOM wrap
-        ///deletes wrapping function elParent[ elName$ ]
-        ///(which expected to be own property of elParent)
-        ///from parent elParent and wrapped
-        ///dom element elParent[ elName$ ]() from html
-        $$.$del = function (
-            elParent,
-            elName$
-        ) {
-            var el$ = ns.haz(elParent, elName$);
-            if (!el$) return;
-            //this moment is specific:
-            //will this also delete an actual element from DOM?
-            //this element is in the closure of this function
-            //will closure deleted if all it's child function deleted?
-            //and is there an explicit way to delete elements from closure?
-            if (elParent) {
-                delete elParent[elName$];
-            }
-            //removes from HTML
-            var el = el$();
-            el && el.remove();
-            //and if no child functions is this closure, hopefully removes
-            //closure and object
-        }
     }
     //***************************************************************************
 // \\// dom manipulation library. ns.$$.
@@ -591,85 +358,8 @@
 })();
 
 
-//===========================================
-// //\\ creates debugger once per application
-//        non-dispensable for mobiles
-//===========================================
 (function () {
     var ns = window.b$l;
-
-
-    ///invocation:
-    ///             way 1: as of September 1, 2020,
-    ///                    URL-query: ...?conf=...x=y,deb=yes
-    ///note:        make sure document.bod exists if used in manual refactoring,
-    ns.createDebugger = function () {
-        if (ns.h(ns, 'd')) return; //creates debugger only once
-
-        ///------------------------------------------------------------
-        ///Checks if bsl-debug textarea exists and
-        /// outputs to debug and scrolls to the end.
-        /// If debug-block is commented-out, this function does nothing
-        /// and in the code it is still safe to use the lines:
-        /// Usage: window.b$l.d(text)
-        ///------------------------------------------------------------
-        ns.d = function (text) {
-            if (!debWind) return; //no window, no debug accumulation
-            debWind.value += '\n' + text;
-            debWind.scrollTop = debWind.scrollHeight;
-        };
-        var debWind = null;
-        ///------------------------------------------------------------
-        // //\\ uncomment this debug-block to enable textarea for debug
-        ///------------------------------------------------------------
-        if (ns.haz(ns.conf, 'deb')) {
-            var debWind = document.getElementById('bsl-debug');
-            if (!debWind) {
-                ////this block is good when one needs to output large data object
-                ////into text box in a browser's textarea at the end of web-page
-                debWind = document.createElement('textarea');
-                debWind.setAttribute('id', 'bsl-debug');
-                debWind.setAttribute('disabled', 'yes');
-                document.body.appendChild(debWind);
-                debWind.style.cssText =
-                        //'height:18%; width:30%; z-index:1111111;' +
-                        //'height:250px; width:350px; z-index:1111111;' +
-                        'display:none;' +
-                        'height:350px; width:600px; z-index:1111111;' +
-                        'position:absolute; top:40%; left:100px; font-size:12px;';
-                ns.dd = debWind; //usage: ns.dd.value +='\n' + text;
-            }
-        }
-        ///------------------------------------------------------------
-        // \\// uncomment this debug-block to enable textarea for debug
-        ///------------------------------------------------------------
-    };
-})();
-//===========================================
-// \\// creates debugger once per application
-//===========================================
-
-(function () {
-    var ns = window.b$l;
-
-
-    //=========================================================
-    // //\\ ecapes html specials
-    //=========================================================
-    var amp_re = /&/g;
-    var lt_re = /</g;
-    var gt_re = />/g;
-    var line_feed_re = /\r\n|\r|\n/g;
-    ns.htmlesc = function (str) {
-        return str.replace(amp_re, '&amp;').replace(lt_re, '&lt;').replace(gt_re, '&gt;');
-    }
-
-    ns.pre2fluid = function (str) {
-        return str.replace(line_feed_re, '<br>');
-    }
-    //=========================================================
-    // \\// ecapes html specials
-    //=========================================================
 
 
     //=========================================================
@@ -679,12 +369,6 @@
         //      if supplied, it overrides internal application conf
         //      format: ...index.html?conf=a.b.c.d=4,a.b.e=5
         var urlPars     = window.location.search || '';
-        /*
-        var urlPathname = window.location.pathname;
-        var urlProtocol = window.location.protocol;
-        var urlHostname = window.location.hostname;
-        var urlPort     = window.location.port + '';
-        */
         var urlConfRe   = /(?:&|\\?)conf=([^&]+)/i;
         var urlConf     = urlPars.match(urlConfRe);
         if (urlConf) {
@@ -717,7 +401,6 @@
                     }
                 }
                 ns.dots2object(cc[0], cc[1], conf)
-                //conf.urlConf[cc[0]]=cc[1];
             });
         }
         return conf;
@@ -747,16 +430,6 @@
 
 
     // //\\ helpers
-    ns.prop2prop = function (target, source) {
-        if (source) {
-            Object.keys(source).forEach(function (key) {
-                target[key] = source[key];
-            });
-        }
-        return target;
-    };
-
-
     ///updates properties of object obj from single key-value
     ///pair "name, value"
     ns.dots2object = function (name, value, obj) {
@@ -788,34 +461,18 @@
         return keys;
     };
 
-    ///maps props of object:
-    ///creates new object and copies first level proper props to it,
-    ///generalizes Array.map() to Object.map()
-    ns.mapp = function (obj, callBack) {
-        var map = {};
-        if (obj) {
-            Object.keys(obj).forEach((key, kix) => {
-                map[key] = callBack(obj[key], key, kix, obj, map);
-            });
-        }
-        return map;
-    };
-
-
-    ///	Purpose:		Cloning object trees by value till refdepth.
+    ///	Purpose:		Cloning object trees by value.
 
     // edge-calse does not work: see below as
     // edge-calse does not work: the only problem is when wall_preserved.length is defined.
     // see other edge cases with token "throw" below
 
-    //					"All existing properties at and below refdepth become common
-    //					for operands and result".
     //	Detais:			Makes wall a correct paste of paper when
-    //						both wall and paper do not have arrays in their trees till (refdepth+1);
+    //						both wall and paper do not have arrays in their trees;
     //					otherwise, ( "arrayflict" case)
     //						non-array obj.W can be overriden with array [] and with A which may
     //						break outside reference w = obj.W which still points to the former W.
-    //					Infinite recursion is not protected except by using recdepth.
+    //					Infinite recursion is not protected.
     //	Comparision:	of arrayflicts with jQuery.extend
     //						wall = {...} paper [...]
     //							in jQuery - this is an obligation of programmer to make wall [...]
@@ -828,16 +485,10 @@
     //							in tp		- numeric and non-numeric properties of wall.....non-arr are preserved
     //					in jQuery	- all prototype levels are copied
     //					in tp		- only ownProperties are copied
-    //					in jQuery	- only two options "deep copy" or "not deep"
-    //					in tp		- reference deepness can be controlled
     //
-    //	Input:			All args are optional.
-    //					skip_undefined	- omitting it allows copying "wall <- paper.undefined".
-    //					recdepth		- stops recursion at level > recdepth: nothing copied if level > recdepth
-
     //	Results in:		changed wall properties.
     //	Returns:		combined clone of paper to wall.
-    var paste_non_arrays = ns.paste = ns.paste_non_arrays = function (wall, paper, level, skip_undefined, refdepth, recdepth) {
+    var paste_non_arrays = ns.paste = function (wall, paper, level) {
         level = level || 0;
         var t = typeof paper;
 
@@ -848,17 +499,6 @@
         if (t === 'undefined' || t === 'string' || t === 'boolean' || t === 'number' || t === 'function' || paper === null) {
             return paper;
         }
-
-        ///Reduces the "deep-copy" to reference copy for leveles beneath reference-depth
-        if (refdepth || refdepth === 0) {
-            if (level > refdepth) return paper;
-        }
-
-        ///Recursion limit is exceeded. Truncates recursion by recdepth value.
-        if ((recdepth || recdepth === 0) && level > recdepth) {
-            return '';
-        }
-
 
         ///Paper is non-void array or object. If wall do not "match" the paper, making wall an object.
         if (typeof wall !== 'object' || wall === null) {
@@ -877,7 +517,7 @@
                 throw new Error("copying array to object with" +
                                 " existing object.length property");
             }
-            paste_non_arrays(wall, wall_preserved, level, skip_undefined, refdepth, null);
+            paste_non_arrays(wall, wall_preserved, level);
         };
 
         ///Now both wall and paper are objects of the same type. Pasting their properties.
@@ -886,9 +526,9 @@
             if (hasOwn.call(paper, p)) { //when works on arrays, then not fails on 'length'? bs "length" is notOwnProperty
                 if (p !== 'length') {
                     //paper[ p ];
-                        var theValue = paste_non_arrays(wall[p], paper[p], level+1, skip_undefined, refdepth, recdepth);
+                        var theValue = paste_non_arrays(wall[p], paper[p], level+1);
 
-                        if (!((isArrayPaper || skip_undefined) && typeof theValue === 'undefined')) {
+                        if (!(isArrayPaper && typeof theValue === 'undefined')) {
                             wall[p]		= theValue;
                         }
                 } else {
@@ -900,20 +540,6 @@
         }
         return wall;
     };// ...paste_non_arrays=function...
-
-    ///before pasting to wall,
-    ///removes wall's own properties and array elements if any
-    ns.cleanpaste = function (wall, paper) {
-        Object.keys(wall).forEach(akey => {
-            delete wall[akey];
-        });
-        ns.paste(wall, paper);
-    };
-
-    ///clones array-tree or tree
-    ns.clonetree = function (paper) {
-        return ns.paste(Array.isArray(paper) ? [] : {}, paper);
-    };
 })();
 
 
@@ -933,15 +559,9 @@
 
     //:methods
     globalCss.update               = update;
-    globalCss.add8update           = update;
-    globalCss.updateIfDifferent    = updateIfDifferent;
     globalCss.updateIfKeyDifferent = updateIfKeyDifferent;
-    globalCss.upqueue       = upqueue;
-    globalCss.addText       = addText;
-    globalCss.getText       = getText;
-    globalCss.clearStyleTag = clearStyleTag;
     globalCss.replace       = replace;
-    globalCss.replaceNow    = replace;
+    globalCss.clearStyleTag = clearStyleTag;
 
     nsmethods.toCssIdentifier = toCssIdentifier;
     return;
@@ -963,31 +583,11 @@
                     .cls(toCssIdentifier(htmlkey))
                     .to(document.head)
                     ,
-                queueHandle: null, //timeout handle
             };
         }
         return ret;
     }
 
-
-    ///adds css-text updates to queue after-main-thread;
-    ///used to avoid performance downgrade for frequent series of css updates;
-    ///input:
-    ///         htmlkey - name or rack, css-class-friendly, optional
-    function upqueue(moreText, htmlkey) {
-        var rack = key2rack(htmlkey);
-        if (moreText) { rack.cssText += moreText; }
-        if (rack.queueHandle !== null) {
-            clearTimeout(rack.queueHandle);
-        }
-        rack.queueHandle = setTimeout(
-            function () {
-                rack.cssDom$.html(rack.cssText);
-                rack.queueHandle = null;
-            },
-            1
-        );
-    };
 
     ///adds text with changing html-tag
     ///for example:     globalCss.update( cssTxt, 'my-css' )
@@ -1002,13 +602,6 @@
         rack.cssText = rtext;
         rack.cssDom$.html(rack.cssText);
     };
-    ///replaces and updates if CSS-text is different
-    function updateIfDifferent(rtext, htmlkey) {
-        var rack = key2rack(htmlkey);
-        if (rack.cssText === rtext) return;
-        rack.cssText = rtext;
-        rack.cssDom$.html(rack.cssText);
-    };
     ///updates if htmlkey is not found
     function updateIfKeyDifferent(rtext, htmlkey) {
         htmlkey = htmlkey || DEFAULT_KEY;
@@ -1018,18 +611,6 @@
         rack.cssText = rtext;
         rack.cssDom$.html(rack.cssText);
     };
-    ///adds text without changing html-tag
-    function addText(text, htmlkey) {
-        var rack = key2rack(htmlkey);
-        rack.cssText += text;
-    };
-    ///helps to cooperate with other Css builder
-    ///by avoiding creation of extra own style-html
-    function getText(htmlkey) {
-        var rack = key2rack(htmlkey);
-        return rack.cssText;
-    };
-
     function clearStyleTag(htmlkey) {
         var rack = key2rack(htmlkey);
         rack.cssDom$.html('\n.dummy-style { .dummy-class : dummy-value; }\n ');
@@ -1059,17 +640,6 @@
 
 (function () {
     var ns = window.b$l;
-    ns.loadScript = function (src, onload, type) {
-        //https://developer.mozilla.org/en-US/docs/Web/HTTP/
-        //      Basics_of_HTTP/MIME_types#JavaScript_types
-        type = type || 'text/javascript';
-        var scrip = document.createElement('script');
-        scrip.onload = onload;
-        document.head.appendChild(scrip);
-        //https://medium.com/@vschroeder/javascript-how-to-execute-code-from-an-
-        //asynchronously-loaded-script-although-when-it-is-not-bebcbd6da5ea
-        scrip.src = src;
-    }
     ns.doScrollToHash = doScrollToHash;
     return;
 
@@ -1084,40 +654,5 @@
         var found = document.querySelector(search);
         if (!found) return;
         found.scrollIntoView(true);
-    }
-})();
-
-
-(function () {
-    var ns = window.b$l;
-    ns.conf = ns.url2conf({});
-    //window.addEventListener( 'load', () => { ns.createDebugger(); } );
-    document.addEventListener("DOMContentLoaded", () => { ns.createDebugger(); });
-})();
-
-
-(function () {
-    var ns          = window.b$l;
-    var sn          = ns.sn;
-    var methods     = sn('methods');
-
-    ///polifill for forEach for nodes
-    //https://developer.mozilla.org/en-US/docs/Web/API/NodeList/forEach
-    //https://stackoverflow.com/questions/43743560/foreach-vs-array-prototype-foreach-call
-    /*
-    //needs more research ... if this does not exist, there must be a reason for this:
-    if (window.NodeList && !NodeList.prototype.forEach) {
-        NodeList.prototype.forEach = Array.prototype.forEach;
-    }
-    */
-
-
-    ///deep iteration of DOM-element-tree
-    methods.elTree = function (el, callback) {
-        callback(el);
-        var children = el.children;
-        if (!children || !children.length) return;
-        //https://stackoverflow.com/questions/22754315/for-loop-for-htmlcollection-elements
-        [].forEach.call(children, el => methods.elTree(el, callback));
     }
 })();

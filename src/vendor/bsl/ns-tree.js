@@ -30,29 +30,22 @@
         ret = {
             ow: function (ob, prop) { return ow.call(ob, prop); },
             ns,
-            nsd: ns.d,
 
             //:frequent functions
             sn,
             $$: ns.$$,
-            own: ns.own,
             haz: ns.haz,
-            hazz: ns.hazz,
-            ha: ns.ha,
             has: ns.h,
             haf: ns.haf,
             hafa: ns.hafa,
             haff: ns.haff,
             hafff: ns.hafff,
             hafb: ns.hafb,
-            han: ns.han,
             globalCss: ns.globalCss,
             url2conf: ns.url2conf,
             eachprop: ns.eachprop,
-            mapp: ns.mapp,
             paste: ns.paste,           //todm: remove
             nspaste: ns.paste,
-            clonetree: ns.clonetree,
             svgNS: ns.svgNS,
 
             cssp: ns.CSS_PREFIX,
@@ -74,7 +67,6 @@
             fconf,
             sconf,
             sf: sconf, //just providing a shorter name,
-            nsconf: sn('conf'),
         };
         if (isOwnScript) {
             ret = throwsOnUnknownNames(ret);

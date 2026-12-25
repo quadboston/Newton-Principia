@@ -80,10 +80,6 @@
             //-------------------------------------
             var val = arg[key];
             if (val || val === 0) {
-                //valuable for d e b u g
-                //if( typeof val === 'string' && val.indexOf('NaN')> 0 )
-                //    c cc( val );
-
                 // //\\ adds a piece of sugar into CSS:
                 //      removes excessive digits from CSS:
                 //      assuming that scale of svg will be > 100px
@@ -97,18 +93,6 @@
                 // \\// adds a piece of sugar into CSS
                 //// val is not '' and not undefined
 
-                ///good way to catch problems in app model logic
-                //if( typeof( val ) === 'string' && val.indexOf( 'NaN' ) > 0 ) {
-                //if( typeof( val ) === 'string' && key === 'points' ) {
-                    //5e-324 1.7976931348623157e+308
-                    //if( haz( arg, 'rgX' ) ) {
-                    //    var wwPname = rgX.pname;
-                    //}
-                    //throw 'err. ' + key;
-                //}
-                //if( arg.type === 'text' && key==='class' ){
-                //    ccc( 'ns-svg: class='+val, svgel );
-                //}
                 svgel.setAttributeNS(null, key, val);
             }
             //-------------------------------------
@@ -132,8 +116,6 @@
                 if (m1 > 10000000000000) p1 = 10000000000000;
                 //todm: very crude zero-remover, do fine work:
                 var p1S = p1.toFixed(3).replace(regExp, rep); //'$2' );
-                //why fails?
-                //p1S = p1S.toFixed( 3 ).replace( regExp, '$2' );
 
                 var p2 = point[1];
                 var m2 = Math.abs(p2);
@@ -141,9 +123,6 @@
                 if (m2 > 10000000000000) p2 = 10000000000000;
                 var p2S = p2.toFixed(3).replace(regExp, rep); //'$2' );
                 var res = p1S + ',' + p2S;
-                //valuable for d e b u g
-                //if( res.indexOf('NaN')> 0 )
-                //    c cc( res, ix );
                 return acc += res;
             },
             ''
@@ -166,7 +145,7 @@
 
             fill: arg.fill || 'transparent',
             'stroke-width': arg['stroke-width'] || 1,
-            'stroke-linecap': arg['stroke-linecap'] || 'round',
+            'stroke-linecap': 'round',
         });
 
         function rep(match1, match2) {
@@ -178,7 +157,6 @@
     nssvg.updatePolyline = function ({
         pivots,
         svgel,
-        fill,
         strokeWidth,
     }) {
         var pivotsStr = '';
@@ -191,58 +169,9 @@
             pivotsStr += point[0].toFixed(2) + ',' + point[1].toFixed(2);
         }
         svgel.setAttributeNS(null, 'points', pivotsStr);
-        fill && svgel.setAttributeNS(null, 'fill', fill);
-                //if( key === 'points' && val.indexOf( 'NaN' ) > -1 ) {
-        strokeWidth && svgel.setAttributeNS(null, 'stroke-width', strokeWidth || 1);
+        strokeWidth && svgel.setAttributeNS(null, 'stroke-width', strokeWidth);
     }
 
-
-    /*
-     * apparently no longer used,
-     * but should be useful
-
-    ///"manually" created polyline which formes ellipse,
-    ///input: in media scale,
-    ///       ellipse = (x-x0)^2/a^2 + (y-y0)^2/b^2 = 1;
-    ///                 or: r = [ a*cos(t+t0) + x0, b*sin(t+t0) + y0 ],
-    //        rotationRads rotates around position x0,y0;
-    ///returns: svg-element;
-    nssvg.ellipse = function( arg )
-    {
-        const pivots = arg.pivots = [];
-        const stepsCount = arg.stepsCount;
-        const step = 2*Math.PI/stepsCount;
-        var { a, b, x0, y0, rotationRads } = arg;
-        var q0 = arg.t0 || 0;
-        for( var ii = 0; ii < stepsCount; ii++ ) {
-            let q = step * ii;
-            ///this is slow but unified ... keep it for a while
-            arg.q = q;
-            var ell = mat.pointOnEllipse({
-                    t:q,
-                    a,
-                    b,
-                    x0,
-                    y0,
-                    t0:q0,
-                    rotationRads,
-                });
-            var xx = ell.x;
-            var yy = ell.y;
-            //this is fast but is a code proliferation
-            //var t = step * ii;
-            //var x = a*Math.cos(t+t0);
-            //var y = b*Math.sin(t+t0);
-            //var xx = x * rC - y * rS + x0;
-            //var yy = x * rS + y * rC + y0;
-            pivots.push( [ xx, yy ] );
-        }
-        pivots.push( [ xx, yy ] );
-        //makes ellipse closed:
-        pivots.push( pivots[0] );
-        return nssvg.polyline( arg );
-    };
-    */
 
     ///input parameters are in model namespace,
     nssvg.branch2svg = function (arg, doClose) {
@@ -268,18 +197,10 @@
             b,
             x0,
             y0,
-            rotationRads,
             t0,                 //start angle
             t1,                 //end angle
         } = arg;
         var cpivots = arg.pivots = [];
-        if (!t0 && t0 !== 0) {
-            t0 = 0;
-            t1 = Math.PI*2;
-        }
-        stepsCount = stepsCount || 100;
-        a = a || 1;
-        b = b || 1;
         var step = (t1 - t0) / stepsCount;
         cpivots.push([x0, y0]);
         for (var ii = 0; ii <= stepsCount; ii++) {
@@ -290,7 +211,6 @@
                 x0,
                 y0,
                 t0,
-                rotationRads,
             });
             var xx = ell.x;
             var yy = ell.y;
@@ -326,7 +246,6 @@
             curve,  //a    function( t ) : t |-> [x,y],
                     //  or function( t ) : t |-> { x:..., y:... },
                     //x,y are in media inner space ready for svg,
-            xOFy    //if true, then swaps curve coordinates x and y,
         } = arg;
 
         var stepsLim    = stepsCount + (addToStepCount || 0);
@@ -336,10 +255,6 @@
             var curv = curve(start + step * ii);
             if (notArr) {
                 var curv = [curv.x, curv.y];
-            }
-            if (xOFy) {
-                ////swaps x and y if we draw graph x(y)
-                curv = [curv[1], curv[0]];
             }
             polyline.push(curv);
         }
@@ -367,19 +282,6 @@
         var svgEl = nssvg.u(arg);
         if (arg.text) {
             svgEl.textContent = arg.text;
-        }
-        return svgEl;
-    }
-    ///Similar to printText, but with innerHTML
-    ///instead of plain text.
-    nssvg.printTextInnerHTML = function (arg) {
-        arg.type = 'text';
-        var svgEl = nssvg.u(arg);
-        if (has(arg, 'innerHTML')) {
-            //https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
-            //https://stackoverflow.com/questions/4282108/how-to-change-
-            //svg-text-tag-using-javascript-innerhtml
-            svgEl.innerHTML = arg.innerHTML;
         }
         return svgEl;
     }

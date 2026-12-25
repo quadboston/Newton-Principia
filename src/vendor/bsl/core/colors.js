@@ -5,12 +5,6 @@
     ns.hslo_2_rgba_low8high = hslo_2_rgba_low8high;
 
 
-    //api:arg = [r,g,b,a ]
-    ns.rgbaArr2hsla = function (arg) {
-        var hsl = ns.rgb2hsl(arg[0], arg[1], arg[2]);
-        return [355.99*hsl[0], 99.999*hsl[1], 99.999*hsl[2], arg[3], arg[4]];
-    };
-
     //was: function getRandomColor()
     ns.pars2colors = function (HUE, SATURATION, LIGHTNESS, OPACITY) {
         var DARKER = 0.8;
@@ -102,44 +96,6 @@
     };
 
 
-    //https://stackoverflow.com/questions/39118528/rgb-to-hsl-conversion
-    //this needs license and proofreading
-    /**
-     * Converts an RGB color value to HSL. Conversion formula
-     * adapted from http://en.wikipedia.org/wiki/HSL_color_space.
-     * Assumes r, g, and b are contained in the set [0, 255] and
-     * returns h, s, and l in the set [0, 1].
-     *
-     * @param   Number  r       The red color value
-     * @param   Number  g       The green color value
-     * @param   Number  b       The blue color value
-     * @return  Array           The HSL representation
-     */
-    //ns.rgbToHsl = function(r, g, b) {
-    ns.rgb2hsl = function (r, g, b) {
-      r /= 255, g /= 255, b /= 255;
-
-      var max = Math.max(r, g, b), min = Math.min(r, g, b);
-      var h, s, l = (max + min) / 2;
-
-      if (max == min) {
-        h = s = 0; // achromatic
-      } else {
-        var d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-
-        switch (max) {
-          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-          case g: h = (b - r) / d + 2; break;
-          case b: h = (r - g) / d + 4; break;
-        }
-
-        h /= 6;
-      }
-
-      return [h, s, l];
-    }
-
     ///array to color string:
     ///[ 123, 123, 123, 0.222 ] -> rgba(...
     ///
@@ -168,23 +124,6 @@
         return { rgb, rgba };
     }
 
-    ///converts arguments to rgb or rgba string
-    ///depending on presence of fourth, opacity argument,
-    ///validates and corrects color values,
-    ns.arr2rgb_a = function (color1r, color1g, color1b, color1a) {
-        color1r = Math.max(Math.min(255, color1r), 0).toFixed();
-        color1g = Math.max(Math.min(255, color1g), 0).toFixed();
-        color1b = Math.max(Math.min(255, color1b), 0).toFixed();
-
-        var str = color1r + ',' + color1g + ',' + color1b;
-        if (color1a || color1a === 0) {
-            color1a = Math.max(Math.min(255, color1a), 0).toFixed(4);
-            str = 'rgba(' + str + ',' + color1a + ')';
-        } else {
-            str = 'rgb(' + str + ')';
-        }
-        return str;
-    }
     return;
 
 
