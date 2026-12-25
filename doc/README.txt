@@ -16,7 +16,7 @@ ns = window[ APP_NAME ]
      do use or create sub-namespaces returned/imported by window.b$l.apptree
 
 $$ - This is a home made jquery. Once there was a client who forbade using jquery. Because of it is hard to use dom objects directly, this object wraps basic calls to dom.
-     It is constructed in file ns.js.
+     It is constructed in file src/vendor/bsl/core/dom.js.
 
 sn - handy function, sn( string, object, default ) returns 
         a) object[ string ] if it does exist,
@@ -34,7 +34,7 @@ sconf - "subapplication config", namespace for lemma,
 //sconf - for lemma; just to ease name conflicts;
 
 haff - conveniece function, for example
-    see comment in ns.js
+    see comment in src/vendor/bsl/core/namespace.js
         ///If prop exist, executes it as a function with empty args, and
         ///               returns function's return.
         ///Otherwise,     returns 'undefined' value.
