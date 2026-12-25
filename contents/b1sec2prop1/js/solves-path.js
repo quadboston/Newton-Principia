@@ -13,7 +13,6 @@
     //   rg.solution.speeds     velocities after A, B, C, ...
     //   rg.solution.freePath   points c, d, ...: where the body would be
     //                          instead of C, D, ... without the last impulse
-    //   rg.solution.impulses   changes of the velocity at B, C, ...
     //   rg.solution.forceTips  ends of the lines which show the forces at
     //                          B, C, ...: displacements during a time step
     function solvesPath() {
@@ -24,7 +23,6 @@
         const path = [rg.A.pos];
         const speeds = [rg.linkVelocity.value || rg.startVelocity.value];
         const freePath = [];
-        const impulses = [];
         const forceTips = [];
         for (let ix = 1; ix < pointsCount; ix++) {
             const point = moves(path[ix - 1], speeds[ix - 1]);
@@ -34,11 +32,10 @@
             const forceLaw = rg.forceLaws[Math.min(ix, 5) - 1];
             const impulse = mat.scaleV(2 * timeStep, forceAt(point, forceLaw));
             path.push(point);
-            impulses.push(impulse);
             forceTips.push(moves(point, impulse));
             speeds.push(mat.addV(speeds[ix - 1], impulse));
         }
-        rg.solution = { path, speeds, freePath, impulses, forceTips };
+        rg.solution = { path, speeds, freePath, forceTips };
     }
 
     // the force toward S; if the constant is negative, away from S
