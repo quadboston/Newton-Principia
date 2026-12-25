@@ -134,7 +134,7 @@
         // //\\ graph
         //================================================
         {
-            const mask = stdMod.graph.graphArrayMask;
+            const mask = stdMod.graph.shownPlots;
             //Plot neither force if the orbit is unsolvable, as its data is
             //then invalid and can cause errors.
             mask[0] = solvable && mask[0];
@@ -148,7 +148,7 @@
             //force, the actual force's lowest value, at least -Y_MAX_HIGHEST
             const Y_MAX_LOWEST = 0.5;
             const Y_MAX_HIGHEST = 10;
-            const showsEstimated = stdMod.graph.graphArrayMask[1];
+            const showsEstimated = stdMod.graph.shownPlots[1];
             const yPeak = Math.max(
                 ssD.actualForceMaxCurrent,
                 showsEstimated ? ssD.estimatedForceMaxCurrent : 0,
@@ -157,10 +157,6 @@
                 xMin: 0,
                 yMin: Math.max(-Y_MAX_HIGHEST, ssD.actualForceGraphYLowest),
                 yMax: Math.min(Y_MAX_HIGHEST, Math.max(Y_MAX_LOWEST, yPeak)),
-                //drawDecimalY : true,
-                //drawDecimalX : false,
-                //printAxisXDigits : false,
-                //printAxisYDigits : true,
             };
             //nothing is plotted while the orbit is unsolvable, so the y
             //axis keeps its range from when the orbit was last solvable

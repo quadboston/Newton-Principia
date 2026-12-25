@@ -86,6 +86,7 @@
         var DATA_GRAPH_STEPS = 500;
         sconf.RESHAPABLE_ORBIT = 2; //omitted or 1-once, 2-many
         sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX = true;
+        sconf.GRAPH_X_TITLE = 'Distance from force (CP)';
         //-------------------------------------------
         // \\// calculation algo parameters
         //-------------------------------------------

@@ -2,7 +2,6 @@
     var { sn, rg, stdMod, sconf, ssD, }
         = window.b$l.apptree({ stdModExportList: {
             builds_orbit_data_graph,
-            qIndexFromPointPToGraphIndex,
             graphXOfPointP,
         },
     });
@@ -12,13 +11,6 @@
     //force's y range leaves out
     const AXIS_SKIPS_ORBIT_END_SHARE = 0.03;
     return;
-
-
-    function qIndexFromPointPToGraphIndex() {
-        const qix = rg.P.qix;
-        const gix = qIndexToOrbit[qix]?.gix;
-        return gix;
-    }
 
 
     ///P's own x on the graph; the graph's columns sample only some orbit
@@ -39,7 +31,7 @@
         const IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX =
             sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX;
         const dataPeriod = Math.max(1, Math.floor(Q_STEPS/DATA_GRAPH_STEPS));
-        stdMod.graph.graphArray = graphArray;
+        stdMod.graph.columns = graphArray;
         graphArray.length = 0;
         ///prepares averages and placeholder for data graphs
         //The graph covers the whole orbit, and shows the estimated force
@@ -89,11 +81,9 @@
                 xMinGraphAxis = Math.min(x, xMinGraphAxis);
                 xMaxGraphAxis = Math.max(x, xMaxGraphAxis);
             }
-            bP.gix = Math.max(0, graphArray.length-1);
 
             //a pole column sits where the estimated force is infinite,
-            //between this orbit point and the next; it belongs to no
-            //orbit point, so no bP.gix refers to it
+            //between this orbit point and the next
             if (poles.has(qix)) {
                 const x = graphX(bP);
                 const xNext = graphX(qIndexToOrbit[qix+1]);
@@ -150,7 +140,6 @@
             }
             const qix = ga.qix;
             const bP = qIndexToOrbit[qix];
-            bP.gix = gix;
 
             //todo Once all the graphs are adjusted update the following
             let actualForce = bP.actualForce;
@@ -197,12 +186,8 @@
         //TEMP
         ssD.actualForceMaxCurrent = actualForceMax;
 
-        ///this is a common graph lines, but this mask can be
-        ///overriden in model_upcreate()
-        stdMod.graph.graphArrayMask = [
-            'force',
-            'estimatedForce',
-        ];
+        //both forces are plotted unless model_upcreate() hides one
+        stdMod.graph.shownPlots = [true, true];
         //------------------------------------------
         // \\// resets graphArray
         //------------------------------------------

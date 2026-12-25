@@ -118,9 +118,6 @@
         // //\\ decorations
         // //\\ graph
         //------------------------------------------------
-        //stdMod.graph.graphArrayMask[1] =
-        //       ssD.solvable && !ssD.doMaskSagitta;
-
         {
             //y max stays at 1, or rises to the estimated force at P when
             //that's higher; graph y values are forces divided by
@@ -131,10 +128,6 @@
             let graphArg = {
                 yMin: 0,
                 yMax: Math.max(Y_MAX_USUAL, yEstimatedAtP),
-                //drawDecimalY : true,
-                //drawDecimalX : false,
-                //printAxisXDigits : bonus,
-                //printAxisYDigits : true,
             }
             stdMod.graph.drawsGraph(graphArg);
         }

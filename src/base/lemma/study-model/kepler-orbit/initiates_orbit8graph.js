@@ -26,10 +26,7 @@
             };
         }
         if (!sconf.omitGraph) {
-            stdMod.graph = stdMod.createsGraph({
-                parentDom$: stdMod.legendRoot$,
-                customXLegend: stdMod.customXLegend,
-            });
+            stdMod.graph = stdMod.createsGraph(stdMod.legendRoot$);
         }
         stdMod.creates_createOrUpdateOrbit();
         if (stdMod.calculateMaxGraphValues)
