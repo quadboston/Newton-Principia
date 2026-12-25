@@ -4,7 +4,7 @@
 // Any number of graphs can be created.
 
 (function () {
-    var { $$, sDomF, nsmethods, haz, globalCss, stdMod, topicColors_repo,
+    var { $$, sDomF, nsmethods, globalCss, stdMod, topicColors_repo,
           userOptions, wrkwin, }
         = window.b$l.apptree({ stdModExportList: { createsGraph, }, });
     var GLOBAL_CSS_APPENDED = false;
@@ -26,7 +26,7 @@
         customXLegend,
     }) {
         const graph = {};
-        var colorThreadArray = graph.colorThreadArray = defaultPlotColors();
+        var colorThreadArray = defaultPlotColors();
 
         //===========================================
         // //\\ fills graph object
@@ -64,21 +64,11 @@
         // //\\ top tier painter which wraps low tier painter
         //===================================================
         function drawsGraph({
-            drawDecimalY,
-            drawDecimalX,
-            printAxisXDigits,
-            printAxisYDigits,
             xMin,
             xMax,
             yMin,
             yMax,
         }) {
-            drawDecimalY = typeof drawDecimalY === 'undefined' ? true : drawDecimalY;
-            drawDecimalX = typeof drawDecimalX === 'undefined' ? true : drawDecimalX;
-
-            //first array mast be enabled
-            let graphArrayMask = haz(graph, 'graphArrayMask');
-
             var { legendText, legendX } = customXLegend ?
                 customXLegend() :
                 { legendText: 'Distance from force (SP)', legendX: -560 };
@@ -90,28 +80,14 @@
             //==================================================
             graph.chart.drawGraph({
                 //first array mast be enabled
-                graphArrayMask,
-
+                graphArrayMask: graph.graphArrayMask,
                 graphArray: graph.graphArray,
                 colorThreadArray,
-                style: {
-                   //'stroke-width' : 2, //destroys tp-machine
-                },
                 axisX: axisXStyle(textColor),
                 axisY: axisYStyle(textColor),
-                drawDecimalY,
-                drawDecimalX,
-                doSideAxes: true,
                 margins: PLOT_MARGINS,
-
-                printAxisDigits: true,
-                    printAxisXDigits,
-                    printAxisYDigits,
-
                 axisYLegend,
                 axisXLegend,
-                plotsCount_overrider: 1000,
-                doPaintGridOnlyOnce: false,
                 markerLine: pLineConfig(),
                 brightenGrid: 0.3,
                 xMin,
@@ -148,7 +124,6 @@
                 abscissaIxValue: stdMod.qIndexFromPointPToGraphIndex(),
                 //the line is drawn at P's own x, not at its column's
                 abscissaX: stdMod.graphXOfPointP(),
-                numberMarks: false,
             };
         }
 
@@ -254,13 +229,6 @@
         );
     }
 
-    ///this thing is not dynamic (missed in design),
-    ///but, colorThreadArray is accessible for reset
-    ///dynamically,
-    ///
-    //this is just an example how to reset colors dynamically
-    //in model_upcreate():
-    //stdMod.graph.colorThreadArray[0] = sDomF.getFixedColor( 'force' );
     function defaultPlotColors() {
         let colorThreadArray = [
             sDomF.getFixedColor('force'),
@@ -284,14 +252,9 @@
         .addClass('graph-container')
         .to($$.div().to(parentDom$)
                 .addClass('graph-parent')
-                //.css( 'position', 'absolute' )
-
                 //:this data sets outer dimensions of the graph
                 .css('width', '400px')
                 .css('height', '230px')
-                .css('top', '0')
-                .css('left', '0')
-                .css('z-index', '111111')
         );
         //creates low tier api
         const graph_dimX = 1000;  //innerWidth

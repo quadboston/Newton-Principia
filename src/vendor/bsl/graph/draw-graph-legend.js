@@ -1,6 +1,6 @@
 (function () {
     var {
-        sn, $$, nsmethods, eachprop, haz, nssvg,
+        $$, nsmethods, eachprop, nssvg,
     } = window.b$l.nstree();
     nsmethods.drawGraphLegend = drawGraphLegend;
     return;
@@ -21,9 +21,9 @@
         //======================================================
         // //\\ draws legend
         //======================================================
-        drawsLegendl({ legend: axisYLegend, gname: 'y' });
+        drawsLegendl({ legend: axisYLegend });
         //the x legend's positions are from the plot's bottom right corner
-        drawsLegendl({ legend: axisXLegend, gname: 'x',
+        drawsLegendl({ legend: axisXLegend,
             offset: {
                 x: dimX_withMarg + marginX,
                 y: dimY_withMarg + marginY,
@@ -37,18 +37,11 @@
         //==================================================
         // //\\ draws x and y axes legends
         //==================================================
-        function drawsLegendl({ legend, gname, offset }) {
-            if (!legend) return;
+        function drawsLegendl({ legend, offset }) {
             offset = offset || { x: 0, y: 0 };
             let med = graphFM_self.gmedia$();
-            let garbage = sn('legendArrayGarbageCollector-'+gname, graphFM_self, []);
-            garbage.forEach(leg => {
-                leg.remove();
-            });
-
             legend.forEach(subLeg => {
-                //style is optional in legend
-                var sstyle = haz(subLeg, 'style') || {};
+                var sstyle = subLeg.style;
                 if (subLeg.text.match(/^\s*<text>/)) {
                         let html = subLeg.text.replace(/<text>/, '').replace(/<\/text>/, '');
                         const x = offset.x + subLeg.x;
@@ -68,9 +61,8 @@
                         eachprop(sstyle, (prop, pname) => {
                            t.style[pname] = prop;
                         });
-                        //nice to know: Array.from(g.children).forEach( ch => {
                 } else {
-                    var t = nssvg.printText({
+                    nssvg.printText({
                         text: subLeg.text,
                         x: offset.x + subLeg.x,
                         y: offset.y + subLeg.y,
@@ -78,7 +70,6 @@
                         style: sstyle,
                     });
                 }
-                garbage.push(t);
             });
         }
         //==================================================

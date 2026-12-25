@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, sn, nsmethods, haz, nssvg, $$,
+        nsmethods, nssvg,
     } = window.b$l.nstree();
     nsmethods.drawGrid8Axes = drawGrid8Axes;
     nsmethods.drawMarkerLine = drawMarkerLine;
@@ -9,26 +9,15 @@
 
     ///==========================================
     /// API engine
-    /*
-    todm
-    Extra axes should have own values, not only grid values.
-                      own min and max
-    */
     ///==========================================
     function drawGrid8Axes({
         graphFM_self,
-        colorThreadArray,
         marginX,
         marginY,
-        printAxisDigits,
-            printAxisXDigits,
-            printAxisYDigits,
 
-        drawDecimalX,
-        drawDecimalY,
         rangeY,
         rangeX,
-        axisX,
+        axisX,      //style of the labels, see the defaults below
         axisY,
         yMax,
         yMin,
@@ -36,15 +25,8 @@
         xMin,
         dimX_withMarg,
         dimY_withMarg,
-        brightenGrid,   //how much to brighten, 1 and 'undefined' for non-brighting
-                        //from 0 to 1, 0 for hiding,
-        //:optionals
-        drawAllAxes,    //flag and its params
-            plotsScaffold, //optional flag to draw extra Y-axes
-            plotsCount,
-            extraAxisY,
+        brightenGrid,   //opacity of the grid lines, from 0 to 1
     }) {
-        brightenGrid = typeof brightenGrid === 'undefined' ? 1 : brightenGrid;
         //======================================================
         // //\\ axisX, axisY API
         //      todo NEED function in bsl
@@ -61,7 +43,7 @@
                 fill: 'black', //optional
                 'stroke-width': '0.2',   //optional
             },
-            axisX || {},
+            axisX,
         );
         axisY = Object.assign(
             {
@@ -74,57 +56,32 @@
                 fill: 'black', //optional
                 'stroke-width': '0.2',   //optional
             },
-            axisY || {},
-        );
-
-        extraAxisY = Object.assign(
-            {
-                'font-size': '15px',
-                'font-weight': 'normal',
-                fontShiftX: -45, //in media scale
-                fontShiftY: +5,
-                decimalDigits: 3,
-                stroke: 'black', //optional
-                fill: 'black', //optional
-                'stroke-width': '0.1',   //optional
-            },
-            extraAxisY || {},
+            axisY,
         );
         //------------------------------------------------------
         // \\// axisX, axisY API
         //------------------------------------------------------
 
-        if (drawDecimalY && rangeY > 1e-100) {
+        if (rangeY > 1e-100) {
             drawX0Ygrid({
                 gridAlongY: true,
                 axisA: axisY,
                 maxA: yMax,
                 minA: yMin,
-                maxB: xMax,
-                minB: xMin,
                 dimB: dimX_withMarg,
                 dimA: dimY_withMarg,
                 rangeA: rangeY,
-                subDecimal: true,
-
-                drawAllAxesInGrid: drawAllAxes,    //flag and its params
-                    plotsCount,
-                    extraAxisY,
-                    colorThreadArray,
             });
         }
-        if (drawDecimalX && rangeX > 1e-100) {
+        if (rangeX > 1e-100) {
             drawX0Ygrid({
                 gridAlongY: false,
                 axisA: axisX,
                 maxA: xMax,
                 minA: xMin,
-                maxB: yMax,
-                minB: yMin,
                 dimB: dimY_withMarg,
                 dimA: dimX_withMarg,
                 rangeA: rangeX,
-                subDecimal: true,
             });
         }
         return;
@@ -140,53 +97,27 @@
             axisA,
             maxA,
             minA,
-            maxB,
-            minB,
             dimB,
             dimA,
             rangeA,
-            subDecimal,
-            drawAllAxesInGrid,
-                plotsCount,
-                extraAxisY,
-                colorThreadArray,
         }) {
-            var style = {};
-
-            ////Nesessity for legacy code makes this "if"
-            ////so complex.
-            if (gridAlongY) {
-                if (typeof printAxisYDigits === 'undefined') {
-                    var prnDigitalSymbols = printAxisDigits;
-                } else {
-                    var prnDigitalSymbols = printAxisYDigits;
-                }
-            } else {
-                if (typeof printAxisXDigits === 'undefined') {
-                    var prnDigitalSymbols = printAxisDigits;
-                } else {
-                    var prnDigitalSymbols = printAxisXDigits;
-                }
-            }
-
             var decUnitlog     = Math.max(
                 Math.floor(Math.log10(rangeA)),
                 Math.floor(Math.log10(Math.abs(minA)) - 13),
             );
             var decUnit    = Math.pow(10, decUnitlog);
             decUnit        = decUnit > rangeA * 0.5 ? decUnit * 0.1 : decUnit;
-            style.stroke = 'rgba( 0,0,0, ' + (brightenGrid.toFixed(3)) + ')';
+            var style = {
+                stroke: 'rgba( 0,0,0, ' + (brightenGrid.toFixed(3)) + ')',
+            };
 
-            drawGrid8Axes_aux({ prnAxisDigits: prnDigitalSymbols });
-            if (subDecimal) {
-                var decUnit  = decUnit * 0.1;
-
-                style.stroke = 'rgba( 0,0,0, ' + (0.2*brightenGrid.toFixed(3)) + ')';
-                drawGrid8Axes_aux({ drawSubdecimal: true });
-            }
+            drawGrid8Axes_aux({ prnAxisDigits: true });
+            decUnit = decUnit * 0.1;
+            style.stroke = 'rgba( 0,0,0, ' + (0.2*brightenGrid.toFixed(3)) + ')';
+            drawGrid8Axes_aux({ prnAxisDigits: false });
             return;
 
-            function drawGrid8Axes_aux({ prnAxisDigits, drawSubdecimal }) {
+            function drawGrid8Axes_aux({ prnAxisDigits }) {
                 var linesStart = Math.ceil(minA / decUnit) * decUnit;
 
                 //:for dence x labels protection:
@@ -218,10 +149,6 @@
                     //dimB is live len, no any margins or idle fields,
                     //gridAlongY: paint horizontal lines indexed along axis y
                     var horizontAxisEndX = marginX + dimB;
-                           //creates unncessary details:
-                               //gridAlongY && drawAllAxesInGrid && !drawSubdecimal?
-                               //marginX*2 + dimB :
-                               //marginX + dimB;
                     var pivots = gridAlongY ?
                             [[marginX, l_media], [horizontAxisEndX, l_media],]
                             :
@@ -248,66 +175,42 @@
                     //======================================================
                     // //\\ prints axes digits
                     //======================================================
-                    var EXTRA_AXIS_OFFSET_STEP = marginX/2;
-                    var EXTRA_AXIS_DIGITS = 3;
-                    if (prnAxisDigits) {
-                        var axesCount = drawAllAxesInGrid && gridAlongY ? plotsCount : 1;
-                        for (var aIx = 0; aIx < axesCount; aIx++) {
-                            var effectiveAxis = axisA;
-
-                            var fontStroke = drawAllAxesInGrid ?
-                                                colorThreadArray[aIx] : axisA['stroke'];
-                            var fontFill = drawAllAxesInGrid ?
-                                                colorThreadArray[aIx] : axisA['fill'];
-
-                            if (gridAlongY) {
-                                ////we have horiz. line, putting a serie of dig.
-                                ///at its end,
-                                if (aIx === 0) {
-                                    var x = pivots[0][0] + axisA.fontShiftX;
-                                } else {
-                                    var effectiveAxis = extraAxisY;
-                                    var fontStroke = colorThreadArray[aIx];
-                                    var fontFill = colorThreadArray[aIx];
-                                    var x = pivots[0][0] + marginX +
-                                            dimB + (aIx-1) * EXTRA_AXIS_OFFSET_STEP +
-                                            effectiveAxis.fontShiftX;
-                                }
-                                var y = pivots[0][1] + effectiveAxis.fontShiftY;
-                            } else {
-                                var x = pivots[1][0] + effectiveAxis.fontShiftX;
-                                var y = pivots[1][1] + effectiveAxis.fontShiftY;
-                            }
-                            ///forbids too dence marks along axis x
-                            if (!labelForbidden) {
-                                //an axis's decimalDigits is a minimum: labels
-                                //get as many digits as the gridline spacing
-                                //needs, so close gridlines don't print the
-                                //same label
-                                const stepDigits =
-                                    Math.max(0, Math.round(-Math.log10(decUnit)));
-                                var decimalDigits = aIx === 0 ?
-                                        Math.max(effectiveAxis.decimalDigits, stepDigits) :
-                                        EXTRA_AXIS_DIGITS;
-                                nssvg.printText({
-                                    text: gline.toFixed(decimalDigits),
-                                    x,
-                                    y,
-                                    parent: graphFM_self.gmedia$(),
-                                    style: {
-                                                'font-size': effectiveAxis['font-size'],
-                                                'font-weight': effectiveAxis['font-weight'],
-                                                'stroke-width': effectiveAxis['stroke-width'],
-                                                'stroke': fontStroke,
-                                                'fill': fontFill,
-                                                //optional: "end" puts the
-                                                //label's right edge at x
-                                                ...(effectiveAxis['text-anchor'] &&
-                                                    { 'text-anchor': effectiveAxis['text-anchor'] }),
-                                    },
-                                });
-                            }
+                    ///forbids too dence marks along axis x
+                    if (prnAxisDigits && !labelForbidden) {
+                        if (gridAlongY) {
+                            ////we have horiz. line, putting a serie of dig.
+                            ///at its end,
+                            var x = pivots[0][0] + axisA.fontShiftX;
+                            var y = pivots[0][1] + axisA.fontShiftY;
+                        } else {
+                            var x = pivots[1][0] + axisA.fontShiftX;
+                            var y = pivots[1][1] + axisA.fontShiftY;
                         }
+                        //an axis's decimalDigits is a minimum: labels
+                        //get as many digits as the gridline spacing
+                        //needs, so close gridlines don't print the
+                        //same label
+                        const stepDigits =
+                            Math.max(0, Math.round(-Math.log10(decUnit)));
+                        var decimalDigits =
+                            Math.max(axisA.decimalDigits, stepDigits);
+                        nssvg.printText({
+                            text: gline.toFixed(decimalDigits),
+                            x,
+                            y,
+                            parent: graphFM_self.gmedia$(),
+                            style: {
+                                'font-size': axisA['font-size'],
+                                'font-weight': axisA['font-weight'],
+                                'stroke-width': axisA['stroke-width'],
+                                'stroke': axisA['stroke'],
+                                'fill': axisA['fill'],
+                                //optional: "end" puts the
+                                //label's right edge at x
+                                ...(axisA['text-anchor'] &&
+                                    { 'text-anchor': axisA['text-anchor'] }),
+                            },
+                        });
                     }
                     gcount++;
                     //======================================================
@@ -321,39 +224,23 @@
 
     ///======================================================
     /// draws a vertical marker line at a graph column, or at
-    /// abscissaX when given, and with numberMarks, the curves'
-    /// values where it crosses them
+    /// abscissaX when given
     ///======================================================
     function drawMarkerLine({
-        polylines,
         graphFM_self,
         graphArray,
         abscissaIxValue,
         abscissaX, //optional: the line's x, in place of the column's x
-
-        colorThreadArray,
         marginX,
         marginY,
-
-        rangeY,
         rangeX,
-
-        yMax,
-        yMin,
-        xMax,
         xMin,
-
         dimB,
         dimA,
         markerLineStyle,
-        numberMarks, //see //number Marks api
     }) {
-        markerLineStyle = markerLineStyle || {};
-        sn('stroke', markerLineStyle, 'rgba( 0,0,0, 1 )');
         var graphElement = graphArray[Math.floor(abscissaIxValue)];
         if (!graphElement) return;
-
-        var svgParent = graphFM_self.gmedia$();
 
         const lineX = typeof abscissaX === 'number' ? abscissaX : graphElement.x;
         var l_media = marginX + (lineX - xMin) / rangeX * dimA;
@@ -369,53 +256,6 @@
         });
         //======================================================
         // \\// prints marker line
-        //======================================================
-
-
-        //======================================================
-        // //\\ prints numerical labels
-        //======================================================
-        if (numberMarks) {
-            if (!Array.isArray(numberMarks)) {
-                ///can make space array
-                numberMarks = graphElement.y.map((yEl, yix) => (
-                    //number Marks api
-                    {
-                        graphIx: yix,
-                        decimalDigits: 2,
-                        fontSize: 22,
-                        fontFill: colorThreadArray[yix],
-                        fontWeight: 'normal',
-                        strokeWidth: 0.1,
-                    }
-                ));
-            }
-            ///prints labels only on live numberMarks
-            numberMarks.forEach((nm, nmix) => {
-                if (!polylines[nmix]) return;
-                var gix = nm.graphIx;
-                var decimalDigits = nm.decimalDigits;
-                var nmVal = graphElement.y[gix];
-                var x = l_media;
-                var y = marginY + dimB - (nmVal - yMin) / rangeY * dimB;
-
-                nssvg.printText({
-                    text: nmVal.toFixed(decimalDigits),
-                    x,
-                    y,
-                    parent: graphFM_self.gmedia$(),
-                    style: {
-                                'font-size': nm.fontSize,
-                                'font-weight': nm.fontWeight,
-                                'stroke-width': nm.strokeWidth,
-                                'stroke': nm.fontFill,
-                                'fill': nm.fontFill,
-                    },
-                });
-            });
-        }
-        //======================================================
-        // \\// prints numerical labels
         //======================================================
     }
 })();

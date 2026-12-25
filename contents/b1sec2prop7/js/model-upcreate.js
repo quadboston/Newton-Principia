@@ -157,10 +157,6 @@
                 xMin: 0,
                 yMin: Math.max(-Y_MAX_HIGHEST, ssD.actualForceGraphYLowest),
                 yMax: Math.min(Y_MAX_HIGHEST, Math.max(Y_MAX_LOWEST, yPeak)),
-                //drawDecimalY : true,
-                //drawDecimalX : false,
-                //printAxisXDigits : false,
-                //printAxisYDigits : true,
             };
             //nothing is plotted while the orbit is unsolvable, so the y
             //axis keeps its range from when the orbit was last solvable
