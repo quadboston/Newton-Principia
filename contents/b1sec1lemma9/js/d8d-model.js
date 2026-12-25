@@ -33,10 +33,10 @@
                 var ach = arg.pointWrap.achieved;
                 switch (arg.down_move_up) {
                     case 'up':   ach.achieved = ssD.claimRatio;
-                                 sDomF.detected_user_interaction_effect();
+                                 sDomF.hideBookPicture();
                     break;
                     case 'move':
-                        sDomF.detected_user_interaction_effect();
+                        sDomF.hideBookPicture();
                         ////some of these Ey, Dy, values are perpendicular projections, not
                         ////y-coordinates
                         ////but since proportion holds, they are good here  ...
@@ -81,7 +81,7 @@
                         ach.achieved = rg.E.pos.concat([]);
                     break;
                     case 'up': ach.achieved = rg.E.pos.concat([]);
-                               sDomF.detected_user_interaction_effect();
+                               sDomF.hideBookPicture();
                     break;
                     case 'move':
                         //Calculate point C
@@ -127,7 +127,7 @@
                         case 'up':   //.this is done through proofSlider: ach.achieved = ssD.tC;
                                      //.does update through proofSlider synch
                                      sDomF.proofSlider.slider.d8d_emulateAbsFractionX(ssD.tC, 'up');
-                                     sDomF.detected_user_interaction_effect();
+                                     sDomF.hideBookPicture();
                         break;
                         case 'move':
                              var startCx = bezier.parT2point(
@@ -181,7 +181,7 @@
                             ach.achieved = pv.concat([]);
                         break;
                         case 'up':   ach.achieved = pv.concat([]);
-                                    sDomF.detected_user_interaction_effect();
+                                    sDomF.hideBookPicture();
                         break;
                         case 'move':
                             //Dragger offset in x direction relative to initial dragger position (note dragger offset and diagram use different scales).
@@ -224,7 +224,7 @@
                 var pv = ssD.curvePivots[2];
                 switch (arg.down_move_up) {
                     case 'up':   ach.achieved = pv.concat([]);
-                                 sDomF.detected_user_interaction_effect();
+                                 sDomF.hideBookPicture();
                     break;
                     case 'move':
                         var wwMed = sDomF.mediaUnitsPerCssPixel();

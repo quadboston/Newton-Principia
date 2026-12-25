@@ -9,11 +9,11 @@
         rgtools,
     } = window.b$l.apptree({
     });
-    sDomF.createsLabButtons = createsLabButtons;
+    sDomF.createLabButtons = createLabButtons;
     return;
 
 
-    function createsLabButtons() {
+    function createLabButtons() {
         //..........................
         // //\\ change-tools button
         //..........................
@@ -72,17 +72,17 @@
                         //------------------------------------------------
 
 
-                        fapp.captureWind.openWindow();
+                        fapp.captureWindow.openWindow();
                         sDomN.captureButton$.html('close');
                     } else {
-                        fapp.captureWind.closeWindow();
+                        fapp.captureWindow.closeWindow();
                         sDomN.captureButton$.html('capture');
                     }
                 })
                 ;
             //todm: simplify: this line has a side effect =
             //side effect = creates capturer functions
-            sDomF.createsCaptureWindow();
+            sDomF.createCaptureWindow();
         }
         //..........................
         // \\// sets capture button

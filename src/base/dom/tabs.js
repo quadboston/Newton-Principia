@@ -1,11 +1,11 @@
 /*
         vital jargon:
-            mcat_id = "logic_phase", "aspect"
+            groupId = "logic_phase", "aspect"
             menu tree is like:
-                mcat_id = "logic_phase"
-                              scat_id = claim, proof, ...
-                mcat_id = "aspect"
-                              scat_id = latin, english, video, ...
+                groupId = "logic_phase"
+                              tabId = claim, proof, ...
+                groupId = "aspect"
+                              tabId = latin, english, video, ...
 */
 
 
@@ -22,12 +22,12 @@
         userOptions
     } = window.b$l.apptree({
     });
-    sDomF.populateMenu  = populateMenu;
-    sDomF.menu2lemma    = menu2lemma;
-    sDomF.addsChosenCSSCls_to_subessay8menuSubitem =
-          addsChosenCSSCls_to_subessay8menuSubitem;
-    sDomF.build_menu_top_leafs_placeholders =
-          build_menu_top_leafs_placeholders;
+    sDomF.createTabs  = createTabs;
+    sDomF.showChosenSubessay    = showChosenSubessay;
+    sDomF.markChosenSubessay =
+          markChosenSubessay;
+    sDomF.createTabGroups =
+          createTabGroups;
     return;
 
 
@@ -36,39 +36,39 @@
     //      creates menu from config list,
     //      at this moment, essays are built,
     //====================================
-    function populateMenu(
+    function createTabs(
     ) {
-        ns.eachprop(sconf.asp8theor_menus, function (subcatsMenu, mcat_id) {
-            build_teaf__localfun(mcat_id, subcatsMenu,
+        ns.eachprop(sconf.asp8theor_menus, function (menu, groupId) {
+            createTabGroupItems(groupId, menu,
             );
         });
         //:sets up a state and logic_phase-menu
-        const submItem = sconf.asp8theor_menus.logic_phase.duplicates[amode.logic_phase];
-        do_select_leaf__localfun(submItem.leafRk, !'amodel2app_8_extraWork');
+        const choice = sconf.asp8theor_menus.logic_phase.duplicates[amode.logic_phase];
+        selectTab(choice.tab, !'isByReader');
 
         //:sets up aspect menu
         //do only CSS job:
-        const lRk = sconf.asp8theor_menus.aspect.duplicates[amode.aspect].leafRk;
+        const lRk = sconf.asp8theor_menus.aspect.duplicates[amode.aspect].tab;
         lRk.li$.addClass('chosen');
-        lRk.decorOfShuttle$.attr('class', 'litem shuttle shuttle-'+lRk.ix);
+        lRk.shuttle$.attr('class', 'litem shuttle shuttle-'+lRk.ix);
     }
     //====================================
     // \\// populate menu
     //====================================
 
 
-    function build_menu_top_leafs_placeholders() {
-        //teaf$ is one of the top-leafs of menu
-        sDomN.teafs$ = {};
+    function createTabGroups() {
+        //group$ is one of the top-leafs of menu
+        sDomN.tabGroups$ = {};
 
-        const leftSide_menuRotator$ = $$.create('div')
+        const rotator$ = $$.create('div')
             .addClass('left-side-menu-rotator')
-            .to(sDomN.essaionsRoot$);
+            .to(sDomN.essayPane$);
 
-        ['aspect', 'logic_phase'].forEach(function (mcat_id) {
-            sDomN.teafs$[mcat_id] = $$.create('div')
-                .addClass('menu-teaf ' + mcat_id)
-                .to(mcat_id === 'aspect' ? leftSide_menuRotator$ : sDomN.essaionsRoot$);
+        ['aspect', 'logic_phase'].forEach(function (groupId) {
+            sDomN.tabGroups$[groupId] = $$.create('div')
+                .addClass('menu-teaf ' + groupId)
+                .to(groupId === 'aspect' ? rotator$ : sDomN.essayPane$);
         });
     }
 
@@ -76,30 +76,30 @@
     //====================================
     // //\\ sets menu top leaf
     //====================================
-    //Input: subcatsMenu - contains list = array of items in submenu
-    function build_teaf__localfun(mcat_id, subcatsMenu,
+    //Input: menu - contains list = array of items in submenu
+    function createTabGroupItems(groupId, menu,
     ) {
-        const teaf$ = sDomN.teafs$[mcat_id];
+        const group$ = sDomN.tabGroups$[groupId];
         //------------------------------------
         // shuttle
         //------------------------------------
         //makes shuttle non-chosen and its position undefined
-        const decorOfShuttle$ = $$.create('div').addClass('litem shuttle').to(teaf$);
+        const shuttle$ = $$.create('div').addClass('litem shuttle').to(group$);
         //------------------------------------
         // builds mencat own tree
         //------------------------------------
-        subcatsMenu.list.forEach(function (mitem, mitemIx) {
-            const scat_id = mitem.id;
-            const leafRk = mitem.leafRk = {
-                ix: mitemIx,
-                mcat_id,
-                scat_id,
-                teaf$,
-                studylab: mitem.studylab, //comes from essaion header
-                caption: mitem.hasOwnProperty('caption') ? mitem.caption : scat_id,
-                decorOfShuttle$,
+        menu.list.forEach(function (choice, index) {
+            const tabId = choice.id;
+            const tab = choice.tab = {
+                ix: index,
+                groupId,
+                tabId,
+                group$,
+                studylab: choice.studylab, //comes from essaion header
+                caption: choice.hasOwnProperty('caption') ? choice.caption : tabId,
+                shuttle$,
             };
-            make_menu_leaf__onceLocFun(leafRk);
+            createTab(tab);
         });
     }
     //====================================
@@ -110,14 +110,14 @@
     //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
     // //\\ makes radio menu
     //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    /// for single leafRk indexed with pair (mcat_id, scat_id),
+    /// for single tab indexed with pair (groupId, tabId),
     /// builds its togglable-menu-tab;
     /// makes tab's components button;
-    function make_menu_leaf__onceLocFun(leafRk) {
-        const mcat_id     = leafRk.mcat_id;   //main category: logic_phase or aspect
-        const caption     = leafRk.caption;
-        const studylab    = leafRk.studylab;
-        const teaf$       = leafRk.teaf$;
+    function createTab(tab) {
+        const groupId     = tab.groupId;   //main category: logic_phase or aspect
+        const caption     = tab.caption;
+        const studylab    = tab.studylab;
+        const group$       = tab.group$;
 
         //--------------------------
         // //\\ fluid-html part
@@ -126,7 +126,7 @@
         ///this thing participate in creation placeholder inside
         ///logic_phase tab-tags-buttons
         const iconClass = 'videoicon-placeholder' +
-            (mcat_id === 'aspect' ? '-aspect' : '');
+            (groupId === 'aspect' ? '-aspect' : '');
         const videoPlaceholder$ = $$
             .create('div')
             .addClass(iconClass)
@@ -145,24 +145,24 @@
         // //\\ builds clickable dom element to toggle essay-texts-menu-items
         //-------------------------------------------------------------------
         const decor$ = $$.create('div')
-            .addClass('decorated litem litem-'+leafRk.ix)
-            .to(teaf$);
-        const li$ = leafRk.li$ = $$
+            .addClass('decorated litem litem-'+tab.ix)
+            .to(group$);
+        const li$ = tab.li$ = $$
             .create('div')
-            .addClass('litem litem-'+leafRk.ix)
-            .to(teaf$)
+            .addClass('litem litem-'+tab.ix)
+            .to(group$)
             .on('mouseover', ()=>{ decor$.addClass('hovered') })
             .on('mouseleave', ()=>{ decor$.removeClass('hovered') })
             .on('click', function () {
-                const update = updateURL(leafRk.mcat_id, leafRk.scat_id)
+                const update = updateURL(tab.groupId, tab.tabId)
                 if (update) {
                     //:todm: it is not clear why this is required, and why flag
                     //:'chosen' is not cleared up downstream automatically
-                    const mid = mcat_id;
-                    const submItem = sconf.asp8theor_menus[mid].duplicates[amode[mid]];
-                        submItem.leafRk.li$.removeClass('chosen');
+                    const mid = groupId;
+                    const choice = sconf.asp8theor_menus[mid].duplicates[amode[mid]];
+                        choice.tab.li$.removeClass('chosen');
 
-                    do_select_leaf__localfun(leafRk, !!'amodel2app_8_extraWork');
+                    selectTab(tab, !!'isByReader');
                 }
             })
             .append([
@@ -171,7 +171,7 @@
                     .addClass('caption')
                     .append(
                         [videoPlaceholder$,
-                            leafRk.mItemCaptionHtml$ = $$.create('span').html(caption)
+                            tab.caption$ = $$.create('span').html(caption)
                         ]
                     )
             ]);
@@ -179,7 +179,7 @@
         // \\// builds clickable dom element to toggle essay-texts-menu-items
         //-------------------------------------------------------------------
 
-        if (studylab && mcat_id === 'aspect') {
+        if (studylab && groupId === 'aspect') {
             li$.addClass('studylab');
         }
     }
@@ -230,17 +230,17 @@
     //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
     // //\\ does select menu-leaf
     //WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-    function do_select_leaf__localfun(leafRk, amodel2app_8_extraWork) {
-        const scat_id         = leafRk.scat_id;
-        const mcat_id         = leafRk.mcat_id;
-        const decorOfShuttle$ = leafRk.decorOfShuttle$;
+    function selectTab(tab, isByReader) {
+        const tabId         = tab.tabId;
+        const groupId         = tab.groupId;
+        const shuttle$ = tab.shuttle$;
         const oldEssay        = essays[amode.logic_phase][amode.aspect];
 
         //==================================================
         // does cleanup before change
         //==================================================
         //sets menu flag
-        leafRk.li$.removeClass('chosen');
+        tab.li$.removeClass('chosen');
 
         //sets fappRoot flags
         fapp.fappRoot$.removeClass('logic_phase--' + amode.logic_phase +
@@ -262,13 +262,13 @@
         // //\\ makes model change
         //**************************************************************
         //**************************************************************
-        amode[mcat_id]    = scat_id;
+        amode[groupId]    = tabId;
         const essay           = essays[amode.logic_phase][amode.aspect];
         //on page load, keeps the subessay already chosen (eg from the URL),
         //so the first layout measures what is shown; otherwise selects the
         //default, or the first essay if there is no default
         const firstSubessay   = essay.subessays[0];
-        const chosenSubessay  = !amodel2app_8_extraWork &&
+        const chosenSubessay  = !isByReader &&
                               ns.haz(essay.subessaysById, amode.subessay);
         const subessay        = chosenSubessay || essay.defaultSubessay ||
                               firstSubessay;
@@ -304,16 +304,16 @@
 
         //flag to menu
         //menu "button"
-        leafRk.li$.addClass('chosen'); //todm redundant state-flag, but fails if omitted
+        tab.li$.addClass('chosen'); //todm redundant state-flag, but fails if omitted
         //flag to shuttle
-        decorOfShuttle$.attr('class', 'litem shuttle shuttle-'+leafRk.ix);
-        if (mcat_id === 'logic_phase') {
+        shuttle$.attr('class', 'litem shuttle shuttle-'+tab.ix);
+        if (groupId === 'logic_phase') {
             ns.eachprop(essays[amode.logic_phase], (essay, aspId) => {
                 //updates left menu caption for logic_phases with omitted aspect texts
-                const menItem = sconf.asp8theor_menus.aspect.duplicates[aspId];
-                menItem.leafRk.mItemCaptionHtml$.html(
+                const choice = sconf.asp8theor_menus.aspect.duplicates[aspId];
+                choice.tab.caption$.html(
                     essay.subessays[0].header.menuCaption ||
-                    menItem.caption //where this came from?
+                    choice.caption //where this came from?
                                     // ... where theoreon caption comes?
                                     // ... theoreonCaption ?
                 );
@@ -328,7 +328,7 @@
         ///=========================================================
         /// establishes amodel state if lemma is ready for it
         ///=========================================================
-        menu2lemma(amodel2app_8_extraWork);
+        showChosenSubessay(isByReader);
         //==================================================
         // \\// spawns changes
         //==================================================
@@ -342,15 +342,15 @@
     ///one click is for top-text-menu?,
     ///second click is for submenu,
     ///param = false on initial page load, true on tab switch
-    function menu2lemma(amodel2app_8_extraWork) {
+    function showChosenSubessay(isByReader) {
         //we need to run "media" updater because we need to update
         //archived, "sleeping", d8d past values,
         //todm ... instead the solution of updating them at "down" event
         //         will be more elagant and cause less fuss,
-        if (amodel2app_8_extraWork) {
+        if (isByReader) {
             // runs from init-sapp.js on page load
             // we need to run again here when switching tabs to update model
-            ssF.in_subessay_launch____amode2lemma(amodel2app_8_extraWork);
+            ssF.in_subessay_launch____amode2lemma(isByReader);
 
             stdMod.sliders_value2pos?.();
 
@@ -367,7 +367,7 @@
     }
 
     //reveals subessay in menu and in text
-    function addsChosenCSSCls_to_subessay8menuSubitem({ essay, subessay, }) {
+    function markChosenSubessay({ essay, subessay, }) {
         essay.subessays.forEach(subessay => {
             subessay.domEl$.removeClass('chosen');
             if (userOptions.shouldShowSubessayMenu(essay)) {

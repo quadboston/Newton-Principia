@@ -58,7 +58,7 @@
             `${viewBoxX.toFixed(4)} 0 ${viewBoxW.toFixed(4)} ${viewBoxH.toFixed(4)}`
         );
 
-        [sDomN.simSScene$, stdMod.simScene$].forEach(container$ => {
+        [sDomN.diagramPane$, stdMod.simScene$].forEach(container$ => {
             container$
                 .css('width', simSceneW.toFixed(1) + 'px')
                 .css('height', simSceneH.toFixed(1) + 'px');

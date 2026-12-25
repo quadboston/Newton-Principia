@@ -228,8 +228,8 @@
 
 /* ///generic hidden and visible fragments in content:
 //  this works by toggling css-class in application code like:
-//      sDomN.essaionsRoot$.removeClass( 'active-left' );
-//      sDomN.essaionsRoot$.addClass( 'active-right' );
+//      sDomN.essayPane$.removeClass( 'active-left' );
+//      sDomN.essayPane$.addClass( 'active-right' );
 //      apparenlty these marks are from the same set:
 //          'active-right', .active-static, ...
 //          they are a part of do-feedback-from-diagram-model-to-Book-text, */

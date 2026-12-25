@@ -16,8 +16,11 @@
 
     function media_upcreate___before_basic() {
         // a captured state may tell whether the book's diagram shows
-        sDomF.detected_user_interaction_effect(
-            !rg.detected_user_interaction_effect_DONE);
+        if (rg.isModelRevealed) {
+            sDomF.hideBookPicture();
+        } else {
+            sDomF.showBookPicture();
+        }
 
         stdMod.countsSteps();
         stdMod.placesPerpendicular();
@@ -61,7 +64,11 @@
     // Each tab and corollary starts with the book's diagram, if that is turned
     // on. After the reader has moved something, the two no longer match.
     function subessayLaunch_definedInLemma_after_model_upcreate() {
-        if (!stdMod.imgRk.hasImage) return;
-        sDomF.detected_user_interaction_effect(!rg.isMovedByReader);
+        if (!stdMod.bookPicture.hasImage) return;
+        if (rg.isMovedByReader) {
+            sDomF.hideBookPicture();
+        } else {
+            sDomF.showBookPicture();
+        }
     }
 })();

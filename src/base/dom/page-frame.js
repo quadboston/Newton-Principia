@@ -4,12 +4,12 @@
         fapp, sapp, sDomN, html, fconf,
     } = window.b$l.apptree({
     });
-    html.builds_body_4_home8lemma = builds_body_4_home8lemma;
-    sDomN.landingPage8Options_click = landingPage8Options_click;
+    html.createPageFrame = createPageFrame;
+    sDomN.toggleFrontPage = toggleFrontPage;
     return;
 
 
-    function builds_body_4_home8lemma() {
+    function createPageFrame() {
         //===================================
         // //\\ creates application root
         //===================================
@@ -81,7 +81,7 @@
                 .create('div')
                 .addClass("master-pagination-btn return-to-lemma-button")
                 .on('click', function () {
-                    landingPage8Options_click();
+                    toggleFrontPage();
                  })
             );
         //==================================================
@@ -100,7 +100,7 @@
                     .attr('title', 'Previous item of site content.')
                 )
                 .append(
-                    sDomN.midddleButton$ = $$
+                    sDomN.currentPageButton$ = $$
                     .create('div')
                     .addClass("master-pagination-btn current-lemma")
                     .attr('title', 'Current content')
@@ -156,7 +156,7 @@
                 <div>
 					<div class="lemma-item-title go-to-front-page"
 						style="margin-bottom:0; margin-top:0; margin-left:1em; display:inline-block; padding: 0.4em 5em; box-sizing:border-box; text-align:center;"
-						onclick="window.b$l.sapp.dnative.landingPage8Options_click();"
+						onclick="window.b$l.sapp.dnative.toggleFrontPage();"
 						title="Go to home page"
 					>🏠</div>
                 </div><br>
@@ -187,7 +187,7 @@
         }
     }
 
-    function landingPage8Options_click(goToFrontPage) {
+    function toggleFrontPage(goToFrontPage) {
         userOptions.userOptions_2_updatedGUI();
 
         if (typeof goToFrontPage === 'undefined') {

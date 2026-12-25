@@ -7,23 +7,23 @@
         sData,
     } = window.b$l.apptree({
         ssFExportList: {
-            createButton,
+            createPopupButton,
         },
     });
     return;
 
 
-    function createButton({
+    function createPopupButton({
         caption,
-        buttonUniversalId,      //must be safe for JavaScript and CSS
+        buttonId,      //must be safe for JavaScript and CSS
         clickCallback,          //real callback
         cssText,
     }) {
         return ssD.lastPopupButton =
-            sData[buttonUniversalId] = { dom$: $$.create('div')
-            .addClass(buttonUniversalId)
+            sData[buttonId] = { dom$: $$.create('div')
+            .addClass(buttonId)
             .cssText(cssText)
-            .to(sDomN.simSScene$)
+            .to(sDomN.diagramPane$)
             .on('click', (ev) => {
                 clickCallback(ev);
             })

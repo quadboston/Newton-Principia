@@ -5,7 +5,7 @@
 (function () {
     var {
         ns, haz, d8dp,
-        sconf, fconf, fmethods,
+        sconf, fconf,
         ssF, sDomF,
         stdMod,
     } = window.b$l.apptree({
@@ -66,9 +66,7 @@
         function enableZoom() {
             ssF.createSliderPlaceholder_media_scale();
             ssF.createSliderPlaceholder_thickness();
-            fmethods.attachWeelToDomEl(
-                stdMod.svgScen$
-            );
+            sDomF.setupZoom(stdMod.svgScene$);
         }
     };
     //==========================================

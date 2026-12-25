@@ -1,25 +1,24 @@
 (function () {
     const {
         sconf,
-        fmethods,
         stdMod,
         rg,
         ssF,
         sDomF,
     } = window.b$l.apptree({
     });
-    fmethods.attachWeelToDomEl = attachWeelToDomEl;
+    sDomF.setupZoom = setupZoom;
     return;
 
 
-    function attachWeelToDomEl(domel$,) {
+    function setupZoom(svgScene$) {
         // mouse wheel to zoom
         const WHEEL_SCALE_FOR_SCROLL_MODE = 0.001;
-        domel$.on('wheel', wheelHandler);
+        svgScene$.on('wheel', wheelHandler);
 
         function wheelHandler(ev) {
             stopAftershocks(ev);
-            sDomF.detected_user_interaction_effect(!'not-moved');
+            sDomF.hideBookPicture();
 
             const oldScale = rg.media_scale.value;
 
@@ -61,9 +60,9 @@
         let startDist = 0;
         let pinchCenterPicX, pinchCenterPicY;
         const PINCH_SCALE_FACTOR = 0.015;
-        domel$.on('touchstart', pinchStart);
-        domel$.on('touchmove', pinchZoom);
-        domel$.on('touchend', pinchEnd);
+        svgScene$.on('touchstart', pinchStart);
+        svgScene$.on('touchmove', pinchZoom);
+        svgScene$.on('touchend', pinchEnd);
 
         function getDistance(t1, t2) {
             return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
@@ -103,7 +102,7 @@
 
             e.preventDefault();
             stopAftershocks(e);
-            sDomF.detected_user_interaction_effect(!'not-moved');
+            sDomF.hideBookPicture();
 
             const [t1, t2] = e.touches;
             const oldScale = rg.media_scale.value;

@@ -1,50 +1,50 @@
 (function () {
     const {
         fconf, sconf,
-        fmethods,
         sDomF,
         stdMod, rg,
     } = window.b$l.apptree({
     });
-    sDomF.detected_user_interaction_effect = detected_user_interaction_effect;
-    fmethods.cre__medRootDetails = cre__medRootDetails;
+    sDomF.loadBookPicture = loadBookPicture;
+    sDomF.showBookPicture = showBookPicture;
+    sDomF.hideBookPicture = hideBookPicture;
     return;
 
 
     //Loads the book's picture. The app start waits for it, so an empty
     //picture is loaded where there is none.
-    function cre__medRootDetails(bgImagesAreLoaded_cb) {
-        const { imgRk } = stdMod;
-        imgRk.dom$().onload = bgImagesAreLoaded_cb;
-        imgRk.dom$
+    function loadBookPicture(onLoaded) {
+        const { bookPicture } = stdMod;
+        bookPicture.dom$().onload = onLoaded;
+        bookPicture.dom$
             .addClass('bsl-bg-image')
             .attr('draggable', 'false')
             .to(stdMod.simScene)
-            .attr('src', imgRk.src);
+            .attr('src', bookPicture.src);
     }
 
 
-    //this makes effect of fading-out the original picture
-    function detected_user_interaction_effect(doShowDiagram) {
-        doesShowDiagram(doShowDiagram);
+    //Shows the book's picture and hides the model's letters. After the time
+    //set in fconf, if any, the picture fades out and the letters appear.
+    function showBookPicture() {
+        rg.isModelRevealed = false;
+        rg.allLettersAreHidden = true;
+        stdMod.bookPicture.dom$.removeClass('in-study');
         if (typeof fconf.timeToShowOriginalDiagram_effective === 'number' &&
-            fconf.timeToShowOriginalDiagram_effective > 0 && doShowDiagram) {
-            setTimeout(
-                () => {
-                    doesShowDiagram(false);
-                },
-                fconf.timeToShowOriginalDiagram_effective
-            );
+            fconf.timeToShowOriginalDiagram_effective > 0) {
+            setTimeout(hideBookPicture, fconf.timeToShowOriginalDiagram_effective);
         }
     }
-    function doesShowDiagram(doShowDiagram) {
-        rg.detected_user_interaction_effect_DONE = !doShowDiagram;
-        // with the study lab enabled, the book's diagram stays visible
+
+
+    //Fades the book's picture out and shows the model's letters.
+    function hideBookPicture() {
+        rg.isModelRevealed = true;
+        rg.allLettersAreHidden = false;
+        // with the study lab enabled, the book's picture stays visible
         // for comparing the model with it
-        if (doShowDiagram || !sconf.enableStudylab) {
-            stdMod.imgRk.dom$
-               [doShowDiagram ? 'removeClass' : 'addClass']('in-study');
+        if (!sconf.enableStudylab) {
+            stdMod.bookPicture.dom$.addClass('in-study');
         }
-        rg.allLettersAreHidden = doShowDiagram;
     }
 })();

@@ -23,10 +23,10 @@
     function init_model_parameters() {
         {
             let pid = 'proof-pop-up';
-            let button = ssF.createButton({
+            let button = ssF.createPopupButton({
                 caption:
                     'Newton\'s logic applies to monotonic curves',
-                buttonUniversalId: pid,
+                buttonId: pid,
                 clickCallback: () => {
                     sData[pid].dom$.css('display', 'none');
                 },

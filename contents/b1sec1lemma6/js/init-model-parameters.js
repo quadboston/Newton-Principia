@@ -169,11 +169,11 @@
         // //\\ Pops up when AL and AB have same slope
         //-------------------------------------------------
         var wwId = 'proof-pop-up';
-        ssF.createButton({
+        ssF.createPopupButton({
             caption:
                 'AB cannot be diminished further while ' +
                 'containing the rectilinear angle.',
-            buttonUniversalId: wwId,
+            buttonId: wwId,
             clickCallback: () => {
                 sData[wwId].dom$.css('display', 'none');
             },

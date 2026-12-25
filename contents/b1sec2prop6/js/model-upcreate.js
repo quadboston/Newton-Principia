@@ -100,7 +100,7 @@
                     const RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
                     rgCC.svgel = nssvg.createsOrUpdates({
                         svgel: rgCC.svgel,
-                        parent: stdMod.mmedia,
+                        parent: stdMod.svgScene,
                         type: 'circle',
                         stroke: rg.C.pcolor,
                         fill: 'transparent',

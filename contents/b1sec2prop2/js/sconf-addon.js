@@ -20,7 +20,7 @@
                 timeSlider: { value: 5.0001 * timeStep },
             },
             corollary: {
-                detected_user_interaction_effect_DONE: true,
+                isModelRevealed: true,
                 timeSlider: { value: 7.0001 / 4 * timeStep },
                 dtSlider: { value: timeStep },
             },

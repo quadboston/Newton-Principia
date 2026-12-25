@@ -5,18 +5,18 @@
         stdMod,
     } = window.b$l.apptree({
         sDomFExportList: {
-            createsCaptureWindow,
+            createCaptureWindow,
         },
     });
     return;
 
 
-    function createsCaptureWindow() {
+    function createCaptureWindow() {
         ///this thing collects captured states:
         /// api: capturePoint - count of currently captured states
         ///      captured -
         ///      pix in code below - id of captured data in string form
-        const cap = fapp.captureWind = { capturePoint: 0, captured: {} };
+        const cap = fapp.captureWindow = { capturePoint: 0, captured: {} };
 
         ///establishes capture
         fapp.captureState = function (captureData) {
@@ -63,10 +63,10 @@
                 })
             }
         };
-        fapp.captureWind.closeWindow = function () {
+        fapp.captureWindow.closeWindow = function () {
             dom$.css('display', 'none');
         };
-        fapp.captureWind.openWindow = function () {
+        fapp.captureWindow.openWindow = function () {
             const top = sDomN.captureButton$.box().top - sDomN.topMediaControls$.box().top + 50;
             dom$
                 .css('display', 'block')

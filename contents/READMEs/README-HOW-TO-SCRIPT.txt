@@ -113,8 +113,8 @@ More details if active-fragment implementation is of interest.
         essay, then active fragment with this state becomes visible.
         Like this:
             in gui-update.js::calculate8paintCurve_8_paintAxes()
-                sDomN.essaionsRoot$.removeClass( 'active-left' );
-                sDomN.essaionsRoot$.addClass( 'active-right' );
+                sDomN.essayPane$.removeClass( 'active-left' );
+                sDomN.essayPane$.addClass( 'active-right' );
 
 
 references.html,

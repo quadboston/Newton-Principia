@@ -29,7 +29,7 @@
 
         const layout = choosesLegendPlace({
             rightWidth: pageWidth - essayWidth,
-            rightHeight: pageHeight - sDomN.helpBoxAboveMedia$.box().height,
+            rightHeight: pageHeight - sDomN.helpBox$.box().height,
             slidersHeight,
             legend,
             fittingLegendWidth,
@@ -40,13 +40,13 @@
         });
         placesSliderGroup(layout);
 
-        sDomN.essaionsRoot$
+        sDomN.essayPane$
             .css('width', (essayWidth - 40).toFixed() + 'px')
             .css('height', (pageHeight - 20).toFixed() + 'px');
         //the divider is as high as this element
-        sDomN.simSScene$.css('height', pageHeight.toFixed() + 'px');
+        sDomN.diagramPane$.css('height', pageHeight.toFixed() + 'px');
         stdMod.svgScene.style.width = layout.svgSceneW.toFixed() + 'px';
-        stdMod.imgRk.dom$
+        stdMod.bookPicture.dom$
             .css('width', layout.bgImgW.toFixed() + 'px')
             .css('left', layout.bgImgOffset.toFixed() + 'px');
         stdMod.legendRoot$

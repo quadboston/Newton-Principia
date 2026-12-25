@@ -49,7 +49,7 @@
                 nssvg.modelPolyline(br, bN === 1);
             } else {
                 ////makes ellipse first to put point over it later
-                br.parent = stdMod.mmedia;
+                br.parent = stdMod.svgScene;
                 br['stroke-width'] = 5;
                 br.stroke = ns.colorToRgba(topicColors_repo["ellipse"]);
                 br.svgel = nssvg.modelPolyline(br, bN === 1);

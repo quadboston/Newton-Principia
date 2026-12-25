@@ -6,38 +6,38 @@
         stdMod, wrkwin,
     } = window.b$l.apptree({
     });
-    sDomF.creates_mainWorkspace_domRoots = creates_mainWorkspace_domRoots;
-    sDomF.createsTopMediaControls = createsTopMediaControls;
-    sDomF.cre_simscene8svg8legendIIslider = cre_simscene8svg8legendIIslider;
+    sDomF.createPanes = createPanes;
+    sDomF.createHelpBox = createHelpBox;
+    sDomF.createDiagramElements = createDiagramElements;
     return;
 
 
-    function creates_mainWorkspace_domRoots() {
+    function createPanes() {
         //==============================================================
         // //\\ essay and media panes
         //==============================================================
-        sDomN.essaionsRoot$ = $$.create('div')
+        sDomN.essayPane$ = $$.create('div')
             .addClass('bsl-text-widget leftside-menuholder')
             .to(fapp.fappRoot$);
         //: creates media superroot
-        sDomN.simSScene$ = $$.create('div')
+        sDomN.diagramPane$ = $$.create('div')
             .addClass('bsl-sim-superscene')
             .to(fapp.fappRoot$);
         //==============================================================
         // \\// essay and media panes
         //==============================================================
 
-        sDomF.build_menu_top_leafs_placeholders();
+        sDomF.createTabGroups();
         wrkwin.createsDivider();
     }
 
 
-    function createsTopMediaControls() {
+    function createHelpBox() {
         const topMediaControls$ = sDomN.topMediaControls$ = $$.create('div')
             .addClass('top-media-controls highlight-text-disabled')
-            .to(sDomN.simSScene$)
+            .to(sDomN.diagramPane$)
             ;
-        const wwHelpOnTop$ = sDomN.helpBoxAboveMedia$ = $$.create('div')
+        const wwHelpOnTop$ = sDomN.helpBox$ = $$.create('div')
             .addClass('help-box')
             .to(topMediaControls$())
             ;
@@ -62,7 +62,7 @@
     }
 
 
-    function cre_simscene8svg8legendIIslider() {
+    function createDiagramElements() {
         //..........................
         // //\\ media root
         //..........................
@@ -70,12 +70,11 @@
             .create('div')
             .addClass('bsl-simscene highlight-text-disabled')
             .addClass('model')
-            .to(sDomN.simSScene$)
+            .to(sDomN.diagramPane$)
             ;
         const simScene        = simScene$();
         stdMod.simScene$ = simScene$;
         stdMod.simScene  = simScene;
-        sDomN.medRoot  = simScene;
         //..........................
         // \\// media root
         //..........................
@@ -84,22 +83,20 @@
         // //\\ bgimage
         //      , placing it before media
         //..........................
-        stdMod.imgRk = { dom$: $$.create('img').to(stdMod.simScene) };
+        stdMod.bookPicture = { dom$: $$.create('img').to(stdMod.simScene) };
         //..........................
         // \\// bgimage
         //..........................
 
-        stdMod.mmedia = stdMod.svgScene =
-        (stdMod.mmedia$ = stdMod.svgScen$ = stdMod.svgScene$ =
-            $$.createSvg('svg')
-                .attr('preserveAspectRatio', "xMidYMid meet")
-                .attr('draggable', "false")
-                .to(stdMod.simScene)
-        )();
+        stdMod.svgScene$ = $$.createSvg('svg')
+            .attr('preserveAspectRatio', "xMidYMid meet")
+            .attr('draggable', "false")
+            .to(stdMod.simScene);
+        stdMod.svgScene = stdMod.svgScene$();
 
         if (sconf.ADD_BASES_SLIDER) {
             //l2, 3, 4 patch:
-            addBasesSliderGroup();
+            createBasesSlider();
         }
 
         stdMod.legendRoot$ = $$
@@ -111,7 +108,7 @@
         }
     }
 
-    function addBasesSliderGroup() {
+    function createBasesSlider() {
         sDomN.sliderGroup$ = $$.create('div')
             .addClass("slider-group")
             .to(stdMod.simScene)

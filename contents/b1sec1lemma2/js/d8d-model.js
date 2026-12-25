@@ -1,6 +1,6 @@
 // //\\// application-level d8d module
 (function () {
-    var { sn, mat, dpdec, d8dp, fmethods, fapp, sconf, sDomN, sDomF,
+    var { sn, mat, dpdec, d8dp, fmethods, fapp, sconf, sDomF,
         ssF, fconf, amode, stdMod, } = window.b$l.apptree({ setModule, });
     var stdL2       = sn('stdL2', fapp);
     var dataregs    = sn('dataregs', stdL2);
@@ -21,10 +21,9 @@
             medD8D = stdMod.medD8D =
                 d8dp.crePointFW_BSLd8d1CHAMBER({
                     findDraggee: findDraggee,
-                    dragSurface: sDomN.medRoot,
+                    dragSurface: stdMod.simScene,
                     //DRAG_POINTS_THROTTLE_TIME           : false,
-                    detected_user_interaction_effect:
-                                    sDomF.detected_user_interaction_effect,
+                    detected_user_interaction_effect: sDomF.hideBookPicture,
                     processMouseDown: processMouseDown,
                     //Enabled the following so only the arrows for the dragger
                     //closest to the mouse will be shown.  Otherwise when
@@ -40,10 +39,6 @@
         function processMouseDown(cPW) {
             cPW.achieved.achieved.x = cPW.x; //point_on_dragSurf[0];
             cPW.achieved.achieved.y = cPW.y; //point_on_dragSurf[1];
-            ///apparently, d8dp.crePointFW_BSLd8d1CHAMBER does this
-            //if( !rg.detected_user_interaction_effect_DONE ) {
-                //sDomF.detected_user_interaction_effect();
-            //}
         }
 
         function setDragPoints(dr) {

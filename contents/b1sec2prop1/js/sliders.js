@@ -121,7 +121,7 @@
 
     function createsCaption(slider, topicId, color) {
         slider.text_svg = sv.printText({
-            parent: stdMod.mmedia,
+            parent: stdMod.svgScene,
             text: topicId,
             'stroke-width': 1,
             style: {
@@ -149,7 +149,7 @@
         };
         // move: from the start of the drag, in the model's units
         slider.move_2_updates = move => {
-            sDomF.detected_user_interaction_effect();
+            sDomF.hideBookPicture();
             dragsTo(slider.achieved.achieved +
                 move[0] / slider.railLength * slider.maxValue);
         };

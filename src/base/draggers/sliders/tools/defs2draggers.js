@@ -54,7 +54,7 @@
                     //vital-for-mobile
                     //ns.d('mv: comm-tools');
 
-                    sDomF.detected_user_interaction_effect();
+                    sDomF.hideBookPicture();
                     var mscale = sDomF.mediaUnitsPerCssPixel() / sconf.originalMod2inn_scale;
                     var move_in_model = [ //move in model units
                             arg.surfMove[0] * mscale,

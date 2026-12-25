@@ -15,7 +15,6 @@
         //this is a "policy" ... should be in the state manager if any ...
         //todo: what is the point of this? if we don't set it here,
         //switching tabs after moving a dragger throws errors
-        //rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
         rg.allLettersAreHidden = false;
     }
 

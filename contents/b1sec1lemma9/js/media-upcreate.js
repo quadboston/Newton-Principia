@@ -57,7 +57,7 @@
         var mainCurve = toreg('mainCurve')();
         mainCurve.mediael = bezier.mediafy({
             mediael: mainCurve.mediael, //this is a rack, not svg: goal?: not to recreate DOM.
-            parentSVG: stdMod.mmedia,
+            parentSVG: stdMod.svgScene,
             pivots: medCurvPivots,
             bcurve: {
                 'stroke-width': 1
@@ -97,7 +97,7 @@
         var remoteCurve = toreg('remoteCurve')();
         remoteCurve.mediael = bezier.mediafy({
             mediael: remoteCurve.mediael,
-            parentSVG: stdMod.mmedia,
+            parentSVG: stdMod.svgScene,
             pivots: medRemoteCurPivots,
             bcurve: {
                 stroke: 'transparent', //todm add to bsl core
@@ -198,7 +198,7 @@
                 svgel: area.mediael,
                 type: 'path',
                 d: dd,
-                parent: stdMod.mmedia
+                parent: stdMod.svgScene
             });
             //area.mediael.setAttributeNS( null, 'class', fullMode + ' tofill' );
             fullMode = fullMode ? ' ' + fullMode : '';
@@ -225,7 +225,7 @@
             area.mediael = nssvg.polyline({
                 pivots: vertices,
                 svgel: area.mediael,
-                parent: stdMod.mmedia
+                parent: stdMod.svgScene
             });
             $$.wrap(area.mediael)
                 .addClass(`tp-${topicGroup_decapitalized} tofill`)

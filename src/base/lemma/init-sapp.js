@@ -63,11 +63,7 @@
         //apparently, severe, possibly year old bug of corrupt
         //scroll/or/missed header/or unknown origin
         //this is a partial fix: (full for Chrome, partial for FF)
-        //sDomN.simSScene$$().offsetTop=500;
-        //sDomN.medRoot$().offsetTop=550;
-        //fapp.homePage$().offsetTop=0;
-        sDomN.midddleButton$.attr('tabindex', '0');
-        //breaks border's color: sDomN.midddleButton$().focus();
+        sDomN.currentPageButton$.attr('tabindex', '0');
         //==============================================================
         // \\// shifted-landing-frames-fix-patch
         //==============================================================

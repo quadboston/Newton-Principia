@@ -84,7 +84,7 @@
         mouseOnSurf
     ) {
         if (haz(sconf, 'dragHidesPictures')) {
-            sDomF.detected_user_interaction_effect();
+            sDomF.hideBookPicture();
         }
         if (ns.has(this, 'diagramPanner')) {
             //// non-ordinary case:

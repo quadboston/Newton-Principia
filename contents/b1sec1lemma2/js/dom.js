@@ -20,7 +20,7 @@
 
 
     function constructsCurve8Area(dr) {
-        var svg = stdMod.mmedia$.attr('id', 'illus')();
+        var svg = stdMod.svgScene$.attr('id', 'illus')();
         dr.curve_pre$ = $$.createSvg('polyline')
             .attr('class', "outline-cls")
             .css('stroke', 'red')
@@ -45,7 +45,7 @@
 
 
     function continue_create_8_prepopulate_svg(dr) {
-        var svg = stdMod.mmedia$.attr('id', 'illus')();
+        var svg = stdMod.svgScene$.attr('id', 'illus')();
 
         //====================================================================
         // //\\ paints preliminary elements

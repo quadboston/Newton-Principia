@@ -131,7 +131,7 @@
     //The background image is the "mediaBgImage" of the first header that has
     //one (null or "" means no image), or else the one in sconf.
     function setsBackgroundImage() {
-        const { imgRk } = stdMod;
+        const { bookPicture } = stdMod;
         let image;
         if (userOptions.usingBackgroundImage()) {
             const headersWithImage = [];
@@ -142,10 +142,10 @@
             fconf.timeToShowOriginalDiagram_effective =
                 image ? fconf.timeToShowOriginalDiagram : 1;
         } else {
-            rg.detected_user_interaction_effect_DONE = true;
+            rg.isModelRevealed = true;
         }
-        imgRk.hasImage = !!image;
-        imgRk.src = image ?
+        bookPicture.hasImage = !!image;
+        bookPicture.src = image ?
             `${fconf.pathToContentSite}/contents/${fconf.sappId}/img/${image}` :
             fconf.engineImg + '/empty.png';
     }

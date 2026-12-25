@@ -2,15 +2,14 @@
     const {
         ns,
         fconf,
-        fmethods,
-        sDomN,
+        sDomF, sDomN,
     } = window.b$l.apptree({
     });
-    fmethods.does_set_next_lemma_button_event = does_set_next_lemma_button_event;
+    sDomF.setupPageArrow = setupPageArrow;
     return;
 
 
-    function does_set_next_lemma_button_event(direction) {
+    function setupPageArrow(direction) {
         const pager$ = direction === 'right' ? sDomN.rightButton$ :
                      sDomN.leftButton$;
 

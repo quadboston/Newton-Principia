@@ -57,7 +57,7 @@
                 nspaste(rg, haz(instr, "rg") || {});
 
                 if (has(instr, 'action')) {
-                    ////aka: sDomF.detected_user_interaction_effect()
+                    ////aka: sDomF.hideBookPicture()
                     eval(instr.action);
                 }
             }
@@ -99,12 +99,12 @@
         }
 
         // every tab starts with the book's diagram behind the model
-        if (stdMod.imgRk.hasImage) {
-            sDomF.detected_user_interaction_effect('doUndetected');
+        if (stdMod.bookPicture.hasImage) {
+            sDomF.showBookPicture();
         } else {
             // without the book's diagram there is nothing for interaction
             // to reveal, so letters show from the start
-            rg.detected_user_interaction_effect_DONE = true;
+            rg.isModelRevealed = true;
         }
 
         //reminder: captured here is the last satisfied captured,
