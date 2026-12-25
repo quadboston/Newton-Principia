@@ -1,8 +1,65 @@
 (function () {
-    const { $$, stdMod, sconf, sDomF, sDomN, }
-        = window.b$l.apptree({ });
+    var {
+        ns, $$,
+        fapp, fconf, sconf,
+        sDomF, sDomN,
+        stdMod, wrkwin,
+    } = window.b$l.apptree({
+    });
+    sDomF.creates_mainWorkspace_domRoots = creates_mainWorkspace_domRoots;
+    sDomF.createsTopMediaControls = createsTopMediaControls;
     sDomF.cre_simscene8svg8legendIIslider = cre_simscene8svg8legendIIslider;
     return;
+
+
+    function creates_mainWorkspace_domRoots() {
+        //==============================================================
+        // //\\ essay and media panes
+        //==============================================================
+        sDomN.essaionsRoot$ = $$.create('div')
+            .addClass('bsl-text-widget leftside-menuholder')
+            .to(fapp.fappRoot$);
+        //: creates media superroot
+        sDomN.simSScene$ = $$.create('div')
+            .addClass('bsl-sim-superscene')
+            .to(fapp.fappRoot$);
+        //==============================================================
+        // \\// essay and media panes
+        //==============================================================
+
+        sDomF.build_menu_top_leafs_placeholders();
+        wrkwin.createsDivider();
+    }
+
+
+    function createsTopMediaControls() {
+        var topMediaControls$ = sDomN.topMediaControls$ = $$.create('div')
+            .addClass('top-media-controls highlight-text-disabled')
+            .to(sDomN.simSScene$)
+            ;
+        var wwHelpOnTop$ = sDomN.helpBoxAboveMedia$ = $$.create('div')
+            .addClass('help-box')
+            .to(topMediaControls$())
+            ;
+
+        var idleHelpButton$ = $$
+            .create('img')
+            .addClass("model-help") //todm ... non-elegant ... spread of CSS
+            .attr('src', fconf.engineImg + "/lightbulb.svg")
+            .attr('alt', "Hover over the diagram to interact")
+            .to(wwHelpOnTop$())
+            ;
+        if (ns.has(fconf.appDecor, 'idleHelpButtonTooltip')) {
+            idleHelpButton$.attr('title', fconf.appDecor.idleHelpButtonTooltip);
+        }
+
+        $$
+            .create('span')
+            .addClass("help-box__text")
+            .html(fconf.appDecor.helpButtonCaption)
+            .to(wwHelpOnTop$())
+            ;
+    }
 
 
     function cre_simscene8svg8legendIIslider() {

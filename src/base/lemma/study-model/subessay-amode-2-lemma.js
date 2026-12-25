@@ -20,7 +20,7 @@
     ///===================================================================
     function in_subessay_launch____amode2lemma(amodel2app_8_extraWork,) {
         // called once on page load from init-sapp.js
-        // called again on tab switch from lemma-master-menu.js
+        // called again on tab switch from tabs.js
 
         var { logic_phase, aspect, subessay } = amode;
         // //\\ patch. works for

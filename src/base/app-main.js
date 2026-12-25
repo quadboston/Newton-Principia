@@ -214,7 +214,8 @@ const {
 
 
                     sDomF.creates_mainWorkspace_domRoots();
-                    fmethods.populate_mediaSuperRoot(); //rename: ?? popul sim Super Scene
+                    sDomF.createsTopMediaControls();
+                    sDomF.createsLabButtons();
                     sDomF.cre_simscene8svg8legendIIslider();
 
                     ///loads Book
@@ -295,8 +296,8 @@ const {
         nsmethods.establishesContentTriggers();
         sapp.isInitialized = true;
 
-        fmethods.setupEvents(); // sets up resize event
-        fmethods.fullResize(); // initial element sizing for page layout
+        window.addEventListener('resize', () => wrkwin.laysOutPage());
+        wrkwin.laysOutPage(); // initial element sizing for page layout
 
         fmethods.setupCapturerEvents();
     }
