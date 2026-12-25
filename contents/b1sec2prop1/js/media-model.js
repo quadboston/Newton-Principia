@@ -4,6 +4,7 @@ const { eachprop, haz,
 } = window.b$l.apptree({ stdModExportList: {
         media_upcreate___before_basic,
         media_upcreate___after_basic,
+        subessayLaunch_definedInLemma_after_model_upcreate,
 } });
 var zorderFixed = false;
 const lemmaP2coroll =
@@ -151,5 +152,13 @@ function media_upcreate___after_basic() {
 
         zorderFixed = true;
     }
+}
+
+///core functionality
+function subessayLaunch_definedInLemma_after_model_upcreate() {
+    //this happens between "init_model_parameters" and "media_upcreate"
+    //var showBookDiagram = ( amode.logic_phase === 'claim' && amode.aspect !== 'model' ) ||
+    //                      ( amode.logic_phase !== 'corollary' )
+    sDomF.detected_user_interaction_effect(!!"showBookDiagram");
 }
 })();

@@ -1,0 +1,270 @@
+(function () {
+    const { ns, ssF, sDomF, toreg, rg, } =
+        window.b$l.apptree({ stdModExportList: {
+            path2rgModelPlaceholders__I,
+            allPathRacks_2_unseenSVGs,
+            SAvV_model__2__svg,
+        }, });
+    return;
+
+
+    //indices
+    //coinside with paths for
+    // rg.pathRacks.pathRacks
+    //      'pathSegment-' + pix
+    // rg.speeds.vect
+
+    //indices late by one unit for
+    // rg.impulses.vectors
+    // rgOblects: 'kepltr-' + kix;
+
+    //indices late by two units for
+    // rg.freePath.pos
+    ///at current ver, runs at every model_upcreate
+    function path2rgModelPlaceholders__I() {
+        var S               = rg.S.pos;
+        var path            = rg.path.pos;
+
+        //this array feels uselees, it clones path.pos into pt,
+        //  it serves for pivots for "real path line segment" with
+        //      'pathSegment-' + pix
+        var pathRacks       = rg.pathRacks.pathRacks;
+        var dt              = rg.rgslid_dt.val;
+
+        path.forEach((pt, pix) => {
+            pathRacks[pix] = { pos: pt };
+
+            //---------------------------------------------------------
+            // //\\ placifies keplerTriangles
+            //---------------------------------------------------------
+            if (pix > 0) {
+                var kix = pix-1;
+                var pkey = 'kepltr-' + kix;
+                var ktr = toreg(pkey)({ undisplay: true })();
+                //sets up model vertices for triangle
+                ktr.vertices = [path[pix-1], path[pix], S];
+            }
+            //---------------------------------------------------------
+            // \\// placifies keplerTriangles
+            //---------------------------------------------------------
+        });
+
+        //---------------------------------------------------------
+        // //\\ path to spatial-model-forces
+        //      and media-forces
+        //---------------------------------------------------------
+        var fvectors    = rg.impulses.vectors;
+        path.forEach((pt, pix) => {
+            //forces master-index offset is pi = 1 and
+            //identified with key 'kepltr-' + (pi-1)
+            if (pix < 1) return;
+
+            //*****************************************
+            // //\\ paints forces attached to B, C, ...
+            //*****************************************
+            var kix = pix-1;
+            var fkey = 'force-' + kix;
+            var fview = toreg(fkey)();
+            //bare position at the base of force
+            var pos0 = path[pix];
+            //applies force to pos0: just bare position
+            var pos1 = [
+                ////we really draw paths, not forces
+                pos0[0]+fvectors[kix][0] * dt,
+                pos0[1]+fvectors[kix][1] * dt,
+            ];
+            fview.pivots = [{ pos: pos0 }, { pos: pos1 }];
+            //makes red line segments for force
+            toreg(fkey+'-applied')({ undisplay: true })();
+
+            //----------------------------------------
+            // //\\ recalculates decorational Z, V pos
+            //----------------------------------------
+            if (pix === 1) {
+                ns.paste(rg.V.pos, pos1);
+            }
+            if (pix === 4) {
+                ns.paste(rg.Z.pos, pos1);
+            }
+            //----------------------------------------
+            // \\// recalculates decorational Z, V pos
+            // \\// paints forces attached to B, C, ...
+            //*****************************************
+        });
+        //---------------------------------------------------------
+        // \\// path to spatial-model-forces
+        //---------------------------------------------------------
+
+        //-------------------------------------------------
+        // //\\ real path line segment,
+        //-------------------------------------------------
+        pathRacks.forEach((prack, pix) => {
+            if (pix === pathRacks.length - 1) return;
+            toreg('pathSegment-' + pix)({ undisplay: true })();
+        });
+        //-------------------------------------------------
+        // \\// real path line segment
+        //-------------------------------------------------
+    }
+
+    ///this fun. completes the split model and media code,
+    function allPathRacks_2_unseenSVGs() {
+        var drawsLine = ssF.drawsLine;
+        var drawsTriangle = ssF.drawsTriangle;
+
+        var path            = rg.path.pos;
+        var pathRacks       = rg.pathRacks.pathRacks;
+        //=======================================================
+        // //\\ spawns path to
+        //      path "rgPoints", Kepler-triangles, free-triangles
+        //=======================================================
+        path.forEach((pt, pix) => {
+            //---------------------------------------------------------
+            // //\\ placifies keplerTriangles
+            //---------------------------------------------------------
+            if (pix > 0) {
+                const kix           = pix-1;
+                const pkey          = 'kepltr-' + kix;
+
+                //Add the following classes as required so that the
+                //those triangles can be highlighted.
+                let cssCls = '';
+                switch (pix) {
+                    case 1: cssCls += 'tp-_s_a_b'; break;
+                    case 2: cssCls += 'tp-_s_b_c'; break;
+                    case 3: cssCls += 'tp-_s_c_d'; break;
+                    case 4: cssCls += 'tp-_s_d_e'; break;
+                    case 5: cssCls += 'tp-_s_e_f'; break;
+                }
+                //Set the following class to either odd or even, to set
+                //the color and for highlighting.
+                const tpclass = pix % 2 ?
+                      'kepler-triangle-odd' : 'kepler-triangle-even';
+
+                //sets up model vertices for triangle
+                // paints Kepler's triangles rg[pkey] along the path:
+                // /media-model/polygons.js::ssF.drawsTriangle()
+                // based on "triang = rg[ pkey ]"
+                drawsTriangle(
+                    pkey,
+                    cssCls,
+                    tpclass,
+                );
+            }
+            //---------------------------------------------------------
+            // \\// placifies keplerTriangles
+            //---------------------------------------------------------
+        });
+
+
+        //---------------------------------------------------------
+        // //\\ path to spatial-model-forces
+        //      and media-forces
+        //---------------------------------------------------------
+        path.forEach((pt, pix) => {
+            //forces master-index offset is pi = 1 and
+            //identified with key 'kepltr-' + (pi-1)
+            if (pix > 0) {
+                //*****************************************
+                // //\\ paints forces attached to B, C, ...
+                //*****************************************
+                var kix = pix-1;
+                var fkey = 'force-' + kix;
+                var fview = toreg(fkey)();
+
+                //----------------------------------
+                // //\\ makes red line segments for force
+                //      attached to points C, D, E, ...
+                //      not a sagittae,
+                //----------------------------------
+                var wwpname = fkey+'-applied';
+                let pcolor = sDomF.getFixedColor('forceColor')
+                toreg(wwpname)
+                    ({ undisplay: true })
+
+                    ////patch for purpose of drawing a vector tip
+                    ('vectorTipIx', 1)
+                    ('tipFraction', 0.4)
+                    ('pcolor', pcolor)
+                    ('tipFill', pcolor)
+                    ();
+                drawsLine(
+                    wwpname,
+                    fview.pivots.map(({ pos }) => ({ pos })),
+                    {
+                        cssClass: 'tostroke tp-' + wwpname,
+                        'stroke-width': 3,
+                        tpclass: 'forceColor',
+                    }
+                );
+                //----------------------------------
+                // \\// makes red line segments for force
+                // \\// paints forces attached to B, C, ...
+                //*****************************************
+            }
+        });
+        //---------------------------------------------------------
+        // \\// path to spatial-model-forces
+        //---------------------------------------------------------
+
+
+        //-------------------------------------------------
+        // //\\ real path line segment,
+        //      apparently, segment after applying the force
+        //-------------------------------------------------
+        pathRacks.forEach((prack, pix) => {
+            if (pix === pathRacks.length - 1) return;
+            var wwpname = 'pathSegment-' + pix;
+            toreg(wwpname)({ undisplay: true });
+            drawsLine(
+                wwpname,
+                [{ pos: prack.pos }, { pos: pathRacks[pix+1].pos }],
+                {
+                    cssClass: 'tostroke',
+                    tpclass: 'bodyColor',
+                    'stroke-width': 4
+                }
+            );
+        });
+        //-------------------------------------------------
+        // \\// real path line segment
+        //-------------------------------------------------
+    }
+
+    function SAvV_model__2__svg() {
+        //==========================================
+        // //\\ S to media
+        //      "Wrong code". Does not match this sub
+        //      definition.
+        //==========================================
+        ['S'].forEach(pname => {
+            ssF.drawsPoint(
+                pname,
+                {
+                    cssClass: 'tofill tostroke',
+                }
+            );
+        });
+        //==========================================
+        // \\// S to media
+        //==========================================
+
+        //-------------------------------------------------
+        // //\\ updates medpos and svg el for point V to slide
+        //      , needed only if we redesign force handles by
+        //      making them in arbitrary time position and not
+        //      in point B,
+        //-------------------------------------------------
+        ssF.drawsPoint(
+            'V',
+            {
+                'fill': sDomF.getFixedColor('forceColor'),
+                'stroke': sDomF.getFixedColor('forceColor'),
+                r: 5,
+            }
+        );
+        //-------------------------------------------------
+        // \\// updates medpos and svg el for point V to slide
+        //-------------------------------------------------
+    }
+})();
