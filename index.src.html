@@ -184,9 +184,14 @@
     var sc_invisible=1;
     var sc_security="fa1f2698";
     </script>
-    <script type="text/javascript"
-    src="https://www.statcounter.com/counter/counter.js"
-    async></script>
+    <script>
+    //only visits to the public site are counted, not local copies
+    if (location.hostname === 'sciencehike.com') {
+        const counter = document.createElement('script');
+        counter.src = 'https://www.statcounter.com/counter/counter.js';
+        document.body.append(counter);
+    }
+    </script>
     <noscript><div class="statcounter"><a title="Web Analytics"
     href="https://statcounter.com/" target="_blank"><img
     class="statcounter"
