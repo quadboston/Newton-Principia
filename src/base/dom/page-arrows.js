@@ -25,9 +25,11 @@
             arrow$.addClass('non-displayed');
             return;
         }
+        //a tooltip can't show the tags that a caption may have
+        const caption = page.caption.replace(/<[^>]*>/g, '');
         arrow$
             .html(image)
-            .attr('title', 'Go to ' + page.caption)
+            .attr('title', 'Go to ' + caption)
             .on('click', () => {
                 window.location = `${window.location.pathname}?conf=sappId=${page.sappId}` +
                     `,logic_phaseId=claim,aspectId=${ns.DEFAULT_ASPECT_ID}`;
