@@ -48,7 +48,7 @@ const {
         fapp.setUIConstants();
         fapp.setColors();
         fapp.lemmaDef = fconf.sappId2lemmaDef[fconf.sappId];
-        document.title = fconf.sappId == 'conics' ? '𝘊𝘰𝘯𝘪𝘤𝘴 reference'  : fapp.lemmaDef.caption;
+        html.describePage();
         fconf.sappIdUnCamel = nsmethods.toCssIdentifier(fconf.sappId);
         //=========================
         // \\// sets ids and titles

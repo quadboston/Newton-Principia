@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, sn, $$, haz, userOptions,
+        sn, $$, haz, userOptions,
         fapp, fconf, sapp, sconf, html, stdMod,
     } = window.b$l.apptree({
     });
@@ -282,7 +282,7 @@
             let chosen = sappItem.sappId === fconf.sappId ? ' chosen' : '';
             //links open the page's English claim, whichever tabs are open now
             coreText += `
-                <li><a href="${landingPath}?conf=sappId=${sappItem.sappId},logic_phaseId=claim,aspectId=${ns.DEFAULT_ASPECT_ID}"
+                <li><a href="${landingPath}${fapp.pageQuery(sappItem.sappId)}"
                     class="lemma-item-title ${chosen}">&nbsp;&nbsp;&nbsp;${sappItem.caption}
                     </a>
                 </li>`;
