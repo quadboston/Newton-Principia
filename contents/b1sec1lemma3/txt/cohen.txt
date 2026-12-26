@@ -26,7 +26,7 @@
             <dense class='orig';>For let ¦AF¦¦ be equal to the greatest width,
             and let the ¦widest-rectangular widt-txt¦parallelogram FA𝑎𝑓¦¦ be completed. 
             This parallelogram will be greater than the ¦difference¦¦ of 
-            the ¦inscribed-rectangles insc-txt¦inscribed¦¦ and ¦circumscribed-rectangles circ-txt¦circumscribed¦¦ figures; 
+            the ¦inscribed-rectangles insc-txt¦inscribed¦¦ and the ¦circumscribed-rectangles circ-txt¦circumscribed¦¦ figures; 
             but if its width ¦AF¦¦ is diminished indefinitely,
             it will become less than any given rectangle. &nbsp;&nbsp; Q.E.D.</dense>
 

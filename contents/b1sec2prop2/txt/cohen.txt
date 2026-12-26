@@ -74,7 +74,7 @@ meet in the direction toward which the motion takes place.
   "logic_phaseCaption" : "Scholium"
 }
 *..*
-A body can be urged by a ¦forceColor¦centipetal force¦¦ compounded of several forces.
+A body can be urged by a ¦forceColor¦centripetal force¦¦ compounded of several forces.
 In this case the meaning of the proposition is that the force which is compounded
 of all the forces tends toward point ¦S¦¦. Further, if some force acts
 continually along a line perpendicular to the surface described, it will cause

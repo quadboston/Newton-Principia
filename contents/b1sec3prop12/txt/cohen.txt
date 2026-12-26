@@ -124,7 +124,7 @@ or ¦CA¦AC¦¦ to ¦PC¦¦. ¦L,LL¦L¦¦&nbsp;×&nbsp;¦Pv¦P𝑣¦¦ will als
 nature of conics) the rectangle ¦CG CP Pv¦G𝑣¦¦&nbsp;×&nbsp;¦Pv¦𝑣P¦¦ will be to ¦Qv¦Q𝑣¦¦² as ¦PC¦¦² to ¦CD¦¦²; and
 (by
 <a href="?conf=sappId=b1sec1lemma7,logic_phaseId=corollary,aspectId=english">
-by lem. 7, corol. 2</a>)
+lem. 7, corol. 2</a>)
 the ratio of ¦Qv¦Q𝑣¦¦² to ¦Qx¦Q𝑥¦¦², the points ¦Q¦¦ and ¦P¦¦ coming
 together, comes to be the ratio of equality; and ¦Qx¦Q𝑥¦¦² or ¦Qv¦Q𝑣¦¦² is to ¦AT¦¦² as ¦PE¦EP¦¦²
 to ¦PF¦¦², that is, as ¦CA¦¦² to ¦PF¦¦², or (by lem. 12) as ¦CD¦¦² to ¦CB¦¦²; and if all these

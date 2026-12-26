@@ -1,14 +1,14 @@
 ///builds force estimation, as Prop6 cor5 dev/area^2,
 ///which is calculated from time t and curve parameter q
-( function() {
+(function () {
     var { sn, stdMod, sconf, ssD, sData, rg, } = window.b$l.apptree({
-        stdModExportList : {
+        stdModExportList: {
             builds_force_plusQ_minusQ_and_related,
             convertTimeTo_q,
             calculateTimeBetweenQAndP,
         }, });
-    sn( 'qIndexToOrbit', ssD, [] );
-    sn( 'graphArray', stdMod, [] );
+    sn('qIndexToOrbit', ssD, []);
+    sn('graphArray', stdMod, []);
     sData.ULTIM_MAX = 2;
     sData.ULTIM_ACTUAL = 1;
     sData.ULTIM_ESTIMATED = 0;
@@ -18,7 +18,7 @@
     function builds_force_plusQ_minusQ_and_related(ulitmacy) {
         //Calculates:
         //-force for specified ulitmacy
-        //-plusQ, minusQ, and related (eg. valid graph qix values)
+        //-plusQ, minusQ, and related (eg. valid P qix values)
         const CURVE_REVOLVES = sconf.CURVE_REVOLVES;
         const Q_STEPS = sconf.Q_STEPS;
         const Q_MINUS_EXISTS = rg.rrminus != null;
@@ -27,63 +27,52 @@
         const timeRange = ssD.timeRange;
         const qrange = sconf.curveQRange;
         ulitmacy = !ulitmacy ? 0 : ulitmacy;
-        var MAKE_RANGE = null;
-        switch( ulitmacy ){
+        let MAKE_P_RANGE = false;
+        switch (ulitmacy) {
             case sData.ULTIM_MAX:
-                ////here we set graph range when Dq or Dt
-                ////take their maximums,
-                ////this makes abscissa range constant
-                ////whan Dq and Dt do change,
+                //Largest estimated force (max QP distance)
                 var Dt = sconf.DT_SLIDER_MAX;
                 var Dq = sconf.DQ_SLIDER_MAX;
-                //we are going to rebuid diagram abscissa range:
-                MAKE_RANGE = true;
-                ssD.qix_graph_start = 0;
-                ssD.qix_graph_end = Q_STEPS;
+                var FORCE_KEY = 'estimatedForceLargest';
                 break;
             case sData.ULTIM_ESTIMATED:
                 var Dt = ssD.Dt;
                 var Dq = ssD.Dq;
+                var FORCE_KEY = 'estimatedForce';
+                //P's range is set for the current Dq or Dt, so P can go
+                //further along the orbit when they are small
+                MAKE_P_RANGE = true;
+                ssD.qix_P_start = 0;
+                ssD.qix_P_end = Q_STEPS;
                 break;
             case sData.ULTIM_ACTUAL:
                 var Dt = 0;
                 var Dq = 0;
+                var FORCE_KEY = 'actualForce';
                 break;
         }
-        for( let qix=0; qix<=Q_STEPS; qix++ ) {
-            const bP = qIndexToOrbit[ qix ]; //body point data
-            MAKE_RANGE && ( bP.invalid = false );
+        for (let qix = 0; qix <= Q_STEPS; qix++) {
+            const bP = qIndexToOrbit[qix]; //body point data
+            //null where Q is off the orbit for this Dq or Dt
+            bP[FORCE_KEY] = null;
             //**********************************************
             // //\\ q is free variable
             //**********************************************
-            if( !sconf.TIME_IS_FREE_VARIABLE ){
+            if (!sconf.TIME_IS_FREE_VARIABLE) {
                 var plusQ = bP.q + Dq;
                 //"<" not "<=" to ensure point Q can reach the end of the orbit
-                if( sconf.orbit_q_end < plusQ ){
-                    if( MAKE_RANGE && !CURVE_REVOLVES ){
-                        ssD.qix_graph_end = Math.min( ssD.qix_graph_end, qix-1 );
-                        bP.invalid = true
+                if (sconf.orbit_q_end < plusQ) {
+                    if (MAKE_P_RANGE && !CURVE_REVOLVES) {
+                        ssD.qix_P_end = Math.min(ssD.qix_P_end, qix-1);
                     }
                 } else {
                     bP.plusQ = plusQ;
-                    const force = stdMod.calculateForce({
+                    bP[FORCE_KEY] = stdMod.calculateForce({
                         parq: plusQ,
                         bP,
                         Dq,
                         ulitmacy,
                     });
-                    switch (ulitmacy) {
-                        case sData.ULTIM_MAX:
-                            //Largest estimated force (max QP distance)
-                            bP.estimatedForceLargest = force;
-                            break;
-                        case sData.ULTIM_ESTIMATED:
-                            bP.estimatedForce = force;
-                            break;
-                        case sData.ULTIM_ACTUAL:
-                            bP.actualForce = force;
-                            break;
-                    }
                 }
                 continue;
             }
@@ -101,60 +90,41 @@
                 var plusQ = convertTimeTo_q(plusT);
 
                 if (plusQ === null) {
-                    if (MAKE_RANGE && !CURVE_REVOLVES) {
-                        if (plusT > timeRange) {
-                            bP.invalid = true;
-                            ssD.qix_graph_end =
-                                Math.min( ssD.qix_graph_end, qix-1 );
-                        }
+                    if (MAKE_P_RANGE && !CURVE_REVOLVES && plusT > timeRange) {
+                        ssD.qix_P_end = Math.min(ssD.qix_P_end, qix-1);
                     }
                 } else {
                     //saves data for model-upcreate;
                     bP.plusQ = plusQ;
                     Dq = plusQ-bP.q;
-                    bP.Dq = CURVE_REVOLVES ? (Dq + qrange )%qrange : Dq;
+                    bP.Dq = CURVE_REVOLVES ? (Dq + qrange)%qrange : Dq;
                 }
             }
 
-            if( plusQ !== null ){
-                const force = stdMod.calculateForce({
+            if (plusQ !== null) {
+                bP[FORCE_KEY] = stdMod.calculateForce({
                     parq: plusQ,
                     bP,
                     Dt,
                     ulitmacy,
                 });
-                switch (ulitmacy) {
-                    case sData.ULTIM_MAX:
-                        //Largest estimated force (max QP distance)
-                        bP.estimatedForceLargest = force;
-                        break;
-                    case sData.ULTIM_ESTIMATED:
-                        bP.estimatedForce = force;
-                        break;
-                    case sData.ULTIM_ACTUAL:
-                        bP.actualForce = force;
-                        break;
-                }
             }
 
-            if( plusQ !== null ){
-                bP.rrplus = q2xy( plusQ );
+            if (plusQ !== null) {
+                bP.rrplus = q2xy(plusQ);
                 let minusT = bodyTime - Dt;
                 var minusQ = convertTimeTo_q(minusT);
 
                 if (minusQ === null) {
-                    if( MAKE_RANGE && !CURVE_REVOLVES && Q_MINUS_EXISTS ){
-                        if (minusT < 0) {
-                            ssD.qix_graph_start =
-                                Math.max( ssD.qix_graph_start, qix+1 );
-                            bP.invalid = true;
-                        }
+                    if (MAKE_P_RANGE && !CURVE_REVOLVES && Q_MINUS_EXISTS &&
+                        minusT < 0) {
+                        ssD.qix_P_start = Math.max(ssD.qix_P_start, qix+1);
                     }
                     continue;
                 }
                 //saves data for model-upcreate;
                 bP.minusQ = minusQ;
-                bP.rrminus = q2xy( minusQ );
+                bP.rrminus = q2xy(minusQ);
 
                 // console.log('Q = ' + bP.rrplus + ", Q' = " + bP.rrminus);
             }
@@ -166,7 +136,6 @@
         //Can be enabled temporarily for testing if needed
         // check_qAndTimeConversions();
     }
-
 
 
     function convertTimeTo_q(time) {
@@ -191,7 +160,7 @@
         let qixU = (qIndexToOrbit.length - 1) - 1;
 
 
-        while(qixL <= qixU) {
+        while (qixL <= qixU) {
             //Calculate new qix for midpoint
             const qix = Math.floor((qixL + qixU) / 2);
 
@@ -211,8 +180,8 @@
                 //Found correct qix so calculate q value
                 //Must use dq_dt from PEnd not PStart to be consistent with
                 //how qIndexToOrbit data is setup in "builds-orbit.js"
-                const PStart = qIndexToOrbit[ qix ];
-                const PEnd = qIndexToOrbit[ qix + 1 ];
+                const PStart = qIndexToOrbit[qix];
+                const PEnd = qIndexToOrbit[qix + 1];
                 const T_reminder = timeFind - timeStart;
                 const Q = PStart.q +  T_reminder * PEnd.dq_dt;
                 return Q;
@@ -273,8 +242,8 @@
         //Calculate time value
         //Must use dq_dt from PEnd not PStart to be consistent with
         //how qIndexToOrbit data is setup in "builds-orbit.js"
-        const PStart = qIndexToOrbit[ qixL ];
-        const PEnd = qIndexToOrbit[ qixL + 1 ];
+        const PStart = qIndexToOrbit[qixL];
+        const PEnd = qIndexToOrbit[qixL + 1];
         const q_reminder = q - PStart.q;
         const time = PStart.timeAtQ + q_reminder / PEnd.dq_dt;
         return time;
@@ -282,8 +251,8 @@
 
 
     function calculateTimeBetweenQAndP() {
-        if( !sconf.TIME_IS_FREE_VARIABLE ){
-            const bP = ssD.qIndexToOrbit[ rg.P.qix ];
+        if (!sconf.TIME_IS_FREE_VARIABLE) {
+            const bP = ssD.qIndexToOrbit[rg.P.qix];
             const qQ = bP.plusQ;
             const timeQ = convert_qToTime(qQ, true);
             const timeP = bP.timeAtQ;
@@ -327,7 +296,7 @@
         const qixMax = (qIndexToOrbit.length - 1);
         const checksPerInterval = 5;
 
-        for(let qix = 0; qix < qixMax; qix++) {
+        for (let qix = 0; qix < qixMax; qix++) {
             //Values for current interval
             const pS = qIndexToOrbit[qix];
             const pE = qIndexToOrbit[qix + 1];
@@ -338,7 +307,7 @@
             const tE = pE.timeAtQ;
 
             //Check values within interval (including start, excluding end)
-            for(let i = 0; i < checksPerInterval; i++) {
+            for (let i = 0; i < checksPerInterval; i++) {
                 const factor = i / checksPerInterval;
                 const time = tS + (tE - tS) * factor;
                 const q    = qS + (qE - qS) * factor;
@@ -376,5 +345,4 @@
             }
         }
     }
-}) ();
-
+})();

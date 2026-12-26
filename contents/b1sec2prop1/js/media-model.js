@@ -1,249 +1,74 @@
-(function(){
-const { sn, $$, eachprop, has, haz, hafff, fmethods,
-        fconf, sconf, ssF, sDomF, rg,  amode, stdMod,
-} = window.b$l.apptree({ stdModExportList : {
-        media_upcreate___before_basic,
-        media_upcreate___after_basic,
-}});
-var initialization_is_done = false;
-var zorderFixed = false;
-//enables steps BC, CD, ... by clicks on B, C, ...
-var POINTS_BCDE_ARE_ACTIVE = false;
-const lemmaP2coroll =
-    ('Cprime Vprime CCprime SCprime BCprime ' +
-     'CPprime VVprime BVprime SBCprime cCprime').split(' ');
-return;
+// The diagram's own steps in drawing, which media-upcreate.js calls before
+// and after it draws the lines and points of points-and-lines.js.
+(function () {
+    const {
+        ssF, sDomF, rg, stdMod,
+    } = window.b$l.apptree({
+        stdModExportList: {
+            media_upcreate___before_basic,
+            media_upcreate___after_basic,
+            subessayLaunch_definedInLemma_after_model_upcreate,
+        },
+    });
+    let isOrdered = false;
+    return;
 
 
-function media_upcreate___before_basic (){
-    //reestablishes detecton to hide/unhide image for case the state
-    //rg.detected_user_interaction_effect_DONE came from subessay launch
-    sDomF.detected_user_interaction_effect(
-        !rg.detected_user_interaction_effect_DONE );
+    function media_upcreate___before_basic() {
+        // a captured state may tell whether the book's diagram shows
+        if (rg.isModelRevealed) {
+            sDomF.hideBookPicture();
+        } else {
+            sDomF.showBookPicture();
+        }
 
-    //***********************************************************
-    //todo //patch
-    sn( 'displayPathStep', rg, { value : 1 } );
-    sn( 'stepIx', rg, { value : 1 } );
-    sn( 'p', rg.P, { abs : 1 } );
-    //***********************************************************
-
-    if( sconf.TIMER_AND_LOGIC_STEPS_COINSIDE ||
-        ( haz( amode, 'logic_phase') === 'proof' &&
-            fconf.sappId === "b1sec2prop1"
-        )
-    ){
-        //Adjust when the following decorations start
-        //becoming visible for the P1 proof tab.
-
-        //There was a bug where even though the step’s value was
-        //the same, decoration visibility was different depending
-        //on whether the
-        //user clicked text in the text area vs the time slider.
-        //Therefore they are now both set with the exact same code below.
-
-        //decStart = 5 corresponds to clicking “the second part of
-        //the time” in the 2nd paragraph.
-        const last = 5
-        rg.c.decStart = last;
-        rg.Bc.decStart = last;
-        rg.SBc.decStart = last;
-        //There was a bug where hovering the mouse over “cS”,
-        //only made that line visible starting with “when the body
-        //comes to B” rather
-        //than “the second part of the time”.  Therefore decStart was
-        //switched to the following from last+1 (6).
-        rg.Sc.decStart = last;
-
-        //decStart = 6 corresponds to clicking “when the body comes to B”
-        //in the 2nd paragraph.
-        rg.C.decStart = last+1;
-        rg.V.decStart = last+1;
-        rg.BC.decStart = last+1; //rg.C.decStart;
-        rg.Cc.decStart = last+1; //rg.C.decStart;
-    } else {
-        const last = 7
-        rg.c.decStart = last;
-        rg.Bc.decStart = last;
-        rg.SBc.decStart = last;
-        rg.Sc.decStart = last;
-
-        rg.C.decStart = last;
-        rg.V.decStart = last;
-        rg.BC.decStart = last;
-        rg.Cc.decStart = last;
+        stdMod.countsSteps();
+        stdMod.placesPerpendicular();
+        stdMod.showsShapes();
+        stdMod.drawsPath();
+        drawsSAndV();
+        stdMod.updatesSliders();
+        stdMod.updatesLegend();
+        ssF.mediaModelInitialized = true;
     }
 
-    //-------------------------------------------------------
-    // //\\ fixes logical step to 7 for corollary of P2
-    //-------------------------------------------------------
-    let CStart = rg.C.decStart;
+    // S and V are first drawn here, with a look of their own;
+    // V is under the lines
+    function drawsSAndV() {
+        ssF.drawsPoint('S', { cssClass: 'tofill tostroke' });
+        ssF.drawsPoint('V', { r: 5 });
+    }
 
-    if( fconf.sappId === 'b1sec2prop2' ){
-        lemmaP2coroll.forEach( pn => {
-            rg[pn].decStart = CStart;
-            rg[pn].decEnd = CStart+3;
+    function media_upcreate___after_basic() {
+        stdMod.updatesPolygons();
+        if (isOrdered) return;
+
+        // the first time, puts some shapes on top of the others
+        putsInFront('S');
+        const Bc = rg.Bc.svgel;
+        Bc.parentNode.prepend(Bc);
+        stdMod.putsPathInFront();
+        ['B', 'C', 'D', 'E', 'F'].forEach((name, stepIx) => {
+            putsInFront(name);
+            // the white disc of the force's handle
+            putsInFront(`forceTip-${stepIx}-kernel`);
         });
+        isOrdered = true;
     }
-    if(
-        amode.subessay === 'cor-1' ||
-        amode.subessay === 'cor-6' ||
-        amode.logic_phase !== 'corollary'
-    ){
-        rg.V.decStart = 11111111;
-        rg.V.decEnd   = 1111111;
-    } else {
-        rg.V.decStart = 2;
-        rg.V.decEnd   = 1111111;
-    }
-    //-------------------------------------------------------
-    // \\// fixes logical step to 7 for corollary of P2
-    //-------------------------------------------------------
-    //no svg, only logic:
-    pathDelays2forceDraggers();
-    stdMod.allPathRacks_2_unseenSVGs();
-    stdMod.SAvV_model__2__svg(); //changes svg
-    
-    //***********************************************************
-    //wraps remained tasks into d8d slider
-    //if slider is already created ...
-    hafff( rg.slider_sltime, 'upates_timeSlider8unmasksSvg' );
-    hafff( rg.rgslid_dt, 'updates_sliderGUI' );
-    //***********************************************************
 
-    //----------------------------------------------------
-    // //\\ shows next move of the proof
-    //----------------------------------------------------
-    if( !initialization_is_done ) {
-        ///launch time work
-        initialization_is_done = true;
-        if( POINTS_BCDE_ARE_ACTIVE ) {
-            rg.B.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
-                    fmethods.executeCapturedState( '1-4' );
-                }
-            });
-            rg.C.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
-                    fmethods.executeCapturedState( '1-C' );
-                }
-            });
-            rg.D.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
-                    fmethods.executeCapturedState( '1-D' );
-                }
-            });
-            rg.E.svgel.addEventListener( 'click', function() {
-                if( amode.logic_phase === 'proof' ) {
-                    fmethods.executeCapturedState( '1-E' );
-                }
-            });
-            ['B', 'C', 'D', 'E'].forEach( id => {
-                rg[id + 'title'] = $$
-                    .cNS( 'title' )
-                    .to( rg[id].svgel )
-                    .addClass( 'tpstroke' )
-                    .addClass( 'tpfill' )
-                    ();
-            });
+    function putsInFront(name) {
+        const { svgel } = rg[name];
+        svgel.parentNode.appendChild(svgel);
+    }
+
+    // Each tab and corollary starts with the book's diagram, if that is turned
+    // on. After the reader has moved something, the two no longer match.
+    function subessayLaunch_definedInLemma_after_model_upcreate() {
+        if (!stdMod.bookPicture.hasImage) return;
+        if (rg.isMovedByReader) {
+            sDomF.hideBookPicture();
+        } else {
+            sDomF.showBookPicture();
         }
     }
-    var pointsAreOn = POINTS_BCDE_ARE_ACTIVE &&
-                        amode.logic_phase === 'proof';
-    ['B', 'C', 'D', 'E'].forEach( id => {
-            let rgX = rg[ id ];
-            if( has(rgX, 'svgel' )){
-                rgX.svgel.setAttribute( 'r', pointsAreOn ? '6' : '4' );
-                rgX.svgel.style[ 'fill' ] = pointsAreOn ?
-                '#cccccc' : sDomF.getFixedColor( 'bodyColor' );// TODO: check
-            //} else {
-                //todo why is this?
-                //c cc( rgX.pname + ' svg is missed in media-model.js' );
-            }
-            if( POINTS_BCDE_ARE_ACTIVE ) {
-                rg[ id + 'title' ].textContent =
-                    pointsAreOn ? 'show next move' : '';
-            }
-    });
-    //----------------------------------------------------
-    // \\// shows next move of the proof
-    //----------------------------------------------------
-    if(!haz( fconf, 'RESEARCH' )){
-        //exists in popular ver:
-        rg['main-legend'].tb.corollary.style.display =
-           ( amode.logic_phase === 'corollary' && amode.subessay === 'cor-1' ) ?
-           'table' : 'none';
-    }
-    ssF.mediaModelInitialized = true;
-}
-
-function pathDelays2forceDraggers (){
-    ['B','C','D','E','F'].forEach( (pname, ix) => {
-        let decEnd = rg.C.decEnd+(ix+10)*4;
-        let decStart = rg.C.decStart+ix*4;
-        let nam0 = 'VV'+ix;
-        let nam1 = 'VVV'+ix;
-        let doPaintPname = false;
-        Object.assign( rg[ nam0 ], {
-            decStart    : 111111111,
-            decEnd,
-            doPaintPname,
-        });
-        Object.assign( rg[ nam1 ], {
-            decStart    : 111111111,
-            decEnd,
-            doPaintPname,
-        });
-    });
-}
-
-function putInFront(...items) {
-	for (const item of items) {
-		const svg = item.svgel;
-		const parent = svg.parentNode;
-		svg.remove();
-		parent.appendChild(svg);
-	}
-}
-
-function putInBack(...items) {
-	for (const item of items) {
-		const svg = item.svgel;
-		const parent = svg.parentNode;
-		svg.remove();
-		parent.insertBefore(svg, parent.firstChild);
-	}
-}
-
-function media_upcreate___after_basic (){
-    ///todm this fixes refreshment of green free Kepler triangles
-    ///when media scales,
-    eachprop( stdMod.decor, (dec,pname) => {
-        if( !dec.isPoint && dec.pivotNames.length !== 2 ) {
-            dec.poly_2_updatedPolyPos8undisplay();
-        }
-    });
-
-    ///this is a way around canonical config:
-    ///placing svg shapes on top of configured z order,
-    if( !zorderFixed ) {
-		putInFront(rg['S']);
-		putInBack(rg['Bc']);
-
-        ///path
-        const path = rg.path.pos;
-        path.forEach( (pt, pix) => {
-            if( !pix ) return;
-            putInFront(rg[ 'force-' + (pix - 1) + '-applied']);
-        });
-
-        ///put handler kernels over vector tips
-        ['B','C','D','E','F'].forEach( (pname, ix) => {
-			putInFront(rg[pname]); // force vector bases
-			putInFront(rg['VVV'+ix+'-kernel']); // force draggers
-        });
-
-        zorderFixed = true;
-    }
-}
 })();

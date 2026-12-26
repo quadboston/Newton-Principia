@@ -21,9 +21,9 @@ opposite angles ¦A¦¦ and P, and if the sides AQ and AS, indefinitely produced
 ¦CA BA¦of one of these angles¦¦ meet the ¦ellipse¦said conic¦¦ in B and C, and if from the meeting
 points B and C two straight lines BD and CD are drawn to any fifth point ¦D¦¦ 
 of ¦ellipse¦the conic¦¦, meeting the other two indefinitely produced sides PS and PQ of the 
-paralellogram in T and R; then PR and PT, the parts cut off from the sides, will 
+parallelogram in T and R; then PR and PT, the parts cut off from the sides, will 
 always be to each other in a given ratio. And conversely, if the ¦key-parts¦parts¦¦ which are 
-cut off to each other in a given ratio, the point ¦D¦¦ will touch ¦ellipse¦a conic¦¦ passing 
+cut off are to each other in a given ratio, the point ¦D¦¦ will touch ¦ellipse¦a conic¦¦ passing 
 through the four points ¦A¦¦, B, C, and P.
 <br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 485.</div>
@@ -47,10 +47,10 @@ at H, ¦I¦¦, and G, while the second
 (DE) is parallel to AC and meets 
 PC, PS, and AB at F, K, and ¦E¦¦; 
 then (by lem. 17) the rectangle 
-DE × DF will be to rectangle 
+DE × DF will be to the rectangle 
 DG × DH in a given ratio. But 
 PQ is to DE (or IQ) as PB to 
-HB and thus PT to DH; and by alternation [or alternando] PQ is to PT 
+HB and thus as PT to DH; and by alternation [or alternando] PQ is to PT 
 as DE to DH. Additionally, PR is to DF as RC to DC and hence as (IG 
 or) PS to DG; and by alternation [or alternando] PR is to PS as DF to DG;
 and when the ratios are combined, the rectangle PQ × PR comes to be to the 
@@ -72,9 +72,9 @@ of PR to PT is given. &nbsp;&nbsp; Q.E.D.
 *..*
 But if PR and PT are supposed in a given ratio to each other, 
 then on working backward with a similar argument, it will follow that the 
-retangle DE × DF is to the rectangle DG × DH in a given ratio and 
+rectangle DE × DF is to the rectangle DG × DH in a given ratio and 
 consequently that point ¦D¦¦ (by lem. 18) lies in a conic passing through points 
-¦A¦¦, B, C and P. &nbsp;&nbsp; Q.E.D.
+¦A¦¦, B, C, and P. &nbsp;&nbsp; Q.E.D.
 <br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 486.</div>
 
@@ -93,6 +93,8 @@ on PT in the ratio to P𝑟 which PT has to PR, B𝑡 will be a tangent of the
 ¦ellipse¦conic¦¦ at point B. For conceive of point ¦D¦¦ as coming together with point B
 in such a way that, as chord BD vanishes, BT becomes a tangent; then CD
 and BT will coincide with CB and B𝑡.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 486.</div>
 
 
 
@@ -107,6 +109,8 @@ And vice versa, if Bt is a tangent and BD and CD meet
 in any point ¦D¦¦ of the ¦ellipse¦conic¦¦, PR will be to PT as P𝑟 to P𝑡. And conversely,
 if PR is to PT as P𝑟 to P𝑡, BD and CD will meet in some point ¦D¦¦ of the
 ¦ellipse¦conic¦¦.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 486.</div>
 
 
 
@@ -122,3 +126,5 @@ four points. For, if it can be done, let two conics pass through five points ¦A
 B, C, P, and O, and let the straight line BD cut these conics in points ¦D¦¦ and
 d, and let the straight line C𝑑 cut PQ in q. Then PR is to PT as P𝑞 to PT;
 hence PR and P𝑞 are equal to each other, contrary to the hypothesis.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 486.</div>

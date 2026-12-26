@@ -1,124 +1,51 @@
-( function() {
-    var {
-        $$, sDomF, stdMod, rg, toreg,
-    } = window.b$l.apptree({
-        stdModExportList : {
-            upcreate_mainLegend,
-            create_digital_legend,
-        },
-    });
-    var clustersToUpdate = {};
-    var clustersToUpdate_claim = {};
-    var clustersToUpdate_corollary = {};
+// The table of corollary 1: the velocity is inversely as the perpendicular
+// from S to the tangent, so their product stays the same. Proposition 2 has
+// no table.
+(function () {
+    const {
+        $$, sDomF, mat, amode, fconf, stdMod, rg, toreg,
+    } = window.b$l.apptree({ stdModExportList: { createsLegend, updatesLegend } });
+    const valueCells = {};
+    let table;
     return;
 
 
-    ///this function is called from common-application-library,
-    ///from full-app/dom/...
-    function create_digital_legend (){
-        var mlegend = toreg( 'main-legend' )();
-        createTables( mlegend );
+    // called by the shared code when the page loads
+    function createsLegend() {
+        const legend = toreg('main-legend');
+        if (fconf.sappId === 'b1sec2prop2') return;
+        table = $$.create('table')
+            .addClass('main-legend corollary')
+            .to(stdMod.legendRoot$)();
+        createsRow('speed', 'velocity');
+        createsRow('SP', 'perpendicular');
+        createsRow('vp', 'velocity × perpendicular');
+        // the page layout calls this before it makes room for the table
+        legend('corollary', { updatesTableDisplay: updateTableDisplay });
+        updateTableDisplay();
     }
 
-    //=========================================
-    // //\\ updates values during simulation
-    //      at this lemma, it is called from
-    //      slider;
-    //=========================================
-    function upcreate_mainLegend (){
-        var wwc = clustersToUpdate_corollary;
-        var stepIx = rg.stepIx.value;
-
-		// for corollary 1:
-        var speed = rg.speeds.vect[stepIx-1];
-        if( speed ) {
-            var vx = speed[0].toFixed(3);
-            var vy = speed[1].toFixed(3);
-            var velocity = Math.sqrt( vx*vx + vy*vy ).toFixed(3);
-        }
-        wwc.speed.innerHTML = velocity;
-        let perpendicular = rg.P.p.abs;
-        wwc.SP.innerHTML = perpendicular.toFixed(3);
-        wwc.vp.innerHTML = (perpendicular*velocity).toFixed(2);
-    }
-    //=========================================
-    // \\// updates values during simulation
-    //=========================================
-    function createTables(mlegend ){
-        mlegend.tb = mlegend.tb || {};
-        var tb = mlegend.tb.proof = $$
-            .c('table')
-            .cls( 'main-legend proof' )
-            .to( stdMod.legendRoot$ )
-            ();
-
-        var row = $$.c('tr')
-            .addClass('tostroke')
-            .to(tb)();
-
-        //-----------------------------------------------------
-        // //\\ corollary 1
-        //-----------------------------------------------------
-        var tbc = mlegend.tb.corollary = $$
-            .c('table')
-            .cls( 'main-legend corollary' )
-            .to( stdMod.legendRoot$ )
-            ();
-
-        var row = $$.c('tr')
-            .addClass('tostroke')
-            .to(tbc)();
-        makeCl( row, 'speed', 'velocity', 'corollary' );
-        var row = $$.c('tr')
-            .addClass('tostroke')
-            .to(tbc)();
-        makeCl( row, 'SP', 'perpendicular', 'corollary' );
-        var row = $$.c('tr')
-            .addClass('tostroke')
-            .to(tbc)();
-        var row = $$.c('tr')
-            .addClass('tostroke')
-            .to(tbc)();
-        makeCl( row, 'vp', 'velocity × perpendicular', 'corollary' );
-        //-----------------------------------------------------
-        // \\// corollary 1
-        //=====================================================
+    // topicId: the topic with which the row is highlighted
+    function createsRow(topicId, caption) {
+        const row = $$.create('tr').addClass('tostroke').to(table)();
+        const cssClass = 'tostroke tocolor tobold tp-' + sDomF.toCssIdentifier(topicId);
+        $$.create('td').html(caption).addClass(cssClass).to(row);
+        valueCells[topicId] = $$.create('td').addClass('value ' + cssClass).to(row)();
     }
 
-    //=========================================
-    //
-    //=========================================
-    ///Makes:  magnitude's cluster in table,
-    ///Effect: represents magnitude in html-table-row in
-    ///        form "mname = mvalue",
-    ///Input:  mname = magnitude name, just an ID of a cell and
-    ///        tip for the css-class
-    function makeCl( row, mname, mcaption, table_logic_phase )
-    {
-        var cssName = sDomF.toCssIdentifier( mname );
+    function updatesLegend() {
+        if (!table) return;
+        const [vx, vy] = rg.solution.speeds[rg.stepsDone - 1].map(v => v.toFixed(3));
+        const velocity = Math.sqrt(vx * vx + vy * vy).toFixed(3);
+        const perpendicular = mat.p1_to_p2(rg.S.pos, rg.P.pos).abs;
+        valueCells.speed.innerHTML = velocity;
+        valueCells.SP.innerHTML = perpendicular.toFixed(3);
+        valueCells.vp.innerHTML = (perpendicular * velocity).toFixed(2);
+        updateTableDisplay();
+    }
 
-        if( mcaption !== ']no caption[' ) {
-            var c$ = $$.c('td')
-                       .html( mcaption||mname )
-                       .addClass('tostroke tocolor tobold tp-' + cssName)
-                       .to(row);
-        }
-
-        var c$ = $$.c('td')
-                   .cls('value')
-                   .cls('tostroke tocolor tobold tp-'+cssName)
-                   .to(row);
-        switch ( table_logic_phase ) {
-            case 'claim':
-                clustersToUpdate_claim[mname] = c$();
-                break;
-            case 'corollary':
-                clustersToUpdate_corollary[mname] = c$();
-                break;
-            default:
-                clustersToUpdate[mname] = c$();
-                break;
-        }
-        return c$;
+    function updateTableDisplay() {
+        const isShown = amode.logic_phase === 'corollary' && amode.subessay === 'cor-1';
+        table.style.display = isShown ? 'table' : 'none';
     }
 })();

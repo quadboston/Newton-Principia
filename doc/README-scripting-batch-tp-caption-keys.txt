@@ -15,7 +15,7 @@ EXAMPLE and INSTRUCTIONS
     global effect on all lemma's essays.
     Meta parsing is a text preporcessor.
     Meta parsing spawns key-phrases by finding "caption-key" in texts.
-            (for depth, see JS-source code in FR-II-dom8css---lib.js
+            (for depth, see JS-source code in src/base/parser/topic-links.js
                    //these subs are the KINGs of processing the Book:
                    //  insertDelayedBatch( fragBody_raw )
                    //fragBody_raw = UTF-string of minimal(i.e. atomic)

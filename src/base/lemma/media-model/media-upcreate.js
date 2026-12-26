@@ -1,145 +1,87 @@
-(function(){
-const { ns, sn, haz, haff, $$, eachprop,
-        sconf, ssF, ssD, sDomN, sDomF, amode, stdMod, rg, exegs, } =
-      window.b$l.apptree({ ssFExportList : {
+// Draws the diagram, or updates it, when the model or the view changes.
+(function () {
+    const {
+        ns, haz, eachprop,
+        sconf, ssF, sDomF, amode, stdMod, rg, essays,
+    } = window.b$l.apptree({
+        ssFExportList: {
             media_upcreate_generic,
+            updatesSubessay,
         },
     });
     return;
 
 
-    //=========================================================
-    // //\\ updater helper
-    //      - runs every time model changes
-    //=========================================================
-    ///overrides lemma's stdMod.media_upcreate if missed,
-    ///how? media_upcreate prevales when finalizing lemma in
-    ///init_sapp: if lemma does not provide the latter, then
-    ///this function takes over:
-    function media_upcreate_generic()
-    {
-        // called 3x on page load (more in L2, L3, L4...?)
-
-        if( haz( stdMod, 'media_update_is_forbidden' ) ) return;
+    // This is stdMod.media_upcreate, unless the page has its own
+    // (see init-sapp.js). A page adds its own drawing with the functions
+    // stdMod.media_upcreate___before_basic,
+    // stdMod.media_upcreate___part_of_medupcr_basic (after lines, before points)
+    // and stdMod.media_upcreate___after_basic.
+    function media_upcreate_generic() {
         // letters stay hidden while the book's diagram is shown;
         // a lemma's media_upcreate___before_basic may override this
-        rg.allLettersAreHidden = !rg.detected_user_interaction_effect_DONE;
-        haff( stdMod, 'media_upcreate___before_basic' );
+        rg.allLettersAreHidden = !rg.isModelRevealed;
+        stdMod.media_upcreate___before_basic?.();
 
-        var subessayId = ns.getSubessayIdFromURL(); // returns 0 if none
+        updatesSubessay();
+        ssF.toogle_detectablilitySliderPoints4Tools();
 
-        //:updates subessay menu
-        var exAspect = exegs[ amode.logic_phase ][ amode.aspect ];
-        if ( subessayId && haz(exAspect.subessay2subexeg, subessayId )) {
-            // selected subessay persists when toggling tabs
-            amode.subessay = subessayId;
-        }
-        // ensure url is correct and consist with amode
-        if (subessayId !== amode.subessay) {
-            const param = `subessayId=${amode.subessay}`;
-            var url = window.location.href;
-            if (url.includes('subessayId=')) {
-                // Replace existing subessayId value (stop at next comma or end)
-                url = url.replace(/subessayId=[^,]*/g, param);
-            } else {
-                // Append with a comma separator (avoid double comma)
-                url = url.endsWith(',') ? url + param : url + ',' + param;
-            }
-            window.history.replaceState({}, '', url);
-        }
-        var subexeg = exAspect.subessay2subexeg[ amode.subessay ];
-        sDomF.addsChosenCSSCls_to_subessay8menuSubitem({ exAspect, subexeg })
+        // lines need the media positions of their ends
+        eachprop(sconf.pname2point, (pos, pname) => {
+            rg[pname].medpos = ssF.modelToMedia(rg[pname].pos);
+        });
+        sconf.linesArray.forEach(namedConf => {
+            const [[name, lineConf]] = Object.entries(namedConf);
+            ssF.drawsConfiguredLine(name, lineConf);
+        });
+        stdMod.media_upcreate___part_of_medupcr_basic?.();
+        ssF.drawsPoints();
 
-        ssF.toogle_detectablilitySliderPoints4Tools();//"optional"
-        {
-            ////preliminary setting for painting lines,
-            ////no points painting at this moment,
-            eachprop( sconf.pname2point, (point,pname) => {
-                var pointRg = rg[ pname ];
-                pointRg.medpos = ssF.mod2inn( pointRg.pos, );
-            });
-        }
-
-        ///paints default curve if no custom exists
-        if(
-            haz( ssD, 'repoConf' ) &&
-            !ns.h( ssD.repoConf, 'customFunction' )
-        ) {
-            ssF.paintsCurve({
-                    mmedia          : stdMod.mmedia,
-                    fun             : ssD.repoConf[0].fun,
-                    pointsName      : ns.haz( ssD.repoConf[0], 'pointsName' ) || 'AB',
-                    rgName          : ns.haz( ssD.repoConf[0], 'rgName' ),
-                    addedCssClass   : ns.haz( ssD.repoConf[0], 'addedCssClass' ),
-                    pointA          : ns.haz( ssD.repoConf[0], 'pointA' ),
-                    pointB          : ns.haz( ssD.repoConf[0], 'pointB' ),
-                    addToStepCount  : 1,
-            });
-        }
-
-        //=============================================
-        // //\\ upcreates lines
-        var linesArray = ns.haz( sconf, 'linesArray' );
-
-        ///*********************************************
-        ///don't do both lines and linesArray in config
-        ///if this is done, lines will be ignored
-        ///*********************************************
-        if( linesArray ) {
-            linesArray.forEach( (lineConf) => {
-                    var lname   = Object.keys( lineConf )[0];
-                    lineAttr    = lineConf[ lname ];
-                    if( !lineAttr.zOrderAfter ) {
-                        ssF.str2line( lname, null, lineAttr );
-                    }
-            });
-        } else {
-            ns.eachprop( sconf.lines, (lineAttr,lname) => {
-                if( !lineAttr.zOrderAfter ) {
-                    ssF.str2line( lname, null, lineAttr );
-                }
-            });
-        }
-        // \\// upcreates lines
-        //=============================================
-
-        haff( stdMod, 'media_upcreate___part_of_medupcr_basic' );
-        //sunday service: start here:
-
-        //appar. for preemptive svg-position. and z-order,
-        //if( !p2p ) return;
-        ssF.doPaintPoints();
-
-        if( ssF.mediaModelInitialized ) {
-            //dragWraps.forEach
+        if (ssF.mediaModelInitialized) {
             stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
         }
-        
-        //**************************************************
-        // //\\ note, former lemmas
-        //**************************************************
-        // may have create_digital_legend
-        //ini ssF, so thet skip this block
-        if( ns.h( stdMod, 'create_digital_legend' ) ) {
-            var tlegend = ns.haz( rg[ 'main-legend' ], amode.logic_phase );
-            if( ns.h( stdMod, 'upcreate_mainLegend' ) ){
-                ///above lines do create legend for all theoreons, this line
-                ///shows only for one:
-                stdMod.upcreate_mainLegend();
-            } else if( tlegend ) {
-                tlegend.upcreate_mainLegend();
-            } else {
-                ns.haf( ssF, 'upcreate_mainLegend' );
-            }
-        }
-        //**************************************************
-        // \\// note, former lemmas
-        //**************************************************
+        updatesLegend();
 
-        haff( stdMod, 'media_upcreate___after_basic' );
+        stdMod.media_upcreate___after_basic?.();
         ssF.mediaModelInitialized = true;
     }
-    //=========================================================
-    // \\// updater helper
-    //=========================================================
+
+
+    // brings the chosen subessay, the URL and the subessay menu in step
+    function updatesSubessay() {
+        const essay = essays[amode.logic_phase][amode.aspect];
+        const idInUrl = ns.getSubessayIdFromURL(); // 0 if none
+        // the subessay in the URL stays chosen when the user switches tabs
+        if (idInUrl && haz(essay.subessaysById, idInUrl)) {
+            amode.subessay = idInUrl;
+        }
+        if (idInUrl !== amode.subessay) {
+            writesSubessayToUrl(amode.subessay);
+        }
+        const subessay = essay.subessaysById[amode.subessay];
+        sDomF.markChosenSubessay({ essay, subessay });
+    }
+
+    // the URL's parameters are separated by commas
+    function writesSubessayToUrl(subessayId) {
+        const param = `subessayId=${subessayId}`;
+        let url = window.location.href;
+        if (url.includes('subessayId=')) {
+            url = url.replace(/subessayId=[^,]*/g, param);
+        } else {
+            url += (url.endsWith(',') ? '' : ',') + param;
+        }
+        window.history.replaceState({}, '', url);
+    }
+
+
+    // Updates the legend of a page which registered it with stdMod.
+    // Other pages update theirs from their own code.
+    function updatesLegend() {
+        if (haz(stdMod, 'updatesLegend')) {
+            stdMod.updatesLegend();
+        } else {
+            haz(rg['main-legend'], amode.logic_phase)?.updatesLegend();
+        }
+    }
 })();

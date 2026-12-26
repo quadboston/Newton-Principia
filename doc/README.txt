@@ -5,25 +5,25 @@ Often used variables.
 ********************************************
 
 
-//possibly redundant constants
-ns.APP_NAME = 'b$l';
-cssp = ns.CSS_PREFIX = bsl //used in CSS names to secure their separation from other vendors
+cssp = 'bsl' //used in CSS names to secure their separation from other vendors
 
-//Top application object. No application objects are outside of it.
-//In other words, top application namespace.
-ns = window[ APP_NAME ]
+ns = window.b$l
+     Top application object. No application objects are outside of it.
+     In other words, top application namespace.
      should be used rarely to avoid name conflicts,
      do use or create sub-namespaces returned/imported by window.b$l.apptree
 
 $$ - This is a home made jquery. Once there was a client who forbade using jquery. Because of it is hard to use dom objects directly, this object wraps basic calls to dom.
-     It is constructed in file ns.js.
+     It is constructed in file src/vendor/bsl/core/dom.js.
 
-sn - handy function, sn( string, object, default ) returns 
-        a) object[ string ] if it does exist,
-        b) othewise, assigns to object[ string ] = default and returns it,
-           if optional default is omitted, then default={} is used.
+These handy functions are explained in src/vendor/bsl/core/namespace.js:
+sn( string, object, default ) - gets object[ string ], creating it if it's missing;
         main purpose of this function is make extension of namespaces independent on
         module execution order in index.html, ajax calls, and function calls.
+haz( object, string ) - gets own property of an object which may be missing
+has( object, string ) - tells if that property is defined
+nspaste( target, source ) - copies properties at every depth
+eachprop( object, callback ) - calls callback for each property
 
 These names are remnants of original overengineering:
 fconf - "full config", namespace for full-application,
@@ -32,22 +32,6 @@ sconf - "subapplication config", namespace for lemma,
 
 //they are storages of configuration: fconf, full config is intended for framework switches,
 //sconf - for lemma; just to ease name conflicts;
-
-haff - conveniece function, for example
-    see comment in ns.js
-        ///If prop exist, executes it as a function with empty args, and
-        ///               returns function's return.
-        ///Otherwise,     returns 'undefined' value.
-        function haff( obj, property ) {
-similar idea have functions
-    ns.hae = hae;
-    ns.haf = haf;
-    ns.hafa = hafa;
-    ns.hafb = hafb;
-    ns.haff = haff;
-    ns.hafff = hafff;
-    ...
-
 
 sDomF, sDomN, - additional namespaces for lemma model; F stands for functions, N stands for data
 ssF, ssD, - the same for them; possibly redundant constructs;
@@ -68,14 +52,12 @@ correcspondingly in code. These string are keys in Book-text segments in form:
 ...
 
 
-exegs - array of compiled essays of lemma
-//its structure is seen from the following itetrator:
-//==============================================
-// //\\ sapwns script-embedded-in-text to html
-//==============================================
-eachprop( exegs, ( logic_phaseAspects, logic_phase_id ) => {
-    eachprop( logic_phaseAspects, ( exAspect, aspect_id ) => {
-        exAspect.subexegs.forEach( ( subexeg, exegId ) => {
+essays - compiled essays of lemma, built in src/base/parser/load-essays.js:
+essays[ logic_phase_id ][ aspect_id ] = {
+    subessays        - array of { id, header, script, ... }
+    subessaysById    - the same subessays by id
+    defaultSubessay
+}
 
 
 
@@ -103,36 +85,22 @@ lemma-main-menu
 aspect-menu submenu: subessays - vertical
 
 ********************************************
-menu-dom-structure
-    fapp.fappRoot$.addClass( 'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect );
-        sDomN.essaionsRoot$ = $$.div().cls( bsl-text-widget leftside-menuholder )
-            leftSide_menuRotator$ = $$.dct( 'left-side-menu-rotator', ||| made in build_menu_top_leafs_placeholders()
-                sDomN.teafs$[ mcat_id ] = $$.dct( 'menu-teaf ' + mcat_id, ||| build_menu_top_leafs_placeholders()
-                    var teaf$ = sDomN.teafs$[ mcat_id ];
-                    //------------------------------------
-                    // shuttle
-                    //------------------------------------
-                    decorationsContainer$ = $$.dct( 'tleaf-decorations-container',   ||| build_teaf__localfun( mcat_id, subcatsMenu,
-                         decorOfShuttle$ = $$.dc( 'shuttle shape' )
-                         /// subcatsMenu.list.forEach( function( mitem, mitemIx ) {
-                         //leafRk.itemShadow$ = $$.dct( 'shadow shape', ||| make_menu_leaf__onceLocFun()
-                    li$ = leafRk.li$ = $$.dct( 'shape litem',   ||| make_menu_leaf__onceLocFun()
-                            .e('click', function( event ) {}
-                            .ch([
-                                $$
-                                    .dc( 'caption' )
-                                    .ch( 
-                                        [   videoPlaceholder$,
-                                            leafRk.mItemCaptionHtml$ = $$.span().html( caption )
-                                        ]
-                                    )
-                            ]);    
+menu-dom-structure (made in src/base/dom/tabs.js)
+    fapp.fappRoot$              'logic_phase--' + amode.logic_phase + ' aspect--' + amode.aspect
+        sDomN.essayPane$        'bsl-text-widget leftside-menuholder'
+            rotator$            'left-side-menu-rotator', holds the aspect group
+                sDomN.tabGroups$[ groupId ]     'menu-teaf ' + groupId   ||| createTabGroups()
+                    tab.shuttle$                'litem shuttle'          ||| createTabs()
+                    decoration$                 'decorated litem'        ||| createTab()
+                    tab.dom$                    'litem'                  ||| createTab()
+                        'caption'
+                            spacer$, tab.caption$
 CSS classes tree:
-    bsl-text-widget leftside-menuholder                         
+    bsl-text-widget leftside-menuholder
         left-side-menu-rotator
-            'menu-teaf ' + mcat_id
-                tleaf-decorations-container
-                    'shadow shape'
+            'menu-teaf ' + groupId
+                'litem shuttle'
+                'decorated litem'
                 'litem'
                     'caption'
 ********************************************
@@ -148,7 +116,7 @@ Lemma can have few study-models (submodels),
     default submodel is "common"
 
 topic-engine-css
-    <script src="src/base/parser/topics-media-glocss.js"></script>
+    <script src="src/base/parser/topic-css.js"></script>
 
 
 ********************************************

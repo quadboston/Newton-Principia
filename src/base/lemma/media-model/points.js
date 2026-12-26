@@ -1,310 +1,180 @@
-( function() {
-    var {
-        sn, $$, nsmethods, haz, has, han, nssvg,
-        sconf, sDomF, ssF, lowtpid_2_glocss8anchorRack, rg, toreg,
+// Points: registers them, and draws them as svg circles with letters.
+//
+// Some of the properties of a registered point, rg[pname]:
+//   pos              position in the model
+//   medpos           position in the media (see coordinates.js)
+//   unscalable       stays in place when the user zooms the diagram
+//   undisplay        hides the point and its letter
+//   undisplayAlways  hides the point whatever the other properties say
+//   displayAlways    shows the point and its letter in spite of undisplay
+// expands-conf.js fills them in from the page's settings.
+(function () {
+    const {
+        sn, $$, haz, has, nssvg,
+        sconf, sDomF, ssF, topicStyles, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
-        ssFExportList :
-        {
-            pos2pointy,
-            doPaintPoints,
-            doPaintLetter8kernel,
+        ssFExportList: {
+            registersPoint,
+            drawsPoint,
+            drawsPoints,
         },
     });
-    var ix2origPoint = sn( 'ix2origPoint', sconf, [] );
-    //unlucky name: must be aka ssF.rgPos2svgPoint
-    ssF.rgPos2rgMedia = pos2pointy; //modifies svg-dom, more sensible alias
-    var ownProp = Object.prototype.hasOwnProperty;
     return;
 
 
-    //==============================================
-    // //\\ Adds DOM and decorations to pointRack
-    //      creates or modifies svg-dom
-    //==============================================
-    ///Input:
-    ///       required
-    ///         pName - name of rg-namespace-rack
-    ///         rg[ pName ].pos - must exist
-    ///       optional:
-    ///         attrs, 'tpclass',
-    ///         haz( pt, 'svgel' )
-    ///         attrs: see below: //optional attrs
-    ///Does:  main thing is adding coordinates converted
-    ///       from model space to media-space
-    ///       pt.medpos = //mod 2 inn//
-    ///Twins: doPaintLetter8kernel( pname )
-    ///       which does more work for this function
-    ///Returns: rg[ pName ]
-    function pos2pointy( pName, attrs, )
-    {
-        attrs = attrs || {};
-        var pt = rg[ pName ];
-
-        //if points are flagged as 'unscalable', then
-        //they are immune to scaling when user scales diagram with mouse
-        pt.medpos = haz( pt, 'unscalable' ) ? ssF.mod2inn_original( pt.pos, ) :
-                                              ssF.mod2inn( pt.pos, );
-        var dressed = ownProp.call( pt, 'pointIsAlreadyDressed' );
-        if( !dressed ) {
-
-            ////long, initial version of pos2pointy
-            var tpclass = nsmethods.toCssIdentifier(
-                          ( haz( attrs, 'tpclass' ) ) || pName
-            );
-            var cssClass = has( attrs, 'cssClass' ) ? attrs['cssClass'] + ' ' :  '';
-            if( has( pt, 'classmark' ) ){
-                cssClass += pt.classmark + ' ';
-            }
-            pt.pname                = pName;
-            //optional attrs
-            pt.stroke               = haz( pt, 'stroke' ) ||
-                                      han( attrs, 'stroke', sDomF.getFixedColor( tpclass ) );
-            pt.fill                 = haz( pt, 'fill' ) ||
-                                      han( attrs, 'fill', sDomF.getFixedColor( tpclass ) );
-            pt.initialStrokeWidth   = han( attrs, 'stroke-width', 0 );
-            pt.initialR             = han( pt, 'initialR', han( attrs, 'r', 4 ) );
-            pt.media                = stdMod.mmedia;
-            pt.svgel                = null;
-
-            var argsvg = {
-                svgel   : pt.svgel,
-                parent  : pt.media,
-                type    : 'circle',
-                'stroke-width' : pt.initialStrokeWidth * sconf.thickness,
-                cx : pt.medpos[0],
-                cy : pt.medpos[1],
-                r  : pt.initialR * sconf.thickness,
-                style : haz(pt, 'style'),
-            };
-
-            ///shapes without pName presribed in Topics do
-            ///paint colors in own attributes
-            var low_tpID = nsmethods.toCssIdentifier( pName );
-            var tpactive = haz( lowtpid_2_glocss8anchorRack, low_tpID );
-            if( !tpactive ) {
-                argsvg.fill = pt.fill;
-                argsvg.stroke = pt.stroke;
-            };
-            pt.svgel = nssvg.u( argsvg );
-            var svgel$ = pt.svgel$ = $$.$( pt.svgel );
-
-            //todm patch which overrides tp-opacity model for points only,
-            //but patches only for lemmas covered with this subroutine and this patch,
-            svgel$().style[ 'fill-opacity' ] = '1';
-            var finalTp = haz( pt, 'notp' ) ? 'notp' : 'tp';
-            var wwClass = cssClass + finalTp + '-' +  tpclass;
-            pt.svgel.setAttributeNS( null, 'class', wwClass );
-
-            ///this thing is static yet
-            /*
-            //fails
-            if( has( pt, 'title' ) ) {;
-                svgel$.ch( $$.c( 'title' ).html( pt.title ) );
-                //svgel$.e( 'mouseover',
-            }
-            */
-
+    // Registers a point of the diagram at the model position pos.
+    // The position array of an already registered point stays the same
+    // array and gets the new values, since other code may share it.
+    function registersPoint({ pname, pos }) {
+        const point = toreg(pname)();
+        point.pname = pname;
+        if (haz(point, 'pos')) {
+            point.pos[0] = pos[0];
+            point.pos[1] = pos[1];
         } else {
-            ////optimized, updating version of pos2pointy
-            var svgel= pt.svgel;
-            svgel.setAttributeNS( null, 'stroke-width',
-                                  pt.initialStrokeWidth * sconf.thickness );
-            svgel.setAttributeNS( null, 'cx', pt.medpos[0] );
-            svgel.setAttributeNS( null, 'cy', pt.medpos[1] );
-            svgel.setAttributeNS( null, 'r', pt.initialR * sconf.thickness );
+            point.pos = pos;
         }
-
-
-        //*****************************************************
-        // todm: get rid of this
-        //
-        // this will got rid automatically as soon as
-        // lemmas do stop using  pt.pointWrap
-        //       possibly only one offender left: theorem1,
-        //
-        var pointWrap = haz( pt, 'pointWrap' );
-        //*****************************************************
-        if( has( pt, 'undisplayAlways' ) ){
-            //good but may be corrupts legacy lemmas
-            //pt.undisplay = true; //fixes hiding of letters
-            pt.svgel$.toggleClass( 'undisplay', pt.undisplayAlways );
-        } else {
-            pt.svgel$.toggleClass( 'undisplay',
-                             !haz( pt, 'displayAlways' ) && haz( pt, 'undisplay' )
-            );
-        }
-        pt.pointIsAlreadyDressed = true;
-        return pt;
-    }
-    //==============================================
-    // \\// Adds DOM and decorations to pointRack
-    //==============================================
-
-
-
-
-
-    ///-----------------------------------------------
-    /// paints latin letters for points
-    ///-----------------------------------------------
-    function doPaintLetter8kernel( pname, )
-    {
-        var rgX = rg[ pname ];
-        ///adds fake points over draggable points to
-        ///make white kernels drawn above lines
-        ///move_2_updates is a flag of point for being a draggee
-        if(
-            !haz( rgX, 'noKernel' ) &&
-            (
-                has( rgX, 'move_2_updates' ) || has( rgX, 'doWhiteKernel' )
-            )
-        ){
-            var fakeName = pname+'-kernel';
-            var wp = rg[pname].pos;
-            var rgXX = rg[ fakeName ];
-
-            //removes kernel visully if requested
-            var undisplay = haz( rg[pname], 'hideD8Dpoint' ) ||
-                            haz( rg[pname], 'undisplay' );
-
-            if( !has( rg, fakeName ) || !has( rg[fakeName], 'pos' ) ) {
-                ////...decorates for the first time and updates
-                var rgXX = toreg( fakeName )
-                    ( 'pos', [ wp[0], wp[1] ]  )
-                    ( 'undisplay', undisplay  )
-                    ();
-
-                if( haz( rg[pname], 'unscalable' ) ) {
-                    rgXX.unscalable = rg[pname].unscalable;
-                }
-                pos2pointy(
-                    fakeName,
-                    {
-                        //planned feature
-                        //'stroke'        : han( rgX, 'kernelStroke' , rgX.pcolor, ),
-
-                        'stroke'        : rgX.pcolor,
-
-                        'fill'          : 'white',
-                        //'stroke-width'  : 2,
-                        r               : han( rgX, 'initialR' , sconf.handleRadius ),
-                        tpclass         : '',
-                                          //pname +
-                                          //' tp-' + fakeName + //possibly new feature
-                                          //' tostroke hover-width'
-                    },
-                );
-            } else {
-                ////...updates
-                rgXX.pos[0] = wp[0];
-                rgXX.pos[1] = wp[1];
-                rgXX.undisplay = undisplay;
-                pos2pointy( fakeName, null, ); //updates
-            }
-        }
-        if( rgX.doPaintPname && rgX.caption !== '' ) {
-            var lpos = rgX.medpos.concat([]);
-            var lposX = rgX.letterOffsetX + rgX.medpos[0];
-            var lposY = rgX.letterOffsetY + rgX.medpos[1];
-
-            var strokeCol   = haz( rgX, 'letterColor' ) || rgX.pcolor || 'black';
-            var fillCol     = haz( rgX, 'letterColor' ) || rgX.pcolor || 'black';
-
-            var txtstyle = {
-                    'font-size' : rgX.fontSize.toFixed() + 'px',
-                    'line-height' : '1',
-                    stroke        : strokeCol, //fix
-                    fill          : fillCol,
-            };
-            var lposX_rounded = lposX.toFixed();
-            var lposY_rounded = lposY.toFixed();
-            rgX.pnameLabelsvg = nssvg.printText({
-                //tpclass         : '', //apparently non-used
-                text            : rgX.caption || pname,
-                //stroke          : strokeCol,
-                //fill            : fillCol,
-                "stroke-width"  : 1,
-                svgel           : rgX.pnameLabelsvg,
-                parent          : stdMod.mmedia,
-                x               : lposX_rounded + 'px',
-                y               : lposY_rounded + 'px',
-                style           : txtstyle,
-            });
-
-            //--------------------------------------------------------------------------
-            // //\\ textLineTurn can be applied ...
-            //      https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform
-            //--------------------------------------------------------------------------
-            var textLineTurn = haz( rgX, 'textLineTurn' );
-            if( textLineTurn ) {
-                rgX.pnameLabelsvg.setAttribute( 'transform', 'rotate(' +
-                     textLineTurn + ',' + lposX_rounded + ',' + lposY_rounded + ' )'
-                );
-            }
-            //--------------------------------------------------------------------------
-            // \\// textLineTurn can be applied ...
-            //--------------------------------------------------------------------------
-
-            let $$$svg = $$.$( rgX.pnameLabelsvg );
-            $$$svg.toggleClass(
-                'undisplay',
-                rgX.hideCaption ||
-                (
-                    !haz( rgX, 'displayAlways' ) &&
-                    (
-                        // messages, unlike letters, show before the user
-                        // interacts with the diagram
-                        ( haz( rg, 'allLettersAreHidden' ) &&
-                          !haz( rgX, 'showsWhileLettersHidden' ) ) ||
-                        haz( rgX, 'undisplay' )
-                    )
-                )
-            );
-
-            let txtclass = haz( rgX, 'classmark' );
-            if( txtclass ) {
-                $$$svg.addClass( txtclass );
-            }
-            //make tp - boldable all points labels:
-            $$$svg.addClass( 'tobold' );
-
-        } else {
-            ////bug fix: June 3, 2021
-            var wwSvg = haz( rgX, 'pnameLabelsvg' );
-            $$.$( wwSvg ).toggleClass( 'undisplay', true );
-        }
+        sn('pname2point', sconf)[pname] = point.pos;
+        point.medpos = ssF.modelToMedia(point.pos);
+        return point;
     }
 
 
-
-    //-------------------------------------------------
-    // //\\ adds to points their media position
-    //      and sets point's color
-    //-------------------------------------------------
-    function doPaintPoints()
-    {
-        var p2p = haz( sconf, 'pname2point' );
-        if( !p2p ) return;
-        if( ix2origPoint.length ) {
-            ////makes svg-z-order
-            ix2origPoint.forEach( op => {
-                var pname = haz( op, 'kName' );
-                if( !pname ) return;
-                ssF.rgPos2rgMedia( pname, sconf.pointDecoration, );
-                doPaintLetter8kernel( pname, );
-            });
-        } else {
-            ////legacy paint with no svg-z-order,
-            ////legacy preserves legacy projects,
-            Object.keys( p2p ).forEach( pname => {
-                ssF.rgPos2rgMedia( pname, sconf.pointDecoration, );
-                doPaintLetter8kernel( pname, );
-            });
-        }
+    // draws all points of the diagram, or updates them
+    function drawsPoints() {
+        Object.keys(sconf.pname2point).forEach(pname => {
+            const point = drawsPoint(pname, sconf.pointDecoration);
+            // draggable points have move_2_updates
+            if (has(point, 'move_2_updates') || has(point, 'doWhiteKernel')) {
+                drawsKernel(point);
+            }
+            drawsLetter(point);
+        });
     }
-    //-------------------------------------------------
-    // \\// adds to points their media position
-    //-------------------------------------------------
 
-}) ();
+
+    //==============================================
+    // //\\ circle
+    //==============================================
+    // Draws the registered point pname, or moves it to its current position.
+    // options, all optional, are used when the point is first drawn:
+    //   cssClass
+    //   tpclass         topic the point is highlighted with; by default, pname
+    //   stroke, fill    by default, the topic's color
+    //   'stroke-width'  by default, 0
+    //   r               radius; the point's own initialR comes first
+    function drawsPoint(pname, options = {}) {
+        const point = rg[pname];
+        point.medpos = haz(point, 'unscalable') ?
+            ssF.modelToUnzoomedMedia(point.pos) :
+            ssF.modelToMedia(point.pos);
+
+        if (haz(point, 'svgel')) {
+            point.svgel.setAttributeNS(null, 'cx', point.medpos[0]);
+            point.svgel.setAttributeNS(null, 'cy', point.medpos[1]);
+            point.svgel.setAttributeNS(null, 'r', point.initialR);
+        } else {
+            createsCircle(point, pname, options);
+        }
+
+        const isHidden = has(point, 'undisplayAlways') ?
+            point.undisplayAlways :
+            !haz(point, 'displayAlways') && haz(point, 'undisplay');
+        point.svgel$.toggleClass('undisplay', isHidden);
+        return point;
+    }
+
+    function createsCircle(point, pname, options) {
+        const topicId = sDomF.toCssIdentifier(options.tpclass || pname);
+        const topicColor = sDomF.getFixedColor(topicId);
+        point.pname = pname;
+        point.stroke = haz(point, 'stroke') || options.stroke || topicColor;
+        point.fill = haz(point, 'fill') || options.fill || topicColor;
+        point.initialR = haz(point, 'initialR') ?? options.r ?? 4;
+
+        const attributes = {
+            parent: stdMod.svgScene,
+            type: 'circle',
+            'stroke-width': options['stroke-width'] ?? 0,
+            cx: point.medpos[0],
+            cy: point.medpos[1],
+            r: point.initialR,
+            style: haz(point, 'style'),
+        };
+        // a point which is itself a topic gets its colors from css
+        if (!haz(topicStyles, sDomF.toCssIdentifier(pname))) {
+            attributes.fill = point.fill;
+            attributes.stroke = point.stroke;
+        }
+        point.svgel = nssvg.createsOrUpdates(attributes);
+        point.svgel$ = $$.wrap(point.svgel);
+
+        // points are opaque even if their topic is translucent
+        point.svgel.style['fill-opacity'] = '1';
+
+        const classes = [options.cssClass, haz(point, 'classmark'), 'tp-' + topicId];
+        point.svgel.setAttributeNS(null, 'class', classes.filter(Boolean).join(' '));
+    }
+
+    // Draws a white disc on top of the point. As points are drawn after
+    // lines, the disc also covers the ends of the lines which meet there.
+    function drawsKernel(point) {
+        const kernelName = point.pname + '-kernel';
+        const kernel = toreg(kernelName)();
+        kernel.pos = [point.pos[0], point.pos[1]];
+        kernel.unscalable = haz(point, 'unscalable');
+        kernel.undisplay = haz(point, 'hideD8Dpoint') || haz(point, 'undisplay');
+        drawsPoint(kernelName, {
+            stroke: point.pcolor,
+            fill: 'white',
+            r: point.initialR,
+        });
+    }
+    //==============================================
+    // \\// circle
+    //==============================================
+
+
+    //==============================================
+    // //\\ letter
+    //==============================================
+    function drawsLetter(point) {
+        if (!point.doPaintPname || point.caption === '') {
+            if (haz(point, 'pnameLabelsvg')) {
+                $$.wrap(point.pnameLabelsvg).addClass('undisplay');
+            }
+            return;
+        }
+
+        const color = haz(point, 'letterColor') || point.pcolor || 'black';
+        point.pnameLabelsvg = nssvg.printText({
+            text: point.caption || point.pname,
+            'stroke-width': 1,
+            svgel: point.pnameLabelsvg,
+            parent: stdMod.svgScene,
+            x: (point.medpos[0] + point.letterOffsetX).toFixed() + 'px',
+            y: (point.medpos[1] + point.letterOffsetY).toFixed() + 'px',
+            style: {
+                'font-size': point.fontSize.toFixed() + 'px',
+                'line-height': '1',
+                stroke: color,
+                fill: color,
+            },
+        });
+
+        // messages, unlike letters, show before the user
+        // interacts with the diagram
+        const waitsForUser = haz(rg, 'allLettersAreHidden') &&
+            !haz(point, 'showsWhileLettersHidden');
+        const isHidden = !haz(point, 'displayAlways') &&
+            (waitsForUser || haz(point, 'undisplay'));
+        $$.wrap(point.pnameLabelsvg)
+            .toggleClass('undisplay', isHidden)
+            .addClass(haz(point, 'classmark'))
+            .addClass('tobold');
+    }
+    //==============================================
+    // \\// letter
+    //==============================================
+})();

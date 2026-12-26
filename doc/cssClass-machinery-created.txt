@@ -9,7 +9,7 @@ Other changes should be formattings or minor fixes.
 
 1) implement cssClass control in core code:
 
-src/base/parser/LANDING-VI-exegs2frags.js - principal css. Hides all and unhides when parent and child-svg-shape classes do correlate.
+src/base/parser/essay-html.js - principal css. Hides all and unhides when parent and child-svg-shape classes do correlate.
 
 principal:
 src/base/lemma/study-model/subessay-amode-2-lemma.js  - for svg-scene to enable parent-child classes correlation in css for correct visiblity.
@@ -18,7 +18,7 @@ when user changes view inside lemma.
 improves spawning the property cssClass configured in sconf for lines and points: 
 rc/base/lemma/expands-conf.js - adds cssClass to registry of the line and point
 
-src/base/dom/create/simscene-svg-l2slider-legend.js - minor fix, competing class assignment removed
+src/base/dom/panes.js - minor fix, competing class assignment removed
 
 
 2) removes previous cssClass control (which did you like and which was the predecessor of the functionality) and which become a rubbish for now.

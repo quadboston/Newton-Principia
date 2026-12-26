@@ -1,12 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Newton Principia interactive models</title>
     <meta charset="utf-8">
+    <!-- page-head.js replaces the title and description on the other pages -->
+    <title>Newton’s Principia: interactive models</title>
+    <meta name="description" content="Interactive models of lemmas and propositions from Newton’s Principia. Drag points, step through the proofs, and see the limits in his geometry at work.">
+
+    <!-- how links to the site look on social media and in messages -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Newton’s Principia: interactive models">
+    <meta property="og:description" content="Interactive models of lemmas and propositions from Newton’s Principia. Drag points, step through the proofs, and see the limits in his geometry at work.">
+    <meta property="og:image" content="https://sciencehike.com/Newton-Principia/contents/img/landing-img.jpg">
+    <meta property="og:image:alt" content="Portrait of Newton">
+    <meta name="twitter:card" content="summary">
+
     <link rel="shortcut icon" href="contents/img/favicon.ico" type="image/x-icon">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-    <!-- 
+    <!--
     <link rel="stylesheet" href="https://use.typekit.net/tdy5xyj.css">
     -->
 
@@ -14,14 +25,17 @@
     <!-- //\\ vendor -->
 
     <!-- //\\ order of these first scripts is vital -->
-    <script src="src/vendor/bsl/core/ns.js"></script>
+    <script src="src/vendor/bsl/core/namespace.js"></script>
+    <script src="src/vendor/bsl/core/dom.js"></script>
+    <script src="src/vendor/bsl/core/css.js"></script>
+    <script src="src/vendor/bsl/core/url.js"></script>
     <script src="src/vendor/bsl/ns-tree.js"></script>
     <script src="src/base/lemma/registry.js"></script>
     <script src="src/base/app-tree.js"></script>
     <!-- user-options.js must precede home-page-conf.html.js -->
     <script src="contents/conf/user-options.js"></script>
     <script src="contents/conf/ui-constants.js"></script>
-	<script src="contents/conf/color-sets.js"></script>
+    <script src="contents/conf/color-sets.js"></script>
     <script src="contents/conf/full.conf.js"></script>
     <!-- \\// order of these first scripts is vital -->
 
@@ -35,31 +49,30 @@
     <script src="src/vendor/bsl/bezier/bezier-media.js"></script>
     <script src="src/vendor/bsl/bezier/bezier-integral.js"></script>
 
-    <script src="src/vendor/bsl/mat/mat.js"></script>
-    <script src="src/vendor/bsl/mat/matrix-base.js"></script>
+    <script src="src/vendor/bsl/mat/angles.js"></script>
+    <script src="src/vendor/bsl/mat/vectors-and-lines.js"></script>
     <script src="src/vendor/bsl/mat/matrix.js"></script>
-    <script src="src/vendor/bsl/mat/integral.js"></script>
-    <script src="src/vendor/bsl/mat/curve-integrals.js"></script>
-    <script src="src/vendor/bsl/mat/approximation.js"></script>
-    <script src="src/vendor/bsl/mat/geom-shapes.js"></script>
-    <script src="src/vendor/bsl/mat/functions.js"></script>
+    <script src="src/vendor/bsl/mat/polynomials.js"></script>
+    <script src="src/vendor/bsl/mat/newton-polynomial.js"></script>
+    <script src="src/vendor/bsl/mat/curve-length.js"></script>
+    <script src="src/vendor/bsl/mat/circles-and-ellipses.js"></script>
     <script src="src/vendor/bsl/mat/plane-curve-derivatives.js"></script>
     <script src="src/vendor/bsl/mat/conics.js"></script>
-    <script src="src/vendor/bsl/core/bsl-throttle.js"></script>
+    <script src="src/vendor/bsl/core/throttle.js"></script>
     <script src="src/vendor/bsl/core/colors.js"></script>
     <script src="src/vendor/bsl/core/svg.js"></script>
     <script src="src/vendor/bsl/core/load-scripts.js"></script>
     <script src="src/vendor/bsl/ajax/load-ajax-files.js"></script>
-    <script src="src/vendor/bsl/graph/draw-graph.js"></script>
-    <script src="src/vendor/bsl/graph/draw-graph-grid.js"></script>
-    <script src="src/vendor/bsl/graph/draw-graph-legend.js"></script>
+    <script src="src/vendor/bsl/graph/chart.js"></script>
+    <script src="src/vendor/bsl/graph/chart-grid.js"></script>
+    <script src="src/vendor/bsl/graph/chart-plots.js"></script>
     <script src="src/vendor/bsl/gui/local-content-trigger/trigger.js"></script>
     <!-- \\// vendor -->
 
 
     <!-- //\\ core -->
     <script src="src/base/lemma/lib/approximator.js"></script>
-    <script src="src/base/lemma/lib/graph.js"></script>
+    <script src="src/base/lemma/lib/force-graph.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/builds-forces.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/builds-orbit.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/builds-orbit-data-graph.js"></script>
@@ -75,32 +88,29 @@
 
 
     <!-- //\\ core html -->
-    <script src="src/base/dom/create/top-dom-roots.js"></script>
-    <script src="src/base/dom/create/populates-media-super-root.js"></script>
-    <script src="src/base/dom/create/lemma-master-menu.js"></script>
-    <script src="src/base/dom/create/lemma-master-menu-lib.js"></script>
-    <script src="src/base/dom/create/simscene-svg-l2slider-legend.js"></script>
-    <script src="src/base/dom/create/capture-window.js"></script>
-    <script src="src/base/dom/create/body.js"></script>
-    <script src="src/base/dom/events/events.js"></script>
-    <script src="src/base/dom/lib/mobile-tester.js"></script>
-    <script src="src/base/dom/lib.js"></script>
+    <script src="src/base/dom/page-head.js"></script>
+    <script src="src/base/dom/page-frame.js"></script>
+    <script src="src/base/dom/page-arrows.js"></script>
+    <script src="src/base/dom/panes.js"></script>
+    <script src="src/base/dom/tabs.js"></script>
+    <script src="src/base/dom/book-picture.js"></script>
+    <script src="src/base/dom/captured-links.js"></script>
+    <script src="src/base/dom/zoom.js"></script>
+    <script src="src/base/dom/popup-button.js"></script>
+    <script src="src/base/dom/lab-buttons.js"></script>
+    <script src="src/base/dom/capture-window.js"></script>
 
-    <script src="src/base/resize8slide/workplace-dividor.js"></script>
-    <script src="src/base/resize8slide/finish-resize8upcreate.js"></script>
-    <script src="src/base/resize8slide/complete-css.js"></script>
+    <script src="src/base/page-layout/page-layout.js"></script>
+    <script src="src/base/page-layout/desktop-layout.js"></script>
+    <script src="src/base/page-layout/mobile-layout.js"></script>
+    <script src="src/base/page-layout/pane-divider.js"></script>
 
-    <script src="src/base/parser/LANDING-VI-fr-2-dom8css---backbone.js"></script>
-    <script src="src/base/parser/LANDING-V-content2subexegs.js"></script>
-    <script src="src/base/parser/LANDING-VI-exegs2frags.js"></script>
-
-    <script src="src/base/parser/FR-I-indexed-links8topics.js"></script>
-    <script src="src/base/parser/FR-II-III-dom8css8mjax.js"></script>
-    <script src="src/base/parser/FR-II-dom8css---lib.js"></script>
-
-    <script src="src/base/parser/tp-glocss-v2.js"></script>
-    <script src="src/base/parser/topics-anchor-glocss.js"></script>
-    <script src="src/base/parser/colors-lib.js"></script>
+    <script src="src/base/parser/load-essays.js"></script>
+    <script src="src/base/parser/essay-html.js"></script>
+    <script src="src/base/parser/topic-links.js"></script>
+    <script src="src/base/parser/topic-link-css.js"></script>
+    <script src="src/base/parser/topic-css.js"></script>
+    <script src="src/base/parser/topic-colors.js"></script>
     <!-- \\// core html -->
 
 
@@ -108,16 +118,14 @@
     <script src="changelog/version.js"></script>
 
     <script src="src/base/lemma/state-capturer.js"></script>
-    <script src="src/base/lemma/media-model/common.js"></script>
-    <script src="src/base/lemma/media-model/functions.js"></script>
+    <script src="src/base/lemma/media-model/coordinates.js"></script>
     <script src="src/base/lemma/media-model/points.js"></script>
-    <script src="src/base/lemma/media-model/linears.js"></script>
-    <script src="src/base/lemma/media-model/angulars.js"></script>
+    <script src="src/base/lemma/media-model/lines.js"></script>
+    <script src="src/base/lemma/media-model/polygons.js"></script>
+    <script src="src/base/lemma/media-model/angles.js"></script>
     <script src="src/base/lemma/media-model/curves.js"></script>
+    <script src="src/base/lemma/media-model/legend-tables.js"></script>
     <script src="src/base/lemma/media-model/media-upcreate.js"></script>
-    <script src="src/base/lemma/media-model/main-legend.js"></script>
-    <script src="src/base/lemma/media-model/main-legend-templates.js"></script>
-    <script src="src/base/lemma/media-model/dom2model-scales.js"></script>
     <script src="src/base/lemma/study-model/model-lib.js"></script>
     <script src="src/base/lemma/study-model/subessay-amode-2-lemma.js"></script>
     <script src="src/base/lemma/spawns-lemma-definition-list.js"></script>
@@ -132,15 +140,9 @@
     <script src="src/base/draggers/points/createsDragger4pointRgX.js"></script>
     <script src="src/base/draggers/finalizes-custDraggers8toolsSliders.js"></script>
 
-    <!-- //\\ plugins -->
-    <!-- //\\ plugin topic-scenario -->
-    <script src="src/plugins/topic-scenario/parses-topic-scenario.js"></script>
-    <script src="src/plugins/topic-scenario/executes-topic-scenario.js"></script>
-    <!-- \\// plugin topic-scenario -->
-
     <script src="src/vendor/bsl/animated-frames/time-frames.js"></script>
-	<!-- //\\ abandoned -->
-	<!-- used in L9 -->
+    <!-- //\\ abandoned -->
+    <!-- used in L9 -->
     <script src="src/vendor/bsl/animated-frames/aframes.js"></script>
     <script src="src/base/draggers/sliders/secondary/picture-visib-slider/animated-slider/js.js"></script>
     <script src="src/base/draggers/sliders/secondary/picture-visib-slider/animated-slider/css.js"></script>
@@ -175,23 +177,28 @@
 
   </head>
   <body>
-	<!-- Default Statcounter code for Newton's Principia
-	https://www.sciencehike.com/Newton-Principia/ -->
-	<script type="text/javascript">
-	var sc_project=13079290; 
-	var sc_invisible=1; 
-	var sc_security="fa1f2698"; 
-	</script>
-	<script type="text/javascript"
-	src="https://www.statcounter.com/counter/counter.js"
-	async></script>
-	<noscript><div class="statcounter"><a title="Web Analytics"
-	href="https://statcounter.com/" target="_blank"><img
-	class="statcounter"
-	src="https://c.statcounter.com/13079290/0/fa1f2698/1/"
-	alt="Web Analytics"
-	referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
-	<!-- End of Statcounter Code -->
+    <!-- Default Statcounter code for Newton's Principia
+    https://www.sciencehike.com/Newton-Principia/ -->
+    <script type="text/javascript">
+    var sc_project=13079290;
+    var sc_invisible=1;
+    var sc_security="fa1f2698";
+    </script>
+    <script>
+    //only visits to the public site are counted, not local copies
+    if (location.hostname === 'sciencehike.com') {
+        const counter = document.createElement('script');
+        counter.src = 'https://www.statcounter.com/counter/counter.js';
+        document.body.append(counter);
+    }
+    </script>
+    <noscript><div class="statcounter"><a title="Web Analytics"
+    href="https://statcounter.com/" target="_blank"><img
+    class="statcounter"
+    src="https://c.statcounter.com/13079290/0/fa1f2698/1/"
+    alt="Web Analytics"
+    referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+    <!-- End of Statcounter Code -->
 
   </body>
 </html>

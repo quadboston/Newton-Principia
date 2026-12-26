@@ -18,8 +18,11 @@ add an entry like
         {   sappId : 'own-lemma-chosen-id',
             book : 'Book 1',
             caption : 'Sec. 1. Lemma 11',
-            annotation : "",
+            title : 'Lemma 11: Its topic – Newton’s Principia',
+            description : 'One or two sentences about the page, for search engines.',
         },
+and
+3) add the page's address to ver/sitemap.xml
 
 The simplest way to add own lemma is to copy/paste existging simple lemma,
 like ver/contents/own-lemma  and modify its name, code, and contents.
@@ -78,7 +81,7 @@ Essay's structure
     
     The content-text is a mix of LaTeX text and HTML.
     Between HTML tags, there is an ordinary text which can have any characters except,
-    obviously, LaTeX escape chars, except upper-level-exegs separators, and except
+    obviously, LaTeX escape chars, except upper-level-essays separators, and except
     ordinary HTML-special chars:
         &, >, < ( html specials ). However in plain text, &amp; &gt; &lt; can be used.
 
@@ -103,30 +106,22 @@ More details if active-fragment implementation is of interest.
         The key 'static' is reserved ( for non-JSON content ).
     For above example, the active area in final text in running program has class like:
     "active-right exeg-frag".
-    Example in app source code: frags-2-dom8topiccss-core.js::builtFrags_2_dom8mj()
-        //-------------------------------------------------------
-        // //\\ sets css-machinery for reverse-action
-        //      ===from-media---to---text
-        //-------------------------------------------------------
-        bFrag.dom$.cls( 'active-'+fid + ' exeg-frag');
-        activeFrags_styles += `
-            .${cssp}-text-widget.active-${fid} .active-${fid} {
-                display : inline;
-            }
-        `;
-        //-------------------------------------------------------
-        // \\// sets css-machinery for reverse-action
-        //-------------------------------------------------------
-        So, when app sets a class "flag" .${cssp}-text-widget.active-${fid} to
-        essay, then active fragment with fid becomes visible.
+    Example in app source code: src/base/parser/essay-html.js::addsTextToSubessay()
+        const stateClass = 'active-' + state;
+        ...
+        .${cssp}-text-widget.${stateClass} .${stateClass} {
+            display : inline;
+        }
+        So, when app sets a class "flag" .${cssp}-text-widget.${stateClass} to
+        essay, then active fragment with this state becomes visible.
         Like this:
             in gui-update.js::calculate8paintCurve_8_paintAxes()
-                sDomN.essaionsRoot$.removeClass( 'active-left' );
-                sDomN.essaionsRoot$.addClass( 'active-right' );
+                sDomN.essayPane$.removeClass( 'active-left' );
+                sDomN.essayPane$.addClass( 'active-right' );
 
 
 references.html,
-    if provided, sets common footer for all exegs.
+    if provided, sets common footer for all essays.
 
 
 

@@ -1,12 +1,25 @@
 ///notations are from Prop6, cor. 5,
-( function() {
+(function () {
     var { mat, stdMod, sconf, ssD, sData, } = window.b$l.apptree({
-        stdModExportList : {
+        stdModExportList: {
             calculateForce,
             calculateDqSubstituteActualForce,
+            substitutesActualForce,
+            isStraightAt,
         }, });
     ssD.DT_SUBSTITUTE_ACTUAL_FORCE = 0.0001;
+    //where the radius of curvature is this large or larger, in model units,
+    //the curve is treated as straight; on a straight line the computed
+    //radius is about 10^7 or more, from rounding, rather than infinite
+    const STRAIGHT_CURVATURE_RADIUS = 1e6;
     return;
+
+
+    ///true where the curve is straight at orbit point bP: no force acts
+    ///there, and the center of curvature has no finite position
+    function isStraightAt(bP) {
+        return !(Math.abs(bP.radiusOfCurvature) < STRAIGHT_CURVATURE_RADIUS);
+    }
 
 
     function calculateDqSubstituteActualForce() {
@@ -36,8 +49,8 @@
         //must be 0 or greater)
         let delta_q_max = 0;
 
-        for(let qix=0; qix<=Q_STEPS; qix++) {
-            const bP = qIndexToOrbit[ qix ]; //body point data
+        for (let qix = 0; qix <= Q_STEPS; qix++) {
+            const bP = qIndexToOrbit[qix]; //body point data
             const timeP = bP.timeAtQ;
 
             const timeOffset = timeP + ssD.DT_SUBSTITUTE_ACTUAL_FORCE;
@@ -55,7 +68,7 @@
 
         //todo
         //Add models here that have been checked
-        switch(sconf.sappId) {
+        switch (sconf.sappId) {
             case "b1sec2prop9":
                 return;
         }
@@ -74,6 +87,8 @@
     }
 
 
+    ///Returns the force at orbit point bP: positive when centripetal,
+    ///toward S, and negative when centrifugal
     function calculateForce({
         parq, //orbit argument
         bP,   //orbit point P rack
@@ -81,19 +96,7 @@
         Dq,
         ulitmacy,
     }) {
-        //When Q is close to P, the estimated force calculation can have issues
-        //such as noise.  Therefore if close enough substitute actual force to
-        //prevent issues.
-
-        let substituteActualForce = false;
-        if (!sconf.TIME_IS_FREE_VARIABLE) {
-            //"<=" not "<", because if both values are 0, the substitution
-            //should still occur
-            substituteActualForce = (Dq <= ssD.DqSubstituteActualForce);
-        } else {
-            substituteActualForce = (Dt <= ssD.DT_SUBSTITUTE_ACTUAL_FORCE);
-        }
-
+        const substituteActualForce = substitutesActualForce({ Dt, Dq });
         const isUlitmacyForActualForce = (ulitmacy === sData.ULTIM_ACTUAL);
 
         // //Can be enabled temporarily for testing if needed
@@ -107,39 +110,57 @@
         // }
 
         let force = (isUlitmacyForActualForce || substituteActualForce) ?
-            calculateActualForce({bP}) :
-            calculateEstimatedForce({parq, bP});
+            calculateActualForce({ bP }) :
+            calculateEstimatedForce({ parq, bP });
 
-        //The functions above that calculate force are proportional to the exact
-        //solution.  This means when comparing one orbit to another orbit, the
-        //forces they calculate for one orbit can end up getting scaled relative
-        //to another orbit.  The following corrects this, and ensures forces can
-        //be compared correctly across orbits.
-        if (stdMod.forceCorrectionScale)
-            force *= stdMod.forceCorrectionScale();
+        //The functions above give the force as 1/(SY²·PV), as in prop 6,
+        //cor. 3, or tending to it.  A prop that sets forceCoefficient, c,
+        //has the force c/(SY²·PV), and since that's 2h²/(SY²·PV), c also
+        //sets the areal constant h, and so the speed, in builds-orbit.js;
+        //props 10 and 11 choose c so that every orbit has the same force
+        //law, which lets forces be compared across orbits.
+        if (stdMod.forceCoefficient)
+            force *= stdMod.forceCoefficient();
         return force;
+    }
+
+
+    ///When Q is close to P, the estimated force calculation can have issues
+    ///such as noise.  Therefore if close enough the actual force is
+    ///substituted to prevent issues.
+    function substitutesActualForce({ Dt, Dq }) {
+        if (!sconf.TIME_IS_FREE_VARIABLE) {
+            //"<=" not "<", because if both values are 0, the substitution
+            //should still occur
+            return Dq <= ssD.DqSubstituteActualForce;
+        }
+        return Dt <= ssD.DT_SUBSTITUTE_ACTUAL_FORCE;
     }
 
 
     function calculateActualForce({
         bP    //orbit point P rack
     }) {
-        const P = bP.planetXY;
-        const S = bP.sunXY;
+        //with S on a straight line, SY is rounding error too, and the
+        //formula below would give noise of any size and sign
+        if (isStraightAt(bP)) {
+            return 0;
+        }
+        //prop 6, cor. 3: Y is the foot of the perpendicular from S to the
+        //tangent at P, and PV is the chord of the circle of curvature at P
+        //that passes through S
+        const P = bP.posBody;
+        const S = bP.posCenterOfForces;
         const V = bP.curvatureChordSecondPoint;
         const Y = bP.projectionOfCenterOnTangent;
 
-        const SY0 = S[0]-Y[0];
-        const SY1 = S[1]-Y[1];
-        const SY = Math.sqrt( SY0*SY0 + SY1*SY1 );
+        const SY = mat.p1_to_p2(S, Y).abs;
+        const PtoV = mat.p1_to_p2(P, V);
+        const force = 1 / (SY ** 2 * PtoV.abs);
 
-        const PV0 = P[0]-V[0];
-        const PV1 = P[1]-V[1];
-        const PV = Math.sqrt( PV0*PV0 + PV1*PV1 );
-
-        const force = 1 / (SY ** 2 * PV);
-
-        const sign = calculateSign(bP, [-PV0, -PV1]);
+        //the chord from P toward V points toward S where the force is
+        //centripetal
+        const sign = calculateSign(bP, PtoV.vector);
         return sign * force;
     }
 
@@ -147,26 +168,26 @@
     function calculateEstimatedForce({
         parq, //orbit argument
         bP    //orbit point P rack
-    }){
+    }) {
         ///builds estimated force as displacement/area^2,
         ///displacement = QR, area = QT*SP,
         const q2xy = stdMod.q2xy;
-        const Q = q2xy( parq );
-        const P = bP.planetXY;
-        const S = bP.sunXY;
+        const Q = q2xy(parq);
+        const P = bP.posBody;
+        const S = bP.posCenterOfForces;
         const R = mat.linesCross(
-            bP.uu, P, //direction, start
+            bP.uTangential, P, //direction, start
             [P[0]-S[0], P[1]-S[1]], Q, //direction, start
         );
         const QR0 = Q[0]-R[0];
         const QR1 = Q[1]-R[1];
-        const QR = Math.sqrt( QR0*QR0 + QR1*QR1 );
+        const QR = Math.sqrt(QR0*QR0 + QR1*QR1);
 
-        const T = mat.dropPerpendicular( Q, S, P )
+        const T = mat.dropPerpendicular(Q, S, P)
         const QT0 = Q[0]-T[0];
         const QT1 = Q[1]-T[1];
-        const QT = Math.sqrt( QT0*QT0 + QT1*QT1 );
-        const SP = bP.r;
+        const QT = Math.sqrt(QT0*QT0 + QT1*QT1);
+        const SP = bP.r.abs;
         const area = SP*QT;
         const force = QR/(area*area);
 
@@ -175,9 +196,11 @@
     }
 
 
+    ///Returns 1 when direction points toward S, as a centripetal force
+    ///does, and -1 when it points away from S
     function calculateSign(bP, direction) {
         //Calculate by comparing directions of the following vectors
-        const rrr = bP.rrr; //vector from S to P
-        return Math.sign(rrr[0]*direction[0] + rrr[1]*direction[1]);
+        const r = bP.r; //from S to P
+        return -Math.sign(r.vector[0]*direction[0] + r.vector[1]*direction[1]);
     }
-}) ();
+})();

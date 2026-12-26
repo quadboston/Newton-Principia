@@ -1,51 +1,50 @@
+Propositions 1 and 2
+====================
 
-Lemma architecture:
+Both propositions use the code in this folder. Proposition 2 changes some of
+the settings in b1sec2prop2/js/sconf-addon.js. After a change here, look at
+both pages.
 
-    In addition to standard:
-        * trajectory is calculated at each model_upcreate()
-            (so, at each resize ... )
-            see model_upcreate() about what happens after:
-                pathRacks, path-twins, interactionGroups
-
-
-
-    This css overrides standard app CSS:
-        { src : '../js/global-css.js' },
+The body starts at A and moves uniformly for a time step Δt. At B a force
+toward S changes its velocity at once, and it moves uniformly to C, and so on.
+The reader can drag A, the velocity, the tips of the forces and two sliders:
+the time and Δt.
 
 
+The files, in the order in which they are loaded (see lemma-conf.js)
+
+    sconf.js              settings: the book's picture, sizes, the model's
+                          constants
+    captured-states.js    what the diagram shows when the reader clicks a link
+                          in the text or opens a tab
+    topic-colors.js       colors of the shapes and of the words about them
+    points-and-lines.js   which points, lines and polygons there are, in which
+                          tabs and at which time they show
+
+    study-model.js        the time, and the positions of the points
+    solves-path.js        the body's path and the forces
+
+    media-model.js        the order in which everything is drawn
+    draws-path.js         the triangles, the forces and the path
+    shows-shapes.js       shows and hides the shapes of points-and-lines.js
+    main-legend.js        the table of corollary 1
+
+    sliders.js            the sliders of the time and of Δt
+    drag-handlers.js      dragging A, the velocity and the forces
 
 
+What happens when the reader does something
+
+    drags the time slider     The path stays the same. media_upcreate draws
+                              the diagram for the new time.
+    drags anything else       model_upcreate finds the path again, then
+                              media_upcreate draws the diagram.
+    clicks a link or a tab    The link's captured state is copied to the
+                              registry rg, then the same as in dragging.
+                              It sets the time and Δt. What the reader has
+                              dragged stays: A, the velocity, the forces and
+                              the diagram as a whole.
 
 
-Following is possibly an outdated readme:
-========================================
-
-
-* lemma has standard logic: media-model.js::model_upcreate and
-  model-media.js::media_upcreate
-
-  and additional logic by the function drawEvolution( time )
-  which "decorates media" and is "particle evolution master painter"
-
-
-  the core of decoration is preset in
-  js/media-model-declare-decorations.js::declaresMediaDecorationElements()
-  by means of property decoration_range like in
-  rg.c.decoration_range
-
-  ssD.decor contains this:
-      sconf.pname2point
-      ssD.decor.B = rg.B
-      line segments and polygons
-        ...
-        ['A', 'C'],
-        ['D', 'F'],
-        ...
-        ['A', 'B', 'C', 'V'],
-        ['D', 'E', 'F', 'Z'],
-        ...
-        ssD.decor[ line-seg-name ] = rgElem;
-
-
-
-
+"doc/Decoration Visibility Mainly P1.txt" tells how to change when a shape
+shows.

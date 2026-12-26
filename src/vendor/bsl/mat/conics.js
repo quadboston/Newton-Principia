@@ -1,103 +1,62 @@
-( function() {
-	var sn	        = window.b$l.sn;
-    var mat         = sn( 'mat' );
-    var conics      = sn( 'conics', mat );
-
-    //----------------------------------------------------
-    // //\\ test,
-    //
-    //----------------------------------------------------
-    //var der = innerPars2innerPars({
-    //    //circle
-    //    fun             : (x) => Math.sqrt( Math.abs( 1 - x*x ) ),
-    //});
-    //----------------------------------------------------
-    // \\// test
-    //----------------------------------------------------
-    conics.innerPars2innerPars = innerPars2innerPars;
+//A body moves on a conic under a force Kepler_g / r² toward the focus S.
+//Notation for the body at point P:
+//  r         distance SP
+//  fi        angle from the conic's axis to SP; r = lat / (1 - e*cos(fi))
+//  e         eccentricity
+//  lat       half of the latus rectum
+//  omega     angle from the direction SP to the direction of motion
+//  om        sin(omega)
+//  Kepler_v  speed of the body
+(function () {
+    const sn = window.b$l.sn;
+    const mat = sn('mat');
+    const conics = sn('conics', mat);
+    conics.velocityOnConic = velocityOnConic;
+    conics.conicFromVelocity = conicFromVelocity;
     return;
 
 
-    function innerPars2innerPars({
-        //pool of alternatives, both needed for omega, only one for fi,e
-        r,
-        lat, //latus
-
-        //first batch of variables
-        fi,  // phi
-        e,
-
-        //second batch of variables
-        // if om is defined, then special case, e < 0.00000001,
-        // manually makes angle fi = 0,
-        om, // sinOmega, flag=which batch to use
-
-
-        signCosOmega,
-
-        //sigma,    //hyperbola branch for future version
-
-        //additions for Kepler's law,
-        //only to redefine eash other,
-        //if either of them is profided, then the other
-        //is defined from provided,
-        Kepler_g, //optional, f = Kepler_g / r²
-        Kepler_v, //optional, Kepler_g = (om*r*Kepler_v)²/latus
-    }) {
-        signCosOmega = typeof signCosOmega === 'undefined' ? -1 : signCosOmega;
-
-        if( !om && om !== 0 ){
-            //// om is undefined
-            //// first batch of variables
-            var eta = 1 - e*Math.cos(fi);
-            //assumes om >= 0:
-            om = eta / Math.sqrt( e*e-1+2*eta);
-            if( !lat && lat !== 0 ) {
-                lat = eta*r;
-            } else {
-                r = lat / eta;
-            }
-        } else {
-            ////om is defined
-            ////second batch of variables
-            var eta = lat / r;
-            if( Math.abs( om ) > 0.9999999 ) {
-                ////never strictly orthogonal
-                om = Math.sign( om ) * 0.999999;
-                //slightly moves cos
-                signCosOmega = signCosOmega === 0 ? 1 : signCosOmega;
-            }
-            var eo      = eta/om;
-            var e2      = eo*eo-2*eta+1;
-            e           = Math.sqrt(e2);
-
-            //console.log('conic.js: ' + e.toFixed(3));
-            
-            var Cfi     =
-                            Math.min(       //because sometimes it is > 1 due floating ...
-                            1, (1 - eta)/e );
-            Cfi         = Math.max( -1, Cfi );  //for floating ...
-            fi          = Math.acos( Cfi );
-
-            let eInv    = 1/e;
-            let fiCrit  = eInv >= 1 ? 0 : Math.acos( eInv );
-            let sigma   = fi < fiCrit ? -1 : 1; //branch
-
-            let signum  = -Math.sign( om * signCosOmega );
-            fi          *= sigma * signum;
-        }
-        let cosOmega = signCosOmega * Math.sqrt( Math.max(0, 1 - om*om ) );
-
-        //addition for Kepler's law
-        if( typeof Kepler_g !== 'undefined' ){
-            var Kepler_v = Math.sqrt( Kepler_g * lat ) / ( Math.abs(om) * Math.abs( r ) );
-        } else if( typeof Kepler_v !== 'undefined' ) {
-            var M = om*r*Kepler_v;
-            var Kepler_g = M*M / lat;
-        }
-        return { e, fi, om, cosOmega, lat, r, eta, Kepler_v, Kepler_g };
+    //finds the speed, and the sine and cosine of omega, where omega is
+    //between 90° and 180°, from the conic and the place on it
+    function velocityOnConic({ lat, fi, e, Kepler_g }) {
+        const eta = 1 - e*Math.cos(fi);
+        const r = lat / eta;
+        const om = eta / Math.sqrt(e*e - 1 + 2*eta);
+        const cosOmega = -Math.sqrt(Math.max(0, 1 - om*om));
+        const Kepler_v = Math.sqrt(Kepler_g*lat) / (Math.abs(om) * Math.abs(r));
+        return { om, cosOmega, Kepler_v };
     }
 
-}) ();
 
+    //finds the conic, and the place on it, from the distance and direction
+    //of motion
+    function conicFromVelocity({
+        r,
+        lat,
+        om,
+        signCosOmega = -1, //only the sign is used
+    }) {
+        if (Math.abs(om) > 0.9999999) {
+            //keeps the motion slightly off the perpendicular to SP, where the
+            //conic can be a circle, on which fi is undefined
+            om = Math.sign(om) * 0.999999;
+            if (signCosOmega === 0) {
+                signCosOmega = 1;
+            }
+        }
+        const eta = lat / r;
+        const eta_om = eta/om;
+        const e = Math.sqrt(eta_om*eta_om - 2*eta + 1);
 
+        //rounding can take the cosine slightly out of its range
+        const cosFi = Math.max(-1, Math.min(1, (1 - eta)/e));
+        const fiAbs = Math.acos(cosFi);
+
+        //the two branches of a hyperbola are on opposite sides of the
+        //asymptote's angle
+        const asymptoteFi = e <= 1 ? 0 : Math.acos(1/e);
+        const branch = fiAbs < asymptoteFi ? -1 : 1;
+        const fi = fiAbs * branch * -Math.sign(om * signCosOmega);
+        return { e, fi };
+    }
+})();

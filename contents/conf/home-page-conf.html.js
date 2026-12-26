@@ -1,6 +1,6 @@
-( function() {
+(function () {
     var {
-        ns, sn, $$, haz, userOptions,
+        sn, $$, haz, userOptions,
         fapp, fconf, sapp, sconf, html, stdMod,
     } = window.b$l.apptree({
     });
@@ -9,8 +9,7 @@
     return;
 
 
-    function builds_homePane()
-    {
+    function builds_homePane() {
         var subsiteImg = fconf.pathToContentSiteImg;
 
         buildHeader();
@@ -27,7 +26,7 @@
         // //\\ header
         //==================================================
         function buildHeader() {
-            $$.c('header').addClass("default").to(fapp.homePage$()).html(`
+            $$.create('header').addClass("default").to(fapp.homePage$()).html(`
             <div class="hp-section-wrap">
                 <div class="landing-text">
                     <h1 class="landing-title">${fconf.appDecor.homePageCaption}</h1>
@@ -44,15 +43,14 @@
         // \\// header
         //==================================================
 
-        
+
         //==================================================
         // //\\ table of contents
         //==================================================
-         function buildTableOfContents()
-         {
+        function buildTableOfContents() {
             var coreText = '<h2 id="model-list">Table of contents</h2>' + buildListOfLemmas(true);
-			$$.c('div').addClass('landing-table-of-contents hp-section-wrap').to(fapp.homePage$())
-				.html(coreText);
+            $$.create('div').addClass('landing-table-of-contents hp-section-wrap').to(fapp.homePage$())
+                .html(coreText);
         }
         //==================================================
         // \\// table of contents
@@ -83,16 +81,16 @@
                     </div><!--END cell-->
 
                     <div class="how-to__cell">
-                        <p>Step through complicated proofs step-by-step</p>
+                        <p>Go through complicated proofs step by step</p>
                         <div class="how-to__cell__image">
                             <img src="${subsiteImg}/steps.gif" alt="step through">
                         </div>
                     </div><!--END cell-->
 
                     <div class="how-to__cell">
-                        <p>View qualitative data as you manipulate the models</p>
+                        <p>View quantitative data as you manipulate the models</p>
                         <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/data.gif" alt="qualitative data">
+                            <img src="${subsiteImg}/data.gif" alt="quantitative data">
                         </div>
                     </div><!--END cell-->
 
@@ -112,7 +110,7 @@
 
                 </div>
             </div>`;
-            $$.c('div').addClass('how-to').to(fapp.homePage$())
+            $$.create('div').addClass('how-to').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -127,14 +125,14 @@
             var coreText = `
                 <h2>Options</h2>
                 <div>
-                    <p class="option__text"> 
-					    <input type="checkbox" id="fadeCheckbox" aria-label="fade"> 
-                            overlay original diagrams (beta)<br>
-                        <input type="checkbox" id="latinCheckbox" aria-label="latin"> 
-                            Latin tabs (experimental)<br>
+                    <p class="option__text">
+                        <label><input type="checkbox" id="fadeCheckbox">
+                            overlay original diagrams (beta)</label><br>
+                        <label><input type="checkbox" id="latinCheckbox">
+                            Latin tabs (experimental)</label><br>
                     </p>
                 </div>`;
-            $$.c('div').addClass('options hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('options hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -155,7 +153,7 @@
                         <span class="dd-label"><a href="https://bastyon.com/konstantin_kirillov">Konstantin Kirillov:</a></span>
                             lead programming, UI<br>
 						<span class="dd-label"><a href=" https://sarahrosannabusch.ca">Sarah Rosanna Busch:</a></span>
-                            programming<br>
+                            programming, UI<br>
 						<span class="dd-label"><a href="https://www.funneractic.com/About.html">David McMurtrie:</a></span>
                             programming<br>
                         <span class="dd-label"><a href="https://www.linkedin.com/in/kathryn-lepome">Kathryn LePome:</a></span>
@@ -165,7 +163,7 @@
                         <span class="dd-label"><a href="changelog/changelog.html">What's New</a></span> 
                     </p>
                 </div>`;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -184,7 +182,7 @@
                         This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
                     </p>
                 </div>`;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -201,11 +199,11 @@
                     <p class="hp-text-section-body">
                         This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
                     </p><p class="hp-small-text-section-body">
-                        This site draws upon two English translations of Newton’s Principia, each with unique strengths: L. Bernard Cohen’s <span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>A Guide to Newton’s Principia</em></a></span> and Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
+                        This site draws upon two English translations of Newton’s <em>Principia</em>, each with unique strengths: one by I. Bernard Cohen and Anne Whitman, assisted by Julia Budenz (<span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>The Principia: Mathematical Principles of Natural Philosophy</em></a></span>), and one by William H. Donahue, in Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
                         <br><br>
                         Cohen’s translation is the primary choice for this site due to:<br>
                         ✔ Modernized clarity – It favors readability over strict adherence to archaic terminology. For instance, Cohen translates “subduplicate ratio” as “square root,” making the concept clearer.<br>
-                        ✔ Completeness – It covers the entire Principia, allowing for future expansion beyond Donahue’s coverage.
+                        ✔ Completeness – It covers the entire <em>Principia</em>, allowing for future expansion beyond Donahue’s coverage.
                         <br><br>
                         Donahue’s translation is preferred when it enhances clarity or accuracy:<br>
                         ✔ Simplified terminology – Cohen’s “secant” (in an uncommon sense) is more intuitively rendered by Donahue as “intersecting line.”<br>
@@ -213,7 +211,7 @@
                         In some cases, elements of both translations are combined.
                     </p>
                 </div>`;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -224,7 +222,7 @@
         // //\\ feedback wrapper
         //==================================================
         function buildFeedbackAndTip() {
-            var coreText = 
+            var coreText =
                 `
                 <div class="feedback">
                     <span class="feedback-label"><a href="javascript:decryptEmail('Y29udGFjdEBzY2llbmNlaGlrZS5jb20=');">Feedback</a></span> welcome, as well as donations:
@@ -233,13 +231,13 @@
                     src='https://storage.ko-fi.com/cdn/kofi1.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
                 </div>
                 `;
-            $$.c('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
+            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
         // \\// feedback wrapper
         //==================================================
-        
+
 
         //==================================================
         // //\\ pad bottom
@@ -249,7 +247,7 @@
         function padBottom() {
             // todm fix this by css not by markup
             var coreText = `<div class="hp-text-section"></div>`;
-            $$.c('div').to(fapp.homePage$())
+            $$.create('div').to(fapp.homePage$())
                 .html(coreText);
         }
         //==================================================
@@ -259,15 +257,14 @@
 
 
     // param: true if building for homepage, false if building for Contents button
-    function buildListOfLemmas(isHomepage)
-    {
+    function buildListOfLemmas(isHomepage) {
         var landingPath = window.location.pathname;
         var book = null;
         var coreText = '';
         fconf.ix2lemmaDefAllowed.forEach(function (sappItem) {
             if (sappItem.sappId === 'home-pane') return;
             if (book === null || book !== sappItem.book) {
-                if( book !== null ) {
+                if (book !== null) {
                     coreText += '</ul></div>';
                 }
                 book = sappItem.book;
@@ -280,21 +277,20 @@
                             <span class="book-title">${book}</span>
                     </div>
                 `;
-				coreText += '<div' + cls2 + '><div' + cls  + `><ul>`;
+                coreText += '<div' + cls2 + '><div' + cls  + `><ul>`;
             }
             let chosen = sappItem.sappId === fconf.sappId ? ' chosen' : '';
-            //when navigating to a new page, vertical tab persists, horizontal tab reset to claim
-            let aspectId = ns.getAspectId(sappItem.sappId);
+            //links open the page's English claim, whichever tabs are open now
             coreText += `
-                <li><a href="${landingPath}?conf=sappId=${sappItem.sappId},logic_phaseId=claim,aspectId=${aspectId}"
+                <li><a href="${landingPath}${fapp.pageQuery(sappItem.sappId)}"
                     class="lemma-item-title ${chosen}">&nbsp;&nbsp;&nbsp;${sappItem.caption}
                     </a>
                 </li>`;
-            if(isHomepage && sappItem.sappId === "b1sec2prop7") {
+            if (isHomepage && sappItem.sappId === "b1sec2prop7") {
                 coreText += `</ul></div></div><div class="column"><div><ul>`;
             }
         });
         coreText += '\n</ul></div></div>';
         return coreText;
     }
-}) ();
+})();

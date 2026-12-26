@@ -1,5 +1,5 @@
-( function() {
-    var { mat, } = window.b$l.apptree({ stdModExportList : {
+(function () {
+    var { mat, } = window.b$l.apptree({ stdModExportList: {
         recalculateAndStoreTransforms,
         xy_2_Txy,
         Txy_2_xy,
@@ -33,9 +33,9 @@
         //Default transformation matrix
         const T = [[1, 0], [0, 1]];
 
-        const {origin, pts, POINT_I_ENABLED, POINT_J_ENABLED} = transforms;
+        const { origin, pts, POINT_I_ENABLED, POINT_J_ENABLED } = transforms;
         if (origin && pts) {
-            const {i, j} = pts;
+            const { i, j } = pts;
             //Calculate matrix values using point i if needed
             if (POINT_I_ENABLED && i) {
                 const xOffsetInitial = i.xOffsetInitial;
@@ -67,7 +67,6 @@
     }
 
 
-
     function xy_2_Txy(dr, pos) {
         return transformPos(dr, pos, dr.transforms.matrix);
     }
@@ -89,7 +88,6 @@
         const posRelativeT = mat.MxV(matrix, posRelative);
         return mat.addV(posRelativeT, origin);
     }
-
 
 
     function calculateFactorAreaTransformed(dr) {
@@ -130,7 +128,7 @@
         const height = 1;
         const posBR = [base, 0];
         const posTL = [0, height];
-        
+
         //Transformed
         const posBRT = mat.MxV(matrix, posBR);
         const posTLT = mat.MxV(matrix, posTL);
