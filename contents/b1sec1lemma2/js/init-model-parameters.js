@@ -1,7 +1,7 @@
 // //\\// Main entrance into sub-application.
 
 (function () {
-    var { sn, fapp, sapp, ssF, sDomF, stdMod, }
+    var { sn, fapp, sapp, ssF, sData, stdMod, }
         = window.b$l.apptree({ setModule,
         stdModExportList: { init_model_parameters, }, });
     var stdL2       = sn('stdL2', fapp);
