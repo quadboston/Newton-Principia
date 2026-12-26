@@ -81,16 +81,16 @@
                     </div><!--END cell-->
 
                     <div class="how-to__cell">
-                        <p>Step through complicated proofs step-by-step</p>
+                        <p>Go through complicated proofs step by step</p>
                         <div class="how-to__cell__image">
                             <img src="${subsiteImg}/steps.gif" alt="step through">
                         </div>
                     </div><!--END cell-->
 
                     <div class="how-to__cell">
-                        <p>View qualitative data as you manipulate the models</p>
+                        <p>View quantitative data as you manipulate the models</p>
                         <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/data.gif" alt="qualitative data">
+                            <img src="${subsiteImg}/data.gif" alt="quantitative data">
                         </div>
                     </div><!--END cell-->
 
@@ -125,11 +125,11 @@
             var coreText = `
                 <h2>Options</h2>
                 <div>
-                    <p class="option__text"> 
-					    <input type="checkbox" id="fadeCheckbox" aria-label="fade"> 
-                            overlay original diagrams (beta)<br>
-                        <input type="checkbox" id="latinCheckbox" aria-label="latin"> 
-                            Latin tabs (experimental)<br>
+                    <p class="option__text">
+                        <label><input type="checkbox" id="fadeCheckbox">
+                            overlay original diagrams (beta)</label><br>
+                        <label><input type="checkbox" id="latinCheckbox">
+                            Latin tabs (experimental)</label><br>
                     </p>
                 </div>`;
             $$.create('div').addClass('options hp-section-wrap').to(fapp.homePage$())
@@ -153,7 +153,7 @@
                         <span class="dd-label"><a href="https://bastyon.com/konstantin_kirillov">Konstantin Kirillov:</a></span>
                             lead programming, UI<br>
 						<span class="dd-label"><a href=" https://sarahrosannabusch.ca">Sarah Rosanna Busch:</a></span>
-                            programming<br>
+                            programming, UI<br>
 						<span class="dd-label"><a href="https://www.funneractic.com/About.html">David McMurtrie:</a></span>
                             programming<br>
                         <span class="dd-label"><a href="https://www.linkedin.com/in/kathryn-lepome">Kathryn LePome:</a></span>
@@ -199,11 +199,11 @@
                     <p class="hp-text-section-body">
                         This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
                     </p><p class="hp-small-text-section-body">
-                        This site draws upon two English translations of Newton’s Principia, each with unique strengths: L. Bernard Cohen’s <span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>A Guide to Newton’s Principia</em></a></span> and Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
+                        This site draws upon two English translations of Newton’s <em>Principia</em>, each with unique strengths: one by I. Bernard Cohen and Anne Whitman, assisted by Julia Budenz (<span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>The Principia: Mathematical Principles of Natural Philosophy</em></a></span>), and one by William H. Donahue, in Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
                         <br><br>
                         Cohen’s translation is the primary choice for this site due to:<br>
                         ✔ Modernized clarity – It favors readability over strict adherence to archaic terminology. For instance, Cohen translates “subduplicate ratio” as “square root,” making the concept clearer.<br>
-                        ✔ Completeness – It covers the entire Principia, allowing for future expansion beyond Donahue’s coverage.
+                        ✔ Completeness – It covers the entire <em>Principia</em>, allowing for future expansion beyond Donahue’s coverage.
                         <br><br>
                         Donahue’s translation is preferred when it enhances clarity or accuracy:<br>
                         ✔ Simplified terminology – Cohen’s “secant” (in an uncommon sense) is more intuitively rendered by Donahue as “intersecting line.”<br>

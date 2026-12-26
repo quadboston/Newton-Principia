@@ -47,7 +47,7 @@
         Densmore: `
             <div class="isclosed">
                 <div class="trigger-option">
-                    Newton's <i>Principia</i>: The Centeral Argument
+                    Newton's <i>Principia</i>: The Central Argument
                 </div>
                 <div class="trigger-content">
                     Dana Densmore and William H. Donahue (2003, 2010).<br>
