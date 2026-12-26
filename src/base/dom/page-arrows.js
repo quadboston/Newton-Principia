@@ -1,8 +1,7 @@
 //The arrows at the top of the page, to the previous and the next page.
 (function () {
     const {
-        ns,
-        fconf,
+        fapp, fconf,
         sDomF, sDomN,
     } = window.b$l.apptree({
     });
@@ -31,8 +30,7 @@
             .html(image)
             .attr('title', 'Go to ' + caption)
             .on('click', () => {
-                window.location = `${window.location.pathname}?conf=sappId=${page.sappId}` +
-                    `,logic_phaseId=claim,aspectId=${ns.DEFAULT_ASPECT_ID}`;
+                window.location = window.location.pathname + fapp.pageQuery(page.sappId);
             });
     }
 })();

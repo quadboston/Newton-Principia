@@ -28,11 +28,12 @@ jobs:
           ./concatenate.sh
 
       # _site holds only what the site serves: the redirects to the book,
-      # and the book's built page with the folders it loads at run time
+      # robots.txt and the sitemap for search engines, and the book's built
+      # page with the folders it loads at run time
       - name: Assemble the site
         run: |
           mkdir -p _site/Newton-Principia _site/NewtonPrincipia
-          cp index.html _site/
+          cp index.html robots.txt sitemap.xml _site/
           cp NewtonPrincipia/index.html _site/NewtonPrincipia/
           cp index.prod.html _site/Newton-Principia/index.html
           cp -R prod contents changelog engine-img _site/Newton-Principia/

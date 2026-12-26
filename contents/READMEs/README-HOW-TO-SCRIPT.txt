@@ -18,8 +18,11 @@ add an entry like
         {   sappId : 'own-lemma-chosen-id',
             book : 'Book 1',
             caption : 'Sec. 1. Lemma 11',
-            annotation : "",
+            title : 'Lemma 11: Its topic – Newton’s Principia',
+            description : 'One or two sentences about the page, for search engines.',
         },
+and
+3) add the page's address to ver/sitemap.xml
 
 The simplest way to add own lemma is to copy/paste existging simple lemma,
 like ver/contents/own-lemma  and modify its name, code, and contents.
