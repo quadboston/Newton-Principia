@@ -221,7 +221,7 @@
 
             Y: {
                 pcolor: proofColor,
-                letterAngle: -90,
+                letterAngle: 45,
             },
 
             V: {

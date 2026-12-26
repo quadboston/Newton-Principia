@@ -57,7 +57,7 @@ and triangle ¦SCD¦¦ will be equal to triangle ¦SBC¦¦, ¦SDE¦¦ to ¦SCD¦
 <br><br>
 
 Therefore, in equal times equal areas are described in an unmoving
-plane; and by composition, any sums ¦SAB SBC SCD¦SADS¦¦ and ¦SAB SBC SCD SDE SEF¦SAFS¦¦ of
+plane; and by composition [or componendo], any sums ¦SAB SBC SCD¦SADS¦¦ and ¦SAB SBC SCD SDE SEF¦SAFS¦¦ of
 the areas are to each other as the times of description.
 <br><br>
 
@@ -65,11 +65,11 @@ Now <span class="captured-reference id-more-triangles">let the number
 of triangles be increased and their width decreased</span> indefinitely, and their
 ultimate perimeter ¦bodyColor¦ADF¦¦ will (by 
 <a href="?conf=sappId=b1sec1lemma3,logic_phaseId=corollary,aspectId=english,subessayId=cor-4">
-by lem. 3, corol. 4</a>) be a curved line; and
+lem. 3, corol. 4</a>) be a curved line; and
 thus the ¦forceColor¦centripetal force¦¦ by which the body is continually drawn back from
 the tangent of this curve will act uninterruptedly, while any areas described,
 ¦SAB SBC SCD¦SADS¦¦ and ¦SAB SBC SCD SDE SEF¦SAFS¦¦, which are always proportional to the times of description,
-will be proportional to those times in this case.
+will be proportional to those times in this case. &nbsp;&nbsp; Q.E.D.
 <br><br>
 
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 444.</div>

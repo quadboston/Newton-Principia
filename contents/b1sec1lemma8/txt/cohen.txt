@@ -38,7 +38,7 @@ vanish, and therefore the three triangles ¦rAb area-rAb¦rAb¦¦,
 and ¦rAd area-rAd¦rAd¦¦, which are always finite, will coincide and on that account are similar and ¦rAcb-rAb rAd-rAb¦equal¦¦. Hence
 also ¦RAB area-RAB¦RAB¦¦, ¦RACB area-RACB¦RACB¦¦,
 and ¦RAD area-RAD¦RAD¦¦, which will always be similar and proportional
-to these, will ultimately become similar and ¦RACB-RAB RAD-RAB¦equal to one another¦¦. &nbsp; Q.E.D
+to these, will ultimately become similar and ¦RACB-RAB RAD-RAB¦equal to one another¦¦. &nbsp; Q.E.D.
 <br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
 
