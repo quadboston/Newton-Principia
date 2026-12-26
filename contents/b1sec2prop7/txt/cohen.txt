@@ -86,7 +86,7 @@ the ¦force¦centripetal force¦¦ is inversely as
 ¦AV¦¦</mi><mn>2</mn></msup></mfrac></math>,
 
 that is (because ¦AV¦¦² is given), inversely as the square of the
-distance or altitude ¦SP¦¦ and the cube of the ¦PV¦chord¦¦ jointly. &nbsp;&nbsp; Q.E.I.
+distance or altitude ¦SP¦¦ and the cube of the ¦PV¦chord PV¦¦ jointly. &nbsp;&nbsp; Q.E.I.
 <br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 455.</div>
 
@@ -101,7 +101,7 @@ distance or altitude ¦SP¦¦ and the cube of the ¦PV¦chord¦¦ jointly. &nbsp
   "logic_phaseCaption" : "Solutions"
 }
 *..*
-Draw ¦SY¦¦ perpendicular to the  ¦PY¦tangent produced¦¦; then, because triangles ¦SY PY SP¦SYP¦¦ and ¦PV AP AV¦VPA¦¦
+Draw ¦SY¦¦ perpendicular to the  ¦PY¦tangent PR produced¦¦; then, because triangles ¦SY PY SP¦SYP¦¦ and ¦PV AP AV¦VPA¦¦
 are similar, ¦AV¦¦ will be to ¦PV¦¦ as ¦SP¦¦ to ¦SY¦¦, and thus
 
 <!-- SP × PV / AV -->
@@ -132,7 +132,7 @@ as
 <math><mfrac><mrow><msup><mi>
 ¦SP¦¦</mi><mn>2</mn></msup><mo>×</mo><msup><mi>
 ¦PV¦¦</mi><mn>3</mn></msup></mrow><msup><mi>
-¦AV¦¦</mi><mn>2</mn></msup></mfrac></math>
+¦AV¦¦</mi><mn>2</mn></msup></mfrac></math>,
 
 that is, because ¦AV¦¦ is given, inversely as
 ¦SP¦SP²¦¦ × ¦PV¦PV³¦¦. &nbsp;&nbsp; Q.E.I.
@@ -211,4 +211,4 @@ the ¦Rcol2,P¦distance RP¦¦ of the body from the ¦Rcol2¦second center of fo
 in this orbit at any ¦P¦point of it P¦¦ are the same as in a circle of the same
 curvature.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 456.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 457.</div>

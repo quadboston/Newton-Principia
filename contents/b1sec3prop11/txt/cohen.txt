@@ -157,7 +157,7 @@ and
 ¦QR¦¦</mi></mfrac></math>.
  
  Therefore
-(<a href="?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=english,subessayId=corollary1">by prop. 6, corols, 1 and 5
+(<a href="?conf=sappId=b1sec2prop6,logic_phaseId=corollary,aspectId=english,subessayId=corollary1">by prop. 6, corols. 1 and 5
 </a>)
  the ¦force¦centripetal force¦¦ is inversely as ¦L,LL¦L¦¦ × ¦SP¦¦², that is, inversely as the
 square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
