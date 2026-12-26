@@ -1,5 +1,30 @@
 # Change Log
 
+## 2026-12-26 (Blue Version, 1.0)
+### Added
+* Proposition 6
+	* menu of curve shapes
+* Propositions 6, 7, and 9 - 13
+	* option to hide the graph, which makes the diagram larger
+* Propositions 6, 7, and 11
+	* dashed line on the graph, marked ∞, where the estimated force is infinite
+### Improved
+* General
+	* browser tabs show each page's subject
+* Lemma 8
+	* fixed bug resulting in incorrect area of curved triangle RACB, and incorrect ratios that use it
+* Propositions 1 and 2
+	* changes to A, velocity, and forces are kept when switching tabs or clicking links in the text
+* Proposition 6
+	* Q' always precedes P by Δt, so the sagitta is for a given time
+	* graph shows distance from the force rather than distance along the arc
+* Propositions 6 and 7
+	* centrifugal force is plotted as negative
+* Propositions 6 and 9
+	* P can be dragged along more of the orbit when Δt is small
+* Propositions 6, 7, and 9
+	* graph uses a fixed force scale, so forces can be compared as the orbit changes
+
 ## 2026-10-08 (0.9.8)
 ### Improved
 * Proposition 11
