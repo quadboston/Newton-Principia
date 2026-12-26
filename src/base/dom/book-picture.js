@@ -12,13 +12,15 @@
 
 
     //Loads the book's picture. The app start waits for it, so an empty
-    //picture is loaded where there is none.
+    //picture is loaded where there is none. The empty one stays hidden, as
+    //Safari 26 drops the diagram's shadow where a fading picture overlaps it.
     function loadBookPicture(onLoaded) {
         const { bookPicture } = stdMod;
         bookPicture.dom$().onload = onLoaded;
         bookPicture.dom$
             .addClass('bsl-bg-image')
             .attr('draggable', 'false')
+            .css('display', bookPicture.hasImage ? '' : 'none')
             .to(stdMod.simScene)
             .attr('src', bookPicture.src);
     }
