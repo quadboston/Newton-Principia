@@ -29,7 +29,7 @@
             stdMod.graph = stdMod.createsGraph(stdMod.legendRoot$);
         }
         stdMod.creates_createOrUpdateOrbit();
-        if (stdMod.calculateMaxGraphValues)
+        if (stdMod.graph && stdMod.calculateMaxGraphValues)
             stdMod.calculateMaxGraphValues();
         stdMod.rebuilds_orbit(); // qIndexToOrbit populated here
 
