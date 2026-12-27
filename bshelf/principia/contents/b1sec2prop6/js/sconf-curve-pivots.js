@@ -18,7 +18,7 @@ function init__curve_pivots_sliders(){
         var stashedCurveP = null;
         cp.rgShape.DRAGGEE_HALF_SIZE = fconf.DRAG_HANDLE_HALFHOTSPOT;
         cp.rgShape.processOwnDownEvent = () => {
-            let pos = rg.borbit.bodyq2xy( bezio.ix2parameter[cpix] );
+            let pos = rg.borbit.bodyq2pos( bezio.ix2parameter[cpix] );
             stashedPos = [ pos[0], pos[1] ];
         };
         cp.rgShape.processOwnUpEvent = () => {
@@ -54,7 +54,7 @@ function init__curve_pivots_sliders(){
             pos[1] += dpos1*c2p;
             bezio.updatesPivot( pos, cpix );
 
-            rg.borbit.rebuilds_orbit( ssD.Dt );
+            rg.borbit.rebuilds_orbit();
             // P is already repositioned in rebuilds_orbit
             //updates curve pivots every time:
             stdMod.bp2cp();

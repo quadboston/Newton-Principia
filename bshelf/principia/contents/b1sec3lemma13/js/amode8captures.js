@@ -13,7 +13,7 @@ return;
 function amode2rgstate( captured ){
     var { studystep, aspect, subessay } = amode;
     toreg( 'sForSagitta' )( 'val', sconf.sForSagitta_valQ );
-    nspaste( rg.P.pos, rg.borbit.bodyq2xy( sconf.curve.PparT ));
+    nspaste( rg.P.pos, rg.borbit.bodyq2pos( sconf.curve.PparT ));
     //won't work in study model
     //because is overriden in in_subessay_launch____amode2lemma by
     //sconf.rgShapesVisible

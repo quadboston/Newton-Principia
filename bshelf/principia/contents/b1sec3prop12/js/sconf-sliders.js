@@ -46,7 +46,7 @@ function completesSlidersCreation (){
 
         // **api-input---plane-curve-derivatives
         var { angleRV, rr } = mcurve.planeCurveDerivatives(
-            rg.borbit.bodyq2xy,
+            rg.borbit.bodyq2pos,
             rg.P.q,
             rg.S.pos,
         );
@@ -77,7 +77,7 @@ function completesSlidersCreation (){
         // \\// corrects approximate mouse point to exact point on the circle
         //-------------------------------------------------------------------
         var { angleRV, rr } = mcurve.planeCurveDerivatives(
-            rg.borbit.bodyq2xy,
+            rg.borbit.bodyq2pos,
             rg.P.q,
             rg.S.pos,
         );
@@ -108,8 +108,8 @@ function completesSlidersCreation (){
         }
         if( !dQisInBranch( new_dq, rg.P.q ) ) return;
         op.sagittaDelta_q = new_dq;
-        //todo this also happens after processOwnDownEvent
-        //     this is a duplication, why?
+        //todom ??this also happens after processOwnDownEvent
+        //      this is a duplication, why?
         stdMod.model8media_upcreate();
     }
     //===================================================================
@@ -428,7 +428,7 @@ function completesSlidersCreation (){
         newPos[0] = rg.Zeta.pos[0];         //corrects
         newPos[1] = rg.ZetaStart.pos[1];    //corrects
         var { angleRV, rr } = mcurve.planeCurveDerivatives(
-            rg.borbit.bodyq2xy,
+            rg.borbit.bodyq2pos,
             rg.P.q,
             rg.S.pos,
         );

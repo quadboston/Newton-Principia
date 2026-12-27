@@ -1,6 +1,6 @@
 {
 const {
-        nspaste, fconf, sf, haff, tprepo, tpelect,
+        nspaste, fconf, sf, haff, tprepo, tpelect, CONST_MODEL,
         apush, gshapes, rg, stripp, stdMod, ssD, CONST, ssF,
       } = window.b$l.atree({ ssFList: {
         init_conf
@@ -65,7 +65,7 @@ function init_conf (){
     // \\// sconf.curve
     //----------------------------
     //pos of P?
-    sf.parQ = -sf.curve.qSTART*2;
+    sf.rgPq = -sf.curve.qSTART*2;
     //the law to be studied in given lemma:
     //  fe: for 1/r^2, the assigment is
     //    sf.force_law = bP => 1/(bP.r2);
@@ -80,13 +80,14 @@ function init_conf (){
     // //\\ math model auxilaries
     //***************************************************************
     //true; //vs q is free variable
-    const FT = sf.FORCE_CALCULATION_IS_BASED_ON_TIME = false;
+    sf.FREEv = CONST_MODEL.FREEq;
+    const FT = sf.FREEv === CONST_MODEL.FREEt
     sf.CURVE_REVOLVES = false; //true for cyclic orbit
-    sf.DQ_SLIDER_MAX = FT ? null : 0.69;
-    sf.DQ_SLIDER_MIN = FT ? null : 0.0001;
-    sf.DT_SLIDER_MAX = FT ? 0.32 : null;
+    sf.DQ_SLIDER_MAX = 0.69; //FT ? null : 0.69;
+    sf.DT_SLIDER_MAX = 0.32; //FT ? 0.32 : null;
     sf.qPOINTS = 1000;
     sf.tPOINTS = 1000;
+    sf.sPOINTS = sf.tPOINTS;
     sf.gPOINTS = 200;
 
     //intervals of dt or dq to construct an arc for
@@ -135,7 +136,7 @@ function init_conf (){
                     curveParA,
                     qSTART
             } = sf.curve;
-            gshape.rgShape.bodyq2xy = function ( q ){
+            gshape.rgShape.bodyq2pos = function ( q ){
                 q += qSTART;
                 var ro = ro0*Math.exp( curveParA*q );
                 return [

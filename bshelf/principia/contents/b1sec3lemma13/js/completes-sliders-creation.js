@@ -17,13 +17,13 @@ function completesSlidersCreation(){
         // //\\ corrects approximate mouse point to
         //      exact point on the circle
         //---------------------------------------------------
-        var t =  stdMod.pos2t( newPos );
+        var t =  stdMod.pos2q( newPos );
         if( t < Math.PI*0.01 ||
             t > sconf.curve.curveParFiMax ) {
             t = ( t + sconf.curve.curveParFiMax ) %
                 sconf.curve.curveParFiMax;
         } //  return false;
-        var newP = rg.borbit.bodyq2xy( t );
+        var newP = rg.borbit.bodyq2pos( t );
         newPos[0] = newP[0];
         newPos[1] = newP[1];
         //--------------------------------------------------
@@ -58,7 +58,7 @@ function completesSlidersCreation(){
         //this is a time interval to build a chord for suggitae,
         var sForSagitta_val = Math.max(
             sconf.REPELLING_DISTANCE,
-            stdMod.pos2t( [newPos0,newPos1] ) - stdMod.pos2t( rg.P.pos )
+            stdMod.pos2q( [newPos0,newPos1] ) - stdMod.pos2q( rg.P.pos )
         );
         if( sForSagitta_val > Math.PI/3 ) return false;
         rg.sForSagitta.val = sForSagitta_val;

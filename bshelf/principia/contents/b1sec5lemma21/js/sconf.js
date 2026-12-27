@@ -51,7 +51,7 @@ function init_conf(){
     sconf.text_hover_width      = 1.5;
     // \\// principal tp-css pars
     // \\// does override engine defaults,
-   //todo not automated, prolifer.
+   //todom, which are these sliders?, ??not automated, prolifer.
     fapp.normalizeSliders( sf.medHeight / 500 );
     // \\// decorational parameters
     //***************************************************************
@@ -138,6 +138,7 @@ function init_conf(){
     //*************************************
     // //\\ shapes
     //*************************************
+    //todm all angels are missed
     sf.gshapes = [
         {
             isAngle: true,
@@ -164,7 +165,7 @@ function init_conf(){
             ANGLE_SIZE: 0.3,
         },
         {
-            //todo black angles
+            //todom black angles
             isAngle: true,
             vertex_id : 'vertex-angle-alpha-core',
             //todm why not to name MCD?

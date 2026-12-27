@@ -94,6 +94,7 @@
             //===========================================
             // //\\ creates raw fw
             //===========================================
+            //fw = autoGraph__self.fw = nsmethods.createsAutoGraphFW({
             fw = autoGraph__self.fw = nsmethods.createsGraphFramework({
                 parent : autoGraph__self.container$,
                 dimX,

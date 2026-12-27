@@ -4,7 +4,7 @@
 const {
         sn, ha, han, haz, has, eachprop, nsmethods, nspaste, apush,
         stripp, CONST, rg, sf, ssF, ssD, sDomF, tpelect,
-        toreg, stdMod, gshapes,
+        toreg, stdMod, gshapes, flgYes, flgNo,
     } = window.b$l.atree({ ssFList: {
         expandsPoint,
         expandsShapes,
@@ -359,19 +359,18 @@ function expandsLines(){
 }
 
 function makesCssClass (gs){
-    var flgNo = sn( 'flgNo', ssD );
     switch( gs.kind ){
         case LEGEND_TABLE:
-            var flgYes = sn( 'flgYes_tb', ssD );
+            var flgYesL = sn( 'flgYes_tb', ssD );
             break;
         case LEGEND_ROW:
-            var flgYes = sn( 'flgYes_tr', ssD );
+            var flgYesL = sn( 'flgYes_tr', ssD );
             break;
         case LEGEND_CLUSTER:
-            var flgYes = sn( 'flgYes_td', ssD );
+            var flgYesL = sn( 'flgYes_td', ssD );
             break;
         default:
-            var flgYes = sn( 'flgYes', ssD );
+            var flgYesL = flgYes;
     }
     //const flgLessonYes= sn( 'flgLessonYes', ssD );
     //const flgLessonNo= sn( 'flgLessonNo', ssD );
@@ -381,7 +380,7 @@ function makesCssClass (gs){
         if( cl.indexOf( '--off-' ) > 0 ){
             flgNo[ cl ] = true;
         } else if( cl.indexOf( '--' )>0 ){
-            flgYes[cl] = true;
+            flgYesL[cl] = true;
             doAddHidee = true;
         }
     });

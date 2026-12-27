@@ -59,9 +59,11 @@ function mlegend_conf2css(){
     text-align:center !important;
     font-weight:bold;
 }
-.mlegend td.align-to-right,
-.mlegend tr td:first-child {
+.mlegend td.align-to-right {
     text-align:right;
+}
+.mlegend td.align-to-left {
+    text-align:left;
 }
 .mlegend td:first-child,
 .proof td:nth-child(4),

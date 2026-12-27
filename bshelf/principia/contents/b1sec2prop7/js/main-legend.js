@@ -1,143 +1,93 @@
 //legend config. file, see README-sconf-legend.js
 (function(){
-const {
-    $$, eachprop, rg, sconf, ssF, stdMod, mlegend,
-} = window.b$l.atree({ stdModList: {
-    creates_mlegend,
-}});
+const { sn, $$, sconf, ssF, ssD, sData,
+        rg, stdMod, toreg, amode, mlegend,
+        /*
+         //todom comment all below:
+         atree -> glotree
+         prefixes
+         glo, gs generic shape, rg registry,
+         blesson - lesson
+         bshelf - book shelf
+         lstep - lesson step
+         essay - minimal/atomic lesson fragment, practice, quiz,
+        */
+      } = window.b$l.atree({ stdModList: {
+        creates_mlegend,
+      }});
+return;
+
 
 function creates_mlegend(){
-    dojob( 'proof' );
-    rg.mainlegend.corollary = rg.mainlegend.proof;
-}
-
-function dojob( studystep ){
-    var legendConf = {
+    const legendConf = {
         table: {
             cssClass: 'studystep--proof studystep--corollary',
         },
         rows: [
+        ///delta t
         {
-            cssClass: '',
+            cssClass: 'studystep--proof studystep--corollary',
             clusters: [
                 [
                     'dtime data-monospace',
-                    'Δt&nbsp;:',
-                    '"&nbsp;"+(rg.tForSagitta.val*2).toFixed(4)',
+                    'Δs&nbsp;:',
+                    _=>" " + ssD.Ds.toFixed(4)
+                    //condition is too strong
+                    //_=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
+                    // " " + (ssD.Dt*2).toFixed(4)
                 ]
             ]
         },
+        ///ulitimate force
         {
             cssClass: '',
             clusters: [
-                [
-                    '_s_p',
-                    'SP&nbsp;:',
-                    '"&nbsp;"+rg.SP.vector.abs.toFixed(4)',
-                ],
+                [   'force data-monospace '+
+                    'flcs--off-non-sagitta-dt',
+                    'f<sub>ultimate</sub> = sign/(SY²PV)&nbsp;:',
+                    _=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
+                    " "+rg.borbit.graphFW_lemma.fw.content.
+                    pix2values[stdMod.P2gix()].y[0].toFixed(4)
+                ]
             ]
         },
+        ///row time-branches-sagitta-at-P
         {
-            cssClass: '',
+            cssClass: 'studystep--proof '+
+                    'subessay--corollary1 ',
             clusters: [
                 [
-                    '_r_l',
-                    'RL&nbsp;:',
-                    '"&nbsp;"+rg.RL.vector.abs.toFixed(4)',
+                    'sagitta data-monospace '+
+                    'flcs--off-non-sagitta-dt',
+                    'F<sub>m</sub> = sagitta<sub>m</sub> = '+
+                    'sign*(PQₘ)&nbsp;:',
+                    _=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
+                    ' '+rg.borbit.graphFW_lemma.fw.content.
+                    pix2values[stdMod.P2gix()].y[3].toFixed(4),
                 ]
-            ],
+            ]
         },
+        ///row fQR
         {
-            cssClass: '',
+            cssClass: 'subessay--corollary1 '+
+                'subessay--corollary3 subessay--corollary5',
             clusters: [
                 [
-                    '_p_v',
-                    'PV&nbsp;:',
-                    '"&nbsp;"+rg.PV.vector.abs.toFixed(4)',
+                    'fQR data-monospace '+
+                    'flcs--off-non-sagitta-dt',
+                    'F<sub>QR</sub> = sign*QR/(QT*SP)²&nbsp;:',
+                    _=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
+                    ' '+rg.borbit.graphFW_lemma.fw.content.
+                    pix2values[stdMod.P2gix()].y[1].toFixed(4)
                 ]
-            ],
-        },
-        {
-            cssClass: '',
-            clusters: [
-                [
-                    'estimated_force data-monospace',
-                    'Estimated_force_at_P&nbsp;:',
-                    '"&nbsp;"+stdMod.graphFW_lemma.fw.content'+
-                        '.pix2values[stdMod.P2gix()].y[4].toFixed(4)'
-                ]
-            ],
-        },
-        {
-            cssClass: '',
-            clusters: [
-                [
-                    'force data-monospace',
-                    'Actual_force_at_P&nbsp;:',
-                    '"&nbsp;"+stdMod.graphFW_lemma.fw.content'+
-                        '.pix2values[stdMod.P2gix()].y[0].toFixed(4)'
-                ]
-            ],
+            ]
         },
         ]
     };
-
     mlegend.conf2table({
         tableCaption: 'Forces per their own maximum value.',
         noTableTitle: false,
-        studystep,
         legendConf,
-        spawnsClusterConf,
-        updatesDataForCell,
-        createsIdleFirstRow_forFormat,
     });
-    return;
-
-    function spawnsClusterConf({ rowIx, clusterIx, }){
-        return mlegend.spawnsClusterConf_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            alignCaptionToRight : true,
-        })
-    }
-
-    function updatesDataForCell({ rowIx, clusterIx, }){
-        return mlegend.updatesCluster_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            noEqualSignInNumber : true,
-        })
-    }
-
-    ///=====================================================
-    /// idle first row to format table for fixed-layout
-    ///=====================================================
-    function createsIdleFirstRow_forFormat( tb, studystep ){
-        $$.$(tb).css( 'table-layout', 'fixed' );
-        const row = $$.c('tr')
-            //vital ... removes global css which corrupts table
-            //aka .addClass( 'proof row1 tostroke' )
-            .addClass( studystep +' tostroke')
-
-            .css( 'visibility', 'hidden' ) //todm ... tmp fix
-            .to(tb)
-            ();
-        //todm not surely width ratios will be as these
-        $$.c('td').html(
-            'Estimated-force-s--at-P-(per-smax)xxxxxxxxxxx'+
-            'xxxxxxbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfffffffff'+
-            'fttttttttthhhhhhhhh')
-            .to(row)
-            .css( 'border', 'none' )
-            .css( 'font-size', '4px' );
-            ;
-        $$.c('td').html( '-0.3' )
-            .to(row)
-            .css( 'border', 'none' )
-            .css( 'font-size', '4px' );
-            ;
-    }
 }
 })();

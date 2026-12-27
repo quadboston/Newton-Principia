@@ -239,12 +239,15 @@
         var newMessage_dom  = $$.c('div')();
         $$.$( fbFrame_dom ).ch( newMessage_dom );
 
-        //todm: why there are two MathJax flags? here and below,
-        ssF.digestsSingleMessage_2_topics( newMessage_dom, ecommand, !!'dontDoMathJax' );
+        //note: this was written as
+        //newMessage_dom, ecommand, !!'dontDoMathJax' );
+        //why dontDoMathJax ?
+        ssF.digestsSingleMessage_2_topics(newMessage_dom, ecommand);
 
         //updates only for newMessage
         //removed because of emulated by user-options.
-        //ssF.updateFrameWorkAnchors_2_basicSiteFeatures( newMessage_dom );
+        //ssF.updateFrameWorkAnchors_2_basicSiteFeatures(
+        //newMessage_dom );
 
         if( noMathJax ) return;
         ccc( 'MathJax is requested in topics, involving it...' );

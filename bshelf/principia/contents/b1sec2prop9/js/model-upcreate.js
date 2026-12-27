@@ -68,9 +68,9 @@ function model_upcreate (){
     var RCmedpos = ssF.modpos2medpos( RC, stdMod );
     var RRmedpos = sconf.mod2med * Rc;
 
-    //todo nearly bug: why create svg and set cls every time?
     var curvatureCircleName = 'curvatureCircle';
     var rgCurvatureCircle = toreg( curvatureCircleName )();
+    const svg_did_exists = !!rgCurvatureCircle.svgel;
     rgCurvatureCircle.svgel = nssvg.u({
         svgel   : rgCurvatureCircle.svgel,
         parent  : stdMod.medScene,
@@ -82,11 +82,14 @@ function model_upcreate (){
         cy : RCmedpos[1],
         r : RRmedpos,
     });
-    $$.$( rgCurvatureCircle.svgel ).addClass(
-        //tostroke thickable ... what is thickable
-        'studystep--proof hideefw ' +
-        'tostroke tp-' + nsmethods.rgn2snake( curvatureCircleName )
-    );
+    if( !svg_did_exists ){
+        $$.$( rgCurvatureCircle.svgel ).addClass(
+            //tostroke thickable ... what is thickable
+            'studystep--proof hideefw ' +
+            'tostroke tp-' +
+                nsmethods.rgn2snake( curvatureCircleName )
+        );
+    }
     //================================================
     // \\// curvature circle
     //================================================
@@ -100,6 +103,7 @@ function model_upcreate (){
         mask[1] = amode.studystep === 'proof';
         mask[3] = amode.studystep === 'proof';
         let graphArg = {
+            xMin: 0,
             mask
         }
         rg.borbit.graphFW_lemma.draw_graph( graphArg );

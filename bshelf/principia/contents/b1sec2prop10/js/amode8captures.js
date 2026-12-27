@@ -8,13 +8,24 @@ return;
 ///"init model parameters"
 function amode2rgstate( captured ){
     const { studystep, aspect, subessay } = amode;
-    //todo sort out why this is commented out,
+    //todom sort out why this is commented out,
     // toreg( 'sForSagitta' )( 'val', sconf.sForSagitta_valQ );
-    // nspaste( rg.P.pos, rg.borbit.bodyq2xy( sconf.PparT ));
+    // nspaste( rg.P.pos, rg.borbit.bodyq2pos( sconf.PparT ));
 
     //won't work in study model
     //because is overriden in in_subessay_launch____amode2lemma by
     //sconf.rgShapesVisible
+
+
+    //todo did not check:
+    ssF.flcs_toggle_yes8no( 'dt', false );
+    ssF.flcs_toggle_yes8no( 'ds', true );
+    ssF.flcs_toggle_yes8no( 'dq', false );
+    ssD.FREEv = CONST_MODEL.FREEs;
+    ssF.builds_sagitta8fQR( rg.borbit );
+    ssF.builds_orbGraphData( rg.borbit );
+
+
 
     rg.S.pos[0] = 0;
     rg.S.pos[1] = 0;

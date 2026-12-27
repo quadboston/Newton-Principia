@@ -131,7 +131,7 @@ ssF.init_conf=function(){
                 rr,
                 projectionOfCenterOnTangent,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.bodyq2xy,
+                rg.borbit.bodyq2pos,
                 op.PparQ_initial,
                 rg.S.pos,
             );

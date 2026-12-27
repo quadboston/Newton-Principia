@@ -1,5 +1,5 @@
 {
-const { nspaste, haff, fconf, sf, tpelect, apush,
+const { nspaste, haff, fconf, sf, tpelect, apush, CONST_MODEL,
         tprepo, gshapes, stripp, stdMod, CONST, rg, ssF,
       } = window.b$l.atree({ ssFList: { init_conf } });
 const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;
@@ -63,7 +63,7 @@ function init_conf (){
     // \\// sconf.curve
     //----------------------------
     //pos of P
-    sf.parQ = 0.255 * Math.PI;
+    sf.rgPq = 0.255 * Math.PI;
     sf.tForSagitta0 = 0.168;
     //to be studied in given proposition:
     sf.force_law_function = sf.NORMALIZE_BY_ULTIM_IN_NON_ADDEN ?
@@ -78,13 +78,14 @@ function init_conf (){
     //***************************************************************
     // //\\ math model auxilaries
     //***************************************************************
-    const FT = sf.FORCE_CALCULATION_IS_BASED_ON_TIME = false; //vs q is free variable
+    sf.FREEv = CONST_MODEL.FREEq;
+    const FT = sf.FREEv === CONST_MODEL.FREEt
     sf.NORMALIZE_BY_ULTIM_IN_NON_ADDEN = false;
     sf.CURVE_REVOLVES = true; //true for cyclic orbit
     sf.DQ_SLIDER_MAX = FT ? null : 1.0;
-    sf.DQ_SLIDER_MIN = FT ? null : 0.0001;
     sf.DT_SLIDER_MAX = FT ? 0.66 : null;
-    sf.tPOINTS = FT ? 1000 : null;;
+    sf.tPOINTS = 1000; //FT ? 1000 : null;;
+    sf.sPOINTS = 1000; //FT ? 1000 : null;;
     sf.qPOINTS = 1500;
     sf.gPOINTS = 500;
 
@@ -130,7 +131,7 @@ function init_conf (){
                 const {
                     ellipseA, ellipseB, diagramOrigin, qSTART
                 } = sf.curve;
-                gshape.rgShape.bodyq2xy = function ( q ){
+                gshape.rgShape.bodyq2pos = function ( q ){
                     q += qSTART;
                     return [
                         ellipseA * Math.cos( q ) + diagramOrigin[0],
@@ -421,14 +422,6 @@ function init_conf (){
             letterAngle : -115,
             letterRotRadius : 25,
             undisplayAlways : true,
-            //todo make S draggable if necessary
-            //fix error in
-            //        ssF.creates_Q8P_sliders();
-            //if( rg.S.draggableX || rg.S.draggableY ) {
-            //    stdMod.creates_S_slider();
-            //for this, take create sliders from prop 11, or other,
-            //draggableX  : true,
-            //draggableY  : true,
         },
         { rgn: 'P',
             pcolor: el.body,

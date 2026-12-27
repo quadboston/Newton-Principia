@@ -381,7 +381,7 @@ function makesProfessorsCaptureFootnotes (){
                 //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
                 "( subessay === 'cor-4' )",
                 {
-                    //we set here condisions of cor4, but saggita will
+                    //we set here condisions of cor4, but sagitta will
                     //depend on time which is good for cor2
                     "captured" : "corollary-4",
                     "rg" : {
@@ -395,7 +395,7 @@ function makesProfessorsCaptureFootnotes (){
             [
                 "( subessay === 'cor-2' || subessay === 'cor-3' || subessay === 'cor-4' )",
                 {
-                    //we set here condisions of cor4, but saggita will depend on time
+                    //we set here condisions of cor4, but sagitta will depend on time
                     //which is good for cor2
                     "captured" : "",
                     "rg" : {
@@ -417,7 +417,7 @@ function makesProfessorsCaptureFootnotes (){
             [
                 "( subessay !== 'cor-2' && subessay !== 'cor-3' && subessay !== 'cor-4' )",
                 {
-                    //we set here condisions of cor4, but saggita will depend on time
+                    //we set here condisions of cor4, but sagitta will depend on time
                     //which is good for cor2
                     "captured" : "",
                     "rg" : {
@@ -440,7 +440,7 @@ function makesProfessorsCaptureFootnotes (){
             [
                 "( subessay !== 'cor-3' )",
                 {
-                    //we set here condisions of cor4, but saggita will depend on time
+                    //we set here condisions of cor4, but sagitta will depend on time
                     //which is good for cor2
                     "captured" : "",
                 }
@@ -448,7 +448,7 @@ function makesProfessorsCaptureFootnotes (){
             [
                 "( subessay === 'cor-3' )",
                 {
-                    //we set here conditions of cor4, but saggita will depend on time
+                    //we set here conditions of cor4, but sagitta will depend on time
                     //which is good for cor2
                     "captured" : "",
                 }
@@ -458,7 +458,7 @@ function makesProfessorsCaptureFootnotes (){
                 //"( fconf.sappId === 'b1sec2prop1' && subessay === 'cor-4' )",
                 "( studystep === 'corollary' && aspect === 'model' )",
                 {
-                    //we set here condisions of cor4, but saggita will depend on time
+                    //we set here condisions of cor4, but sagitta will depend on time
                     //which is good for cor2
                     "captured" : "corollary-4",
                     "rg" : {

@@ -10,7 +10,7 @@ const graphArray = sn( 'graphArray', stdMod, [] );
 return;
 
 
-function makesGraphArray_8_drawsPlots( bodyq2xy ){
+function makesGraphArray_8_drawsPlots( bodyq2pos ){
     var op      = sconf.orbitParameters;
     var qSTART  = op.qSTART;
     var qEND    = op.qEND;
@@ -22,24 +22,18 @@ function makesGraphArray_8_drawsPlots( bodyq2xy ){
     {
         var q = qSTART + forceArrayIx * ( qEND - qSTART ) / qPOINTS;
         let bP = mcurve.planeCurveDerivatives(
-            bodyq2xy,
+            bodyq2pos,
             q,
             rrc,
         );
         var {
             r, //from chosen rrc
         } = bP;
-        var fQR = Math.abs( calcs_fQR({
-                    qplus: q + op.sagittaDelta_q,
-                    bP,
-                    bodyq2xy,
-        }));
+        bP.rrplus = bodyq2pos( q + q + op.sagittaDelta_q_instant );
         let fQR_instant_abs = bP.fQR_instant_abs =
-            Math.abs( calcs_fQR({
-                    qplus: q + op.sagittaDelta_q_instant,
-                    bP,
-                    bodyq2xy,
-        }));
+            Math.abs( calcs_fQR( bP ));
+        bP.rrplus = bodyq2pos( q + op.sagittaDelta_q );
+        var fQR = Math.abs( calcs_fQR( bP ));
         //----------------------------------------
         // //\\ builds norms
         //----------------------------------------
@@ -82,6 +76,7 @@ function makesGraphArray_8_drawsPlots( bodyq2xy ){
     mask[0] = 'force';
     mask[1] = amode.studystep === 'proof';
     stdMod.graphFW_lemma.draw_graph({
+        xMin: 0,
         mask,
         printAxisXDigits : true,
     });

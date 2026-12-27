@@ -212,18 +212,19 @@
     cli( "mkdir $name_of_copy/bshelf", "creating placeholder", FALSE, FALSE, TRUE );
 
     //placeholders inside book shelf
-    cli( "mkdir $name_of_copy/bshelf/_engine", "creating placeholder", FALSE, FALSE, TRUE );
+    //cli( "mkdir $name_of_copy/bshelf/_src", "creating placeholder", FALSE, FALSE, TRUE );
     cli( "mkdir $name_of_copy/bshelf/$siteid", "creating placeholder", FALSE, FALSE, TRUE );
 
     cli( "mv $folder_to_zip/prod $name_of_copy", "cloning and purging..", FALSE, FALSE, TRUE );
     //we use mv instead of cp to purge dev environment
     cli( "mv $folder_to_zip/index.html $name_of_copy", "cloning and purging..", FALSE, FALSE, TRUE );
 
-    // //\\ not all entities in _engine will be copied,
-    //      esrc is excluded bs it is concatenated earlier
+    // //\\ not all entities in _src will be copied,
+    //      (as of dec 2026, none of them)
+    //      _src is excluded bs it is concatenated earlier,
     //      we use cp instead of mv to preserve the dev. environment
-    cli( "cp -R $folder_to_zip/bshelf/_engine/eimg $name_of_copy/bshelf/_engine/", "cloning..", FALSE, FALSE, TRUE );
-    // \\// not all entities in _engine will be copied,
+    cli( "cp -R $folder_to_zip/bshelf/_img $name_of_copy/bshelf/", "cloning..", FALSE, FALSE, TRUE );
+    // \\// not all entities in _src will be copied,
 
     //copying siteid with text contents
     // //\\ not all entities in siteid will be copied

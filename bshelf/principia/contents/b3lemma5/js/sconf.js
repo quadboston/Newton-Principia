@@ -14,7 +14,7 @@ function init_conf(){
     sf.dontRun_ExpandConfig = true;
     //user:
     sf.enableStudylab = true;
-    sf.hideProofSlider = true;
+    //sf.hideProofSlider = true;
     sf.enableCapture = true;
     sf.enableDataFunctionsRepository = true;
     //======================================
@@ -151,7 +151,7 @@ function init_conf(){
     //------------------------------------------------------------
     // //\\ derives initial model parameters from picture's points
     //------------------------------------------------------------
-    sf.point_rgn2rgx = {}; //todo align with expand-c onf
+    sf.point_rgn2rgx = {}; //todom align with expand-c onf
     //var initialModPoints;
     var factor = sf.MONITOR_Y_FLIP * sf.med2mod;
     (function() {
@@ -176,10 +176,6 @@ function init_conf(){
         "experimental"   : [0,     0,   255,    1],
         "approximator"   : [255,   0,   0,      1]
     });
-
-    //todo why? to fit app framework
-    sn( 'flgNo', ssD );
-    sn( 'flgYes', ssD );
 
     //todm not automated, prolifer.
     fapp.normalizeSliders( medHeight / 444 );

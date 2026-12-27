@@ -75,27 +75,8 @@ function creates_mlegend(){
         studystep: 'proof',
         legendConf,
         noTableTitle: true,
-        spawnsClusterConf,
-        updatesDataForCell,
         columnWidths: ['XXXXXXX', 'XX', 'XXXXXXX', 'XX' ],
+        alignCaptionToRight: true,
     });
-
-    function spawnsClusterConf({ rowIx, clusterIx, }){
-        return mlegend.spawnsClusterConf_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            alignCaptionToRight : true,
-        })
-    }
-    function updatesDataForCell({ rowIx, clusterIx, }){
-        return mlegend.updatesCluster_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            noEqualSignInNumber: true,
-            alignCaptionToRight: true,
-        });
-    }
 }
 })();

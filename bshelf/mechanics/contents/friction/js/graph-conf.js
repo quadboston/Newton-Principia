@@ -2,6 +2,7 @@
 const {
         sn, nsmethods, $$, nspaste, has, haz, hafff, gloCss, rg,
         ssF, ssD, fldo, sDomF, sData, amode, stdMod, sconf, tpelect,
+        CONST_MODEL,
       } = window.b$l.atree({ stdModList: {
         creates_lemma_graph_fw,
         creates_chain_of_containers_under_parent,
@@ -30,7 +31,8 @@ function creates_lemma_graph_fw({
     //overrides if any:
     nspaste( gwrap, graph_methods );
 
-    gwrap.creates_chain_of_containers_under_parent( digramParentDom$ );
+    gwrap.creates_chain_of_containers_under_parent(
+        digramParentDom$ );
     nsmethods.createsGraphFW( gwrap );
     const gcontent = gwrap.fw.content;
     gwrap.creates_global_css(); //todm put in defaults
@@ -152,7 +154,8 @@ function creates_lemma_graph_fw({
 
     function makes_mask (){
         //const subessay = amode.subessay;
-        const TIME = sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
+        //const TIME = sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
+        const TIME = sconf.FREEv === CONST_MODEL.FREEt;
         const solvable_orbit = fldo.solvable_orbit;
         const mask = gcontent.pix2mask;
         mask[0] = solvable_orbit;

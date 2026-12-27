@@ -13,7 +13,7 @@ const {
         in_subessay_launch____amode2lemma,
         doMinimizeTextMenus,
         lemmaState2hideDragPoints,
-        fcls_toggle_yes8no,
+        flcs_toggle_yes8no,
     },
 });
 return;
@@ -256,7 +256,7 @@ function lemmaState2hideDragPoints(){
     }
 }
 
-function fcls_toggle_yes8no( baseName, yes0no ){
+function flcs_toggle_yes8no( baseName, yes0no ){
     flcs['flcs--non-'+baseName] = !yes0no;
     flcs['flcs--'+baseName] = yes0no;
 }

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Newton Principia interactive models</title>
+    <title>Newton Principia inspired comments</title>
     <meta charset="utf-8">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="http://studyone.whirlio.com">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0,
                    maximum-scale=1.0, minimum-scale=1.0">
@@ -29,8 +30,10 @@
     <script src="contents/conf/full-conf.js"></script>
     <!-- \\// order of these first scripts is vital -->
 
-    <!-- MathJax ************************************************* -->
-    <script src="../_src/vendor/mathjax/configs-and-loads-mj.js" async></script>
+    <!-- MathJax ********************************************* -->
+    <script src="_adapters/configs-and-loads-mj.js" async></script>
+    <script src="_adapters/mathjax-adapter.js" async></script>
+    <script src="_adapters/FR-II-finalizes-delayed-anchors---lib.js" async></script>
 
     <script src="../_src/vendor/bsl/slider/d8d-app-template.js"></script>
     <script src="../_src/vendor/bsl/d8d/d8d-device.js"></script>
@@ -78,11 +81,11 @@
     <script src="../_src/base/lemma/lib/approxer-divdif.js"></script>
     <script src="../_src/base/lemma/lib/config-vectors-lib.js"></script>
     <script src="../_src/base/lemma/study-model/creates-graph-fw.js"></script>
-    <script src="../_src/base/lemma/study-model/kepler-orbit/builds-sagitta.js"></script>
+    <script src="../_src/base/lemma/study-model/kepler-orbit/builds-sagitta8fQR.js"></script>
     <script src="../_src/base/lemma/study-model/kepler-orbit/builds-orbit.js"></script>
-    <script src="../_src/base/lemma/study-model/kepler-orbit/builds-orbit-time-grid.js"></script>
+    <script src="../_src/base/lemma/study-model/kepler-orbit/builds-orbit-param-grid.js"></script>
     <script src="../_src/base/lemma/study-model/kepler-orbit/builds-orbit-data-graph.js"></script>
-    <script src="../_src/base/lemma/study-model/kepler-orbit/builds-forces.js"></script>
+    <script src="../_src/base/lemma/study-model/kepler-orbit/builds-fQR.js"></script>
     <script src="../_src/base/lemma/study-model/kepler-orbit/orbit-lib.js"></script>
     <script src="../_src/base/lemma/study-model/kepler-orbit/creates-Q8P-sliders.js"></script>
     <script src="../_src/base/lemma/study-model/kepler-orbit/init-orbit8graph.js"></script>
@@ -120,7 +123,6 @@
     <script src="../_src/base/parser/FR-II-III-dom8css8mjax.js"></script>
     <script src="../_src/base/parser/FR-II-dom8css---lib.js"></script>
 
-    <script src="../_src/vendor/mathjax/FR-II-finalizes-delayed-anchors---lib.js"></script>
     <script src="../_src/base/parser/tp-glocss.js"></script>
     <script src="../_src/base/parser/topics-anchor-glocss.js"></script>
     <script src="../_src/base/parser/colors-lib.js"></script>
@@ -137,7 +139,6 @@
     <script src="../_src/base/lemma/media-model/curves.js"></script>
     <script src="../_src/base/lemma/media-model/media-upcreate.js"></script>
     <script src="../_src/base/lemma/legend/legend.js"></script>
-    <script src="../_src/base/lemma/legend/legend-tpl.js"></script>
     <script src="../_src/base/lemma/legend/global-css.js"></script>
     <script src="../_src/base/lemma/media-model/dom2model-scales.js"></script>
     <script src="../_src/base/lemma/study-model/model-lib.js"></script>

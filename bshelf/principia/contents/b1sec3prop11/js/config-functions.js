@@ -16,7 +16,7 @@ function recreates__posCorrector(){
     return;
 
     ///pos to "virtual" andle
-    function pos2t( newPos ){
+    function pos2q( newPos ){
         return mat.pos2angle([
             (newPos[0] - dor[0])*ellA,
             (newPos[1] - dor[1])*ellB,
@@ -27,7 +27,7 @@ function recreates__posCorrector(){
     function correctsPos8angle2angle( rgn, newPos, inner_angle ){
         let rgX = rg[rgn];
         if( typeof inner_angle === 'undefined' ){
-            inner_angle = pos2t( newPos );
+            inner_angle = pos2q( newPos );
         }
         if( inner_angle < Math.PI*0.01 ||
             inner_angle > sconf.curve.qEND
@@ -37,7 +37,7 @@ function recreates__posCorrector(){
         }
         let qix = Math.floor( inner_angle/ssD.qSTEP );
         rgX.qix = qix;
-        rgX.parQ = qix * ssD.qSTEP;
+        rgX.rgPq = qix * ssD.qSTEP;
         var newP = ssD.qix2orb[ qix ].rr;
         let pos = rgX.pos;
         pos[0] = newP[0];

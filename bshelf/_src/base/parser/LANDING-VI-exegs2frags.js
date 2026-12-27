@@ -1,6 +1,6 @@
 (function(){
 const { ns, sn, eachprop, gloCss, exegs, topics, fconf, references,
-        ssD} = window.b$l.atree({ ssFList: {
+        ssD, flgYes, flgNo } = window.b$l.atree({ ssFList: {
         exegs_2_frags,
       }
 });
@@ -109,8 +109,6 @@ function exegs_2_frags (){
     //const flgLessonYes= sn( 'flgLessonYes', ssD );
     //const flgLessonNo= sn( 'flgLessonNo', ssD );
 
-    const flgNo= sn( 'flgNo', ssD );
-    const flgYes= sn( 'flgYes', ssD );
     const flgYes_tb= sn( 'flgYes_tb', ssD );
     const flgYes_tr= sn( 'flgYes_tr', ssD );
     const flgYes_td= sn( 'flgYes_td', ssD );

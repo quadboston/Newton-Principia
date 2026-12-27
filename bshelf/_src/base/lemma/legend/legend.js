@@ -32,20 +32,24 @@ function conf2table(farg){let{
     tableCaption,
     noTableTitle,
     cellsVisibilityCondition,
-    //tableVisibilityCondition, //never used
     makesCaptionCluster,
-
-    //two optional alternativees:
-    spawnsClusterConf, //alternative 1
     legendConf,
 
-    updatesDataForCell, //optional
+    spawnsClusterConf, //opt, only in 3l5 dec2026
+    updatesCluster, //opt, only in 3l5 dec2026
+
     updatesCaptionCluster,
     updatesTableTitle,
-    createsIdleFirstRow_forFormat,
     columnWidths,
     overrides_global_css, //optional
+    //if omitted, then no equal sign
+    noEqualSignInNumber,
+    //if omitted, then no equal sign
+    noEqualSign,
+    alignCaptionToRight, //opt
+    alignValueToLeft,    //opt
 }=stripp(farg);
+
     if(
         has( legendConf, 'table' ) &&
         haz( legendConf.table, 'cssClass' )
@@ -58,8 +62,20 @@ function conf2table(farg){let{
             var tableCssClass = '';
         }
     }
+    noEqualSign = typeof noEqualSign === 'undefined' ?
+        true : noEqualSign,
+    noEqualSignInNumber = typeof noEqualSignInNumber==='undefined' ?
+        true : noEqualSignInNumber,
+    alignCaptionToRight = typeof alignCaptionToRight==='undefined' ?
+        true : alignCaptionToRight,
+    alignValueToLeft = typeof alignValueToLeft==='undefined' ?
+        true : alignValueToLeft,
+
     //machine made id (,id) to not stamble upon user made id
     studystep = studystep || '_-id';
+    var stdstepLeg = rg.mainlegend[studystep] =
+        {updates_mainLegend};
+
     //machine made prefix to not stamble upon user made id
     const ltable_rgn = 'ltable--' + studystep;
     mlegend.mlegend_conf2css();
@@ -80,8 +96,6 @@ function conf2table(farg){let{
         rowsCount       = legendConf.rows.length;
         clustersCount   = legendConf.rows[0].clusters.length;
     }
-    var stdstepLeg = rg.mainlegend[studystep] =
-        {updates_mainLegend};
     var clustersToUpdate = [];
     var tableCaption$;
     var domModel$ = {
@@ -92,9 +106,9 @@ function conf2table(farg){let{
     cellsVisibilityCondition = cellsVisibilityCondition ||
         (()=>true);
     var tb = stdstepLeg.tableDom = createsTablePlaceholder();
-    createsIdleFirstRow_forFormat = createsIdleFirstRow_forFormat ||
-        createsIdleFirstRow_forFormat_default;
-    createsIdleFirstRow_forFormat(tb, columnWidths);
+    createsIdleFirstRow_forFormat_default(
+        tb, columnWidths, noEqualSign
+    );
     !noTableTitle && createsTableTitle();
     creates_caption8body_rows();
     if( fconf.sappId === 'b3lemma5' ){
@@ -147,22 +161,29 @@ function conf2table(farg){let{
     /// first row for format
     /// , non visible cells and borders
     ///=====================
-    function createsIdleFirstRow_forFormat_default(tb,columnWidths){
+    function createsIdleFirstRow_forFormat_default(
+        tb, columnWidths, noEqualSign
+    ){
+        if( !columnWidths ) return;
         $$.$(tb).css( 'table-layout', 'fixed' );
         //idle first row to format table for fixed-layout
         const row$ = $$.c('tr')
             .addClass( 'tostroke')
             .css( 'visibility', 'collapse' )
             .to(tb);
-        if( columnWidths ){
+        //todm not surely width ratios will be as these
+        if( columnWidths.length ){
             columnWidths.forEach( wid => {
                 $$.c('td').html( wid ).to(row$);
             });
         } else {
-            //todm not surely width ratios will be as these
-            $$.c('td').html( 'xxx' ).to(row$);
-            $$.c('td').html( 'xxxxxxx' ).to(row$);
-            $$.c('td').html( 'xx' ).to(row$);
+            //empty columnWidths is provided, do run
+            //default widths
+            $$.c('td').html( 'xxxxxxxxxx' ).to(row$);
+            if( !noEqualSign ){
+                $$.c('td').html( 'xx' ).to(row$);
+            }
+            $$.c('td').html( 'xxxx' ).to(row$);
         }
     }
 
@@ -228,14 +249,12 @@ function conf2table(farg){let{
                         rowIx,
                         clusterIx,
                         row,
-                        legendConf,
                     });
                 } else {
-                    var clusterPars = mlegend.spawnsClusterConf_tpl({
+                    var clusterPars = spawnsClusterConf_tpl({
                         rowIx,
                         clusterIx,
-                        legendConf,
-                    })
+                    });
                 }
                 rowRack[ clusterIx ] = buildsClusterDom(
                     Object.assign({
@@ -270,14 +289,14 @@ function conf2table(farg){let{
         clusterCaption,
         ixOfSpanBeginning,
         spanVal,
-        alignCaptionToRight,
-        noEqualSign,
         style,
     }){
         tpCssName = nsmethods.rgn2snake( tpCssName || clusterKey );
-        var dataMonospace = tpCssName.indexOf( 'data-monospace' ) > -1;
+        var dataMonospace =
+            tpCssName.indexOf( 'data-monospace' ) > -1;
         if( dataMonospace ) {
-            tpCssName = tpCssName.replace( /(\s+data-monospace)/,'' );
+            tpCssName =
+                tpCssName.replace( /(\s+data-monospace)/,'' );
         }
         tpCssName = 'tp-' + tpCssName;
         // //\\ adds gshapes for clusters and row
@@ -326,11 +345,9 @@ function conf2table(farg){let{
         // //\\ cell = equality tocken
         //========================================================
         if( !noEqualSign ) {
-            //$$.c('td').html( noEqualSign ? '' : '=' ).to(row)
             var c$ = $$.c('td')
                 .html( '=' )
                 .to(row)
-                //.addClass('eq-sign')
                 ;
             cells$.push( c$ );
         }
@@ -343,13 +360,15 @@ function conf2table(farg){let{
         //      , cell of data,
         //=======================================================
         var valuePlaceholder$ = $$.c( 'td' )
-            //.cls( 'value' )
             .cls( 'tostroke tocolor tobold ' +
                 gsCluster.rgShape.cssClass +
                 (dataMonospace ? ' monospace' : '') )
             .css( 'padding-right', '5px' )
             .css( 'padding-left', '5px' )
             .to( row );
+            if( alignValueToLeft ){
+                valuePlaceholder$.addClass('align-to-left');
+            }
         noClusterInnerBorder &&
             valuePlaceholder$.css( 'border-left', 'none' );
         if( ixOfSpanBeginning === 2 ) {
@@ -362,8 +381,8 @@ function conf2table(farg){let{
         //=======================================================
 
         ///"quick and angry" made clumsy style engine
-        if( style ) {
-            style.forEach( (stl,six) => {
+        if( fconf.sappId === 'b3lemma5' &&  style ) {
+             style.forEach( (stl,six) => {
                 stl.forEach( st => {
                     cells$[ six ].css( st[0], st[1] );
                 });
@@ -398,13 +417,17 @@ function conf2table(farg){let{
         updates_captionRow();
         for( var rowIx = 0; rowIx < rowsCount; rowIx++ ){
             for( var clusterIx=0; clusterIx < clustersCount; clusterIx++ ){
-                if( !cellsVisibilityCondition( rowIx, clusterIx ) ) continue;
-                if( updatesDataForCell ){
-                    var ucluster = updatesDataForCell({
-                        rowIx, clusterIx, });
+                if( !cellsVisibilityCondition( rowIx, clusterIx ) ){
+                    continue;
+                }
+                if( updatesCluster ){
+                    var ucluster = updatesCluster({
+                        rowIx, clusterIx,
+                    });
                 } else {
-                    var ucluster = mlegend.updatesCluster_tpl({
-                        rowIx, clusterIx, legendConf });
+                    var ucluster = updatesCluster_tpl({
+                        rowIx, clusterIx
+                    });
                 }
                 var { clusterCellIx, htmlbody, } = ucluster;
                 domModel$.body$[ rowIx ][ clusterIx ][
@@ -498,6 +521,45 @@ function conf2table(farg){let{
         //--------------------------------------------
         // \\// shows cells by condition
         //--------------------------------------------
+    }
+
+    function updatesCluster_tpl({
+        rowIx,
+        clusterIx,
+    }){
+        if( !fldo.solvable_orbit ) return;
+        const clData =
+            legendConf.rows[ rowIx ].clusters[ clusterIx ][2];
+        if( typeof clData === 'function' ){
+            var res = clData();
+        } else {
+            //if clData falsy then ''
+            //else if non-empty-string is expected
+            var res = clData ? eval( clData ) : '';
+        }
+        const equalSignInNumb =
+            typeof noEqualSignInNumber === 'undefined' ? '' :
+            (noEqualSignInNumber ? '' : '=');
+        const equal = typeof res === 'number'?
+            equalSignInNumb : '';
+        res = typeof res === 'number'?
+            res.toFixed(3) : ( res || ' ' );
+        return { clusterCellIx: 1, htmlbody: equal + res, };
+    }
+
+    function spawnsClusterConf_tpl(farg){const{
+        rowIx,
+        clusterIx,
+    }=stripp(farg);
+        var cluster = legendConf.rows[ rowIx ].clusters[ clusterIx ];
+        var clusterKey = rowIx + '-' + clusterIx + '-cell';
+        var tpCssName = cluster[0];
+        let clusterCaption = cluster[1];
+        return {
+            tpCssName,
+            clusterKey,
+            clusterCaption,
+        };
     }
 }
 })();

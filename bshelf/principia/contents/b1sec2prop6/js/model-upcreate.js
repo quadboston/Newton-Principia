@@ -14,45 +14,41 @@ return;
 /// is required; to skip define as ()=>{};
 ///****************************************************
 function model_upcreate (){
-    const M_v0 = ssD.M_v0;
-    const solvable_orbit = fldo.solvable_orbit;
-    const Porb = ssD.qix2orb[ rg.P.qix ];
-    var {
+    const rgP = rg.P;
+    const {
         RC,
         R,
         curvatureChordSecondPoint,
         projectionOfCenterOnTangent,
         uu,
         rr,
-    } = Porb;
-    rg.P.q = Porb.q;
-    rg.P.pos[0] = rr[0];
-    rg.P.pos[1] = rr[1];
-    const rr0 = rg.P.pos;
+        rrplus,
+    } = rgP;
     const rrc = rg.S.pos;
-    const Rc = R; //curvature radius
-
-    if( solvable_orbit && !Porb.skipPoint ){
-        const rrplus = Porb.rrplus;
-        const rrminus = rg.rrminus.pos;
-        rg.QtimeDecor.caption = 'Δt=' + (2*ssD.Dt).toFixed(5);
-        rg.QtimeDecor.pos = Porb.rrplus;
-        let sagV = Porb.sagittaVector;
-        rg.sagitta.pos = [sagV[0]+rr[0],sagV[1]+rr[1]];
-        const chord = rg.chord = [ rrplus[0] - rrminus[0],
-                        rrplus[1] - rrminus[1], ];
-        rg.chord2 = chord[0]*chord[0]+chord[1]*chord[1];
+    if( flcs['flcs--sagitta-ds'] ){
         //R = parallel-projection of Q to tangent
         var RR = mat.linesCross(
-            uu, rr0, //direction, start
-            [rr0[0]-rrc[0], rr0[1]-rrc[1]], rg.Q.pos,
+            uu, rr, //direction, start
+            [rr[0]-rrc[0], rr[1]-rrc[1]], rg.Q.pos,
         );
         rg.R.pos[0] = RR[0];
         rg.R.pos[1] = RR[1];
         //T = perp. from Q to radius-vector
-        const TT = mat.dropPerpendicular( rg.Q.pos, rrc, rr0 )
+        const TT = mat.dropPerpendicular( rg.Q.pos, rrc, rr )
         rg.T.pos[0] = TT[0];
         rg.T.pos[1] = TT[1];
+        rg.QtimeDecor.caption = 'Δt=' + (2*ssD.Dt).toFixed(5);
+        rg.QtimeDecor.pos = rrplus;
+    }
+    if( flcs['flcs--sagitta-dt'] ){
+        const rrminus = rg.rrminus.pos;
+        const sagV = rgP.sagittaVector;
+        rg.sagitta.pos = [sagV[0]+rr[0],sagV[1]+rr[1]];
+        const chord = rg.chord =[
+            rrplus[0] - rrminus[0],
+            rrplus[1] - rrminus[1]
+        ];
+        rg.chord2 = chord[0]*chord[0]+chord[1]*chord[1];
     }
     //================================================
     // //\\ curvature circle
@@ -64,8 +60,9 @@ function model_upcreate (){
     rg.Y.pos[0] = projectionOfCenterOnTangent[0];
     rg.Y.pos[1] = projectionOfCenterOnTangent[1];
     {
+        ////todom move to media or better in gshapes
         const RCmedpos = ssF.modpos2medpos( RC, );
-        const RRmedpos = sconf.mod2med * Rc;
+        const RRmedpos = sconf.mod2med * rgP.R;
         var rgC = rg.curvatureCircle;
         nssvg.u({
             rgX : rgC,
@@ -93,14 +90,16 @@ function model_upcreate (){
     //todm mask is not automated, should be via cssClass flags
     const mask = [];
     mask[1] = //fQR
-        (amode.subessay === 'corollary1' ||
-        amode.subessay === 'corollary5') &&
-        flcs['flcs--solvable_orbit'];
+        (
+            amode.subessay === 'corollary1' ||
+            amode.subessay === 'corollary5' ||
+            amode.subessay === 'corollary3'
+        )
     //sagitta
-    mask[3] = (amode.subessay === 'corollary3' ||
-        amode.studystep === 'proof') &&
-        flcs['flcs--solvable_orbit'];
+    mask[3] = (amode.subessay === 'corollary1' ||
+        amode.studystep === 'proof')
     rg.borbit.graphFW_lemma.draw_graph({
+        xMin: 0,
         mask,
         printAxisXDigits : true,
     });
@@ -111,13 +110,15 @@ function model_upcreate (){
     //------------------------------------------------
     // //\\ PZ
     //------------------------------------------------
-    var wwZ = mat.dropLine(
+    {
+        const Zpos = mat.dropLine(
         -0.6,     //q
         rg.P.pos, //A
         rg.Y.pos, //B
-    );
-    rg.Z.pos[0] = wwZ[0];
-    rg.Z.pos[1] = wwZ[1];
+        );
+        rg.Z.pos[0] = Zpos[0];
+        rg.Z.pos[1] = Zpos[1];
+    }
     //------------------------------------------------
     // \\// PZ
     // \\// decorations

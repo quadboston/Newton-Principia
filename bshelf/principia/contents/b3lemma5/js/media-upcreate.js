@@ -297,7 +297,8 @@
         //-----------------------------------------------
 
 
-        if( !has( rg, 'slider-m' ) ) { //todo 'm' is wrong ... do a real flag
+        if( !has( rg, 'slider-m' ) ) { //todom 'm' is wrong ...
+                                       //do a real flag
             ////if slider is not already created ...
             ssF.createSliderPlaceholder_m();
             //todm make svg-scale slider: createSliderPlaceholder_a();

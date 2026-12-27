@@ -8,7 +8,7 @@ const graphArray = sn( 'graphArray', stdMod, [] );
 return;
 
 
-function makesGraphArray_8_drawsPlots( bodyq2xy ){
+function makesGraphArray_8_drawsPlots( bodyq2pos ){
     var xStart   = 0.;
     var xEnd     = sconf.curve.curveParFiMax;
     var rrc      = rg.S.pos;
@@ -25,7 +25,7 @@ function makesGraphArray_8_drawsPlots( bodyq2xy ){
             sinOmega, //for Kepler's motion, f = 1/R vₜ² / sin(w)
             Mu,
         } = mcurve.planeCurveDerivatives(
-            bodyq2xy,
+            bodyq2pos,
             q,
             rrc,
         );
@@ -92,7 +92,7 @@ function makesGraphArray_8_drawsPlots( bodyq2xy ){
 }
 
 function P2gix( pos ){
-    var q = stdMod.pos2t( rg.P.pos );
+    var q = stdMod.pos2q( rg.P.pos );
     var qixMax = stdMod.graphArray.length-1;
     var qix = Math.floor(   qixMax * q / Math.PI / 2   ); //=angle Ix,
     return Math.max( 0, Math.min( qixMax, qix ) );

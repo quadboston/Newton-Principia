@@ -1,6 +1,7 @@
 (function(){
-const { nspaste, hafa, haff, fconf, sf, tprepo, tpelect, stripp,
-        bezier, CONST,  ssF, rg, stdMod,  ssD, gshapes, apush,
+const { nspaste, mat, hafa, haff, fconf, sf, tprepo, tpelect, stripp,
+        bezier, CONST,  CONST_MODEL, ssF, rg, stdMod,  ssD, gshapes,
+        apush,
       } = window.b$l.atree({ ssFList: {
         init_conf
       }});
@@ -55,23 +56,10 @@ function init_conf (){
     //******************************************
     // //\\ model principals parameters
     //******************************************
-    //----------------------------
-    // //\\ sconf.curve
-    //----------------------------
     sf.curve = stripp({
         qSTART: 0,
         qEND: 1,
-        //diagramOrigin: sf.diagramOrigin,
     });
-    //----------------------------
-    // \\// sconf.curve
-    //----------------------------
-    //the law to be studied in given lemma:
-    //fe: for 1/r^2, the assigment is
-    //    sf.force_law = bP => 1/(bP.r2);
-    //null means that program will calculated the law
-    //based on dt -> 0:
-    //sf.force_law = null;
     //******************************************
     // \\// model principals parameters
     //******************************************
@@ -85,32 +73,31 @@ function init_conf (){
     //------------------------------
     // //\\ force time scenario
     //------------------------------
-    sf.parQ = 0.250;
-    //pos of P
-    sf.rgPq = 0.270;
-    const FT = sf.FORCE_CALCULATION_IS_BASED_ON_TIME = true; //t vs q
-    sf.DQ_SLIDER_MAX = FT ? null : 0,5; //0.69;
-    sf.DT_SLIDER_MAX = FT ? 0.15 : null;
+    sf.rgPq = 0.269;
+
+    sf.FREEv = CONST_MODEL.FREEt;
+    sf.DQ_SLIDER_MAX = 0,5;
+    sf.DT_SLIDER_MAX = 0.15;
     //intervals of dt or dq to construct an arc for
     //fQR or sagitta,
-    if( FT ){
-        //sf.Dt0 = 0.168; //0.1;
-        sf.Dt0 = 0.1; //0.1;
-    } else {
-        sf.Dq0 = 0.2;
-    }
+    sf.Dt0 = 0.166; //0.1;
+    sf.Dq0 = 0.2;
+    sf.Ds0 = 0.2636;
     //------------------------------
     // \\// force time scenario
     //------------------------------
 
     sf.DT_FRACTION_OF_T_RANGE_MAX = 0.23;
-    sf.qPOINTS = 2000;
-    sf.tPOINTS = 2000;
+    sf.qPOINTS = 1600; //2000;
+    sf.tPOINTS = 1600; //2000;
+    sf.sPOINTS = 1600; //2000;
     sf.gPOINTS = 200;
-    sf.RESHAPABLE_ORBIT = 2; //omitted or 1-once, 2-many
+    //if sf.RESHAPABLE_ORBIT
+    //  is omitted or 1, then once;
+    //  if 2, then orbit can change, f.e. to enable zooming,
+    sf.RESHAPABLE_ORBIT = 2;
 
     //calculation decoration and quality
-    sf.BESIER_PIVOTS = 0; //5; //otherwise assumed 9 pivots
     //true can be in effect only for not-"addendum":
     sf.PATH_IS_GRAPH_ABSCISS = false;
     //***************************************************************
@@ -166,6 +153,7 @@ function init_conf (){
     ].forEach( n => { el[n]=tprepo[n].concat(); });
     el.timearc = nspaste( tprepo.time );
     el.APQ = nspaste( tprepo.borbit );
+    el.attention = [0,0,0];
     //*************************************
     // \\// elected colors,
     //*************************************
@@ -210,15 +198,15 @@ function init_conf (){
             doPaintPname : false,
         })),
         initShape: (gshape, rgn)=>{
+
+            // //\\ beizier pivots
             let cps = gshape.cpivots;
             let pivots_modelPos = cps.map( (cp,cpix) => {
                 const rgPivot = rg[ rgn + '-' + cpix ];
                 //sets up besier curve parameter:
                 rgPivot.q = cpix / (cps.length-1);
                 //model's rgPivot.pos is already done in "extender",
-                //this shoudl be
-                //return rgPivot.pos;
-                //but not yet programmed in other code,
+                //(breaks code, why? return rgPivot.pos;)
                 return [ rgPivot.pos[0], rgPivot.pos[1] ];
             });
             //generates framework:
@@ -230,11 +218,11 @@ function init_conf (){
             //fixes small pivots and curve displacements,
             //todm why do they exist in the first place?
             stdMod.bp2cp();
+            // \\// beizier pivots
 
-            rg[rgn].bodyq2xy = ssD.bezio.fun;
+            rg[rgn].bodyq2pos = ssD.bezio.fun;
             stdMod.init__orbit8graph( rgn );
             stdMod.init__curve_pivots_sliders();
-            rg.P.q = sf.rgPq;
             rg.A.pos = rg[ rgn + '-0' ].pos;
         },
     },
@@ -245,7 +233,7 @@ function init_conf (){
         step_eval: '(rg.P.qplus - rg.P.qminus ) / 100',
         stepsCount : 101,
         gshape2svg : (gshape)=> {
-            gshape.fun = rg.borbit.bodyq2xy;
+            gshape.fun = rg.borbit.bodyq2pos;
             ssF.gcurve2svg( gshape );
         },
         fldo: 'solvable_orbit',
@@ -264,7 +252,7 @@ function init_conf (){
         step_eval: 'rg.P.qplus / 100',
         stepsCount: 101,
         gshape2svg: (gshape)=> {
-            gshape.fun = rg.borbit.bodyq2xy,
+            gshape.fun = rg.borbit.bodyq2pos,
             ssF.gcurve2svg( gshape );
         },
         fldo: 'solvable_orbit',
@@ -286,32 +274,49 @@ function init_conf (){
     //*************************************
     apush( gshapes, [
     {
+        //fdt
         kind: LINE,
         rgn: 'P,sagitta',
         pcolor : el.sagitta,
         vectorTipIx : 1,
-        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
+        cssClass:
+            'studystep--claim studystep--proof subessay--corollary1 '+
+            'flcs--off-non-sagitta-dt',
+    },
+    {
+        //fQR
+        rgn: 'P,sagittaSTip',
+        pcolor : el.sagitta,
+        vectorTipIx : 1,
+        cssClass:
+            'subessay--corollary1 ' +
+            'flcs--off-non-sagitta-ds',
     },
     {
         rgn: 'Q,rrminus',
         pcolor : el.sagitta,
-        cssClass: 'flcs--off-non-solvable_orbit '+
-                  'flcs--off-non-sagittable-p',
+        cssClass:
+            'studystep--claim studystep--proof subessay--corollary1 '+
+            'flcs--off-non-sagitta-dt',
     },
     {
         rgn:'SP',
         pcolor: el.distanceToCenter,
-        cssClass: 'flcs--off-non-solvable_orbit',
+        //cssClass: 'flcs--off-non-solvable_orbit',
     },
     {
         rgn:'PV',
-        pcolor : el.curvature,
-        cssClass: 'subessay--corollary3 subessay--corollary5',
+        pcolor : el.fQR,
+        cssClass:
+            'subessay--off-corollary5 '+
+            'subessay--corollary3 subessay--corollary5',
     },
     {
         rgn: 'PR',
         pcolor : el.body,
-        cssClass: 'subessay--corollary1 subessay--corollary3 flcs--off-non-sagittable-p',
+        cssClass:
+            'subessay--corollary1 subessay--corollary3 '+
+            'flcs--off-non-sagitta-ds',
     },
     {
         rgn: 'SY',
@@ -322,8 +327,9 @@ function init_conf (){
         rgn: 'QR',
         pcolor : el.fQR,
         cssClass:
-            'subessay--corollary3 subessay--corollary1 subessay--corollary5 ' +
-            'studystep--off-addendum flcs--off-non-sagittable-p',
+            'subessay--corollary3 subessay--corollary1 '+
+            'subessay--corollary5 ' +
+            'studystep--off-addendum flcs--off-non-sagitta-ds',
     },
     {
         rgn: 'QP',
@@ -333,13 +339,15 @@ function init_conf (){
     {
         rgn: 'SQ',
         pcolor: el.proof,
-        cssClass: 'subessay--corollary1 flcs--off-non-sagittable-p',
+        cssClass:
+            'subessay--corollary1 flcs--off-non-sagitta-ds',
     },
     {
         rgn: 'QT',
         pcolor : el.fQR,
-        cssClass: 'subessay--corollary1 subessay--corollary5' +
-                  ' flcs--off-non-sagittable-p',
+        cssClass:
+            'subessay--corollary1 subessay--corollary5 ' +
+            'flcs--off-non-sagitta-ds',
     },
     {
         rgn: 'PC',
@@ -356,7 +364,7 @@ function init_conf (){
         pcolor : el.body,
         cssClass:
             'subessay--corollary1 ' +
-            'subessay--corollary3 subessay--corollary5 flcs--off-non-sagittable-p',
+            'subessay--corollary3 subessay--corollary5',
     },
     {
         rgn: 'P,rrminus',
@@ -385,9 +393,10 @@ function init_conf (){
         letterRotRadius : 40,
         draggableX  : true,
         draggableY  : true,
-        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
+        cssClass:
+            'flcs--sagitta-ds',
         conditionalDrag:
-            'flcs--sagittable-p',
+            'flcs--sagitta-ds',
         initShape: (gshape, rgn)=>{
             rg[rgn].acceptPos =
                 ssF.creates_kepler_Q_acceptPos(rg.borbit);
@@ -405,11 +414,17 @@ function init_conf (){
             rg[rgn].DRAGGEE_HALF_SIZE = 15;
             rg[rgn].acceptPos = newPos => {
                 //does this for decorational purposes
-                rg.borbit.rebuilds_orbit( ssD.Dt );
+                rg.borbit.rebuilds_orbit();
                 //this permits an orbitrary move
                 return true;
             }
         }
+     },
+     {
+         rgn: 'A',
+         pos: A,
+         pcolor : el.given,
+         cssClass: 'subessay--corollary5 subessay--corollary1',
      },
      {
         rgn: 'P',
@@ -429,30 +444,76 @@ function init_conf (){
         pcolor: el.sagitta,
         letterAngle: 225,
         letterRotRadius: 40,
-        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
+        cssClass:
+            'studystep--claim studystep--proof subessay--corollary1 '+
+            'flcs--off-non-sagitta-dt',
         doPaintPname: false,
      },
      {
         rgn: 'sagitta',
-        //caption : '',
         pcolor : el.sagitta,
         letterAngle : 240,
         letterRotRadius : 25,
         doPaintPname : false,
         undisplayAlways: true,
-        cssClass: 'flcs--off-non-solvable_orbit flcs--off-non-sagittable-p',
+        cssClass:
+            'studystep--claim studystep--proof subessay--corollary1 '+
+            'flcs--off-non-sagitta-dt',
      },
      {
+        //tip of sagitta-dt
         rgn: 'sagittaTip',
-        posAlias: 'sagitta',
-        caption: 'Qₛ',
+        posAlias: 'sagitta', //takes pos from sagitta
+        caption : '<text><tspan>Q</tspan>' +
+                  '<tspan style="font-size: 12px;">Δt</tspan>' +
+                  '</text>',
+        //note: dominant-baseline or baseline-shift may be good.
+        /*
+        //this should work also as of Dec, 2026.
+        captionConf : [
+            {
+                caption: 'Q',
+                x:0, //in font size units:
+                y:0, //in font size units:
+                fontSize: 25,
+            },
+            {
+                caption: 'Δt',
+                x:1.2,
+                y:0.2,
+                fontSize: 17,
+            },
+        ],
+        */
         pcolor: el.fQR,
-        letterAngle: 240,
-        letterRotRadius: 25,
+        letterAngle: -105,
+        letterRotRadius: 35,
         doPaintPname: true,
         undisplayAlways: true,
         cssClass: 'tp-sagitta '+
-            'flcs--off-non-solvable_orbit aspect--off-english flcs--off-non-sagittable-p',
+            'studystep--proof subessay--corollary1 '+
+            'flcs--off-non-sagitta-dt',
+     },
+     {
+        //tip of sagitta along SP:
+        rgn: 'sagittaSTip',
+        caption : '<text><tspan>Q</tspan>' +
+                  '<tspan style="font-size: 12px;">Δs</tspan>' +
+                  '</text>',
+        pcolor: el.fQR,
+        letterAngle: 175,
+        letterRotRadius: 60,
+        doPaintPname: true,
+        undisplayAlways: true,
+        cssClass:
+            'flcs--off-non-sagitta-ds '+
+            'subessay--corollary1',
+        gshape2svg: (gshape)=> {
+            nspaste( rg.sagittaSTip.pos,
+               mat.addV( rg.P.pos,
+                mat.addV( rg.Q.pos, rg.R.pos, 1, -1 )));
+
+        },
      },
      {
         rgn: 'QtimeDecor',
@@ -462,38 +523,40 @@ function init_conf (){
         letterAngle : 225,
         letterShift : [10,0],
         letterRotRadius : 40,
-        cssClass: 'tp-dtime flcs--off-non-solvable_orbit ' +
-            'studystep--off-claim flcs--off-non-sagittable-p',
+        cssClass: 'tp-dtime studaystep--none',
      },
      {
          rgn: 'R',
          pcolor : el.fQR,
          letterAngle : 45,
          cssClass:
-            'subessay--corollary1 subessay--corollary3 subessay--corollary5 ' +
-            'studystep--off-addendum flcs--off-non-sagittable-p',
+            'subessay--corollary1 subessay--corollary3 '+
+            'subessay--corollary5 ' +
+            'studystep--off-addendum flcs--off-non-sagitta-ds',
       },
       {
         rgn: 'T',
         pos: [0,0],
-        pcolor : el.proof,
+        pcolor : el.fQR,
         letterAngle : 180,
-        cssClass: 'subessay--corollary1 subessay--corollary5' +
-                  ' flcs--off-non-sagittable-p',
+        cssClass:
+            'subessay--corollary1 subessay--corollary5 ' +
+            'flcs--off-non-sagitta-ds',
       },
       {
          rgn: 'Z',
          pos: [111111,111111],
          pcolor : el.body,
          letterAngle : 45,
-         cssClass: 'subessay--corollary1 flcs--off-non-sagittable-p',
+         cssClass: 'subessay--corollary1',
       },
       {
          rgn: 'V',
          pos: S,
-         pcolor : el.curvature,
+         pcolor : el.fQR,
          letterAngle : -45,
-         cssClass: 'subessay--corollary3 subessay--corollary5',
+         cssClass:
+            'subessay--corollary3',
       },
       //center of instant curvature circle
       {
@@ -509,12 +572,6 @@ function init_conf (){
          pcolor : el.proof,
          letterAngle : 80,
          cssClass: 'subessay--corollary3 subessay--corollary5',
-      },
-      {
-         rgn: 'A',
-         pos: A,
-         pcolor : el.given,
-         cssClass: 'studystep--dummy',
       },
       {
          rgn: 'nonSolvableMark' ,

@@ -13,7 +13,7 @@
         const op        = sconf.orbitParameters;
         const cosAxis   = Math.cos( op.mainAxisAngle );
         const sinAxis   = Math.sin( op.mainAxisAngle );
-        const fun       = rg.borbit.bodyq2xy;
+        const fun       = rg.borbit.bodyq2pos;
         const q         = rg.P.q;
         const rr0       = fun( q );
         const rrc       = rg.S.pos;
@@ -86,7 +86,7 @@
                     let abs_Q = Math.abs( Q );
                     let abs_q = Math.abs( q );
                     let sing = op.SINGULARITY_ANGLE;
-                    ////keeps hyperbola's saggita in the same branch as hyperbola branch
+                    ////keeps hyperbola's sagitta in the same branch as hyperbola branch
                     if( ( abs_Q - sing ) * ( abs_q - sing ) <= 0 ){
                         ////singularity is between q and abs_Q,
                         ////changes Q making it in the same singularity sector,
@@ -143,7 +143,7 @@
         //------------------------------------------------
         if( fconf.effId !== "prop_from_14_to_17" ) {
             stdMod.makesGraphArray_8_drawsPlots(
-                rg.borbit.bodyq2xy);
+                rg.borbit.bodyq2pos);
         }
         //------------------------------------------------
         // \\// graph
@@ -272,7 +272,7 @@
 
         op          = sconf.orbitParameters;
         const rrc   = rg.S.pos;
-        const fun   = rg.borbit.bodyq2xy;
+        const fun   = rg.borbit.bodyq2pos;
         var q       = rg.P.q;
         var {
                 Mu,

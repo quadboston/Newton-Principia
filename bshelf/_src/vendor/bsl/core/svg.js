@@ -387,11 +387,19 @@ nssvg.printText = function( arg, captionConf, ){
         $$.$(svgEl).aNS( 'text', '' );
         svgEl.innerHTML = '';
         captionConf.forEach( cc => {
+
+            //todm this pile of clumsy constructs needs "streamlining".
+            let fontSize = cc?.fontSize || arg?.style?.['font-size'];
+            if( typeof fontSize === 'string' ){
+                fontSize = parseInt( fontSize );
+            }
+            fontSize = fontSize || 20;
+
             var t = $$.cNS( 'tspan' )
                 //we can add here a feature of arbitrary
                 //styling of each <tspan> tag
-                .aNS( 'x', arg.x+cc.x*cc.fontSize )
-                .aNS( 'y', arg.y+cc.y*cc.fontSize )
+                .aNS( 'x', arg.x+cc.x*fontSize )
+                .aNS( 'y', arg.y+cc.y*fontSize )
                 .addClass( 'extxt' )
                 .to( svgEl )
                 ();

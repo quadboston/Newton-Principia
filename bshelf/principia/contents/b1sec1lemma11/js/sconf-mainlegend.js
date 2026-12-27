@@ -63,16 +63,11 @@ function creates_mlegend(){
     mlegend.conf2table({
         legendConf,
         noTableTitle: true,
-        updatesDataForCell,
-        createsIdleFirstRow_forFormat: _=>{},
+        alignCaptionToRight: true,
+        columnWidths: [
+            'xxxxxxxx', 'xx', 'xxxxxxxx', 'xx',
+            'xxxxxxxx', 'xx', 'xxxxxxxx', 'xx',
+        ],
     });
-    function updatesDataForCell({ rowIx, clusterIx, }) {
-        return mlegend.updatesCluster_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            noEqualSignInNumber: true,
-        });
-    }
 }
 })();

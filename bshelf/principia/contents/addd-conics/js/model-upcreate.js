@@ -18,10 +18,10 @@
     ///****************************************************
     function model_upcreate()
     {
-        const fun = rg.borbit.bodyq2xy;
+        const fun = rg.borbit.bodyq2pos;
         var rr0 = rg.P.pos;
         var rrc = rg.S.pos;
-        var parP = stdMod.pos2t( rr0 );
+        var parP = stdMod.pos2q( rr0 );
 
         // **api-input---plane-curve-derivatives
         var diff = mcurve.planeCurveDerivatives(
@@ -99,6 +99,6 @@
         //------------------------------------------------
         // \\// ellipse static params
         //------------------------------------------------
-        stdMod.makesGraphArray_8_drawsPlots( rg.borbit.bodyq2xy );
+        stdMod.makesGraphArray_8_drawsPlots( rg.borbit.bodyq2pos );
     }
 })();

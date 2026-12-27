@@ -3,13 +3,13 @@ const { $$, nssvg, haz, mat, nspaste,
         sDomF, ssF, rg, stdMod, sconf,
       } = window.b$l.atree({ stdModList: {
         init__Shapes,
-        pos2t,
+        pos2q,
 }});
 return;
 
 ///executes one-time at app launch at init-sapp.js
 ///creates
-///         bodyq2xy,
+///         bodyq2pos,
 ///         trange2points,
 ///         gshape2svg
 ///as properties of rg.borbit
@@ -20,14 +20,14 @@ function init__Shapes (){
     var tpname = 'tp-' + rgn;
     var rgX = rg.borbit;
     Object.assign( rgX, {
-        bodyq2xy, // f : x |-> rr, rr is in |R^2
+        bodyq2pos, // f : x |-> rr, rr is in |R^2
         trange2points,
         gshape2svg,
     });
     gshape2svg();
     return;
 
-    function bodyq2xy( q ){
+    function bodyq2pos( q ){
         q += fi0;
         var center = sconf.diagramOrigin;
         return [
@@ -42,7 +42,7 @@ function init__Shapes (){
         var qstep = ( tEnd - tStart ) / stepsCount;
         for( var tix = 0; tix<=stepsCount; tix++ ) {
             var q = tStart + qstep * tix;
-            var xy = bodyq2xy( q );
+            var xy = bodyq2pos( q );
             newpoints.push( [
                 xy[0], xy[1],
             ]);
@@ -75,7 +75,7 @@ function init__Shapes (){
     }
 }
 
-function pos2t( newPos ){
+function pos2q( newPos ){
     return mat.pos2angle([
         (newPos[0] - sconf.diagramOrigin[0])/sconf.curve.ellipseA,
         (newPos[1] - sconf.diagramOrigin[1])/sconf.curve.ellipseB,

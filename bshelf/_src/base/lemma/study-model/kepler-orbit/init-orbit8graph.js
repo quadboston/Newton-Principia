@@ -7,7 +7,7 @@
 //it is rebildable,
 (function(){
 const { sn, $$, nspaste, hafa, haff, has, haz, nssvg, stripp,
-        rg, stdMod, sf, ssD, ssF, sData,
+        rg, stdMod, sf, ssD, ssF, sData, CONST_MODEL,
       } = window.b$l.atree({stdModList: { init__orbit8graph }});
 return;
 
@@ -26,18 +26,18 @@ function init__kepler_config (rgOrb) {
     //3 and 5 make float noize on graph:
     //when DELTA_qix is about 1 - notable fluctuations on plot,
     //let make it 5 empirically,
-    sn( 'Q_SLIDER_DELTA_qix_MIN_GAP', sf, 5 );
+    sn( 'Q_SLIDER_DELTA_qix_MIN_GAP', sf, 10 );
 
     sData.PATH_IS_GRAPH_ABSCISS = haz(sf,'PATH_IS_GRAPH_ABSCISS');
     //sets parameters of P
-    rg.P.qix = Math.floor( sf.parQ * sf.qSTEPinv );
-
+    rg.P.qix = Math.floor( sf.rgPq * sf.qSTEPinv );
     // //\\ scenario: coincided P and Q: Q splits first
     rg.P.dragPriority = 10;
     rg.Q.dragPriority = 100;
     rg.P.DRAGGEE_HALF_SIZE = 40; //lets to catch P before Q,
     rg.Q.DRAGGEE_HALF_SIZE = 15; //usual default in fconf,
     // \\// scenario: coincided P and Q: Q splits first
+    ssD.FREEv = ssD.FREEv || sf.FREEv || CONST_MODEL.FREEs;
 }
 
 ///executes once per landing
@@ -47,18 +47,24 @@ function init__kepler_config (rgOrb) {
 function init__orbit8graph( rgn ){
     const rgOrb = rg[rgn];
     init__kepler_config(rgOrb);
+
+    //+0.2 is for "safety". todm poor design
+    ssD.Ds = ssD.Ds || sf.Ds0 || 0.2;
+    ssD.Dt = ssD.Dt || sf.Dt0 || 0.2;
+    ssD.Dq = ssD.Dq || sf.Dq0 || 0.2;
+
     rgOrb.gshape2svg = gshape2svg;
     rgOrb.rebuilds_orbit = rebuilds_orbit;
     rgOrb.graphFW_lemma = stdMod.creates_lemma_graph_fw
         ({ digramParentDom$:stdMod.legendRoot$ });
     rebuilds_orbit();
-    ssF.creates__two_rounds_closest_search();
     return;
 
     function gshape2svg(){
         const svgSTEPS = rgOrb.orbModpos.length;
         const qix2o = ssD.qix2orb; //local for speed
         // //\\ one or many shapes
+
         if( !has( sf, 'RESHAPABLE_ORBIT' ) ){
             sf.RESHAPABLE_ORBIT = 1;
         }
@@ -90,19 +96,10 @@ function init__orbit8graph( rgn ){
         }
     }
 
-    //todm: there is a confusion in ver version:
-    // in ver
-    //    keepThisDt is missed,
-    //    ssD.Dq = prevDq !== undefined ? prevDq : sf.Dq0;
-    //    ssD.Dt = prevDt || sn( ssD, 'Dt', sf.Dt0 );
-    function rebuilds_orbit( keepThisDt ) {
+    function rebuilds_orbit(){
         hafa( rgOrb, 'recreates__bodyq2xy' )( sf.curve );
         ssF.buildsOrbit( rgOrb );
         gshape2svg();
-        sf.FORCE_CALCULATION_IS_BASED_ON_TIME &&
-            ssF.builds_orbit_time_grid();
-        ssD.Dq = sf.Dq0;
-        ssD.Dt = keepThisDt || sn( 'Dt', ssD, sf.Dt0 );
         ssF.builds_sagitta8fQR( rgOrb );
         ssF.builds_orbGraphData( rgOrb );
     }

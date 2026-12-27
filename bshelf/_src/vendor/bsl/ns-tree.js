@@ -8,6 +8,11 @@ const sn        = ns.sn;
 //master b$l application,
 const mat       = sn('mat');
 ns.nstree       = nstree;
+
+//true in development, where index.src.html loads this file by itself;
+//false in production, where it's part of prod/app.src.js
+const isOwnScript = /\/ns-tree\.js$/.test(document.currentScript.src);
+
 let ret = null;
 return;
 
@@ -82,6 +87,33 @@ function nstree(){
         sf          : ns.sconf, //just providing shorter alias,
         apush       : ns.apush,
     };
+    if (isOwnScript) {
+        ////this makes developer's life slightly easier:
+        ////if developer misspelled property which is to
+        ////be exported, say into file sconf.js, then
+        ////this throws run time error:
+        ret = throwsOnUnknownNames(ret);
+    }
     return ret;
+}
+
+///makes a misspelled name in a file's
+///"var { ... } = window.b$l.atree({})" an error where it's read,
+///rather than an undefined variable that fails later;
+///atree adds its names to the same object, so they're checked too
+function throwsOnUnknownNames(names) {
+    return new Proxy(names, {
+        get(target, name) {
+            //because of nstree is created with __proto__:null,
+            //then "name in target" is sufficient:
+            //we don't need
+            //"Object.prototype.hasOwnProperty.call( target, name )"
+            if (typeof name === 'string' && !(name in target)) {
+                throw new ReferenceError(
+                    `nstree and atree do not export name "${name}"`);
+            }
+            return target[name];
+        },
+    });
 }
 })();

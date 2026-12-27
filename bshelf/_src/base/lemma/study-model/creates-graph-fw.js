@@ -9,7 +9,27 @@ const {
 }});
 return;
 
+///most used graph wrapper over nsmethods.createsGraphFW,
+///as of Dec 2026, used
+///or every graph wrapper except
+/// lemma4(nsmethods.createsGraphFW)
+/// and mechanics/friction(nsmethods.createsGraphFW)
 
+/// very outdated lemmas:
+    /// add-conics(own wrapper and over different raw:
+    ///        nsmethods.createsGraphFramework
+    ///  lemma13(own wrapper, nsmethods.createsGraphFramework)
+    ///  (no other uses of nsmethods.createsGraphFramework)
+
+/// explicityly used in prop7(initShape), 12, 13
+/// possibly used in
+/*
+1) gshapes.forEach( gs => {
+        if( gs.kind === CONST.GRAPH
+2) kepler-orbit/init-orbit8graph.js::
+    rgOrb.graphFW_lemma = stdMod.creates_lemma_graph_fw
+        ({ digramParentDom$:stdMod.legendRoot$ });
+*/
 function creates_lemma_graph_fw({
     digramParentDom$,
     graph_methods, //overriders for blesson
@@ -48,7 +68,7 @@ function creates_lemma_graph_fw({
         ];
         sconf.SHOW_FORMULAS.forEach( (f,fix) => {
             tpnames[tpnames.length + fix] =
-                haz( f, 'tpname' ) || 'halfShadow';
+                haz( f, 'tpname' ) || 'formula ' + fix;
         });
         return tpnames;
     }
@@ -118,63 +138,6 @@ function creates_lemma_graph_fw({
         ];
         let text = '<text>';
 
-        /*
-        //let skip this block of captions,
-        //plot label already has caption.
-        var attrib = 'class="tp-force tofill tobold hover-width" ' +
-            ' style="fill:' + c_force + '; stroke:' +
-            c_force +';"';
-
-        text += '<tspan ' + attrib + '>f</tspan>' +
-
-            '<tspan baseline-shift="sub" ' + attrib +
-            ' font-size : 23;' + '"' +
-            '>ultimate</span>' +
-            '</tspan>'
-            ;
-
-        var attrib = 'class="tp-f_q_r tofill tobold hover-width" ' +
-            ' style="fill:' + c_fQR + '; stroke:' +
-            c_fQR +';';
-        text += !mask[1] ? '' :
-            ', <tspan ' + attrib + '"' +
-            '>f</tspan>'+
-            '<tspan baseline-shift="sub" ' + attrib +
-            ' font-size : 23;' + '"' +
-            '>Δs</span>' +
-            '</tspan>';
-        text += !mask[2] ? '' :
-            ', <tspan class="tp-body tofill tobold hover-width " ' +
-            ' style="fill:' + c_body + '; stroke:' + c_body + ';"' +
-            '>speed v' +
-            '</tspan>';
-
-        var attrib = 'class="tp-sagitta tofill tobold hover-width" ' +
-            ' style="fill:' + c_sagitta + '; stroke:' +
-            c_sagitta +';';
-        text += !mask[3] ? '' :
-            ', <tspan ' + attrib + '"' +
-            '>f</tspan>'+
-            '<tspan baseline-shift="sub" ' + attrib +
-            ' font-size : 23;' + '"' +
-            '>Δt</span>' +
-            '</tspan>';
-
-        text += !(mask[4]&&sconf.SHOW_FORMULAS) ? '' :
-            ', <tspan class="tofill tobold hover-width" ' +
-            'style="fill:' + c_formula + '; stroke:' +
-            c_formula + ';">' + fsign+sconf.SHOW_FORMULAS[0].label +
-            '</tspan>';
-        text += ULTIM_NORM ?
-                    ' normed by f<tspan baseline-shift="sub">' +
-                    'ultimate max</tspan>'
-                    :
-                    '';
-                    // normed by own ' +
-                    //( sconf.ADDENDUM_NORM_BY_MIN ? 'min' : 'max' );
-        text += '</text>';
-        */
-
         axisYLegend[1] = {
             text,
             x       : 250,
@@ -239,8 +202,9 @@ function creates_lemma_graph_fw({
         mask[1] = solvable_orbit;  //fRQ
             //   subessay === 'corollary1' ||
         mask[2] = false; //body's speed
-        mask[3] = solvable_orbit &&  //sagitta
-            sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
+        mask[3] = solvable_orbit
+            //&& sconf.FORCE_CALCULATION_IS_BASED_ON_TIME
+            ;
         sconf.SHOW_FORMULAS.forEach( (f,fix) => {
             mask[4+fix] = ADDENDUM &&
                 ( fix !== 0 || amode.studystep === 'claim' );
@@ -264,7 +228,7 @@ function creates_lemma_graph_fw({
             {
                 fraqX : 0.2,
                 pcaption :
-                    'f<tspan baseline-shift="sub">ultimate</tspan>',
+                    'f<tspan baseline-shift="sub">ultim</tspan>',
                 //t/class : 'tp-force',
                 fontShiftX : 0,
                 fontShiftY : 0,
@@ -275,7 +239,7 @@ function creates_lemma_graph_fw({
             },
             {
                 fraqX : addendum ? 0.25 : 0.3,
-                pcaption: 'f<tspan baseline-shift="sub">Δs</tspan>',
+                pcaption: 'F<tspan baseline-shift="sub">Δs</tspan>',
                 //pcaption : 'fΔs',
                 //t/'class' : 'tp-f_q_r',
                 fontShiftX : 0,
@@ -298,7 +262,7 @@ function creates_lemma_graph_fw({
             {
                 //ix = 3
                 fraqX : 0.9,
-                pcaption: 'f<tspan baseline-shift="sub">Δt</tspan>',
+                pcaption: 'F<tspan baseline-shift="sub">Δt</tspan>',
                 fontShiftX : 0,
                 fontShiftY : 0,
                 //'class': 'tp-sagitta',

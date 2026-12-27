@@ -145,7 +145,7 @@ ssF.init_conf=function(){
                 rr,
                 projectionOfCenterOnTangent,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.bodyq2xy,
+                rg.borbit.bodyq2pos,
                 op.PparQ_initial,
                 rg.S.pos,
             );
@@ -186,7 +186,7 @@ ssF.init_conf=function(){
             //3
             rg.P.q      = op.PparQ_initial;
             //4
-            nspaste( rg.P.pos, rg.borbit.bodyq2xy( op.PparQ_initial ));
+            nspaste( rg.P.pos, rg.borbit.bodyq2pos( op.PparQ_initial ));
             // \\// "draws" conics and P
 
             rg.S.pos[0] = 0;
@@ -205,7 +205,8 @@ ssF.init_conf=function(){
             ]);
             rg.f.caption = '';
         },
-        //todo apparently needs implementation
+        //todom apparently needs implementation
+        //it does exist only in prop17
         cssClass: 'subessay--off-comparing-proof-steps',
       },
     ]);

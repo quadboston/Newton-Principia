@@ -8,6 +8,7 @@
         sconf.DT_SLIDER_MIN = 0.01;
         var qPOINTS = 1000;
         var tPOINTS = 1000;
+        var sPOINTS = tPOINTS;
         //however 0.01 and 2000 eliminates the error, but
         //for expense of twice large arrays,
         */

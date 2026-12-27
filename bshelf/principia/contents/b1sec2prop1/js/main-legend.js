@@ -42,18 +42,7 @@ function creates_mlegend(){
         studystep: 'corollary',
         legendConf,
         noTableTitle: true,
-        updatesDataForCell,
-        createsIdleFirstRow_forFormat: _=>{}, //skips formatting
     });
-    // called whenever data changes (user moves point B)
-    function updatesDataForCell({ rowIx, clusterIx, }){
-        return mlegend.updatesCluster_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            noEqualSignInNumber: true,
-        });
-    }
     function getSpeed(){
         const stepIx = rg.stepIx.value;
         const speed = rg.speeds.vect[stepIx-1];

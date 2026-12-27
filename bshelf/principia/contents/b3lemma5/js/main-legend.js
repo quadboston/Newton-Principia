@@ -23,7 +23,7 @@ function creates_mlegend(){
         spawnsClusterConf,
         updatesCaptionCluster,
         updatesTableTitle,
-        updatesDataForCell,
+        updatesCluster,
     })
     //todm patch, perhaps bs 3l5 skips standard conf expansion
     gloCss.add8update( `
@@ -117,7 +117,8 @@ function creates_mlegend(){
         var bpair = columnPars[ clusterIx ];
         var clusterCellIx = 0;
         var columnCaptionTitle = bpair[0].l5key +
-            //.makes this string smaller to tackle the unclear bug of
+            //.makes this string smaller to tackle the
+            //unclear bug of
             //.table disappearence
             '<span style="font-size:9px">' +
             ', x=' +
@@ -130,13 +131,13 @@ function creates_mlegend(){
     ///================================================
     /// updates body
     ///================================================
-    function updatesDataForCell({ rowIx, clusterIx, tdata, }){
-        var indexFrom   = 1;
-        var clusterCellIx     = 1;
-        var tdata       = rg.approximator_curve.dividedDifferences.coefficients;
-        var htmlbody =  '=' + tdata[ rowIx ][ clusterIx ][
-                        indexFrom
-                        ].toFixed(3);
+    function updatesCluster({ rowIx, clusterIx }){
+        var indexFrom = 1;
+        var clusterCellIx = 1;
+        var tdata =
+            rg.approximator_curve.dividedDifferences.coefficients;
+        var htmlbody = '=' + tdata[ rowIx ][ clusterIx ][ indexFrom]
+            .toFixed(3);
         return { clusterCellIx, htmlbody, };
     }
 

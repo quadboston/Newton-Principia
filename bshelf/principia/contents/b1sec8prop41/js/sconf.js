@@ -6,7 +6,6 @@ const op = sn( 'orbitParameters', sf );
 const tr = tprepo;
 const el = tpelect;
 
-//todo lost area colors in sample orbit
 ssF.init_conf=function(){
     //----------------------------------
     // //\\ study model parameters
@@ -61,7 +60,7 @@ ssF.init_conf=function(){
     sf.LETTER_FONT_SIZE_PER_1000 = 20;
 
     sf.default_tp_lightness = 30;
-    //todo ?
+    //todom ?
     //sf.TP_OPACITY_FROM_fixed_colors = true;
     sf.TP_OPACITY_LOW = 0.3;
     sf.TP_OPACITY_HIGH = 1;

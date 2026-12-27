@@ -22,12 +22,13 @@ Drag8drop.
 
 Graph.
     Plotter filters out "skipPoint" flagged points.
-    No longer need to split curves to
+    No longer need to split plot-curves to
     branches when preparing graphArray.
     Instead of changing x-coordinate range, skipPoints allow
     constant range with nice impression.
     No need in variable qix_start and qix_end,
     they are aways 0, and sconf.qPONTS.
+    Plot-curve can have gaps encoded with .skipPoint.
 
 Main Legend.
     Lemmas are more unified via common script legend.js

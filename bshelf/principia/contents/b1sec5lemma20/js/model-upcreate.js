@@ -95,10 +95,10 @@
         // \\// legends
     }
 
-    function q2rg( parQ, rgn )
+    function q2rg( rgPq, rgn )
     {
         const pem = sData.polar_ell_model;
-        pem.q = parQ;
+        pem.q = rgPq;
         var { point, tangent } = mat.polar_ellipse( pem );
         pos8tg_2_rg( rgn, point, tangent );
         return rg[ rgn ];

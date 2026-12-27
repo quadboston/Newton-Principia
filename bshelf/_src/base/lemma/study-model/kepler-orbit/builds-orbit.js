@@ -1,6 +1,6 @@
-{ const {
-            sn, has, haz, mcurve, fldo, flcs, amode, rg, sconf, ssD,
-        } = window.b$l.atree({ ssFList:{ buildsOrbit} });
+{const{
+    sn, has, haz, mcurve, fldo, flcs, amode, rg, sconf, ssD, ssF,
+} = window.b$l.atree({ ssFList:{ buildsOrbit} });
 const qix2orb = sn( 'qix2orb', ssD, [] );
 //this value matters only for nice graphs, it is not principal
 //is this value 10000 or 1e+200
@@ -15,17 +15,18 @@ function buildsOrbit (rgOrb){
 
     //local shortcuts
     const qPOINTS = sconf.qPOINTS;
-    const qrange = ssD.qRANGE;
+    const qSTEPS = sconf.qPOINTS-1;
     const qSTEP = ssD.qSTEP;
-    const qSTART = sconf.curve.qSTART;
-    const bodyq2xy = rgOrb.bodyq2xy;
+    const qSTART = ssD.qSTART = sconf.curve.qSTART;
+    const bodyq2pos = rgOrb.bodyq2pos;
     const qix2o = qix2orb; //local for speed
+    const qoffset2qix = 1/ssD.qRANGE*qSTEPS;
 
     qix2o.length = 0;
     foldPoints.length = 0;
     for (var qix = 0; qix<qPOINTS; qix++ ){
         var bP = qix2o[ qix ] = mcurve.planeCurveDerivatives(
-            bodyq2xy,
+            bodyq2pos,
             qSTART + qix * qSTEP,
             rg.S.pos,
         );
@@ -39,6 +40,7 @@ function buildsOrbit (rgOrb){
             c,
             bk,
         } = bP;
+        bP.dq_ds = 1/ds_dq;
 
         //patch: provides positive speed ds_dt and positive time,
         //especially when orbit curve has gaps,
@@ -88,11 +90,11 @@ function buildsOrbit (rgOrb){
 
             var M_v0 = ssD.M_v0 = Mu * ds_dt;
             var qnode_t = 0;
-            var pathAtQ = 0;
+            var qnode_s = 0;
             var dq_dt = ds_dt/ds_dq;
         } else {
             var ds_dt = M_v0 / Mu;
-            var pathAtQ = pathAtQ + qSTEP * ds_dq;
+            var qnode_s = qnode_s + qSTEP * ds_dq;
             //in real word, the solution can be with dq_dt < 0,
             //backward in time in respect to parameter q,
             //we excluded this
@@ -101,12 +103,50 @@ function buildsOrbit (rgOrb){
             var qnode_t = qnode_t + qSTEP / dq_dt;
         }
         bP.qnode_t = qnode_t; //time at curve par. q
-        bP.pathAtQ = pathAtQ;
+        bP.qnode_s = qnode_s;
         bP.ds_dt = ds_dt;
         bP.dq_dt = dq_dt;
         //------------------------------------------
         // \\// preparing time array
         //------------------------------------------
+    }
+    ssD.qEND = qix2o[ qSTEPS ].q;
+    ssF.q2qix = q2qix;
+    ssF.interpolates_q2t = interpolates_q2t;
+    ssF.interpolates_q2s = interpolates_q2s;
+    //these two lines may be separated from build
+    //orbit in other books
+    ssF.builds_orbit_parameter_grid('t');
+    ssF.builds_orbit_parameter_grid('s');
+    return;
+
+    ///gets qix nearest to q,
+    ///places qix in boundaries [0,qSTEPS] and returns
+    function q2qix(q){
+        const qix = Math.round( (q-qSTART)*qoffset2qix );
+        return Math.max( 0, Math.min( qSTEPS, qix ) );
+    }
+    function interpolates_q2t( q ){
+        if( q === null ) return null;
+        const i2o = ssD.qix2orb;
+        const qix1 = q2qix(q);
+        const qix2 = qix1>0 ? qix1-1: qix1+1;
+        const q1 = i2o[qix1].q;
+        const q2 = i2o[qix2].q;
+        const t1 = i2o[qix1].qnode_t;
+        const t2 = i2o[qix2].qnode_t;
+        return t2 + (t1-t2)*(q-q2)/(q1-q2);
+    }
+    function interpolates_q2s( q ){
+        if( q === null ) return null;
+        const i2o = ssD.qix2orb;
+        const qix1 = q2qix(q);
+        const qix2 = qix1>0 ? qix1-1: qix1+1;
+        const q1 = i2o[qix1].q;
+        const q2 = i2o[qix2].q;
+        const s1 = i2o[qix1].qnode_s;
+        const s2 = i2o[qix2].qnode_s;
+        return s2 + (s1-s2)*(q-q2)/(q1-q2);
     }
 }
 }

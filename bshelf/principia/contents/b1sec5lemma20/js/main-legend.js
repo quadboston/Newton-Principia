@@ -32,17 +32,7 @@ function creates_mlegend(){
         studystep: 'proof',
         legendConf,
         noTableTitle: true,
-        updatesDataForCell,
-        createsIdleFirstRow_forFormat: _=>{}, //skips formatting
     });
-    function updatesDataForCell({ rowIx, clusterIx, }){
-        return mlegend.updatesCluster_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            noEqualSignInNumber: true,
-        });
-    }
     function getValuesForCells(){
         //todm this is a patch: do use Pr/Pt
         var PT = Math.abs( rg.T.value ) < 1e-20 ? 1 : rg.T.value;

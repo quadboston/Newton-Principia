@@ -49,6 +49,9 @@ var srg         = sn('sapprg', fapp );
 var srg_modules = sn('srg_modules', sapp);
 var lemma_book_text = sn('lemma_book_text', ssD, '');
 
+const flgNo = sn( 'flgNo', ssD );
+const flgYes = sn( 'flgYes', ssD );
+
 var CONST = {
     POINT: 'point',
     LINE: 'line',
@@ -59,6 +62,12 @@ var CONST = {
     LEGEND_ROW: 'legend-row',
     LEGEND_CLUSTER: 'legend-cluster',
     LEGEND_TABLE: 'legend-table',
+};
+
+var CONST_MODEL = {
+    FREEt : 't',
+    FREEs : 's',
+    FREEq : 'q',
 };
 
 //site-wide user options
@@ -183,6 +192,7 @@ function atree(args){ var {
         ////Export variables are not yet set, do build them.
         //this is __proto__:null object
         exportVariables = Object.assign( nsvars, {
+            CONST_MODEL,
             CONST,
             engCssMs,
             fmethods,
@@ -237,6 +247,8 @@ function atree(args){ var {
             gshapes,
             mlegend,
             lemma_book_text,
+            flgNo,
+            flgYes,
         });
     }
     return exportVariables;

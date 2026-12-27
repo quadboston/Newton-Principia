@@ -35,7 +35,7 @@ ssF.init_conf_shapes=function(){
           cssClass: 'subessay--comparing-proof-steps tofill',
           vertexTwin_rgn: 'S',
           ABString: 'SP',
-          //todo this is possibly wrong for hyperbola
+          //todom this is possibly wrong for hyperbola
           //and for vector calculus
           CDString: 'SD',
 
@@ -51,7 +51,7 @@ ssF.init_conf_shapes=function(){
                 rr,
                 projectionOfCenterOnTangent,
             } = mcurve.planeCurveDerivatives(
-                rg.borbit.bodyq2xy,
+                rg.borbit.bodyq2pos,
                 op.PparQ_initial,
                 rg.S.pos,
             );
@@ -87,7 +87,7 @@ ssF.init_conf_shapes=function(){
             //3
             rg.P.q      = op.PparQ_initial;
             //4
-            nspaste( rg.P.pos, rg.borbit.bodyq2xy( op.PparQ_initial ));
+            nspaste( rg.P.pos, rg.borbit.bodyq2pos( op.PparQ_initial ));
             // \\// "draws" conics and P
 
             rg.S.pos[0] = 0;
@@ -125,7 +125,7 @@ ssF.init_conf_shapes=function(){
                     rg.P.q      = 0;;
                     //op.Kepler_v = op.Kepler_v_initial;
                     //op.Dt = op.Dt0;
-                    nspaste( rg.P.pos, rg.borbit.bodyq2xy( rg.P.q ));
+                    nspaste( rg.P.pos, rg.borbit.bodyq2pos( rg.P.q ));
 
                     rg.omegaHandle.undisplay = true;
                     rg.omegaHandle.hideD8Dpoint = true;
@@ -151,7 +151,7 @@ ssF.init_conf_shapes=function(){
           initShape: ()=>{
             stdMod.init__borbitTripleShapes(sop);
             let { rr } = mcurve.planeCurveDerivatives(
-                rg[ 'borbit-sample' ].bodyq2xy,
+                rg[ 'borbit-sample' ].bodyq2pos,
                 sop.PparQ_initial,
                 rg.S.pos,
             );
@@ -159,7 +159,7 @@ ssF.init_conf_shapes=function(){
             rg.p.proofPos = nspaste( [], rr );
 
             //cor2.
-            let Dpos = rg.borbit.bodyq2xy( 0 );
+            let Dpos = rg.borbit.bodyq2pos( 0 );
             let DVect = mat.unitVector( Dpos );
             sop.corII_speed = Math.sqrt( op.Kepler_g / DVect.abs );
             sop.corII_Dpos = Dpos;

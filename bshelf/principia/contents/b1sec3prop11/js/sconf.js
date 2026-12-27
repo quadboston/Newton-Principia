@@ -1,6 +1,6 @@
 {
-const { nspaste, fconf, sf, tprepo, stripp, CONST, apush, gshapes,
-        tpelect, stdMod, rg, ssF,
+const { nspaste, fconf, sf, tprepo, stripp, CONST, CONST_MODEL,
+        apush, gshapes, tpelect, stdMod, rg, ssF,
       } = window.b$l.atree({ ssFList: { init_conf }});
 const { POINT, LINE, ANGLE, CURVE, SHAPE } = CONST;
 const el = tpelect;
@@ -50,7 +50,7 @@ function init_conf (){
     // //\\ model principals parameters
     //******************************************
     //pos of P
-    sf.parQ = 0.250 * Math.PI;
+    sf.rgPq = 0.250 * Math.PI;
 
     //----------------------------
     // //\\ sconf.curve
@@ -89,15 +89,15 @@ function init_conf (){
     //***************************************************************
     // //\\ math model auxilaries
     //***************************************************************
-    const FT = sf.FORCE_CALCULATION_IS_BASED_ON_TIME =
-           false; //todo patch //true; //vs q is free variable
+    sf.FREEv = CONST_MODEL.FREEq;
+    const FT = sf.FREEv === CONST_MODEL.FREEt
     sf.CURVE_REVOLVES = true; //true for cyclic orbit
     sf.DQ_SLIDER_MAX = FT ? null : 0.69;
-    sf.DQ_SLIDER_MIN = FT ? null : 0.0001; //todo patch
     sf.DT_SLIDER_MAX = FT ? 0.32 : null;
     sf.DT_FRACTION_OF_T_RANGE_MAX = 0.23;
     sf.qPOINTS = 1500;
     sf.tPOINTS = 1500;
+    sf.sPOINTS = sf.tPOINTS;
     sf.gPOINTS = 500;
     sf.RESHAPABLE_ORBIT = 2; //omitted or 1-once, 2-many
     //-------------------------------------------
@@ -145,7 +145,7 @@ function init_conf (){
             const {
                 ellipseA, ellipseB, qSTART, diagramOrigin
             } = sf.curve;
-            gshape.rgShape.bodyq2xy = function( q ){
+            gshape.rgShape.bodyq2pos = function( q ){
                 q += qSTART;
                 return [
                     ellipseA * Math.cos( q ) + diagramOrigin[0],
@@ -490,7 +490,7 @@ function init_conf (){
     },
 
     { rgn: 'P',
-        //set by sf.parQ
+        //set by sf.rgPq
         //pos: P,
         pcolor : el.body,
         letterAngle : 70,

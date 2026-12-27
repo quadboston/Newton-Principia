@@ -10,7 +10,7 @@ function init_conf (){
     // //\\ subapp regim switches
     //====================================================
     //for some standard sliders
-    sconf.hideProofSlider = true; //todo
+    //sconf.hideProofSlider = true; //todm what is this?
     //====================================================
     // \\// subapp regim switches
     //====================================================
@@ -531,7 +531,7 @@ function init_conf (){
             gconf:{
                 caption: _=>'D',
                 unit: '',
-                //todo
+                //todom
                 val: 0.742,
                 min: -338,
                 max: 1655,

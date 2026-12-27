@@ -35,11 +35,11 @@
             //-------------------------------------------------------------------
             // //\\ corrects approximate mouse point to exact point on the circle
             //-------------------------------------------------------------------
-            var q =  stdMod.pos2t( newPos );
+            var q =  stdMod.pos2q( newPos );
             if( q < Math.PI*0.01 || q > sconf.curve.curveParFiMax ) {
                 q = ( q + sconf.curve.curveParFiMax ) % sconf.curve.curveParFiMax;
             } //  return false;
-            var newP = rg.borbit.bodyq2xy( q );
+            var newP = rg.borbit.bodyq2pos( q );
             newPos[0] = newP[0];
             newPos[1] = newP[1];
             //-------------------------------------------------------------------

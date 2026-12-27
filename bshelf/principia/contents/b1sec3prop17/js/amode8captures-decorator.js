@@ -10,7 +10,7 @@ return;
 ///runs inside "subessay launch" which in turn runs after
 ///"init model parameters"
 function amode2rgstate_decorator (){
-    //todo restore
+    //todm make visib css driven as gshapes
     const { studystep, aspect, subessay } = amode;
     {
         ////todm make settable in sconf.js

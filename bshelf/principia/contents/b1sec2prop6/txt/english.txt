@@ -60,7 +60,7 @@ the ¦PZ PR¦tangent¦¦ parallel to the distance ¦SP¦¦, and ¦QT¦¦ be drop
 to that distance ¦SP¦¦, the ¦force¦centripetal force¦¦ will be inversely as the solid
 sq.¦SP¦¦ x sq.¦QT¦¦ / ¦QR¦¦, provided that the ¦fQR¦quantity of that solid¦¦ always be taken
 which it has ultimately, when the points ¦P¦¦ and ¦Q¦¦ come
-together. For ¦QR¦¦ is equal to the ¦P,sagitta sagitta¦sagitta¦¦ of
+together. For ¦QR¦¦ is ¦QR P,sagittaSTip¦equal¦¦ to the ¦P,sagittaSTip¦sagitta¦¦ of
 ¦timearc¦double the arc QP¦¦ at whose
 middle ¦P¦¦ is; and twice the triangle ¦SQ QP SP¦SQP¦¦, or ¦SP¦¦x¦QT¦¦, is propotional
 to ¦dtime¦the time¦¦ in which that ¦timearc¦double arc¦¦ is described; and therefore may be
@@ -77,7 +77,7 @@ used to represent the ¦dtime¦time¦¦.
   "subessay" : "corollary3"
 }
 *..*
-If the orbit is either a circle, or touches or cuts a ¦curvatureCircle¦circle¦¦ concentrically, that is, contains with a circle the least angle of contact or section, having the same curvature and the same ¦PC¦radius of curvature¦¦ at the point ¦P¦¦; and if ¦PV¦¦ be a chord of this ¦curvatureCircle¦circle¦¦, drawn from the ¦P¦body¦¦ through the ¦S¦centre of force¦¦; the ¦force¦centripetal force¦¦ will be reciprocally as the solid '¦SY¦¦'² x '¦PV¦¦'. For '¦PV¦¦' is '¦QP¦¦'² / '¦QR¦¦'.
+If the orbit is either a circle, or touches or cuts a ¦curvatureCircle¦circle¦¦ concentrically, that is, contains with a circle the least angle of contact or section, having the same curvature and the same ¦PC¦radius of curvature¦¦ at the point ¦P¦¦; and if ¦PV¦¦ be a chord of this ¦curvatureCircle¦circle¦¦, drawn from the ¦P¦body¦¦ through the ¦S¦centre of force¦¦; the ¦force¦centripetal force¦¦ will be reciprocally as ¦fQR¦the solid¦¦ '¦SY¦¦'² x '¦PV¦¦'. For '¦PV¦¦' is '¦QP¦¦'² / '¦QR¦¦'.
 <br><br>
 <div book-reference-id="Motte-3rd">Page 111.</div>
 

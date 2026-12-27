@@ -169,19 +169,7 @@ function createTable( studystep, legendConf ) {
         noTableTitle: true,
         studystep,
         legendConf,
-        updatesDataForCell,
-        createsIdleFirstRow_forFormat: _=>{},
     });
-
-    // called whenever data changes (user moves point B)
-    function updatesDataForCell({ rowIx, clusterIx, }) {
-        return mlegend.updatesCluster_tpl({
-            rowIx,
-            clusterIx,
-            legendConf,
-            noEqualSignInNumber: true,
-        })
-    }
 }
 
 // when AB <= NON_ZERO_A_PREVENTOR we're rounding to zero because

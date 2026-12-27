@@ -3,7 +3,7 @@
 (function(){
 
 const {sn, nspaste, fapp, fconf, sf, userOptions, tprepo,
-       rg, stdMod} =
+       CONST_MODEL, rg, stdMod} =
     window.b$l.atree({});
 fapp.normalizeSliders = normalizeSliders;
 fapp.doesConfigLemma = doesConfigLemma;
@@ -37,6 +37,7 @@ function doesConfigLemma (){
     sf.mediaMover_isDisabled = false;
     //toggles different functions in lemma5 f.e.
     sf.enableDataFunctionsRepository = false;
+    sf.dontDoMathJax = true;
     //text book script scenario
 
     ///in the book text,
@@ -189,6 +190,9 @@ function doesConfigLemma (){
         cssClass: 'tostroke tofill thickable',
     };
 
+    //model
+    sf.FREEv = CONST_MODEL.FREEs;
+
     Object.assign( sf, {
         //***************************************************
         // //\\ tp color
@@ -206,7 +210,7 @@ function doesConfigLemma (){
 
         //for points and lines only,
         //0.6-makes opacity points do look "non-solid",
-        //todo implement this for curve and orbit strokes,
+        //todom implement this for curve and orbit strokes,
         TP_OPACITY_LOW_POINT : 1,
 
         TP_OPACITY_HIGH : 0.8,

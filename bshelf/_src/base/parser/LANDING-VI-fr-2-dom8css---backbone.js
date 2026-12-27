@@ -64,8 +64,11 @@
 
 
     ///apparently this thing ruins performance and pollutes css
-    function digestsSingleMessage_2_topics( messageDomEl, singleMessageText, dontDoMathJax )
-    {
+    function digestsSingleMessage_2_topics(
+        //was never used: dontDoMathJax, why?
+        //messageDomEl, singleMessageText, dontDoMathJax ){
+        messageDomEl, singleMessageText
+    ){
         //Frag. step I.
         //collects and adds more entries into l caseId2allLemTopics,
         //var collectedTpLinks =
@@ -94,12 +97,11 @@
                 singleMessageText,
             );
         //Frag. step III. Html and global-css-visib-of-active-category.
-        ccc( '*** in topics: calls exegs__2__tpAn8dom8css8mjax() ' );
         ssF.builtFrags_2_dom8mj(
             messageDomEl,
             ready_for_html_act8stat_fragments_texts_rack[ 'static' ],
             'static',
-            dontDoMathJax,
+            true, //for dontDoMathJax,
         );
         //***********************************************************
 

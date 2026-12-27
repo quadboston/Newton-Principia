@@ -44,6 +44,7 @@ function doesConfigLemma (){
     ///collection of collectedDelayedLinks
     sf.insertDelayedBatch = true;
     sf.DO_THROTTLE_MEDIA_UPCREATE = false;
+    sf.dontDoMathJax = true;
     //====================================================
     // \\// user scenarios
     //====================================================

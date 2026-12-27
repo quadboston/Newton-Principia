@@ -1,5 +1,5 @@
 ( function() {
-const { sn, has, haz, rg, amode, stdMod, sconf, ssD,
+const { sn, has, haz, rg, amode, stdMod, sconf, ssD, CONST_MODEL,
         fldo, sData, ssF }
     = window.b$l.atree({
         stdModList : {
@@ -24,7 +24,8 @@ function builds_orbGraphData( rgOrb ){
     const SIGNED_FORCES = true; //was = ADD
     const ULTIM_NORM = !ADD && haz( sconf,
                         'NORMALIZE_BY_ULTIM_IN_NON_ADDEN' );
-    const TIME_BASED = sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
+    const TIME_BASED = sconf.FREEv === CONST_MODEL.FREEt;
+        //sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
     const PATH_IS_GRAPH_ABSCISS = sData.PATH_IS_GRAPH_ABSCISS;
     const qPOINTS = sconf.qPOINTS;
     const gPOINTS = sconf.gPOINTS;
@@ -42,20 +43,23 @@ function builds_orbGraphData( rgOrb ){
     var fQR_max = 0;
     var sagittaMax = -1;
     var instantForceMax = 0;
-    let show_force_max = [];
-    let show_force_min = [];
+    let show_force_max = sconf.SHOW_FORMULAS.map( ()=>[] );
+    let show_force_min = sconf.SHOW_FORMULAS.map( ()=>[] );
     var speedMax = 0;
     let forceSign = 1;
     for( let qix=0; qix<qPOINTS; qix++ ){
         const bP = qix2orb[ qix ];
-        bP.gix = Math.max(0,graphArray.length);
+
+        //todm poor design: should put data directly into bP
+        bP.gix = Math.max(0,graphArray.length-1);
         if( qix%graphPeriod && qix!==qSTEPS ) continue;
+
         let graphColumn = {
             qix,
             skipPoint: bP.skipPoint,
             rr : bP.rr,
             //remnant from roller coaster
-            x : PATH_IS_GRAPH_ABSCISS ? bP.pathAtQ : bP.r,
+            x : PATH_IS_GRAPH_ABSCISS ? bP.qnode_s : bP.r,
             y : [],
         };
         graphArray.push( graphColumn );
@@ -78,19 +82,21 @@ function builds_orbGraphData( rgOrb ){
             //once it happened -1, it stays -1,
             forceSign = Math.sign(instantForce) < 0 ? -1 : 1;
         }
-        if( TIME_BASED ){
+        if( bP.sagitta !== null ){
             sagittaMax = Math.max( Math.abs( sagitta ), sagittaMax );
         }
         instantForceMax =
             Math.max( Math.abs( instantForce ), instantForceMax );
-        fQR_max = Math.max( Math.abs( fQR ), fQR_max );
+        if( bP.fQR !== null ){
+            fQR_max = Math.max( Math.abs( fQR ), fQR_max );
+        }
         speedMax = Math.max( speedMax, ds_dt );
 
         ///formulas predefined in sconf
         sconf.SHOW_FORMULAS.forEach( (f,fix) => {
             const val = f.fun(bP);
             const abs = Math.abs(val);
-            if( !show_force_max.length ){
+            if( typeof show_force_max[fix] === 'undefined' ){
                 show_force_max[fix] = abs;
                 show_force_min[fix] = abs;
             }
@@ -113,9 +119,17 @@ function builds_orbGraphData( rgOrb ){
     graphArray.forceSign = forceSign;
     var garrLen = graphArray.length;
     const instantForceMax1 = 1/instantForceMax;
-    const fQR_max1 = ULTIM_NORM ? 1/instantForceMax : 1/fQR_max;
-    const sagittaMax1 = 1/sagittaMax;
+    if( fQR_max > 0 ){
+        var fQR_max1 = ULTIM_NORM ? 1/instantForceMax : 1/fQR_max;
+    }
+    if( sagittaMax > 0 ){
+        var sagittaMax1 = 1/sagittaMax;
+    }
     const speedMax1 = 1/speedMax;
+
+    //good debug:
+    //c cc( 'sagittaMax='+sagittaMax.toFixed(6) );
+    //c cc( 'fQR_max='+fQR_max.toFixed(6) );
 
     //we estimate the sign of force by the sign of some element,
     //if, in the future, this method become inaccurate,
@@ -132,12 +146,15 @@ function builds_orbGraphData( rgOrb ){
             ////avoids points already labeled as garbage
             ga.y[0]= instantForceMax1 *
                 (SIGNED_FORCES ? inf : Math.abs(inf));
-            ga.y[1]= fQR_max1 *
-                (SIGNED_FORCES ? bP.fQR : Math.abs(bP.fQR)) ;
+            if( bP.fQR !== null  && fQR_max > 0 ){
+                ga.y[1]= fQR_max1 *
+                    (SIGNED_FORCES ? bP.fQR : Math.abs(bP.fQR)) ;
+            }
             ga.y[2]=ds_dt;
-            if( TIME_BASED ){
+            if( bP.sagitta !== null && sagittaMax > 0 ){
                 ga.y[3] = sagittaMax1 *
-                    (SIGNED_FORCES ? bP.sagitta : Math.abs(bP.sagitta)) ;
+                    (SIGNED_FORCES ? bP.sagitta :
+                    Math.abs(bP.sagitta));
             }
             sconf.SHOW_FORMULAS.forEach( (f,fix) => {
                 ga.y[4+fix] /= show_force_max[fix] *

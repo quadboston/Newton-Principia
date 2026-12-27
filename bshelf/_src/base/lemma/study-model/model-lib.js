@@ -175,7 +175,7 @@
         let qix_min = null;
         for( let qix=STEP; qix<len; qix+=STEP ){
             const point = orbitPoints[qix];
-            if( point.skipPoint ) continue;
+            if( point.skipPoint ) continue; //todom needed?
             const x = r[0]-point[0];
             const y = r[1]-point[1];
             const d2 = x*x + y*y;

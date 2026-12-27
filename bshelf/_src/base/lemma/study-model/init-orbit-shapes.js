@@ -23,7 +23,7 @@ return;
 
 //todom merge with function init__orbit8graph
 ///creates
-///         bodyq2xy,
+///         bodyq2pos,
 ///         gshape2svg,
 ///as properties of rg[ dqName ] and rg[ rgn ]
 function init__borbitTripleShapes( orbPars ){
@@ -56,7 +56,7 @@ function init__borbitTripleShapes( orbPars ){
     var rgX = rg[ rgn ];
     var rgDq = dqName ? rg[ dqName ] : null; //"twin-object" for rgX
     const result = {
-        bodyq2xy, // f : q |-> rr, rr is in |R^2
+        bodyq2pos, // f : q |-> rr, rr is in |R^2
         gshape2svg,
     };
     Object.assign( rgX, result );
@@ -69,7 +69,7 @@ function init__borbitTripleShapes( orbPars ){
     // algorithm: q -> conic in polar coordinates -> cartesian [x,y]
     // also called from other modules to determine position
     // of specified points,
-    function bodyq2xy(
+    function bodyq2pos(
         //inner parameter for conics, usually angle,
         //aka below poz.x =
         //  signedRo * Math.cos( q + orp.mainAxisAngle );
@@ -121,7 +121,7 @@ function init__borbitTripleShapes( orbPars ){
                 ////hyperbola or parabola
                 q = protectedQ( q );
             }
-            newpoints.push( bodyq2xy( q ) );
+            newpoints.push( bodyq2pos( q ) );
         }
         return newpoints;
     }
@@ -151,7 +151,7 @@ function init__borbitTripleShapes( orbPars ){
         var qStep = ( end - start ) / stepsCount;
         for( var qix = 0; qix <= stepsCount; qix++ ) {
             var q = start + qStep * qix;
-            points.push( bodyq2xy( q ) );
+            points.push( bodyq2pos( q ) );
         }
         return points;
     }

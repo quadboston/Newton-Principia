@@ -30,18 +30,7 @@ function creates_mlegend(){
             studystep,
             legendConf,
             noTableTitle: true,
-            updatesDataForCell,
-            createsIdleFirstRow_forFormat: _=>{},
         });
-        // called whenever data changes (user moves point B)
-        function updatesDataForCell({ rowIx, clusterIx, }) {
-            return mlegend.updatesCluster_tpl({
-                rowIx,
-                clusterIx,
-                legendConf,
-                noEqualSignInNumber: true,
-            });
-        }
     }
 }
 })();

@@ -15,9 +15,9 @@ return;
 ///****************************************************
 function model_upcreate (){
     ssF.builds_sagitta8fQR( rg.borbit );
-    const bodyq2xy = rg.borbit.bodyq2xy;
+    const bodyq2pos = rg.borbit.bodyq2pos;
     var Porb = ssD.qix2orb[ rg.P.qix ];
-    var parQ = Porb.q;
+    var rgPq = Porb.q;
     rg.P.pos[0] = Porb.rr[0];
     rg.P.pos[1] = Porb.rr[1];
     var rr0 = rg.P.pos;
@@ -68,17 +68,13 @@ function model_upcreate (){
     // \\// curvature circle
     //================================================
 
-
-    //================================================
-    // //\\ decorations
+    //------------------------------------------------
     // //\\ graph
     //------------------------------------------------
-
-    {
-        let graphArg = {
-        };
-        rg.borbit.graphFW_lemma.draw_graph(graphArg);
-    }
+    rg.borbit.graphFW_lemma.draw_graph({
+        xMin: 0,
+        yMax: 0,
+    });
     //------------------------------------------------
     // \\// graph
     //------------------------------------------------
@@ -101,9 +97,9 @@ function model_upcreate (){
     //================================================
 
     //conjugate diameters
-    nspaste( rg.G.pos, bodyq2xy( parQ + Math.PI ) );
-    nspaste( rg.D.pos, bodyq2xy( parQ + Math.PI/2 ) );
-    nspaste( rg.K.pos, bodyq2xy( parQ + 3/2*Math.PI ) );
+    nspaste( rg.G.pos, bodyq2pos( rgPq + Math.PI ) );
+    nspaste( rg.D.pos, bodyq2pos( rgPq + Math.PI/2 ) );
+    nspaste( rg.K.pos, bodyq2pos( rgPq + 3/2*Math.PI ) );
 
 
     //vuFV
@@ -133,10 +129,10 @@ function model_upcreate (){
 
     //extra points
     nspaste( rg.F.pos, mat.dropPerpendicular( rg.P.pos, rg.D.pos, rg.K.pos ) );
-    nspaste( rg.A.pos, bodyq2xy( 0 ) );
-    nspaste( rg.AA.pos, bodyq2xy( Math.PI ) );
-    nspaste( rg.B.pos, bodyq2xy( Math.PI/2 ) );
-    nspaste( rg.BB.pos, bodyq2xy( Math.PI*3/2 ) );
+    nspaste( rg.A.pos, bodyq2pos( 0 ) );
+    nspaste( rg.AA.pos, bodyq2pos( Math.PI ) );
+    nspaste( rg.B.pos, bodyq2pos( Math.PI/2 ) );
+    nspaste( rg.BB.pos, bodyq2pos( Math.PI*3/2 ) );
 
     //=============================================================
     // //\\ tan. cir.
