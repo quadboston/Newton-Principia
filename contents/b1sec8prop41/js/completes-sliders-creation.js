@@ -7,6 +7,7 @@
         stdModExportList: {
             completesSlidersCreation,
             drop8pointE,
+            keepPointEOnOrbit,
         },
     });
     return;
@@ -186,17 +187,28 @@
     ///does not rebuild quadSolved
     function pointEisIncluded(DposY) {
         DposY = DposY || DposY === 0 ? DposY : rg.D.pos[1];
-        let xy = rg['approximated-curve'].curvePoints;
-        let endIx = sData.quadSolved.roMinusIx === null ? xy.length-1 :
-                    sData.quadSolved.roMinusIx;
-        let roEnd = xy[endIx][1];
         let EposY = DposY - sconf.dRo;
-        let included = EposY > roEnd;
+        let included = EposY > findOrbitEnd();
         return included;
+    }
+
+    //returns the smallest distance from the center that the orbit reaches
+    function findOrbitEnd() {
+        const xy = rg['approximated-curve'].curvePoints;
+        const { roMinusIx } = sData.quadSolved;
+        return xy[roMinusIx === null ? xy.length-1 : roMinusIx][1];
     }
 
     function drop8pointE() {
         stdMod.quadratures();
         return pointEisIncluded();
+    }
+
+    //If E is beyond the end of the orbit, raises D just enough to bring E back.
+    function keepPointEOnOrbit() {
+        const MARGIN = 0.001;
+        if (!drop8pointE()) {
+            rg.D.pos[1] = findOrbitEnd() + sconf.dRo + MARGIN;
+        }
     }
 })();
