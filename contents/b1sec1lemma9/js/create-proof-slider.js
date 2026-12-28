@@ -27,7 +27,6 @@
         ///as of version 1072, ssF.animatedSlider is set in full-app/lib/animated-slider/
         var captionScale = 1;
         sDomF.proofSlider = ssF.animatedSlider({
-            //parent            :sDomN.menu,
             //.adds slider usually below numbers' table
             parent: stdMod.simScene,
             cssp: 'bsl',

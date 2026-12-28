@@ -12,9 +12,6 @@
     /// model initiation
     ///****************************************************
     function init_model_parameters() {
-        //called once on page load
-        //console.log('init_model_parameters');
-
         var op = sconf.orbitParameters;
 
         //add objects to registry (rg)

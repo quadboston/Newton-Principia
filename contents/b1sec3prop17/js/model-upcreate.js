@@ -18,8 +18,6 @@
     /// is required; to skip define as ()=>{};
     ///****************************************************
     function model_upcreate() {
-        //console.log('model_upcreate');
-
         //================================================
         // //\\ op (brown orbit)
         //================================================
@@ -208,7 +206,6 @@
                 posCenterOfForces,
             });
             //assumes central force, i.e. constant specific angular momentum
-            //var Kepler_v_instant = op.Kepler_v * h0 / hPerSpeed;
 
             var intervalQ = ds_by_dt / ds_dq; //dfi
             q += intervalQ;

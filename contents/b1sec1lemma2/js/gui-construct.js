@@ -49,12 +49,6 @@
         }
 
         makes_rects(dr.differenceRects, "tp-difference difference");
-        /*
-        $$.wrap(dr.differenceRects.list[0]).addClass( 'tp-a--_k--b--l' );
-        $$.wrap(dr.differenceRects.list[1]).addClass( 'tp-b--_l--c--m' );
-        $$.wrap(dr.differenceRects.list[2]).addClass( 'tp-c--_m--d--n' );
-        $$.wrap(dr.differenceRects.list[3]).addClass( 'tp-d--e--p--o' );
-        */
     }
     //listWrap can hold an empt arry
     //reserves "empty junk" and includes
@@ -245,7 +239,6 @@
     function createCurvePoint(dr, pos, type, i) {
         //Used to create curve control and transform points.  It may be
         //possible to combine with base points to reduce code.
-        //pt = dr.movables[ type + i ]
         const pt = makeDragP_tpl(dr, type, i);
         const pdom = pt.dom;
 
@@ -253,9 +246,6 @@
         pdom.setAttributeNS(null, "cx", pos[0]);
         pdom.setAttributeNS(null, "cy", pos[1]);
         pdom.setAttributeNS(null, "r", sconf.CTRL_RADIUS);
-        //.todm patch
-        //pdom.style.fill = 'rgba(255,255,255,1)'; //makes the point hollow
-        //pdom.style.stroke = sDomF.getFixedColor( 'figure' );
         pdom.style['stroke-width'] = '1px';
         pt.x = pos[0];
         pt.y = pos[1];

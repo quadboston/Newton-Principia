@@ -14,7 +14,6 @@
 
 
     function model_upcreate() {
-        //stdMod.slider_a_pos2value( rg.a.pos );
         deriveParameters();
 
         //------------------------------------
@@ -83,25 +82,6 @@
         pos8tg_2_rg(pname, point, tangent);
         return rg[pname];
     }
-
-    /*
-    ///draws pointy named "art" on ellipse ...
-    ///good for dev ...
-    function ellipsePar_create8paint( ePar )
-    {
-        q2rg( ePar, 'art' )
-        ssF.drawsPoint(
-            'art',
-            {
-                cssClass        : 'tofill tostroke',
-                'stroke'        : 'brown',
-                'fill'          : 'white',
-                'stroke-width'  : 3,
-                r               : 11,
-            }
-        );
-    }
-    */
 
     function pos8tg_2_rg(nameP, pos, tangent) {
         //we cannot do P = t r( nameP, 'pos', [x, y] );

@@ -22,7 +22,6 @@
                 d8dp.crePointFW_BSLd8d1CHAMBER({
                     findDraggee: findDraggee,
                     dragSurface: stdMod.simScene,
-                    //DRAG_POINTS_THROTTLE_TIME           : false,
                     detected_user_interaction_effect: sDomF.hideBookPicture,
                     processMouseDown: processMouseDown,
                     //Enabled the following so only the arrows for the dragger
@@ -175,7 +174,6 @@
             if (td <= DRAGGER_TOLERANCE) {
                 if (!closest || closest.td > td) {
                     closest = { td, dwrap };
-                    //if( pointWrap.spinnerClsId === 'ctrl-'+1 ) {
                 }
             }
             return closest;

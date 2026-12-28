@@ -72,7 +72,6 @@
                 return;
             }
             sdata.view.isInscribed ^= 1;
-            //stdL2.shows_rects();
             //has: stdMod.media_upcreate___before_basic_L2
             ssF.media_upcreate_generic();
         }
@@ -87,7 +86,6 @@
                 return;
             }
             sdata.view.isCircumscribed ^= 1;
-            //stdL2.shows_rects();
             ssF.media_upcreate_generic();
         }
         //======================================

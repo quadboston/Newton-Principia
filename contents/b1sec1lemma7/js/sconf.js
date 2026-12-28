@@ -37,15 +37,11 @@
         //      see: src/base/parser/topic-css.js
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
-        //sconf.nonhover_width = 4;
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
-        //sconf.hover_width = 114;  //needs hover-width cls at svg-text-el,
-                                    //aka for: Δsin(φ),
 
         //make effect apparently only for line-captions,
         //not for point-captions bs
         //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        //sconf.text_nonhover_width = 1;
         sconf.text_hover_width = 2; //needs hover-width cls at svg-text-el,
                                     //aka for: Δsin(φ),
         // \\// principal tp-css pars

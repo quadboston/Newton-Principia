@@ -308,7 +308,6 @@
             pictureWidth,
             pictureHeight,
             mod2inn_scale: 1, //was pictureActiveArea,
-            //default_tp_stroke_width : 12,
             handleRadius: 55,
         });
     };

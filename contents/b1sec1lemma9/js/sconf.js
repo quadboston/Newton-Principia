@@ -289,7 +289,6 @@
             innerMediaHeight: pictureHeight + sconf.SLIDERS_LEGEND_HEIGHT,
             innerMediaWidth: pictureWidth,
 
-            //thickness           : 400,
             //----------------------------------
             // \\// model-view parameters
             //----------------------------------

@@ -54,8 +54,6 @@
         //overrides hover_width for texts
         //for activation, needs class "hover-width" in element
 
-        //sconf.text_nonhover_width   = 1000; //todm why such a big value?
-        //sconf.text_hover_width      = 2000;
         sconf.text_nonhover_width   = 1;
         sconf.text_hover_width      = 1;
         // \\// principal tp-css pars

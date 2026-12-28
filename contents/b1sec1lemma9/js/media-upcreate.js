@@ -17,8 +17,6 @@
     // //\\ updates and creates media
     //=========================================================
     function media_upcreate___part_of_medupcr_basic() {
-        // console.log('media-upcreate');
-
         //:study-pars
         var modCurvPivots   = ssD.curvePivots;    //curve params
         var tC              = ssD.tC;             //point C curve param = vanish param
@@ -77,14 +75,6 @@
         //--------------------------------------------------------------
         // //\\ helps to draw hollow dragee-points on diagram
         //--------------------------------------------------------------
-        /*
-        var w0 = 1;
-        for( var w0=1; w0<3; w0++) {
-            var ww = mainCurve.mediael.pivotPoints[w0].svgel;
-            $$.wrap( ww ).addClass( 'tp-_a_b_c' +' tostroke' );
-            //tr( 'pivotPoint'+w0, 'svgel', ww );
-        }
-        */
         $$.wrap(mainCurve.mediael.paintedCurve).addClass('tostroke tp-_a_b_c');
         rg['pivotPoint1'].doWhiteKernel = true;
         rg['pivotPoint2'].doWhiteKernel = true;
@@ -128,7 +118,6 @@
         //------------------------------------------
         //  //\\ given curved areas
         //------------------------------------------
-        //console.log(medCurvPivots + '; ' + tC)
         wCCA('area-ACE', medCurvPivots,       tC, pointA.medpos, pointE.medpos);
         wCCA('area-ABD', medCurvPivots,       tB, pointA.medpos, pointD.medpos);
         //.null makes this element present in all(?) theoreons
@@ -155,14 +144,6 @@
             var ww = stdMod.medD8D;
             ww && ww.updateAllDecPoints();
         }
-
-        // init here to ensure all req'd vars are inited first
-        // so we don't need to call media-upcreate() from init-sapp.js
-
-        //kvk: there was a set of bugs: stdMod.medD8D is not yet exists,
-        //this code is moved to init-sapp.js near
-        //fconf.sappId === 'b1sec1lemma9'
-        //stdMod.medD8D && stdMod.initDragModel( stdMod.medD8D )
 
         return;
         // \\//\\// ends imperative part of the module
@@ -192,7 +173,6 @@
                 d: dd,
                 parent: stdMod.svgScene
             });
-            //area.mediael.setAttributeNS( null, 'class', fullMode + ' tofill' );
             fullMode = fullMode ? ' ' + fullMode : '';
 
             $$.wrap(area.mediael)

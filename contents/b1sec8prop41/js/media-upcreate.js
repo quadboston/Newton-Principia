@@ -82,7 +82,6 @@
         //circles
         {
             let cName = 'MainCircle';
-            //makesArc({ radius:rg.V.pos[1], angleMax:sconf.angleOfR, circleName:cName });
             makesArc({ radius: rg.V.pos[1], angleMax: Math.PI, circleName: cName });
             stdMod.buildsQuadPlot(rg[cName]);
 

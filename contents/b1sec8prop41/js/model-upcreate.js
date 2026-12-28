@@ -19,9 +19,6 @@
     ///****************************************************
     function model_upcreate() {
         stdMod.quadratures();
-        //if( !stdMod.drop8pointE() ) {
-            ////must not happen
-        //}
 
         //time T and angle F points
         let orbSolved = sData.quadSolved;

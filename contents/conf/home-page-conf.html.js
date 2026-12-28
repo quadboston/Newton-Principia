@@ -172,24 +172,6 @@
 
 
         //==================================================
-        // //\\ legal wrapper
-        //==================================================
-        function buildLegal() {
-            var coreText = `
-                <div>
-                    <h2>Legal</h2>
-                    <p class="hp-text-section-body">
-                        This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
-                    </p>
-                </div>`;
-            $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
-                .html(coreText);
-        }
-        //==================================================
-        // \\// legal wrapper
-        //==================================================
-
-        //==================================================
         // //\\ translattion wrapper
         //==================================================
         function buildTranslations() {

@@ -75,7 +75,6 @@
             if (iq > 0) {
                 var dr = frBefore[1]-ro; //artificially positive
                 ////integrates v2
-                //v2[iq] = v2[iq-1] + dr * fr[0];
                 v2 = v2 + dr * fr[0];
             }
             frBefore = fr;

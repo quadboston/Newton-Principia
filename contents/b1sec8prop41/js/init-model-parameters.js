@@ -15,9 +15,7 @@
     /// model initiation
     ///****************************************************
     function init_model_parameters() {
-        //var op = sconf.orbitParameters;
         toreg('approximated-curve');
-        //toreg( 'orbitarea' );
         sconf.originalPoints.curvePivots_initial = nspaste({}, sconf.originalPoints.curvePivots);
 
         //sets and paints initial orbit

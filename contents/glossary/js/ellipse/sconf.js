@@ -180,7 +180,6 @@
             },
 
             AA: {
-                //undisplayAlways : true,
                 pcolor: proofColor,
                 doPaintPname: false,
                 cssClass: 'subessay--latus-rectum',

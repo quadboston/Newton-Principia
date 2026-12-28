@@ -90,8 +90,6 @@
             stepsCount: 20,
             x0: rg.C.medpos[0],
             y0: rg.C.medpos[1],
-            //a  : sconf.mod2inn_scale*AG.abs*0.3,
-            //b  : sconf.mod2inn_scale*AG.abs*0.3,
             a: sconf.mod2inn_scale*ANGLE_SIZE,
             b: sconf.mod2inn_scale*ANGLE_SIZE,
             t0: alphaS*sconf.MONITOR_Y_FLIP,

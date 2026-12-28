@@ -227,7 +227,6 @@
                   cssClass: 'tp-key-triangle',
                   letterAngle: 45,
                   letterRotRadius: 20,
-                  //initialR: 8, //overrides handle radius if any
                 },
             a: {
                     caption: 'eccentricity',
@@ -534,7 +533,6 @@
             eMax: 1.5,
 
             // //\\ this approximately fits Newton's diagram
-            //focus : [250, 540],
             focus: [263, 535],    //[266, 526],  //in media scale
             q0: -Math.PI*0.19,
             excentricity: 0.8702,
@@ -560,8 +558,6 @@
             //----------------------------------
             // //\\ model-view parameters
             //----------------------------------
-            //100; //display in "percents" of Ae
-            //LEGEND_NUMERICAL_SCALE : 100,
             LEGEND_NUMERICAL_SCALE: 1,
 
             pictureActiveArea,
@@ -574,7 +570,6 @@
             // \\// model-view parameters
             //----------------------------------
 
-            //default_tp_stroke_opacity : 0.5,
             default_tp_stroke_width, // : 20,
             defaultLineWidth, // : 3,
         };

@@ -47,14 +47,10 @@
 
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
-        //sconf.text_nonhover_width = 1;
-        //sconf.nonhover_width = 4;
 
         sconf.text_hover_width = 2; //needs hover-width cls at svg-text-el,
                                     //aka for: Δsin(φ),
 
-        //sconf.hover_width = 114; //needs hover-width cls at svg-text-el,
-                                    //aka for: Δsin(φ),
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
         //--------------------------------------
         // \\// do override engine defaults,
@@ -117,7 +113,6 @@
                 pos: B,
                 pcolor: given,
                 letterAngle: 0,
-                //cssClass: 'logic_phase--proof subessay--cor-1 subessay--cor-2',
             },
             M: { // AB midpoint
                 pcolor: hidden
@@ -186,7 +181,6 @@
                 cssClass: 'logic_phase--corollary' }, },
             { 'AD': { pcolor: given }, },
             { 'BD': { pcolor: given,
-                //cssClass: 'subessay--cor-1 subessay--cor-2',
                 }, },
             { 'BC': { pcolor: given,
                 cssClass: 'logic_phase--corollary', }, },

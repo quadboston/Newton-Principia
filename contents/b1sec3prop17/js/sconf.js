@@ -12,8 +12,6 @@
     // //\\ inits and sets config pars
     //====================================================
     function init_conf() {
-        //console.log('sconf.js init_conf'); //called once on page load
-
         //***************************************************************
         // //\\ decorational parameters
         //***************************************************************

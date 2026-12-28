@@ -19,10 +19,6 @@
         // //\\ common values
         //----------------------------------
 
-        //interval of t to construct an arc for
-        //Newton's sagitta
-        //toreg( 'sForSagitta' )( 'val', 0.310 );
-
         rg.Q.hideD8Dpoint = subessay !== 'solution';
         //----------------------------------
         // \\// common values

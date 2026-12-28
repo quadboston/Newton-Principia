@@ -79,9 +79,7 @@
         //-------------------------------------------
         // //\\ calculation algo parameters
         //-------------------------------------------
-        sconf.FIXED_CHORD_LENGTH_WHEN_DRAGGING = false;
         sconf.BESIER_PIVOTS = 0; //5; //otherwise assumed 9 pivots
-        sconf.GO_AROUND_CURVE_PIVOTS_WHEN_DRAG_OTHER_HANDLES = false;
 
         const FT = sconf.TIME_IS_FREE_VARIABLE = true; //vs q is free variable
         sconf.CURVE_REVOLVES = false; //true for cyclic orbit
@@ -174,10 +172,8 @@
             [24.2, 315]
         ];
         sconf.rgPq = 0.270;
-        //sconf.tForSagitta0 = 0.168;
         if (sconf.BESIER_PIVOTS === 5) {
             ////adjustements of initial positions
-            //sconf.tForSagitta0 = 0.172;
             Dt0 = 0.172;
             sconf.rgPq = 0.28;
             let wwcp = [];
@@ -279,8 +275,6 @@
                 pcolor: estimatedForceColor,
                 letterAngle: 270,
                 letterRotRadius: 35,
-                //initial setting does not work well bs poor code design
-                //undisplay : true,
             },
 
             Y: {

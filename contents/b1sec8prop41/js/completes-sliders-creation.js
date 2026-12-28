@@ -195,17 +195,6 @@
         return included;
     }
 
-    /*
-    function setsOmegaHandle( angleOmega, sliderAbs )
-    {
-        const pp = rg.V.pos;
-        const up = mat.unitVector( pp ).unitVec;
-        const rv = mat.rotatesVect( up, angleOmega );
-        const np = mat.linearCombination( pp, sliderAbs, rv ); //A,b,B
-        nspaste( rg.omegaHandle.pos, np );
-    }
-    */
-
     function drop8pointE() {
         stdMod.quadratures();
         return pointEisIncluded();

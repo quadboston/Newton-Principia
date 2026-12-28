@@ -28,7 +28,6 @@
         var C = [376,
                     587
                 ];
-        sconf.Fi_distance = 1.8;
         sconf.insertDelayedBatch = true;
         sconf.dRo = 0.075; //dr - infinitesimal interval
 
@@ -284,7 +283,6 @@
             Zgpoint: {
                 caption: 'Z',
                 pos: A,
-                //pcolor : Zgraph,
                 letterAngle: 45,
             },
 
@@ -492,7 +490,6 @@
             },
         ];
 
-        //stdMod.init_sliders_conf();
         nspaste(sconf, {
             mediaBgImage: "diagram.jpg",
             topicColors_elected,

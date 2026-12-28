@@ -258,7 +258,6 @@
             D: {
                 pcolor: proofColor,
                 letterRotRadius: 20,
-                //letterAngle : 135,
             },
             K: {
                 pcolor: proofColor,

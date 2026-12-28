@@ -77,9 +77,6 @@
                     var pnameTop_ = 'o'; //min of the interval
                     rg[pnameTop_].pos[0] = (posEx - xoff) / scale;
                     rg[pnameTop_].pos[1] = cirPy;
-                     //var pnameLow_ = 'G'; //min of the interval
-                     //rg[ pnameLow_ ].pos[0] = (posDx - xoff) / scale;
-                     //rg[ pnameLow_ ].pos[1] = insPy;
 
                      //--------------------------------------------
                      // //\\ making low boundary of difference-rect
@@ -93,17 +90,6 @@
             case 4:
                      var pname = 'E';
                      var itemx = posEx;
-                     //--------------------------------------------
-                     // //\\ making low boundary of difference-rect
-                     //--------------------------------------------
-                     ////rg.p.pos[0] = (itemx - xoff) / scale;
-                     //this fails: bases are too low:
-                     //( blist[4].y - yoff )  / scale;
-                     //insPy;
-                     ////rg.p.pos[1] = rg.e.pos[1];
-                     //--------------------------------------------
-                     // \\// making low boundary of difference-rect
-                     //--------------------------------------------
                      break;
             }
         }

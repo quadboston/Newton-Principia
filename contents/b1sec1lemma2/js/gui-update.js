@@ -53,7 +53,6 @@
 
     ///rather redigitizes model for curves and more
     function paints_curve8axes(dr) {
-        // var curveFun = numModel.curveFun;
         var mpRounded = [];
         var dv = dr.yVariations;
         var mp = dr.curveMicroPts.points;

@@ -80,7 +80,6 @@
         var mod_e       = rg.e.pos = [0, yRange];
 
         var modC        = topos('C', bezier.parT2point(tC, modCurvPivots));
-        //var test      = topos( 'point_TEST', bezier.parT2point( 0.79, modCurvPivots ) );
 
         var Ey          = modC[1] - Math.tan(tiltAngleRad) * modC[0];
         var Dy          = claimRatio * Ey;
@@ -262,8 +261,6 @@
             ////edge cases, returns extremum of t
             var result = -bb / (2 * aa);
         } else {
-            //'pivots=', modCurvPivots,
-            //'aa=' + aa + ',' + bb + ',' + cc );
             //.here the home-cooking begins
             if (roots[0] < 0) {
                 roots[0] = roots[1];

@@ -252,7 +252,6 @@
             D: {
                 pcolor: proofColor,
                 letterRotRadius: 20,
-                //letterAngle : 135,
             },
             K: {
                 pcolor: proofColor,
@@ -287,8 +286,6 @@
                 cssClass: 'subessay--goal subessay--solution subessay--corollary2', }, },
             { QT: { pcolor: estimatedForceColor,
                 cssClass: 'subessay--goal subessay--solution subessay--corollary2', }, },
-            // { SP : { pcolor : estimatedForceColor,
-            // 	cssClass: 'subessay--goal subessay--solution logic_phase--corollary', }, },
             { PM: { pcolor: proofColor,
                 cssClass: 'subessay--solution', }, },
             { SM: proofSolution },
