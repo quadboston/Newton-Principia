@@ -30,6 +30,9 @@
         op.angleOmega = op.angleOmega_initial;
         op.Kepler_v   = op.Kepler_v_initial;
 
+        //D stays where the reader left it, if the restored orbit reaches E
+        stdMod.keepPointEOnOrbit();
+
 
         // //\\ hiding
         rg.nonSolvablePoint.undisplay = true;
