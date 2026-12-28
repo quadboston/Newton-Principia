@@ -17,13 +17,9 @@
 
         var pictureWidth = 1856;
         var pictureHeight = 1700;
-        //var pictureWidth = 1251; //bigger diagram
-        //var pictureHeight = 1074; //bigger diagram
 
         var originX_onPicture = 853;
         var originY_onPicture = 978;
-        //var originX_onPicture = 853 - 300;
-        //var originY_onPicture = 978 - 246;
 
         //***************************************************************
         // //\\ decorational parameters
@@ -109,12 +105,6 @@
             H: [originX_onPicture, originY_onPicture],
             A: [568, 244],
         };
-
-        ///bigger diagram
-        //eachprop( pointsOnPicture, v => {
-        //    v[0] -= 300;
-        //    v[1] -= 246;
-        //});
 
         var gamma; // = Math.PI*0.49;
         var a;
@@ -469,7 +459,6 @@
             originalPoints,
             linesArray,
             mediaBgImage: "diagram.png",
-            //mediaBgImage : "diagram3.png", //bigger diagram
 
             //----------------------------------
             // //\\ model-view parameters
