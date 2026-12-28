@@ -140,22 +140,20 @@
             var returnValue = true;
 
             var PROTECTS_KERNEL_SINGULARITY = 0.05;
-            //if( aspect !== 'model' ) {
-                const pp      = rg.V.pos;
-                const sl      = mat.p1_to_p2(pp, newPos); //slider
-                if (sl.abs < 0.1) return;
-                let angleOmega = mat.angleBetweenLines([
-                    [[0, 0], pp],
-                    [[0, 0], sl.vector],
-                ]);
-                if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
-                    ///restricst speed to single quadrant
-                    angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
-                    var returnValue = false;
-                } else {
-                    op.angleOmega = angleOmega;
-                }
-            //}
+            const pp      = rg.V.pos;
+            const sl      = mat.p1_to_p2(pp, newPos); //slider
+            if (sl.abs < 0.1) return;
+            let angleOmega = mat.angleBetweenLines([
+                [[0, 0], pp],
+                [[0, 0], sl.vector],
+            ]);
+            if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
+                ///restricst speed to single quadrant
+                angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
+                var returnValue = false;
+            } else {
+                op.angleOmega = angleOmega;
+            }
             //-------------------------------------------------------------------
             // \\// prevents angle from falling > PI/2+eps
             //-------------------------------------------------------------------

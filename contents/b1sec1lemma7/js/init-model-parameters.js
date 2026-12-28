@@ -106,7 +106,7 @@
     ///****************************************************
     function model_upcreate() {
         //: sets dragging point point B
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
@@ -160,7 +160,7 @@
         stdMod.updateArcLengths();
 
         // points only, doesn't affect curves
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
         nspaste(rg.c.pos, [C[0]*magn, C[1]*magn]);
     }

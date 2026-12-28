@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, fconf, ssF, ssD, sDomF, sData, amode, stdMod, rg,
+        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, amode, stdMod, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -66,7 +66,7 @@
                 var new_unrotatedParameterX = ssD.getUnrotatedParameterX(
                     newPos[0], rg.B.unrotatedParameterX
                 );
-                var cfun = ssD.repoConf[ssD.repoConf.customFunction].fun;
+                var cfun = ssD.curveFun;
                 var cpos = cfun(new_unrotatedParameterX);
 
                 //patch: instead of fixing arc-Ab calculations properly,
@@ -78,15 +78,13 @@
                 }
 
                 ////implements team agreed feature of preventing point B
-                ////entering area above line AL for core essays
+                ////entering area above line AL in the proof
                 const angleBAM = mat.angleBetweenLines([
                   [rg.A.pos, cpos],
                   [rg.A.pos, rg.L.pos],
                 ]);
 
-                if (fconf.sappId === "b1sec1lemma6" &&
-                    //core essays:
-                    (!(amode.aspect === 'model') && amode.logic_phase === 'proof') &&
+                if (amode.logic_phase === 'proof' &&
                     (angleBAM < 0 || cpos[1] > -0.01)
                 ) {
                     adjust_new_unrotatedParameterX_asNeccesary();
@@ -204,7 +202,7 @@
         builds__NewtonTangentAtA_8_L();
 
         //: sets dragging point point B
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
@@ -212,7 +210,7 @@
         ssF.line2abs('AB');
         rg.AB.angleGrad = rg.AB.angle * 180 / Math.PI;
 
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
     }
 

@@ -1,7 +1,7 @@
 (function () {
     var {
         ns, nspaste, capture,
-        sDomF, ssD, globalCss, sData,
+        sDomF, ssD, sData,
         amode, rg,
     } = window.b$l.apptree({
         ssFExportList: {
@@ -82,8 +82,8 @@
     }
 
 
-    function amode2rgstate(captured) {
-        var { logic_phase, aspect } = amode;
+    function amode2rgstate() {
+        var { logic_phase } = amode;
 
         sDomF.resetModelPos();
 
@@ -95,7 +95,6 @@
         ns.paste(rg.curveStart.pos, ssD.curveStartInitialPos);
 
         ns.paste(rg.curveEnd.pos, ssD.curveEndInitialPos);
-        ssD.repoConf.customFunction = 0;
         rg.B.unrotatedParameterX = 1;
         //----------------------------------
         // \\// common values
@@ -103,29 +102,6 @@
 
         sData['proof-pop-up'].dom$.css('display', 'none');
 
-        captured = "reset-to-origin";
-        if (logic_phase === 'claim') {
-                captured = 'L-equal-d';
-        }
-
-        if (
-            (logic_phase === 'proof' || logic_phase === 'claim') && aspect === 'model'
-        ) {
-            ///this still needs user action to replace Book's letters with
-            ///pop up app. letters
-            if (logic_phase === 'proof') {
-                rg.curveRotationAngle.angle = ANGLE_AUTH;
-
-                ///shows differential tangent row in data table
-                globalCss.add(`
-                    .main-legend.proof tr:nth-child(4)
-                    {
-                        display : table-row;
-                    }`,
-                    'table-patch',
-                );
-            }
-        }
-        return captured;
+        return logic_phase === 'claim' ? 'L-equal-d' : 'reset-to-origin';
     }
 })();
