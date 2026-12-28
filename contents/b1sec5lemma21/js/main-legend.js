@@ -1,103 +1,30 @@
 (function () {
-    var {
-        $$, sDomF, stdMod, rg, toreg
+    const {
+        ssF, mat, rg,
     } = window.b$l.apptree({
-        ssFExportList: {
-            updatesLegend,
+        stdModExportList: {
             createsLegend,
         },
     });
-    var clustersToUpdate = [];
     return;
 
 
-    ///this function is called from common-application-library,
-    ///from full-app/dom/...
     function createsLegend() {
-        var mlegend = toreg('main-legend')();
-        doCreateTable_proof(mlegend);
+        ssF.createsLegendTable({
+            logic_phase: 'proof',
+            rows: [
+                [
+                    ['eta', 'angle BCM', () => degrees(rg.angleBCM)],
+                ],
+                [
+                    ['angle-alpha', 'angle ACB', () => degrees(rg.alpha.value)],
+                    ['angle-beta', 'angle ABC', () => degrees(rg.beta.value)],
+                ],
+            ],
+        });
     }
 
-    //=========================================
-    // //\\ updates values during simulation
-    //      can be called from slider and from
-    //      other places
-    //=========================================
-    function updatesLegend() {
-        var ww = clustersToUpdate;
-
-        //todm this is a patch: do use Pr/Pt
-        let grad = '<sup>ᵒ</sup>';
-        let rad2grad = 180/Math.PI;
-        ww['eta'].innerHTML = (rg.angleBCM*rad2grad).toFixed(1) + grad;
-
-        ww['beta'].innerHTML = (rg.beta.value*rad2grad).toFixed(1) + grad;
-        ww['alpha'].innerHTML = (rg.alpha.value*rad2grad).toFixed(1) + grad;
-
-        //ww[ 'media_scale' ].innerHTML = rg.media_scale.value.toFixed(3);
-    }
-    //=========================================
-    // \\// updates values during simulation
-    //=========================================
-
-
-    //=========================================
-    // //\\ creates proof table
-    //      does one time work of html creation
-    //=========================================
-    function doCreateTable_proof(mlegend) {
-        mlegend.tb = mlegend.tb || {};
-        var tb = mlegend.tb.proof = $$
-            .create('table')
-            .addClass('main-legend proof')
-            .to(stdMod.legendRoot$)
-            ();
-
-        //===================
-        // //\\
-        //===================
-        var row = $$.create('tr')
-            //.addClass('tostroke')
-            .to(tb)();
-        makeCl(row, 'eta', 'angle BCM', 'eta');
-
-        var row = $$.create('tr')
-            .to(tb)();
-        makeCl(row, 'alpha', 'angle ACB', 'angle-alpha');
-        makeCl(row, 'beta', 'angle ABC', 'angle-beta');
-        //===================
-        // \\//
-        //===================
-    }
-    //=========================================
-    // \\// creates proof table
-    //=========================================
-
-    //=========================================
-    //
-    //=========================================
-    ///Makes:  magnitude's cluster in table,
-    ///Effect: represents magnitude in html-table-row in
-    ///        form "mname = mvalue",
-    ///Input:  mname = magnitude name
-    function makeCl(row, mname, mcaption, cssName) {
-        //todm: ?no need for extra function argument:
-        //      tp-cssName may be taken from "rg.Elem point wrap" ...
-        cssName = sDomF.toCssIdentifier(cssName || mname);
-
-        if (mcaption !== ']no caption[') {
-            var c$ = $$.create('td')
-                       .html(mcaption || mname)
-                       .addClass('tostroke tocolor tobold tp-' + cssName)
-                       .to(row);
-        }
-        var c$ = $$.create('td')
-                   .addClass('value')
-                   .addClass('tostroke tocolor tobold tp-'+cssName)
-                   .to(row);
-
-        clustersToUpdate[mname] = c$(); //updateeCell;
-
-        return c$;
+    function degrees(radians) {
+        return mat.radToDeg(radians).toFixed(1) + '<sup>ᵒ</sup>';
     }
 })();

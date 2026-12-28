@@ -6,7 +6,7 @@ They are created and updated by src/base/lemma/media-model/legend-tables.js
 
 * Note: this does not apply to the tables in the following pages,
 * which have their own unique table constructors:
-* L2, L3, L9, L10, P1, P2, L20, L21
+* L2, L3, P1, P2
 
 Table styles are defined in src/base/css/subroots.css with the .main-legend classname.
 * Note these styles apply to all tables except L2 and L3
