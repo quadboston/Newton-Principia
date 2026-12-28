@@ -1,9 +1,7 @@
 (function () {
-    var { $$, nsmethods, nssvg, mat, has, ssF, ssF, ssD, stdMod, amode, sconf,
-        rg, toreg, mcurve, nspaste, } = window.b$l.apptree({ stdModExportList: {
+    var { mat, ssD, stdMod, amode, sconf,
+        rg, mcurve, nspaste, } = window.b$l.apptree({ stdModExportList: {
             model_upcreate, }, });
-    //the graph's y range when the orbit was last solvable
-    let lastSolvableGraphYRange = null;
     return;
 
 
@@ -16,7 +14,7 @@
         const solvable = ssD.solvable;
         const Porb = ssD.qIndexToOrbit[rg.P.qix];
         var {
-            centerOfCurvature, radiusOfCurvature,
+            centerOfCurvature,
             curvatureChordSecondPoint, projectionOfCenterOnTangent,
             uTangential,
             posBody,
@@ -86,32 +84,6 @@
         rg.V.pos[1] = curvatureChordSecondPoint[1];
         rg.Y.pos[0] = projectionOfCenterOnTangent[0];
         rg.Y.pos[1] = projectionOfCenterOnTangent[1];
-
-        {
-            const RCmedpos = ssF.modelToMedia(centerOfCurvature,);
-            const RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
-
-            //todo nearly bug: why create svg and set cls every time?
-            const CCName = 'curvatureCircle';
-            var rgCC = toreg(CCName)();
-            rgCC.svgel = nssvg.createsOrUpdates({
-                svgel: rgCC.svgel,
-                parent: stdMod.svgScene,
-                type: 'circle',
-                stroke: rg.C.pcolor,
-                fill: 'transparent',
-                'stroke-width': '1',
-                cx: RCmedpos[0],
-                cy: RCmedpos[1],
-                r: RRmedpos,
-            });
-            $$.wrap(rgCC.svgel).addClass(
-                'tp-' + nsmethods.toCssIdentifier(CCName) +
-                ' tostroke'
-            );
-            rgCC.svgel.style.display =
-                rgCC.undisplay ? 'none' : 'block';
-        }
         //================================================
         // \\// curvature circle
         //================================================
@@ -158,16 +130,7 @@
                 yMin: Math.max(-Y_MAX_HIGHEST, ssD.actualForceGraphYLowest),
                 yMax: Math.min(Y_MAX_HIGHEST, Math.max(Y_MAX_LOWEST, yPeak)),
             };
-            //nothing is plotted while the orbit is unsolvable, so the y
-            //axis keeps its range from when the orbit was last solvable
-            if (solvable) {
-                lastSolvableGraphYRange = {
-                    yMin: graphArg.yMin,
-                    yMax: graphArg.yMax,
-                };
-            } else if (lastSolvableGraphYRange) {
-                Object.assign(graphArg, lastSolvableGraphYRange);
-            }
+            stdMod.keepGraphYRangeWhileUnsolvable(graphArg);
             stdMod.graph.drawsGraph(graphArg);
         }
         //------------------------------------------------
@@ -217,105 +180,16 @@
         //------------------------------------------------
 
 
-        //================================================
-        // //\\ hides/shows split points
-        //================================================
-        {
-            let pp = sconf.originalPoints.foldPoints;
-            let foldps = ssD.foldPoints;
-            let flen = foldps.length;
-            let pastlen = ssD.pastFoldPoints;
-            //c cc( 'folds='+flen + ' pains='+pp.length + ' past='+pastlen );
-            if (has(ssD, 'pastFoldPoints')) {
-                //todm for( let i=foldps.length; i<flen; i++ ) {
-                for (let i = 0; i < pastlen; i++) {
-                    pp[i].rgX.undisplay = true;
-                }
-            }
-            ////otherwise, cannot display all separation points;
-            ////therfore, displays nothing,
-            if (foldps.length <= pp.length) {
-                 for (let i = 0; i < flen; i++) {
-                    let fp = foldps[i];
-                    let rgX = pp[i].rgX;
-                    rgX.pos = fp;
-                    rgX.undisplay = false;
-                };
-                ssD.pastFoldPoints = flen;
-            }
-        }
-        {
-            ///single fold point decorations
-            let nsp = rg.nonSolvablePoint;
-            let nsl = rg['S,nonSolvablePoint'];
-            let len = ssD.foldPoints.length;
-            if (len) {
-                ////displays last fold point
-                nsp.pos[0] = ssD.foldPoints[len-1][0];
-                nsp.pos[1] = ssD.foldPoints[len-1][1];
-                rg.errorMessage.caption = ssD.nonSolvablePointCaption;
-                rg.errorMessage.undisplay = false;
-                nsp.undisplay = false;
-                nsl.undisplay = false;
-            } else {
-                nsp.undisplay = true;
-                nsl.undisplay = true;
-                rg.errorMessage.undisplay = true;
-            }
-        }
-        //================================================
-        // \\// hides/shows split points
-        //================================================
-
-        //================================================
-        // //\\ hides/shows non-existing elements
-        //      for non-Kepler curve
-        //================================================
-        if (solvable) {
-            if (ssD.stashedVisibility) {
-                ////restores visibility which has been stashed
-                ////when curve became non-Kepler
-                let sv = ssD.stashedVisibility;
-                Object.keys(ssD.stashedVisibility).forEach(okey => {
-                    let val = sv[okey];
-                    switch (okey) {
-                        case 'Q.hideD8Dpoint': rg.Q.hideD8Dpoint = val;
-                        break;
-                        default: rg[okey].undisplay = val;
-                    }
-                });
-                ssD.stashedVisibility = null;
-            }
-        } else if (!ssD.stashedVisibility) {
-            ////===========================================
-            ////this block hides shapes when orbit splits
-            ////===========================================
-            ////visibility has been not yet stashed;
-            ////therefore, doing stashing now,
-            ssD.stashedVisibility = {
-                'Q': rg.Q.undisplay,
-                'APQ': rg.APQ.undisplay,
-                'Q.hideD8Dpoint': rg.Q.hideD8Dpoint,
-                'R': rg.R.undisplay,
-                'QR': rg.QR.undisplay,
-                'QP': rg.QP.undisplay,
-                'SQ': rg.SQ.undisplay,
-                'T': rg.T.undisplay,
-                'QT': rg.QT.undisplay,
-                'curvatureCircle': rg.curvatureCircle.undisplay,
-            };
-            ///heres is an actual code which hides shapes
-            Object.keys(ssD.stashedVisibility).forEach(okey => {
-                switch (okey) {
-                    case 'Q.hideD8Dpoint': rg.Q.hideD8Dpoint = true;
-                    break;
-                    default: rg[okey].undisplay = true;
-                }
-            });
-        }
-        //================================================
-        // \\// hides/shows non-existing elements
-        //      for non-Kepler curve
-        //================================================
+        stdMod.markUnsolvablePoints();
+        stdMod.hideShapesWhileUnsolvable([
+            'Q',
+            'APQ',
+            'R',
+            'QR',
+            'QP',
+            'SQ',
+            'T',
+            'QT',
+        ]);
     }
 })();

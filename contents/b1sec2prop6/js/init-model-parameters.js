@@ -52,19 +52,6 @@
         }
         rg.A.pos = rg['curvePivots-0'].pos;
 
-        //-----------------------------------------
-        // //\\ partially draggers and decoration
-        //      are initiated here
-        //      todm: not very consistent,
-        //-----------------------------------------
-        sconf.originalPoints.foldPoints.forEach((fp, ppix) => {
-            fp.rgX = rg['foldPoints-' + ppix];
-            fp.rgX.undisplay = true;
-        });
-        //-----------------------------------------
-        // \\// partially draggers and decoration
-        //-----------------------------------------
-
         stdMod.initiates_orbit8graph();
         stdMod.creates__curve_pivots_sliders();
         stdMod.creates_curve_presets_selector();
