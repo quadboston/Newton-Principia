@@ -1,9 +1,11 @@
 (function () {
     var {
-        mat, sconf, fconf, ssD, amode, rg,
+        mat, sconf, fconf, ssD, amode, toreg, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             createModelFunctions,
+            findRForB,
+            updateArcLengths,
         },
     });
     return;
@@ -13,6 +15,11 @@
     // //\\ configures curve
     //=================================================
     function createModelFunctions() {
+        //sets angle as it is in original picture in lemma
+        toreg('curveRotationAngle')('angle', 0);
+        rg.curveRotationAngle.sin = Math.sin(rg.curveRotationAngle.angle);
+        rg.curveRotationAngle.cos = Math.cos(rg.curveRotationAngle.angle);
+
         //:principal variable params:
         //sconf.givenCurve_pivots_inModel are negative in this model:
         rg.curve = mat.newtonPolynomial(sconf.givenCurve_pivots_inModel);
@@ -154,4 +161,27 @@
     //=================================================
     // \\// configures curve
     //=================================================
+
+    // Where R goes in Lemmas 7 and 8 when B is dragged: the line RBD keeps the
+    // direction it had when the drag started, RB_slope, and R stays on the line AR.
+    function findRForB(RB_slope) {
+        const posB = ssD.repoConf[ssD.repoConf.customFunction]
+            .fun(rg.B.unrotatedParameterX);
+        return mat.linesCross(RB_slope, posB, rg.R.pos, rg.A.pos);
+    }
+
+    // Finds the lengths of the arcs AB and Ab of Lemmas 7 and 8 from the lengths
+    // of their chords.
+    function updateArcLengths() {
+        rg.AB.arcLen = mat.integral.curveLength({
+            fun: ssD.repoConf[0].fun,
+            curveStartParam: rg.A.pos[0],
+            curveEndParam: rg.B.pos[0],
+            calculationAccuracy: 1e-4*rg.AB.abs,
+        });
+
+        if (rg.AB.abs > 0) {
+            rg.Ab.arcLen = rg.AB.arcLen * rg.Ab.abs / rg.AB.abs;
+        }
+    }
 })();

@@ -17,6 +17,7 @@
                 { src: 'sconf.js' },
                 { src: ref + 'model-functions.js' },
                 { src: 'init-model-parameters.js' },
+                { src: ref + 'draw-curves.js' },
                 { src: 'media-upcreate.js' },
                 { src: 'main-legend.js' },
                 { src: 'amode8captures.js' },

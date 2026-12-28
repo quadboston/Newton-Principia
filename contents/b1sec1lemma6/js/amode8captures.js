@@ -23,7 +23,7 @@
 
     //this is Books origin, authentic N. drawing,
     //curveRotationAngle = 0,
-    var ANGLE_AUTH = ssD.authenticOriginal_curveRotationAngle = {
+    var ANGLE_AUTH = {
         "angle": 0,
         "sin": 0,
         "cos": 1
@@ -60,20 +60,6 @@
                     curveRotationAngle: Object.assign(ANGLE_EQUALS),
                     "B": {
                            "unrotatedParameterX": B_PARAM_BOOK
-                    }
-            },
-
-            "closer": {
-                    "curveRotationAngle": Object.assign(ANGLE_AUTH),
-                    "B": {
-                           "unrotatedParameterX": 0.5658328716632559
-                    }
-            },
-
-            "more-closer": {
-                    "curveRotationAngle": Object.assign(ANGLE_AUTH),
-                    "B": {
-                           "unrotatedParameterX": 0.10102343776498918
                     }
             },
 

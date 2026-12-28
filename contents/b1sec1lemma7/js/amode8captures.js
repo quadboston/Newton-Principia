@@ -19,20 +19,8 @@
         "cos": Math.cos(EQUAL_TANGENTS_ANGLE),
     };
 
-    //this is Books origin, authentic N. drawing,
-    //curveRotationAngle = 0,
-    var ANGLE_AUTH = ssD.authenticOriginal_curveRotationAngle = {
-        "angle": 0,
-        "sin": 0,
-        "cos": 1
-    };
-
     // B's starting position on the curve
     const B_PARAM_BOOK = 0.7745228215767634;
-
-    // model origin in the picture; must match modorInPicX, modorInPicY
-    // in sconf.js, which are not set yet when this module runs
-    const MODEL_ORIGIN_IN_PIC = [140, 61];
 
     setCapture();
     return;
@@ -41,59 +29,10 @@
     function setCapture() {
         nspaste(capture,
         {
-            "reset-to-origin": {
-                    curveRotationAngle: Object.assign(ANGLE_AUTH),
-                    "diagram-panner": {
-                        "achieved": {
-                            "achieved": MODEL_ORIGIN_IN_PIC
-                        }
-                    },
-                    "B": {
-                            "unrotatedParameterX": B_PARAM_BOOK
-                    }
-            },
-
-
             "L-equal-d": {
                     curveRotationAngle: Object.assign(ANGLE_EQUALS),
                     "B": {
                            "unrotatedParameterX": B_PARAM_BOOK
-                    }
-            },
-
-            "closer": {
-                    "curveRotationAngle": Object.assign(ANGLE_AUTH),
-                    "B": {
-                           "unrotatedParameterX": 0.5658328716632559
-                    }
-            },
-
-            "more-closer": {
-                    "curveRotationAngle": Object.assign(ANGLE_AUTH),
-                    "B": {
-                           "unrotatedParameterX": 0.10102343776498918
-                    }
-            },
-
-            "colollary-1": {
-                    "curveRotationAngle": ANGLE_EQUALS,
-                    "B": {
-                            "unrotatedParameterX": B_PARAM_BOOK
-                    }
-            },
-
-
-            "colollary-2": {
-                    "curveRotationAngle": ANGLE_EQUALS,
-                    "B": {
-                            "unrotatedParameterX": B_PARAM_BOOK
-                    }
-            },
-
-            "meet": {
-                    "curveRotationAngle": ANGLE_EQUALS,
-                    "B": {
-                            "unrotatedParameterX": 0.001
                     }
             },
 
@@ -117,10 +56,8 @@
         //----------------------------------
 
         if (logic_phase === 'corollary') {
-            if (subessay === 'cor-1') {
-                captured = "colollary-1";
-            } else if (subessay === 'cor-2' || subessay === 'cor-3') {
-                captured = "colollary-2";
+            if (['cor-1', 'cor-2', 'cor-3'].includes(subessay)) {
+                captured = "L-equal-d";
             }
         } else if (aspect !== 'model') {
             captured = "L-equal-d";
