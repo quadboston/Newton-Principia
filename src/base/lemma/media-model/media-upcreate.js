@@ -75,13 +75,16 @@
     }
 
 
-    // Updates the legend of a page which registered it with stdMod.
-    // Other pages update theirs from their own code.
+    // Updates the page's own legend, if it registered one with stdMod, or
+    // else its legend tables. The tables of the other tabs are updated too:
+    // when a tab opens, the page measures its table before drawing again.
     function updatesLegend() {
         if (haz(stdMod, 'updatesLegend')) {
             stdMod.updatesLegend();
         } else {
-            haz(rg['main-legend'], amode.logic_phase)?.updatesLegend();
+            Object.values(haz(rg, 'main-legend') || {}).forEach(table => {
+                table?.updatesLegend?.();
+            });
         }
     }
 })();

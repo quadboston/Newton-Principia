@@ -20,7 +20,6 @@
         if (ssF.mediaModelInitialized) {
             stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
         }
-        ssF.updatesLegend(); //placed into "slider"
         {
             const e = sData.polar_ell_model.e;
             let cap;

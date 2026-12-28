@@ -1,165 +1,45 @@
 (function () {
-    var { $$, sDomF, ssD, stdMod, rg, toreg, }
-        = window.b$l.apptree({ ssFExportList: { updatesLegend, createsLegend, }, });
-    var clustersToUpdate = [];
-    var clustersToUpdate_claim = [];
-    var AbdAce_row$;
+    const {
+        ssF, ssD,
+    } = window.b$l.apptree({
+        stdModExportList: {
+            createsLegend,
+        },
+    });
     return;
 
 
     function createsLegend() {
-        var mlegend = toreg('main-legend')();
-        doCreateTable_claim(mlegend);
-        doCreateTable_proof(mlegend);
+        const claim = [
+            [['ABDPerACE', '△ABD : △ACE', ratioOfAreas]],
+            [['AD2PerAE2', 'AD² : AE²', ratioOfSquares]],
+        ];
+        const proof = [
+            [
+                ['ABDPerACE', '△ABD : △ACE', ratioOfAreas],
+                ['AbdPerAce', '△Abd : △Ace', ratioOfProofAreas],
+            ],
+            [
+                ['AD2PerAE2', 'AD² : AE²', ratioOfSquares],
+                ['Ad2PerAe2', 'Ad² : Ae²', ratioOfSquares],
+            ],
+        ];
+        ssF.createsLegendTable({ logic_phase: 'claim', rows: claim });
+        ssF.createsLegendTable({ logic_phase: 'proof', rows: proof });
     }
 
-    //=========================================
-    // //\\ updates values during simulation
-    //=========================================
-    function updatesLegend() {
-        //********************************************
-        // takes values not from registry rg, but from
-        var calcA = ssD.calculatedAreas;
-        // values-ids are unprefixed area-id like
-        // AGE (not area-AGE)
-        //********************************************
-
-        var claimR = ssD.claimRatio;
-
-        //: proof
-        var ww = clustersToUpdate;
-        ww.AbdPerAce.innerHTML  = (calcA['Afd'].total/calcA['Age'].total).toFixed(3);
-        ww.ABDPerACE.innerHTML  = (calcA['AFD'].total/calcA['AGE'].total).toFixed(3);
-        ww.AD2PerAE2.innerHTML  = (claimR*claimR).toFixed(3);
-        ww.Ad2PerAe2.innerHTML  = (claimR*claimR).toFixed(3);
-
-        //: claim
-        var ww = clustersToUpdate_claim;
-        ww.ABDPerACE.innerHTML  = (calcA['AFD'].total/calcA['AGE'].total).toFixed(3);
-        ww.AD2PerAE2.innerHTML  = (claimR*claimR).toFixed(3);
+    function ratioOfAreas() {
+        const areas = ssD.calculatedAreas;
+        return areas.AFD.total / areas.AGE.total;
     }
-    //=========================================
-    // \\// updates values during simulation
-    //=========================================
 
-
-    //=========================================
-    // //\\ creates proof table
-    //      does one time work of html creation
-    //=========================================
-    function doCreateTable_proof(mlegend) {
-        mlegend.tb = mlegend.tb || {};
-        var tb = mlegend.tb.proof = $$
-            .create('table')
-            .addClass('main-legend proof')
-            .to(stdMod.legendRoot$)
-            ();
-
-        //===================
-        // //\\ first row
-        //===================
-        //:Abd Ace
-        AbdAce_row$ = $$.create('tr')
-            .addClass('tostroke')
-            .to(tb);
-        var row = AbdAce_row$();
-        makeCl(row, 'ABDPerACE', '△ABD : △ACE');
-        makeCl(row, 'AbdPerAce', '△Abd : △Ace');
-        //===================
-        // \\// first row
-        //===================
-
-        //===================
-        // //\\ second row
-        //===================
-        var row = $$.create('tr')
-                    .addClass('tostroke')
-                    .to(tb)();
-        makeCl(row, 'AD2PerAE2', 'AD² : AE²');
-        makeCl(row, 'Ad2PerAe2', 'Ad² : Ae²');
-        //===================
-        // \\// second row
-        //===================
-
-        return;
-
-        function makeCl(row, mname, mcaption, spanIx, spanVal) {
-            return makeClBoth(
-                row, mname, mcaption, spanIx, spanVal, 'proof');
-        }
+    function ratioOfProofAreas() {
+        const areas = ssD.calculatedAreas;
+        return areas.Afd.total / areas.Age.total;
     }
-    //=========================================
-    // \\// creates proof table
-    //=========================================
 
-
-    //=========================================
-    // //\\ creates claim table
-    //      similar to doCreateTable()
-    //=========================================
-    function doCreateTable_claim(mlegend) {
-        mlegend.tb = mlegend.tb || {};
-        var tb = mlegend.tb.claim = $$
-            .create('table')
-            .addClass('main-legend claim')
-            .to(stdMod.legendRoot$)
-            ();
-
-        //===================
-        // //\\ vanishing areas
-        //===================
-        var row = $$.create('tr')
-            .addClass('tostroke')
-            .to(tb)();
-        makeCl(row, 'ABDPerACE', '△ABD : △ACE');
-        //===================
-        // \\// vanishing areas
-        //===================
-
-        //:sides row
-        var row = $$.create('tr')
-            .addClass('tostroke')
-            .to(tb)();
-        makeCl(row, 'AD2PerAE2', 'AD² : AE²');
-        return;
-
-
-        function makeCl(row, mname, mcaption, spanIx, spanVal) {
-            return makeClBoth(
-                row, mname, mcaption, spanIx, spanVal, 'claim');
-        }
-    }
-    //=========================================
-    // \\// creates claim table
-    //=========================================
-
-
-    //=========================================
-    //
-    //=========================================
-    ///Makes:  magnitude's cluster in table,
-    ///Effect: represents magnitude in html-table-row in
-    ///        form "mname = mvalue",
-    ///Input:  mname = magnitude name
-    function makeClBoth(row, mname, mcaption, spanIx, spanVal, claim0proof) {
-        var cssName = sDomF.toCssIdentifier(mname);
-        var c$ = $$.create('td')
-                   .html(mcaption || mname)
-                   .addClass('tostroke tocolor tobold tp-' + cssName)
-                   .to(row);
-
-        if (spanIx === 0) { c$.attr('colspan', ''+spanVal); }
-
-        var c$ = $$.create('td')
-                   .addClass('value')
-                   .addClass('tostroke tocolor tobold tp-'+cssName)
-                   .to(row);
-        if (spanIx === 2) { c$.attr('colspan', ''+spanVal); }
-        if (claim0proof === 'claim') {
-            clustersToUpdate_claim[mname] = c$();
-        } else {
-            clustersToUpdate[mname] = c$(); //updateeCell;
-        }
-        return c$;
+    //AD : AE and Ad : Ae are the same ratio
+    function ratioOfSquares() {
+        return ssD.claimRatio ** 2;
     }
 })();
