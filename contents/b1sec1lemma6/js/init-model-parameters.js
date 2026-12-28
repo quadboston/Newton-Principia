@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, fconf, ssF, ssD, sDomF, sData, amode, stdMod, toreg, rg,
+        ns, mat, nspaste, sconf, fconf, ssF, ssD, sDomF, sData, amode, stdMod, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -112,7 +112,7 @@
                         ///calculates point when moving back point B will cross
                         ///line AL
                         for (var ix = 0; ix < 200; ix++) {
-                            cpar = new_unrotatedParameterX + ix * 0.005;
+                            const cpar = new_unrotatedParameterX + ix * 0.005;
                             var pos = cfun(cpar);
                             var lineY = pos[0] * kk;
                             if (lineY > pos[1]) {
@@ -159,10 +159,6 @@
         ).derivativeAtZero();
         orTan.angle = Math.atan(rg.originalGapTangent.tangent);
 
-        //sets angle as it is in original picture in lemma
-        toreg('curveRotationAngle')('angle', 0);
-        rg.curveRotationAngle.sin = Math.sin(rg.curveRotationAngle.angle);
-        rg.curveRotationAngle.cos = Math.cos(rg.curveRotationAngle.angle);
         stdMod.createModelFunctions();
 
         //-------------------------------------------------
