@@ -8,7 +8,6 @@
     function lemmaConfig() {
         return {
             codesList: [
-                //todm: automate this list
                 { src: 'sconf-common.js' },
                 { src: 'sconf.js' },
                 { src: 'init-datareg.js' },

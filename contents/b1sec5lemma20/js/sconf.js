@@ -9,9 +9,7 @@
         //====================================================
         // //\\ subapp regim switches
         //====================================================
-        sconf.insertDelayedBatch        = true;
-        //for some standard sliders
-        sconf.hideProofSlider           = true; //todo
+        sconf.insertDelayedBatch = true;
         //====================================================
         // \\// subapp regim switches
         //====================================================
@@ -545,16 +543,6 @@
             initialparB: -0.51,
             // \\// this approximately fits Newton's diagram
 
-            /*
-            //it is hard to fit original Newton diagram
-            //probably, one needs bigger latus
-            latus2 : 185,  //in media scale
-            initialParT : 0.75, //parameter T on line Pt
-            initialparC : 0.55,
-            initialparP : -0.05,
-            initialparA : 5.18,
-            initialparB : -0.52,
-            */
             //----------------------------------
             // //\\ model-view parameters
             //----------------------------------

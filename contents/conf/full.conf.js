@@ -66,11 +66,6 @@
         DRAG_POINTS_THROTTLE_TIME: 50, //ms
         DRAGGER_TOLERANCE: 15, // distance from point that is draggable
 
-        //since ver 1931 was automated from contents
-        //as of ver 2955 is created automatically in src/base/parser/load-essays.js
-        //dragPointDecoratorClasses : [],
-        //[ 'aspect--video', 'aspect--english', 'aspect--xixcentury' ],
-
 
         LETTER_FONT_SIZE_PER_1000: 32,
         //--------------------
@@ -94,10 +89,6 @@
                                       '* Joseph Gallant’s <span class="dd-label"><a href="https://www.worldscientific.com/worldscibooks/10.1142/13416#t=aboutBook">Newton’s Principia for the Modern Student</span></a><br>' +
                                       '* Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html">Newton’s Principia: The Central Argument</span></a><br>' +
                                       '* I. Bernard Cohen’s <span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z">A Guide to Newton’s Principia</span></a>',
-                                        /*'<ul>' +
-                                            '<li>Joseph Gallant’s <i>Newton’s Principia for the Modern Student</i></li>' +
-                                            '<li>Dana Densmore’ <i>Newton’s Principia for the Modern Student</i></li>' +
-                                        '</ul>',*/
             helpButtonCaption: 'Hover over the diagram or text to interact',
 
             idleHelpButtonTooltip: 'Get Help',

@@ -61,14 +61,12 @@
         var C = [A[0], 195];
         var B = [D[0], C[1]];
 
-        var c = [A[0], 109];
         var c = [A[0], 113];
         var d = [235, A[1]];
         var b = [d[0], c[1]];
 
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             given,
