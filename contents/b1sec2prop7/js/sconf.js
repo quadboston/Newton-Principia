@@ -146,7 +146,6 @@
             proofColor,
             hidden,
             time: estimatedForceColor,
-            curvatureCircle: infoColor,
             force: forceColor,
             orbit: bodyColor,
             APQ: bodyColor,
