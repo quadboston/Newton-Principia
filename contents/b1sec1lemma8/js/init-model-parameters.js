@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, amode, stdMod, toreg, rg,
+        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, stdMod, toreg, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -149,7 +149,7 @@
     ///****************************************************
     function model_upcreate() {
         //: sets dragging point point B (keeps it on the curve)
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
@@ -221,7 +221,7 @@
         // Area between the arc ACB and its chord AB: each short step along the arc
         // makes a thin triangle with A, and their areas add up to it.
         function getArcSegmentArea(steps = 100) {
-            const curve = ssD.repoConf[ssD.repoConf.customFunction].fun;
+            const curve = ssD.curveFun;
             const [Ax, Ay] = rg.A.pos;
             let area = 0;
             let [x, y] = rg.A.pos;
@@ -239,7 +239,7 @@
         // \\// valuess for legend
         //=================================================
 
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
         nspaste(rg.c.pos, [C[0]*magn, C[1]*magn]);
     }

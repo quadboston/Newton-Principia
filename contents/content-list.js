@@ -1,5 +1,5 @@
 (function () {
-    var { has, sconf, fconf, ssF, userOptions } = window.b$l.apptree({});
+    var { fconf } = window.b$l.apptree({});
     // The pages of the site, in the order of the list of contents. "title" is
     // for the browser's tab and "description" for search engines, which show
     // both. A page added here also needs its address in /sitemap.xml.

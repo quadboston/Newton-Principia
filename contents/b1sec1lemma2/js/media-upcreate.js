@@ -1,5 +1,5 @@
 (function () {
-    var { sn, haz, fapp, ssD, sapp, sconf, rg, amode, stdMod, }
+    var { sn, haz, fapp, ssD, sapp, amode, stdMod, }
         = window.b$l.apptree({ setModule, stdModExportList: {
              media_upcreate___before_basic_L2,
         },

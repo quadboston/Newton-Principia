@@ -41,7 +41,7 @@
 
 
     function amode2rgstate(captured) {
-        var { logic_phase, aspect, subessay } = amode;
+        var { logic_phase, subessay } = amode;
         sDomF.resetModelPos();
         rg['arc-Ab'].undisplay    = logic_phase !== 'given';
 
@@ -49,7 +49,6 @@
         ns.paste(rg.curveStart.pos, ssD.curveStartInitialPos);
 
         ns.paste(rg.curveEnd.pos, ssD.curveEndInitialPos);
-        ssD.repoConf.customFunction = 0;
         rg.B.unrotatedParameterX = 1;
         //----------------------------------
         // \\// common values
@@ -59,7 +58,7 @@
             if (['cor-1', 'cor-2', 'cor-3'].includes(subessay)) {
                 captured = "L-equal-d";
             }
-        } else if (aspect !== 'model') {
+        } else {
             captured = "L-equal-d";
 
             ns.paste(rg.curveStart.pos, [-0.2, 0]);

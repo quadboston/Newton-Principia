@@ -21,13 +21,6 @@
         rg.Q.pos[0] = Qpos[0];
         rg.Q.pos[1] = Qpos[1];
 
-        // for debugging
-        // const angleSP = Math.atan2( rr0[1] - posCenterOfForces[1],
-        //                             rr0[0] - posCenterOfForces[0] );
-        // const angleSQ = Math.atan2( Qpos[1] - posCenterOfForces[1],
-        //                             Qpos[0] - posCenterOfForces[0] );
-        // const anglePSQ = angleSQ - angleSP;
-        // console.log( 'Angle PSQ: ' + (anglePSQ * 180 / Math.PI).toFixed(2) + ' degrees' );
 
         // **api-input---plane-curve-derivatives
         var {
@@ -81,7 +74,6 @@
         Prev.pos[0] = qP;
 
         ssF.drawsCurve({
-                //name    : will become 'arc-QP',
                 fun: cfun,
                 pointA: Qrev,
                 pointB: Prev,

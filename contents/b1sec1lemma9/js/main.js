@@ -1,8 +1,6 @@
 (function () {
     var {
-        eachprop,
         sconf, sapp, ssF,
-        stdMod,
     } = window.b$l.apptree({
         setModule,
     });

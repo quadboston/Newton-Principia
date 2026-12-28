@@ -16,7 +16,6 @@
     //      - the rest is drawn in src\base\lemma\media-model\media-upcreate.js
     //=========================================================
     function media_upcreate___part_of_medupcr_basic() {
-        //console.log('updating/creating arcs')
         ssF.drawCurveAndArc();
         ssF.drawMagnifiedArc(200);
 

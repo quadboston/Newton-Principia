@@ -1,15 +1,14 @@
 (function () {
     var {
-        sn, $$, has, mat, mcurve, nspaste,
-        fconf, sData,
-        amode, stdMod, sconf, rg,
+        mat, nspaste,
+        sData,
+        stdMod, sconf, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             completesSlidersCreation,
             drop8pointE,
         },
     });
-    var op = sn('orbitParameters', sconf);
     return;
 
 
@@ -101,9 +100,7 @@
         //=========================================================================
         // //\\ instant point's "r"
         //=========================================================================
-        rg.D.acceptPos = (newPos, dragMove) => {
-            var { logic_phase, aspect, subessay } = amode;
-            //var stash = [ newPos[0], newPos[1] ];
+        rg.D.acceptPos = newPos => {
             var inc = pointEisIncluded(newPos[1]);
             inc = inc && newPos[1] < rg.V.pos[1];
             newPos[0] = rg.D.pos[0];
@@ -133,7 +130,6 @@
         };
 
         rg.v.acceptPos = (newPos, dragMove) => {
-            var { logic_phase, aspect, subessay } = amode;
             var newPos0  = dragMove[0] + sData.vbpos[0];
             var newPos1  = -dragMove[1] + sData.vbpos[1];
             //-------------------------------------------------------------------
@@ -144,22 +140,20 @@
             var returnValue = true;
 
             var PROTECTS_KERNEL_SINGULARITY = 0.05;
-            //if( aspect !== 'model' ) {
-                const pp      = rg.V.pos;
-                const sl      = mat.p1_to_p2(pp, newPos); //slider
-                if (sl.abs < 0.1) return;
-                let angleOmega = mat.angleBetweenLines([
-                    [[0, 0], pp],
-                    [[0, 0], sl.vector],
-                ]);
-                if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
-                    ///restricst speed to single quadrant
-                    angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
-                    var returnValue = false;
-                } else {
-                    op.angleOmega = angleOmega;
-                }
-            //}
+            const pp      = rg.V.pos;
+            const sl      = mat.p1_to_p2(pp, newPos); //slider
+            if (sl.abs < 0.1) return;
+            let angleOmega = mat.angleBetweenLines([
+                [[0, 0], pp],
+                [[0, 0], sl.vector],
+            ]);
+            if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
+                ///restricst speed to single quadrant
+                angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
+                var returnValue = false;
+            } else {
+                op.angleOmega = angleOmega;
+            }
             //-------------------------------------------------------------------
             // \\// prevents angle from falling > PI/2+eps
             //-------------------------------------------------------------------
@@ -200,17 +194,6 @@
         let included = EposY > roEnd;
         return included;
     }
-
-    /*
-    function setsOmegaHandle( angleOmega, sliderAbs )
-    {
-        const pp = rg.V.pos;
-        const up = mat.unitVector( pp ).unitVec;
-        const rv = mat.rotatesVect( up, angleOmega );
-        const np = mat.linearCombination( pp, sliderAbs, rv ); //A,b,B
-        nspaste( rg.omegaHandle.pos, np );
-    }
-    */
 
     function drop8pointE() {
         stdMod.quadratures();

@@ -28,7 +28,6 @@
         var C = [376,
                     587
                 ];
-        sconf.Fi_distance = 1.8;
         sconf.insertDelayedBatch = true;
         sconf.dRo = 0.075; //dr - infinitesimal interval
 
@@ -70,9 +69,9 @@
         //--------------------------------------
         sconf.default_tp_lightness = 30;
 
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.25 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.25 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -199,7 +198,7 @@
 
             [657, 412],
         ];
-        curvePivots = curvePivots.map((pivot, ix) => ({
+        curvePivots = curvePivots.map(pivot => ({
             pos: pivot,
             pcolor: forceColor,
             letterAngle: 45,
@@ -284,7 +283,6 @@
             Zgpoint: {
                 caption: 'Z',
                 pos: A,
-                //pcolor : Zgraph,
                 letterAngle: 45,
             },
 
@@ -492,7 +490,6 @@
             },
         ];
 
-        //stdMod.init_sliders_conf();
         nspaste(sconf, {
             mediaBgImage: "diagram.jpg",
             topicColors_elected,

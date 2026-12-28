@@ -1,5 +1,5 @@
 (function () {
-    var { sn, mat, ssD, stdMod, sconf, rg, } = window.b$l.apptree({
+    var { ssD, stdMod, sconf, rg, } = window.b$l.apptree({
         stdModExportList: { creates__curve_pivots_sliders, creates_S_slider, }, });
     return;
 
@@ -47,8 +47,7 @@
                 pos1[1] = stashedPos[1];
             };
 
-            cp.rgX.acceptPos = (newPos, move) => {
-                var REPELLING_DISTANCE = 0.01;
+            cp.rgX.acceptPos = newPos => {
                 //--------------------------------------------------------------
                 // //\\ preserves pivot's order along x and being them too close
                 //      to each other; note: order is reverse to axis x order,
@@ -64,8 +63,6 @@
                 let dpos0 = newPos[0]-stashedPos[0];
                 let dpos1 = newPos[1]-stashedPos[1];
                 let pos = bezio.pivotsPos[cpix];
-                let bpos0 = pos[0];
-                let bpos1 = pos[1];
 
                 //this is clear, we calculate dependency, then
                 //multiply this dependency with curve-pivot displecement

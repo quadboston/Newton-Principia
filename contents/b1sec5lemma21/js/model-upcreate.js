@@ -1,17 +1,15 @@
 (function () {
     var {
         sn, mat, nspaste,
-        amode, stdMod, rg, sconf, ssF, ssD,
+        amode, stdMod, rg, ssD,
     } = window.b$l.apptree({
         stdModExportList: {
             model_upcreate,
             pos8tg_2_rg,
             baseParams_2_extendedParams,
             calculateConicPoint_algo,
-            //deriveParameters,
         },
     });
-    var DID_INITIALIZED = false;
     return;
 
 

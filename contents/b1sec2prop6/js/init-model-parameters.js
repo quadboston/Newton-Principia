@@ -1,5 +1,5 @@
 (function () {
-    var { nspaste, bezier,
+    var { bezier,
         ssD, stdMod, sconf, rg, toreg, } = window.b$l.apptree({
         stdModExportList: { init_model_parameters, pivotScale, }, });
     return;
@@ -41,7 +41,6 @@
             //bezier framework generates Optimized Bezier Framework:
             const bezio = ssD.bezio = bezier.preparesOptimizedBezier(pivotsPos); ;
             bezio.pivotsPos = pivotsPos;
-            ssD.initialPivots = nspaste([], pivotsPos);
 
             //reasonable aliasing
             stdMod.q2xy = bezio.fun;
@@ -58,8 +57,5 @@
 
         //creates placeholder
         toreg('curvatureCircle');
-
-        //possibly good user control for changing diagram scenatio:
-        //stdMod.createsChordModeRadioControl();
     }
 })();

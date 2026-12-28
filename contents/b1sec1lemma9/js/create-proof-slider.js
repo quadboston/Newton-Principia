@@ -1,11 +1,7 @@
 (function () {
     var {
-        eachprop,
-        sn,
-        fconf,
         sconf,
         sDomF,
-        sDomN,
         ssD,
         ssF,
         rg,
@@ -31,7 +27,6 @@
         ///as of version 1072, ssF.animatedSlider is set in full-app/lib/animated-slider/
         var captionScale = 1;
         sDomF.proofSlider = ssF.animatedSlider({
-            //parent            :sDomN.menu,
             //.adds slider usually below numbers' table
             parent: stdMod.simScene,
             cssp: 'bsl',
@@ -42,7 +37,7 @@
             ancestorClassToHideSlider: 'logic_phase--claim',
 
 
-            dataInMove: function (dataArg, draggee) {
+            dataInMove: function (dataArg) {
                                     //:master place where tC updates
 
                                     //.todm wrong: belongs to subapp instance

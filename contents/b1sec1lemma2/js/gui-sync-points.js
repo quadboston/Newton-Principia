@@ -22,7 +22,6 @@
         var insYar = dr.basePts.inscribedY;
         if (item.type === 'base') {
             let blist = dr.basePts.list;
-            var bN = dr.basesN;
             var iIx = item.index;
 
             let insPy = -(insYar[iIx] - yoff) / scale;
@@ -78,9 +77,6 @@
                     var pnameTop_ = 'o'; //min of the interval
                     rg[pnameTop_].pos[0] = (posEx - xoff) / scale;
                     rg[pnameTop_].pos[1] = cirPy;
-                     //var pnameLow_ = 'G'; //min of the interval
-                     //rg[ pnameLow_ ].pos[0] = (posDx - xoff) / scale;
-                     //rg[ pnameLow_ ].pos[1] = insPy;
 
                      //--------------------------------------------
                      // //\\ making low boundary of difference-rect
@@ -94,17 +90,6 @@
             case 4:
                      var pname = 'E';
                      var itemx = posEx;
-                     //--------------------------------------------
-                     // //\\ making low boundary of difference-rect
-                     //--------------------------------------------
-                     ////rg.p.pos[0] = (itemx - xoff) / scale;
-                     //this fails: bases are too low:
-                     //( blist[4].y - yoff )  / scale;
-                     //insPy;
-                     ////rg.p.pos[1] = rg.e.pos[1];
-                     //--------------------------------------------
-                     // \\// making low boundary of difference-rect
-                     //--------------------------------------------
                      break;
             }
         }
@@ -162,7 +147,7 @@
 
         rg.F.pos[1] = -(dv.maxY - yoff) / scale;
         rg.E.pos[1] = -(dv.maxY - yoff) / scale;
-        var { left, right, bottom, top, } = dr.widestRect;
+        var { right, top, } = dr.widestRect;
         rg.f.pos[1] = -(top - yoff) / scale;
         rg.F.pos[0] = (right - xoff) / scale;
         rg.f.pos[0] = (right - xoff) / scale;

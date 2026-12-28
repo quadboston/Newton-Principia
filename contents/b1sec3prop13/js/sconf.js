@@ -38,9 +38,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.5 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.5 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         sconf.default_tp_lightness = 30;
@@ -252,7 +252,6 @@
             D: {
                 pcolor: proofColor,
                 letterRotRadius: 20,
-                //letterAngle : 135,
             },
             K: {
                 pcolor: proofColor,
@@ -287,8 +286,6 @@
                 cssClass: 'subessay--goal subessay--solution subessay--corollary2', }, },
             { QT: { pcolor: estimatedForceColor,
                 cssClass: 'subessay--goal subessay--solution subessay--corollary2', }, },
-            // { SP : { pcolor : estimatedForceColor,
-            // 	cssClass: 'subessay--goal subessay--solution logic_phase--corollary', }, },
             { PM: { pcolor: proofColor,
                 cssClass: 'subessay--solution', }, },
             { SM: proofSolution },

@@ -1,6 +1,5 @@
 (function () {
-    var { sn, $$, userOptions, fapp, fconf, sconf, sDomN, ssF, rg, amode,
-        stdMod, } = window.b$l.apptree({ stdModExportList: {
+    var { sn, $$, fapp, sconf, rg, } = window.b$l.apptree({ stdModExportList: {
             swapMonotonity,
             setsDifferenceBarsMonotonity,
             removeOutdatedClasses,
@@ -20,7 +19,7 @@
         var yoff = sconf.originY_onPicture;
         var scale = sconf.mod2inn_scale;
 
-        var { left, right, bottom, top, } = dr.widestRect;
+        var { left, } = dr.widestRect;
         rg.F.pos[0] = (left - xoff) / scale;
         rg.f.pos[0] = (left - xoff) / scale;
 
@@ -53,17 +52,11 @@
 
 
     function removeOutdatedClasses(dr) {
-        let dv = dr.yVariations;
         let dl = dr.differenceRects.list;
         let bN = sconf.basesN;
-        let dir = dv.chchosen.dir > 0;
         for (var ii = 0; ii < 4; ii++) {
             swap.forEach(sw => {
                 sw.forEach(sw2 => {
-                     //why this carefully made block misses cleanup?
-                     //dir && $$.wrap( dl[ii] ).removeClass( sw2 );
-                     //(!dir) && $$.wrap( dl[bN - 4 + ii] ).removeClass( sw2 );
-
                      $$.wrap(dl[ii]).removeClass(sw2);
                      $$.wrap(dl[bN - 4 + ii]).removeClass(sw2);
                 });

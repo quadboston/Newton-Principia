@@ -1,6 +1,5 @@
 (function () {
     var {
-        mat, globalCss,
         sconf, ssF, rg, stdMod, toreg, sData,
     } = window.b$l.apptree({
         stdModExportList: {
@@ -30,7 +29,7 @@
         sData.eScale = (rg.eEnd.pos[0] - rg.eStart.pos[0]) / sconf.eMax;
         stdMod.slider_a_value2pos();
 
-        stdMod.deriveParameters('do set T');
+        stdMod.deriveParameters();
         stdMod.completesSlidersCreation();
     }
 })();

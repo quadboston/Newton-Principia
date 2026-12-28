@@ -1,7 +1,7 @@
 // //\\// application-level d8d module
 (function () {
-    var { sn, mat, dpdec, d8dp, fmethods, fapp, sconf, sDomF,
-        ssF, fconf, amode, stdMod, } = window.b$l.apptree({ setModule, });
+    var { sn, mat, d8dp, fapp, sconf, sDomF,
+        stdMod, } = window.b$l.apptree({ setModule, });
     var stdL2       = sn('stdL2', fapp);
     var dataregs    = sn('dataregs', stdL2);
     return;
@@ -22,7 +22,6 @@
                 d8dp.crePointFW_BSLd8d1CHAMBER({
                     findDraggee: findDraggee,
                     dragSurface: stdMod.simScene,
-                    //DRAG_POINTS_THROTTLE_TIME           : false,
                     detected_user_interaction_effect: sDomF.hideBookPicture,
                     processMouseDown: processMouseDown,
                     //Enabled the following so only the arrows for the dragger
@@ -175,7 +174,6 @@
             if (td <= DRAGGER_TOLERANCE) {
                 if (!closest || closest.td > td) {
                     closest = { td, dwrap };
-                    //if( pointWrap.spinnerClsId === 'ctrl-'+1 ) {
                 }
             }
             return closest;

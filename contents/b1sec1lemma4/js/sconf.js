@@ -252,14 +252,11 @@
             pictureWidth,
             pictureHeight,
             mod2inn_scale: 5, //was pictureActiveArea,
-            //default_tp_stroke_width : 12,
             handleRadius: 155,
             mediaBgImage: "l4-diagram.png",
         });
         //=====================================
         // \\// patch for quick slider creation
         //=====================================
-
-        //fapp.stdL2.setupL2data();
     };
 })();

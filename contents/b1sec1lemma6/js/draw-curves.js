@@ -14,7 +14,7 @@
     // Draws the arc from A to B, the whole curve to the right of A, and its
     // mirror image to the left.
     function drawCurveAndArc() {
-        const fun = ssD.repoConf[ssD.repoConf.customFunction].fun;
+        const fun = ssD.curveFun;
 
         // The curve's parameter at B isn't the x of B when the curve is rotated,
         // so the arc's steps are set here to make it end at B.
@@ -41,7 +41,7 @@
 
         ssF.drawsCurve({
             name: 'left-curve-AB',
-            fun: ssD.repoConf[2].fun,
+            fun: ssD.leftCurveFun,
             pointA: rg.A,
             pointB: rg.curveLeftEnd,
             addToStepCount: 1,
@@ -54,7 +54,7 @@
         const arcEnd = toreg('derotated_b')('pos', [rg.B.unrotatedParameterX, 0])();
         ssF.drawsCurve({
             name: 'arc-Ab',
-            fun: ssD.repoConf[ssD.repoConf.customFunction].fun,
+            fun: ssD.curveFun,
             pointA: rg.A,
             pointB: arcEnd,
             magnitude: rg.magnitude.value,

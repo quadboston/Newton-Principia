@@ -38,9 +38,7 @@
         sconf.default_tp_lightness = 22;
         sconf.default_tp_lightness = 30;
         sconf.default_tp_stroke_width = 8;
-        default_tp_stroke_width = Math.floor(6 * controlsScale);
-        defaultLineWidth        = Math.floor(1 * controlsScale);
-        handleRadius            = Math.floor(4 * controlsScale);
+        const handleRadius = Math.floor(4 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         // //\\ principal tp-css pars
@@ -49,14 +47,10 @@
 
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
-        //sconf.text_nonhover_width = 1;
-        //sconf.nonhover_width = 4;
 
         sconf.text_hover_width = 2; //needs hover-width cls at svg-text-el,
                                     //aka for: Δsin(φ),
 
-        //sconf.hover_width = 114; //needs hover-width cls at svg-text-el,
-                                    //aka for: Δsin(φ),
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
         //--------------------------------------
         // \\// do override engine defaults,
@@ -119,7 +113,6 @@
                 pos: B,
                 pcolor: given,
                 letterAngle: 0,
-                //cssClass: 'logic_phase--proof subessay--cor-1 subessay--cor-2',
             },
             M: { // AB midpoint
                 pcolor: hidden
@@ -188,7 +181,6 @@
                 cssClass: 'logic_phase--corollary' }, },
             { 'AD': { pcolor: given }, },
             { 'BD': { pcolor: given,
-                //cssClass: 'subessay--cor-1 subessay--cor-2',
                 }, },
             { 'BC': { pcolor: given,
                 cssClass: 'logic_phase--corollary', }, },

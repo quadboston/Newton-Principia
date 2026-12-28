@@ -1,5 +1,5 @@
 (function () {
-    var { mat, stdMod, sconf, } = window.b$l.apptree({
+    var { stdMod, sconf, } = window.b$l.apptree({
         stdModExportList: { recreates_q2xy, }, });
     return;
 
@@ -29,7 +29,6 @@
             const dx = x - center[0];
             const dy = y - center[1];
             const r = Math.sqrt(dx * dx + dy * dy);
-            const q_angle = Math.atan2(dy, dx);
             const q_radius = Math.log(r / ro0) / A;
             return q_radius - q0; // this is the original q before offset
         }

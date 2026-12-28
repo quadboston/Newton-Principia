@@ -1,5 +1,5 @@
 (function () {
-    var { sn, fapp, fconf, sconf, sDomF, ssF, stdMod, }
+    var { sn, fapp, sconf, sDomF, stdMod, }
         = window.b$l.apptree({});
     var stdL2       = sn('stdL2', fapp);
     var gui         = sn('gui', stdL2);

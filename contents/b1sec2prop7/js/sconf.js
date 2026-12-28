@@ -37,9 +37,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(8 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.2 * controlsScale),
+        const default_tp_stroke_width = Math.floor(8 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.2 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         // //\\ principal tp-css pars
@@ -54,8 +54,6 @@
         //overrides hover_width for texts
         //for activation, needs class "hover-width" in element
 
-        //sconf.text_nonhover_width   = 1000; //todm why such a big value?
-        //sconf.text_hover_width      = 2000;
         sconf.text_nonhover_width   = 1;
         sconf.text_hover_width      = 1;
         // \\// principal tp-css pars

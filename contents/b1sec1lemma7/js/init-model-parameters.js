@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, amode, stdMod, toreg, rg,
+        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, stdMod, toreg, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -106,7 +106,7 @@
     ///****************************************************
     function model_upcreate() {
         //: sets dragging point point B
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
@@ -117,7 +117,7 @@
         var Bx = rg.B.pos[0];
         var bpos = mat.lineSegmentsCross(rg.A.pos, rg.B.pos, rg.r.pos, rg.d.pos);
         var magn = toreg('magnitude')('value', bpos[0]/Bx)('value'); // creates rg.magnitude.value
-        //console.log(Bx + ' ' + magn) // todo: sometimes magn is wrong when switching between claim/proof/corol
+        // todo: sometimes magn is wrong when switching between claim/proof/corol
 
         if (bpos[1] > rg.d.pos[1]) bpos[1] = rg.d.pos[1]; // b can't go above AD
         if (bpos[0] > rg.d.pos[0] && bpos[1] >= rg.d.pos[1]) {
@@ -160,7 +160,7 @@
         stdMod.updateArcLengths();
 
         // points only, doesn't affect curves
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
         nspaste(rg.c.pos, [C[0]*magn, C[1]*magn]);
     }

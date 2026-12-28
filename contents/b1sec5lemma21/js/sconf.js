@@ -33,7 +33,6 @@
         //to comply standard layout, one must add these 2 lines:
         var realSvgSize = (pictureWidth + pictureHeight) / 2;
         var controlsScale = realSvgSize / sconf.standardSvgSize
-        //sconf.standardSvgSize = 250;
 
         fconf.LETTER_FONT_SIZE_PER_1000 = 25; //works
 
@@ -44,9 +43,9 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(6 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(6 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -136,12 +135,11 @@
             var N = pp.N;
             var BC = [B[0] - C[0], B[1] - C[1]];
             mod2inn_scale = mat.unitVector(BC).abs;
-            //a = 1 - wwb;
             a = 0.435;
 
             //---sets initial param g
             var OM = [M[0] - O[0], M[1] - O[1]];
-            initial_Munit = mat.unitVector(OM);
+            const initial_Munit = mat.unitVector(OM);
             //possibly initial_g = initial_Munit.abs/mod2inn_scale;
             initial_g = 0.105;
             //is an absolute value of an angle:
@@ -150,7 +148,7 @@
 
             //---sets initial decorational param gN
             var ON = [N[0] - O[0], N[1] - O[1]];
-            initial_Nunit = mat.unitVector(ON);
+            const initial_Nunit = mat.unitVector(ON);
 
             //var BAA = mat.p1_to_p2( B, A );
             //beta = -Math.asin( BAA.unitVec[1] );
@@ -186,15 +184,11 @@
             },
             D: {
                   pcolor: pt["constructors"],
-                  //cssClass: 'tp-g-parameter',
                   letterAngle: 180,
                   letterRotRadius: 20,
             },
             O: {
                   pos: pop.O,
-                  //pcolor: pt[ "g-parameter" ],
-                  //cssClass: 'tp-static',
-                  //cssClass : 'logic_phase--proof',
                   cssClass: 'aspect--model',
                   letterAngle: 0,
                   letterRotRadius: 20,
@@ -254,7 +248,6 @@
             H: {
                   draggableX: true,
                   pos: pop.H,
-                  //pcolor: pt[ "g-parameter" ],
                   pcolor: pt.static,
                   style: { fill: '#ffffff' },
                   cssClass: 'tp-static',
@@ -295,7 +288,6 @@
                 },
             },
             {
-               //'AABAangleAA'
                'CB': {
                     pcolor: pt.static,
                     cssClass: 'tp-angle-beta',
@@ -449,7 +441,6 @@
             //-------------------------------------------------
             // //\\ given static angles alpha, beta
             //-------------------------------------------------
-            //'AAABangleA',
             {
                 'AC': { //line AC
                     pcolor: pt["static"],
@@ -495,7 +486,6 @@
             // \\// model-view parameters
             //----------------------------------
 
-            //default_tp_stroke_opacity : 0.5, //already
             default_tp_stroke_width,
             defaultLineWidth,
             handleRadius,

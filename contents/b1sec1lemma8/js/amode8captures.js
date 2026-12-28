@@ -18,7 +18,7 @@
 
 
     function amode2rgstate() {
-        var { logic_phase, aspect } = amode;
+        var { logic_phase } = amode;
 
         sDomF.resetModelPos();
 
@@ -29,7 +29,6 @@
         ns.paste(rg.curveStart.pos, ssD.curveStartInitialPos);
 
         ns.paste(rg.curveEnd.pos, ssD.curveEndInitialPos);
-        ssD.repoConf.customFunction = 0;
         rg.B.unrotatedParameterX = 1;
         //----------------------------------
         // \\// common values
@@ -51,8 +50,6 @@
             'area-rAcb'
         ].forEach(gname => { rg[gname].undisplay = logic_phase !== 'proof'; });
 
-        rg['left-curve-AB'].undisplay = aspect === 'model';
-        rg['A,DLeft'].undisplay = aspect === 'model';
         return '';
     }
 })();

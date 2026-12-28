@@ -45,7 +45,6 @@
                 sdata.view.isFigureChecked = checked;
                 if (!checked)  {
                     let view = sdata.view;
-                    let isFig = view.isFigureChecked;
                     let isIn = view.isInscribed;
                     let isCir = view.isCircumscribed;
                     if (!isIn && !isCir) {
@@ -66,7 +65,6 @@
         function toggleInscribed() {
             let view = sdata.view;
             let isFig = view.isFigureChecked;
-            let isIn = view.isInscribed;
             let isCir = view.isCircumscribed;
             if (!isFig && !isCir) {
                 document.getElementById('toggleInscribed').checked = true;
@@ -74,7 +72,6 @@
                 return;
             }
             sdata.view.isInscribed ^= 1;
-            //stdL2.shows_rects();
             //has: stdMod.media_upcreate___before_basic_L2
             ssF.media_upcreate_generic();
         }
@@ -83,14 +80,12 @@
             let view = sdata.view;
             let isFig = view.isFigureChecked;
             let isIn = view.isInscribed;
-            let isCir = view.isCircumscribed;
             if (!isFig && !isIn) {
                 document.getElementById('toggleCircumscribed').checked = true;
                 view.isCircumscribed = 1;
                 return;
             }
             sdata.view.isCircumscribed ^= 1;
-            //stdL2.shows_rects();
             ssF.media_upcreate_generic();
         }
         //======================================

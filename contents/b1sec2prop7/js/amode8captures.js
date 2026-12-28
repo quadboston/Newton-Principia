@@ -1,5 +1,5 @@
 (function () {
-    var { nspaste, amode, toreg, stdMod, rg, ssD, }
+    var { nspaste, amode, stdMod, rg, ssD, }
         = window.b$l.apptree({ ssFExportList: { amode2rgstate, }, });
     return;
 
@@ -18,10 +18,6 @@
         //----------------------------------
         // //\\ common values
         //----------------------------------
-
-        //interval of t to construct an arc for
-        //Newton's sagitta
-        //toreg( 'sForSagitta' )( 'val', 0.310 );
 
         rg.Q.hideD8Dpoint = subessay !== 'solution';
         //----------------------------------
