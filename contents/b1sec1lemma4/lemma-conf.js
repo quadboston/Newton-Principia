@@ -10,7 +10,6 @@
 
         return {
             codesList: [
-                //todm: automate this list
                 { src: ref + 'sconf-common.js' },
                 { src: 'sconf.js' },
                 { src: ref + 'init-datareg.js' },

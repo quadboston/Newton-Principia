@@ -114,8 +114,7 @@
         sconf.parQ = -sconf.orbit_q_start*2;
 
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             givenColor,

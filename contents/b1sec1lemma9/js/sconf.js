@@ -76,8 +76,7 @@
         // //\\  prepares sconf data holder
         //----------------------------------------------------
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             given,
@@ -235,12 +234,6 @@
                 //The bezier middle pivot is constrained in "model-upcreate.js" beginning of "model_upcreate" function.
                 [440, APP_MODEL_Y_RANGE],
                 [1060, 567]
-
-                /* very good for debug: simple curve
-                [0, 0],
-                [500, 1000],
-                [1000, 0]
-                */
             ],
 
 

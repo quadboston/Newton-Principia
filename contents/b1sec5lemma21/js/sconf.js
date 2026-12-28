@@ -8,9 +8,7 @@
         //====================================================
         // //\\ subapp regim switches
         //====================================================
-        sconf.insertDelayedBatch        = true;
-        //for some standard sliders
-        sconf.hideProofSlider           = true; //todo
+        sconf.insertDelayedBatch = true;
         //====================================================
         // \\// subapp regim switches
         //====================================================
@@ -140,12 +138,7 @@
             var ON = [N[0] - O[0], N[1] - O[1]];
             const initial_Nunit = mat.unitVector(ON);
 
-            //var BAA = mat.p1_to_p2( B, A );
-            //beta = -Math.asin( BAA.unitVec[1] );
             beta = 0.863;
-
-            //var CAA = mat.p1_to_p2( C, A );
-            //alpha = -Math.asin( CAA.unitVec[1] );
             alpha = 0.528;
 
             to_sconf.a = a;

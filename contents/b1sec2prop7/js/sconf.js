@@ -118,8 +118,7 @@
         sconf.parQ = 0.235 * Math.PI;
 
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             bodyColor,

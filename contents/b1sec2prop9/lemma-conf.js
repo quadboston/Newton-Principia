@@ -6,7 +6,6 @@
     function lemmaConfig() {
         return {
             codesList: [
-                //todm: automate this list
                 { src: 'sconf.js' },
                 { src: 'config-functions.js' },
                 { src: 'init-model-parameters.js' },

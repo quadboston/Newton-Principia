@@ -7,7 +7,6 @@
         var sm = '../js/'; //study model path
         return {
             codesList: [
-                //todm: automate this list
                 { src: sm + 'sconf.js' },
                 { src: sm + 'init-model-parameters.js' },
                 { src: sm + 'model-upcreate.js' },

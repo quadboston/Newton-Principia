@@ -14,7 +14,6 @@
             ],
 
             codesList: [
-                //todm: automate this list
                 { src: 'sconf.js' },
                 { src: ref + 'model-functions.js' },
                 { src: 'init-model-parameters.js' },

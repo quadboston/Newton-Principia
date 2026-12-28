@@ -8,7 +8,6 @@
     function lemmaConfig() {
         return {
             codesList: [
-                //todm: automate this list
                 { src: 'sconf.js' },
                 { src: 'model-functions.js' },
                 { src: 'study-model.js' },

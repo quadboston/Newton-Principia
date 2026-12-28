@@ -63,8 +63,6 @@
                 const TT = mat.dropPerpendicular(rg.Q.pos, rg.S.pos, rg.P.pos)
                 rg.T.pos[0] = TT[0];
                 rg.T.pos[1] = TT[1];
-            } else {
-                console.log('unsolvable');
             }
 
             //================================================
