@@ -1,11 +1,7 @@
 (function () {
     var {
-        eachprop,
-        sn,
-        fconf,
         sconf,
         sDomF,
-        sDomN,
         ssD,
         ssF,
         rg,
@@ -42,7 +38,7 @@
             ancestorClassToHideSlider: 'logic_phase--claim',
 
 
-            dataInMove: function (dataArg, draggee) {
+            dataInMove: function (dataArg) {
                                     //:master place where tC updates
 
                                     //.todm wrong: belongs to subapp instance

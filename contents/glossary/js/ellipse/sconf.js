@@ -1,5 +1,5 @@
 (function () {
-    const { ns, fconf, sconf, topicColors_repo, amode } =
+    const { ns, fconf, sconf, topicColors_repo } =
         window.b$l.apptree({ ssFExportList: { init_conf } });
     return;
 
@@ -38,9 +38,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.1 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.1 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         // //\\ principal tp-css pars
@@ -147,7 +147,6 @@
         //-----------------------------------
         // \\// topic group colors,
         //-----------------------------------
-        const { logic_phase, aspect, subessay } = amode;
         //---------------------------------------------------
         // //\\ points to approximate and draw original curve
         //---------------------------------------------------

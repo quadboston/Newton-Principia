@@ -1,5 +1,5 @@
 (function () {
-    var { sn, rg, mat, fapp, toreg, stdMod, sconf, } = window.b$l.apptree({});
+    var { sn, fapp, toreg, stdMod, sconf, } = window.b$l.apptree({});
 
     var stdL2       = sn('stdL2', fapp);
     var dataregs    = sn('dataregs', stdL2);
@@ -106,7 +106,6 @@
         }
 
         let dv = dr.yVariations;
-        let chchosen = dv.chchosen;
         if (dv.chchosen.dir > 0) {
             var left = dv.x_start;
             var right = left + widestSize;

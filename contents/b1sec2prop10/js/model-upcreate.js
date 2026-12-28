@@ -1,6 +1,6 @@
 (function () {
-    var { nspaste, integral, mat, fconf,
-        ssD, stdMod, amode, rg, }
+    var { nspaste, mat,
+        ssD, stdMod, rg, }
             = window.b$l.apptree({ stdModExportList: { model_upcreate, }, });
     return;
 

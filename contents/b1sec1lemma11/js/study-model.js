@@ -1,8 +1,8 @@
 (function () {
     var {
-        sn, mat,
-        sconf, ssF, ssD, sDomF,
-        amode, stdMod, rg,
+        mat,
+        ssF, ssD, sDomF,
+        stdMod, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,

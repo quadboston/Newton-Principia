@@ -96,7 +96,7 @@
                 break;
             }
             let T_Kernel = R2/2 * M / Math.sqrt(potentialWell);
-            F_Kernel = 1 / (ro*ro) * T_Kernel; //for area of Fi because of R2/2
+            const F_Kernel = 1 / (ro*ro) * T_Kernel; //for area of Fi because of R2/2
             // \\// kernel
 
             if (iq > 0) {
@@ -159,10 +159,7 @@
         //:prepares 0-elements
         let v2          = op.Kepler_v*op.Kepler_v;
         var M           = Math.sin(op.angleOmega) * op.Kepler_v * 1;
-        var r0          = rg.V.pos;
         let frBefore    = frArr[0];
-        let R           = rg.V.pos[1] - rg.C.pos[1];
-        let R2          = R*R;
         var dropPointIx = 0;
         var roPlusIx    = null; //upper turn point
 

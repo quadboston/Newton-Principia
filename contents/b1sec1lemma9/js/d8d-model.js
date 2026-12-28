@@ -1,5 +1,5 @@
 (function () {
-    var { ns, sn, bezier, fapp, fconf, sconf, sDomF, sDomN, amode, ssD, ssF, rg, stdMod, }
+    var { ns, sn, bezier, fconf, sconf, sDomF, ssD, ssF, rg, stdMod, }
         = window.b$l.apptree({ stdModExportList: { initDragModel, }, });
     return;
 

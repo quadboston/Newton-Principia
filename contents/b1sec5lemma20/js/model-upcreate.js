@@ -1,7 +1,7 @@
 (function () {
     var {
-        sn, haz, mat,
-        stdMod, rg, sconf, ssF, sData,
+        sn, mat,
+        stdMod, rg, sconf, sData,
     } = window.b$l.apptree({
         stdModExportList: {
             model_upcreate,
@@ -118,7 +118,7 @@
         return rg[nameP];
     }
 
-    function deriveParameters(doSetT) {
+    function deriveParameters() {
         //=========================================
         // //\\ "given" parameters
         //=========================================

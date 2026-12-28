@@ -1,5 +1,5 @@
 (function () {
-    var { nspaste, amode, toreg, stdMod, rg, ssD, }
+    var { nspaste, amode, stdMod, rg, ssD, }
         = window.b$l.apptree({ ssFExportList: { amode2rgstate, }, });
     return;
 

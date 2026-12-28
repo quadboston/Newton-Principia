@@ -22,7 +22,6 @@
         var insYar = dr.basePts.inscribedY;
         if (item.type === 'base') {
             let blist = dr.basePts.list;
-            var bN = dr.basesN;
             var iIx = item.index;
 
             let insPy = -(insYar[iIx] - yoff) / scale;
@@ -162,7 +161,7 @@
 
         rg.F.pos[1] = -(dv.maxY - yoff) / scale;
         rg.E.pos[1] = -(dv.maxY - yoff) / scale;
-        var { left, right, bottom, top, } = dr.widestRect;
+        var { right, top, } = dr.widestRect;
         rg.f.pos[1] = -(top - yoff) / scale;
         rg.F.pos[0] = (right - xoff) / scale;
         rg.f.pos[0] = (right - xoff) / scale;

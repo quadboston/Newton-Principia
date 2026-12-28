@@ -45,7 +45,6 @@
                 sdata.view.isFigureChecked = checked;
                 if (!checked)  {
                     let view = sdata.view;
-                    let isFig = view.isFigureChecked;
                     let isIn = view.isInscribed;
                     let isCir = view.isCircumscribed;
                     if (!isIn && !isCir) {
@@ -66,7 +65,6 @@
         function toggleInscribed() {
             let view = sdata.view;
             let isFig = view.isFigureChecked;
-            let isIn = view.isInscribed;
             let isCir = view.isCircumscribed;
             if (!isFig && !isCir) {
                 document.getElementById('toggleInscribed').checked = true;
@@ -83,7 +81,6 @@
             let view = sdata.view;
             let isFig = view.isFigureChecked;
             let isIn = view.isInscribed;
-            let isCir = view.isCircumscribed;
             if (!isFig && !isIn) {
                 document.getElementById('toggleCircumscribed').checked = true;
                 view.isCircumscribed = 1;

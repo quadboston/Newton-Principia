@@ -1,7 +1,7 @@
 // //\\// application-level d8d module
 (function () {
-    var { sn, mat, dpdec, d8dp, fmethods, fapp, sconf, sDomF,
-        ssF, fconf, amode, stdMod, } = window.b$l.apptree({ setModule, });
+    var { sn, mat, d8dp, fapp, sconf, sDomF,
+        stdMod, } = window.b$l.apptree({ setModule, });
     var stdL2       = sn('stdL2', fapp);
     var dataregs    = sn('dataregs', stdL2);
     return;

@@ -1,8 +1,8 @@
 (function () {
     var {
-        ns, sn, $$, nssvg, has, haz, mat,
-        amode, sconf, sDomF, sDomN, ssD, ssF, topicColors_repo,
-        rg, toreg, stdMod,
+        ns, $$, nssvg, has, mat,
+        sconf, ssD, ssF, topicColors_repo,
+        rg, stdMod,
     } = window.b$l.apptree({
         stdModExportList: {
             //media_upcreate,

@@ -44,9 +44,9 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -524,7 +524,7 @@
         // //\\  prepares sconf data holder
         //----------------------------------------------------
         fapp.normalizeSliders(pictureHeight / 444);
-        to_sconf = {
+        const to_sconf = {
             topicColors_elected,
             originalPoints,
             linesArray,

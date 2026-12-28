@@ -1,15 +1,14 @@
 (function () {
     var {
-        ns, sn, ow, has, $$, nssvg, eachprop,
-        fconf, ssF, ssD, sData,
-        amode, stdMod, sconf, rg, toreg,
+        ow, has, eachprop,
+        ssF, sData,
+        stdMod, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
             //these are standard template-names in core of src/base
             media_upcreate___part_of_medupcr_basic,
         },
     });
-    var op = sn('orbitParameters', sconf);
     return;
 
 

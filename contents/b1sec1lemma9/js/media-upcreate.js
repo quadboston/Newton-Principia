@@ -1,7 +1,7 @@
 (function () {
     var {
-        sn, $$, nspaste, haz, bezier, nssvg,
-        sconf, ssD, ssF,
+        $$, nspaste, haz, bezier, nssvg,
+        ssD, ssF,
         stdMod, rg, toreg,
     } = window.b$l.apptree({
         setModule,
@@ -141,8 +141,8 @@
         //------------------------------------------
         //  //\\ proof linear areas
         //------------------------------------------
-        paintLikeAGE('Age', 'logic_phase--proof', '_age', 'tostroke');
-        paintLikeAGE('Afd', 'logic_phase--proof', '_afd', 'tostroke');
+        paintLikeAGE('Age', 'logic_phase--proof', '_age');
+        paintLikeAGE('Afd', 'logic_phase--proof', '_afd');
         //------------------------------------------
         //  \\// proof linear areas
         //------------------------------------------
@@ -209,7 +209,7 @@
         // //\\ linear areas
         //==========================================
         ///paints AGE-like area
-        function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized, stroke0fill) {
+        function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized) {
             var area = rg[areaId];
             var vertices = area.vertices.map(pos => {
                 return ssF.modelToMedia(pos);

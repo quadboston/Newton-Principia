@@ -1,7 +1,6 @@
 (function () {
     var {
-        ns, sn, $$, nsmethods, nspaste, nssvg, mcurve, integral, mat,
-        fconf, ssF, ssD, sData,
+        sn, nspaste, mat,
         stdMod, sconf, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {

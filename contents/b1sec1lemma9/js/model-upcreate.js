@@ -4,7 +4,6 @@
         mat, bezier,
         sconf, topos,
         rg, toreg, ssF, ssD,
-        stdMod,
     } = window.b$l.apptree({
         ssFExportList: {
             calculateCurvedArea,
@@ -129,7 +128,6 @@
         var calcAreas = ssD.calculatedAreas = ssD.calculatedAreas || {};
         var rr2 = ssD.remoteRatio * ssD.remoteRatio;
         var rr_2 = 1/rr2;
-        var claimRatio_2 = 1 / claimRatio / claimRatio;
         var remote = ssD.modRemoteCurPivots = const2positions(ssD.remoteRatio, modCurvPivots);
         var tiltEC = (modC[1] - Ey) / modC[0];
         var areas = bezier.zbezier2areas(

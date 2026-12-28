@@ -1,8 +1,7 @@
 (function () {
     var {
-        sn, mat, globalCss,
-        sconf, ssD, ssF, sapp,
-        amode, stdMod, rg, toreg,
+        sconf,
+        stdMod, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -13,7 +12,7 @@
 
     function init_model_parameters() {
         //:primary params
-        var a = toreg('a')('value', sconf.a)('value');
+        toreg('a')('value', sconf.a);
         toreg('alpha')('value', sconf.alpha);
         toreg('beta')('value', sconf.beta);
         toreg('gamma')('value', sconf.gamma);

@@ -7,9 +7,6 @@
     var gui                 = sn('gui', stdL2);
     var guicon              = sn('guiConstruct', gui);
     var guiup               = sn('guiUpdate', gui);
-
-    var study               = sn('study', stdL2);
-    var sdata               = sn('sdata', study);
     return;
 
 
@@ -120,11 +117,6 @@
 
 
     function reset_hollowPoints({ dr, onCurve, onBase }) {
-        let view = sdata.view;
-        let isFig = !!view.isFigureChecked;
-        let isIn = !!view.isInscribed;
-        let isCir = !!view.isCircumscribed;
-
         // control points
         if (onCurve) {
             var cpList = dr.ctrlPts.list;
@@ -169,7 +161,7 @@
         const BASE_PT_DRAGGERS_ENABLED = dr.BASE_PT_DRAGGERS_ENABLED;
         for (var i = 0, len = sconf.BASE_MAX_NUM; i <= len; i++) {
             //not yet draggable, just a template
-            pt = makeDragP_tpl(dr, "base", i);
+            const pt = makeDragP_tpl(dr, "base", i);
             if (BASE_PT_DRAGGERS_ENABLED && i < DRAGGABLE_BASE_POINTS) {
                 //todo-patch-disable-base-drag 1 of 2
                 if (i > 0) {

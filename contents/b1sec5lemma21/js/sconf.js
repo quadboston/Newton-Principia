@@ -44,9 +44,9 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(6 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(6 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -141,7 +141,7 @@
 
             //---sets initial param g
             var OM = [M[0] - O[0], M[1] - O[1]];
-            initial_Munit = mat.unitVector(OM);
+            const initial_Munit = mat.unitVector(OM);
             //possibly initial_g = initial_Munit.abs/mod2inn_scale;
             initial_g = 0.105;
             //is an absolute value of an angle:
@@ -150,7 +150,7 @@
 
             //---sets initial decorational param gN
             var ON = [N[0] - O[0], N[1] - O[1]];
-            initial_Nunit = mat.unitVector(ON);
+            const initial_Nunit = mat.unitVector(ON);
 
             //var BAA = mat.p1_to_p2( B, A );
             //beta = -Math.asin( BAA.unitVec[1] );

@@ -1,8 +1,8 @@
 (function () {
     var {
-        sn, haz, $$, nsmethods, nspaste, nssvg, mcurve, integral, mat, has,
-        fconf, ssF, sData, sDomF,
-        stdMod, amode, sconf, rg, toreg,
+        sn, haz, nspaste, nssvg, mat,
+        ssF, sData, sDomF,
+        stdMod, sconf, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
             model_upcreate,

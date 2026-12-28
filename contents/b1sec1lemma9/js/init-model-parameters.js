@@ -1,6 +1,6 @@
 (function () {
     var {
-        sconf, rg, toreg, ssD, stdMod,
+        sconf, toreg, ssD,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,

@@ -1,15 +1,14 @@
 (function () {
     var {
-        sn, $$, has, mat, mcurve, nspaste,
-        fconf, sData,
-        amode, stdMod, sconf, rg,
+        mat, nspaste,
+        sData,
+        stdMod, sconf, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             completesSlidersCreation,
             drop8pointE,
         },
     });
-    var op = sn('orbitParameters', sconf);
     return;
 
 
@@ -101,9 +100,7 @@
         //=========================================================================
         // //\\ instant point's "r"
         //=========================================================================
-        rg.D.acceptPos = (newPos, dragMove) => {
-            var { logic_phase, aspect, subessay } = amode;
-            //var stash = [ newPos[0], newPos[1] ];
+        rg.D.acceptPos = newPos => {
             var inc = pointEisIncluded(newPos[1]);
             inc = inc && newPos[1] < rg.V.pos[1];
             newPos[0] = rg.D.pos[0];
@@ -133,7 +130,6 @@
         };
 
         rg.v.acceptPos = (newPos, dragMove) => {
-            var { logic_phase, aspect, subessay } = amode;
             var newPos0  = dragMove[0] + sData.vbpos[0];
             var newPos1  = -dragMove[1] + sData.vbpos[1];
             //-------------------------------------------------------------------

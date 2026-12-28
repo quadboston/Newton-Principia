@@ -36,9 +36,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(8 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.2 * controlsScale),
+        const default_tp_stroke_width = Math.floor(8 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.2 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         // //\\ principal tp-css pars
@@ -60,7 +60,6 @@
         //=============================================
         // //\\ points reused in config
         //=============================================
-        RR = 360; //Math.sqrt( RR ) / 2;
         var C = [510, 311];
         var S = C;
         //=============================================
@@ -71,7 +70,7 @@
         //:diagram sandbox spatial parameters
         //model's spacial unit expressed in pixels of the picture:
         //vital to set to non-0 value
-        var mod2inn_scale = 360; //RR;
+        var mod2inn_scale = 360;
         var originX_onPicture = C[0]; //for model's axis x
         var originY_onPicture = C[1]; //for model's axis y
         sconf.diagramOrigin = [0, 0];

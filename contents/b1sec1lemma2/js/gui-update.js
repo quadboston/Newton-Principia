@@ -177,7 +177,6 @@
         var baseBarsLefts = dr.basePts.baseBarsLefts;
         var insYar = dr.basePts.inscribedY;
         var cirYar = dr.basePts.circumscribedY;
-        var yRef = dr.yVariations.yRef;
         for (var i = 0; i < basN; i++) {
             let x = baseBarsLefts[i];
             let insY = insYar[i];
@@ -232,7 +231,7 @@
         let len = list.length;
         var end = Math.min(len, sconf.basesN+items.offset);
         let offset = items.visOffset;
-        for (ix = 0; ix < len; ix++) {
+        for (let ix = 0; ix < len; ix++) {
             let item = list[ix];
             var visib = (offset <= ix && ix < end && vis) ? "visible" : "hidden";
             (item.dom || item).style.visibility = visib; //vital line

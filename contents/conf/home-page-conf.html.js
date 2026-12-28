@@ -1,7 +1,7 @@
 (function () {
     var {
-        sn, $$, haz, userOptions,
-        fapp, fconf, sapp, sconf, html, stdMod,
+        $$,
+        fapp, fconf, sapp, html,
     } = window.b$l.apptree({
     });
     sapp.buildListOfLemmas = buildListOfLemmas;
