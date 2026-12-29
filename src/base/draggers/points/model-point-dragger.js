@@ -1,5 +1,3 @@
-//todm: apparently vital to merge this module with proper submodel
-
 (function () {
     var {
         ns, sn, $$, haz,
@@ -12,9 +10,6 @@
 
 
     function setModule() {
-        sDomF.move_2_updates        = move_2_updates;
-        sDomF.processDownEvent      = processDownEvent;
-        sDomF.processUpEvent        = processUpEvent;
         sDomF.params__2__rgX8dragwrap_gen_list     = params__2__rgX8dragwrap_gen_list;
         sDomF.pname__2__rgX8dragwrap_gen_list    = pname__2__rgX8dragwrap_gen_list;
     }
@@ -41,16 +36,13 @@
     function params__2__rgX8dragwrap_gen_list({
         pname, acceptPos, orientation, pos, nospinner,
     }) {
-        //ccc( pname + ' adds to list in common' );
         pos                     = pos || ns.haz(sconf.pname2point, pname) || [];
         var rgX                 = toreg(pname)('pname', pname)('pos', pos)();
         sn('pname2point', sconf)[pname] = pos;
         rgX.acceptPos           = acceptPos || (_=>true);
-        rgX.move_2_updates      = sDomF.move_2_updates;
-        //premature?: rgX.processDownEvent    = processDownEvent ||
-        //sDomF.processDownEvent;
-        rgX.processDownEvent    = sDomF.processDownEvent;
-        rgX.processUpEvent      = sDomF.processUpEvent;
+        rgX.move_2_updates      = move_2_updates;
+        rgX.processDownEvent    = processDownEvent;
+        rgX.processUpEvent      = processUpEvent;
         rgX.pcolor              = sDomF.getFixedColor(rgX.pname);
         orientation = orientation ||
         (haz(rgX, 'draggableY') && haz(rgX, 'draggableX') ?
@@ -83,9 +75,7 @@
         //possibly in media units, not im model units,
         mouseOnSurf
     ) {
-        if (haz(sconf, 'dragHidesPictures')) {
-            sDomF.hideBookPicture();
-        }
+        sDomF.hideBookPicture();
         if (ns.has(this, 'diagramPanner')) {
             //// non-ordinary case:
             //// dragging model as a whole "inside media"
@@ -122,7 +112,6 @@
             this.hideD8Dpoint = false;
             $$.wrap(this.svgel).toggleClass('undisplay', false);
 
-            var mscale = sDomF.mediaUnitsPerCssPixel();
             this.medpos = sDomF.cssToMedia(arg.point_on_dragSurf);
             this.svgel.setAttributeNS(null, 'cx', this.medpos[0]);
             this.svgel.setAttributeNS(null, 'cy', this.medpos[1]);
@@ -140,8 +129,6 @@
             this.achieved.achieved = ns.paste([], this.pos);
         }
 
-        //already done on low level of d8d-framework
-        //$$.wrap( arg.dragWrap.decPoint ).addClass( 'grabbing' );
         this.processOwnDownEvent?.();
     }
 
@@ -161,12 +148,6 @@
             //vital to toggle pointer from grabbing:
             stdMod.simScene.style.cursor = 'pointer';
         }
-
-        //already done on low level of d8d-framework
-        //$$.wrap( arg.dragWrap.decPoint ).removeClass( 'grabbing' );
-
-        //possibly good to make dynamic coursor change
-        //$$.wrap( this.svgel ).removeClass( 'grabbing' ); //seems redundant
 
         this.processOwnUpEvent?.();
         stdMod.model8media_upcreate(); //capital update, todo: check

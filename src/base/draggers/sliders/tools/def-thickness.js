@@ -1,8 +1,7 @@
 (function () {
     var {
         globalCss,
-        sconf, ssF, rg, toreg,
-        stdMod,
+        ssF, toreg,
     } = window.b$l.apptree({
         ssFExportList: {
             createSliderPlaceholder_thickness,
@@ -23,7 +22,6 @@
             min_magnit: 1,
             SUGGESTED_COLOR: "#999999",
             magnitude2app,
-            stdMod,
         });
     }
 

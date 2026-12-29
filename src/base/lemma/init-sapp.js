@@ -70,9 +70,6 @@
 
 
         stdMod.init_model_parameters();
-        //todm: rename with "dragWrapGenList":
-        //on Dec 4, 2021, this is only for lem. 20,21,5
-        stdMod.populates__cust_draggers_list?.();
 
         ssF.in_subessay_launch____amode2lemma();
         stdMod.sliders_value2pos?.();

@@ -4,7 +4,6 @@
         sconf, ssF, rgtools, topos,
         stdMod, rg,
     } = window.b$l.apptree({
-        modName: 'mediaModel_create',
         setModule,
     });
 
@@ -110,9 +109,6 @@
         //----------------------------------------------------------------------------
         var magnit_api                  = rg[magnit];
         magnit_api.stdMod               = stdMod;
-        magnit_api.startX               = startX;
-        magnit_api.endX                 = endX;
-        magnit_api.railsLength          = railsLength;
         magnit_api.ignore_hideD8Dpoint_for_CSS = true;
 
         //-------------------------------------------------
@@ -158,12 +154,6 @@
         //----------------------------------------------------------------------------
         // //\\ slider methods api
         //----------------------------------------------------------------------------
-        ///this function restricts itself to S UB_MODEL === 'common',
-        ///not very obvious design
-        magnit_api.model8media_upcreate = stdMod_model8media_upcreate;
-
-        ///for slider
-        magnit_api.pos2value__8__m8m_upcreate   = pos2value__8__m8m_upcreate;
         magnit_api.move_2_updates               = move_2_updates;
         magnit_api.value2validate2pos           = value2validate2pos;
         magnit_api.modPos_2_GUI                 = ssF.modPos_2_GUI;
@@ -173,10 +163,6 @@
         return;
 
 
-        function stdMod_model8media_upcreate() {
-            stdMod.model8media_upcreate();
-        }
-
         function pos2value__8__m8m_upcreate(new_modelPos) {
             var newValue = (max_magnit - min_magnit) * (new_modelPos[0] - startX) /
                              railsLength + min_magnit;
@@ -185,10 +171,8 @@
             magnitude2app(magnit_api, newValue,);
 
             magnit_api.pos[0] = new_modelPos[0];
-            //no vertical movement from rails: magnit_api.pos[1] = new_modelPos[1];
             magnit_api.modPos_2_GUI();
-            magnit_api.model8media_upcreate();
-            return true;
+            stdMod.model8media_upcreate();
         }
 
 
@@ -207,7 +191,7 @@
                     achieved[1] + move_in_model[1],
                 ];
             //sets the rest:
-            magnit_api.pos2value__8__m8m_upcreate(new_modelPos);
+            pos2value__8__m8m_upcreate(new_modelPos);
         }
     }
 
@@ -230,11 +214,8 @@
         let txtPosY = sconf.GENERIC_SLIDER_HEIGHT_Y *
                       (haz(sconf, 'SLIDER_TEXT_POZ_Y_FACTOR') || 0.8);
         api.text_svg.setAttributeNS(null, 'y', api.medpos[1] + txtPosY);
-        //c cc( 'template finalizes=' +  api.slCaption );
         if (has(api, 'slCaption')) {
             ///updates GUI caption
-            ///api.text_svg.textContent = slCaption + '=' +
-            ///(value_current-2).toFixed(0);
             api.text_svg.textContent = api.slCaption;
         }
     };

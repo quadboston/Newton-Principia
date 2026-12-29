@@ -1,11 +1,9 @@
-//todm: apparently vital to merge this module with proper s ubmodel
 (function () {
     var {
-        ns, $$, sn, ssF, sconf, nspaste,
-        stdMod, sDomF, sDomN, rg
+        ssF, sconf, nspaste,
+        sDomF, rg
     } = window.b$l.apptree({
         setModule,
-        resetModelPos
     });
     return;
 
@@ -59,8 +57,8 @@
         nspaste(rg["diagram-panner"].achieved,
             {
                 "achieved": [
-                    sconf.originX_onPicture, //492,
-                    sconf.originY_onPicture, //565
+                    sconf.originX_onPicture,
+                    sconf.originY_onPicture,
                 ]
             }
         );

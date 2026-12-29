@@ -48,7 +48,6 @@
             SLIDERS_OFFSET_Y: 0,
             SLIDERS_OFFSET_X: 0.05, //in respect to background-image-width
             SLIDERS_LENGTH_X: 0.70, //in respect to background-image-width
-            dragHidesPictures: true,  //vital for show/hide letters machinery
         });
 
         sf.pointDecoration = {

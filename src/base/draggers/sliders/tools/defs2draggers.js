@@ -34,13 +34,6 @@
 
         function doProcess(
             //see: **api-doProcessWrap
-            /*
-                down_move_up    : down_move_up,
-                surfMove        : surfMove,
-                moveIncrement   : moveIncrement,
-                dragWrap        : selectedElement_flag,
-                point_on_dragSurf,
-            */
             arg
         ) {
             var pointWrap = arg.pointWrap;
@@ -50,10 +43,6 @@
                      ach.achieved = [pointWrap.pos[0], pointWrap.pos[1]];
                      break;
                 case 'move':
-
-                    //vital-for-mobile
-                    //ns.d('mv: comm-tools');
-
                     sDomF.hideBookPicture();
                     var mscale = sDomF.mediaUnitsPerCssPixel() / sconf.originalMod2inn_scale;
                     var move_in_model = [ //move in model units

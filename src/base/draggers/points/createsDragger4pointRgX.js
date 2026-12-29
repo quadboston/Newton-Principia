@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, $$, sn, haz, sconf, fconf,
+        ns, haz, sconf,
         sDomF,
     } = window.b$l.apptree({
         setModule,
@@ -9,15 +9,9 @@
 
 
     function setModule() {
-        //todm: must be loop via stMods
         sDomF.rgX_2_dragWrap   = rgX_2_dragWrap;
-        //sDomF.doProcess_rgX = doProcess_rgX;
     }
 
-    ///===========================================================
-    /// api
-    ///
-    ///===========================================================
     function rgX_2_dragWrap({
             medD8D,
             rgX,            //===pointWrap
@@ -35,19 +29,7 @@
         var argc = { //= see: **api-pointWrap_2_dragWrap
             pointWrap: rgX,
 
-
-            /*
-                //see: **api-doProcessWrap
-                down_move_up    : down_move_up, //flag, string
-                surfMove        : surfMove,     //possibly = move from start to current,
-                moveIncrement   : moveIncrement,
-                dragWrap        : selectedElement_flag,
-                point_on_dragSurf,
-
-           */
             doProcess,
-
-
             orientation: orientation,
             nospinner: nospinner,
         };
@@ -62,7 +44,6 @@
         });
     }
 
-    //todo check note in buffer: slider
     function doProcess(
         /*
             //see: **api-doProcessWrap
@@ -117,7 +98,4 @@
                 break;
         }
     }
-    //==========================================
-    // \\// attemt to unify dragger for point
-    //==========================================
 })();

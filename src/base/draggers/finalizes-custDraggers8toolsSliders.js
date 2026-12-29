@@ -5,11 +5,10 @@
 (function () {
     var {
         ns, haz, d8dp,
-        sconf, fconf,
+        fconf,
         ssF, sDomF,
         stdMod,
     } = window.b$l.apptree({
-        modName: 'studyModel_2_ss',
     });
     sDomF.createsFW__8__executes_dragWr_gens_list =
           createsFW__8__executes_dragWr_gens_list;
@@ -38,22 +37,13 @@
             inn2outparent: sDomF.mediaToCss,
             doCreateDynamicSpinners: true,
         });
-        //no need, done in media-model.js:  update_decPoint( decPoint )
-
-        //sets cursor on entire surface
-        //other places for this property are:
-        //  processDownEvent
-        //  processUpEvent
-        if (!haz(sconf, 'diagramPannerDisabled')) {
-            //vital for appearing of 'grab" right at the launch
-            stdMod.simScene.style.cursor = 'grab';
-        }
+        //vital for appearing of 'grab" right at the launch
+        stdMod.simScene.style.cursor = 'grab';
         //==========================================
         //: sets drag points
         //==========================================
         ///***********************************************************************
         /// attaches drag8droppers to medD8D
-        /// see other lemmas for search-token customDraggers_list
         stdMod.customDraggers_list.forEach(dcreator => { dcreator(medD8D); });
         ssF.inits_tools_sliders(medD8D,);
         ///***********************************************************************
@@ -83,12 +73,6 @@
     ///Returns: point drag Wrap
     ///         which is closest to testPoint.
     function findDraggee(point_on_dragSurf, dragWraps) {
-        /*
-        //vital-for-mobile
-        ns.d('findDraggee in launcher: fw=' +
-            ( dragWraps[0] && dragWraps[0].createdFramework.frameworkId )
-        );
-        */
         var pOnS = point_on_dragSurf;
         //.if distance to pOnS is "outside" of this par.,
         //.then dragWrap is not "considered" for drag
@@ -117,7 +101,6 @@
             var td  = Math.max(tdX, tdY);
 
             var distLim = haz(dragPoint, 'DRAGGER_TOLERANCE') || DRAGGER_TOLERANCE;
-            //console.log('distLim ' + distLim);
             if (td <= distLim) {
                 let dpp = dragPoint.dragPriority;
                 if (!closestDragWrap ||
@@ -129,10 +112,6 @@
                     closestDragWrap = dragWrap;
                     closestTd = td;
                     closestDragPriority = dragPoint.dragPriority || 0;
-
-                    //vital-for-mobile
-                    //ns.d('closest=' + dragPoint.pname +
-                    //     ' fw' + dragWrap.createdFramework.frameworkId );
                }
             }
         });

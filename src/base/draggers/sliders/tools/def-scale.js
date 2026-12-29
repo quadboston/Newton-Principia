@@ -1,8 +1,7 @@
 (function () {
     var {
         haz,
-        sconf, ssF, rg, toreg,
-        stdMod, amode,
+        ssF, rg, toreg,
     } = window.b$l.apptree({
         ssFExportList: {
             createSliderPlaceholder_media_scale,
@@ -24,7 +23,7 @@
             magnit,
             sliderCaption: 'scale',
             cssClsKey: ' ' + magnit,
-            max_magnit: haz(sconf, 'MAX_MAGNITUDE') || 100,
+            max_magnit: 100,
             min_magnit: 0.2,
             SUGGESTED_COLOR: "#999999",
             magnitude2app,
@@ -32,14 +31,7 @@
     }
 
     function magnitude2app(magnit_api, newValue,) {
-        // //\\ todm: fullLength patch,
-        //            to fit CB in window
-        //            todm: what is "CB"? why do we have "fullLength" here?
-        //var fullLength = 1;
-        //magnit_api.value = newValue * fullLength;
-
         magnit_api.value = newValue;
         ssF.setsZoom(magnit_api.value,);
-        // \\// todm: fullLength patch
     }
 })();
