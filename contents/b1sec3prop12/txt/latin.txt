@@ -4,7 +4,7 @@
   "menuCaption" : "Latin"
 }
 *..*
-<img src="contents/b1sec3prop12/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop12/img/latin.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
 
@@ -18,7 +18,7 @@
   "subessay" : "solution"
 }
 *..*
-<img src="contents/b1sec3prop12/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop12/img/latin.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
 
@@ -32,7 +32,7 @@
   "subessay" : "another-solution"
 }
 *..*
-<img src="contents/b1sec3prop12/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop12/img/latin.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
 
@@ -45,6 +45,6 @@
   "logic_phaseCaption" : "Comment"
 }
 *..*
-<img src="contents/b1sec3prop12/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop12/img/latin.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
