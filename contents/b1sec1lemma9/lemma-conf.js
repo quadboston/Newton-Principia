@@ -3,8 +3,6 @@
 
         codesList: [
             { src: 'sconf.js' },
-            { src: 'main.js' },
-            { src: 'create-proof-slider.js' },
             { src: 'init-model-parameters.js' },
             { src: 'model-upcreate.js' },
             { src: 'media-upcreate.js' },
