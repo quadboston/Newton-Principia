@@ -84,7 +84,7 @@
         ) {
             //c cc( 'calls sDomF.createsFW__8__executes_dragWr_gens_list ' );
             //kvk: there was a set of bugs: stdMod.medD8D is not yet exists,
-            //it is possibly created in finalizes-custDraggers8toolsSliders.js,
+            //it is possibly created in start-dragging.js,
             //c cc( 'calling by expecting it exists, stdMod.medD8D=', !!stdMod.medD8D );
             //this is an overengineering:
             stdMod.media_upcreate();

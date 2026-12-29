@@ -1,26 +1,82 @@
 (function () {
     var {
-        sn, $$, has, haz, sv,
-        sconf, ssF, rgtools, topos,
+        sn, $$, has, haz, sv, globalCss,
+        sconf, ssF, sDomF, rgtools, topos, toreg,
         stdMod, rg,
     } = window.b$l.apptree({
-        setModule,
+        ssFExportList: {
+            createSliderPlaceholder_media_scale,
+            createSliderPlaceholder_thickness,
+            inits_tools_sliders,
+            modPos_2_GUI,
+            toogle_detectablilitySliderPoints4Tools,
+        },
     });
-
-    var drawsPoint;
-    var drawsLine;
     return;
 
 
-    function setModule() {
-        ssF.modPos_2_GUI = modPos_2_GUI;
-        ssF.toogle_detectablilitySliderPoints4Tools =
-            toogle_detectablilitySliderPoints4Tools;
+    ///----------------------------------------
+    /// creates slider only once per
+    /// app model creation;
+    ///----------------------------------------
+    function createSliderPlaceholder_media_scale() {
+        var magnit = 'media_scale';
+        var media_scale_value = haz(rg[magnit], 'value') || 1;
+        toreg(magnit)('value', media_scale_value);
 
-        ssF.sliderTemplate = sliderTemplate;
-        drawsPoint = ssF.drawsPoint;
-        drawsLine = ssF.drawsLine;
+        sliderTemplate({
+            magnit,
+            sliderCaption: 'scale',
+            cssClsKey: ' ' + magnit,
+            max_magnit: 100,
+            min_magnit: 0.2,
+            SUGGESTED_COLOR: "#999999",
+            magnitude2app: scale2app,
+        });
     }
+
+    function scale2app(magnit_api, newValue,) {
+        magnit_api.value = newValue;
+        ssF.setsZoom(magnit_api.value,);
+    }
+
+
+    function createSliderPlaceholder_thickness() {
+        var magnit = 'thickness';
+        toreg(magnit)('value', 2);
+
+        sliderTemplate({
+            magnit,
+            sliderCaption: magnit,
+            cssClsKey: ' ' + magnit,
+            max_magnit: 30,
+            min_magnit: 1,
+            SUGGESTED_COLOR: "#999999",
+            magnitude2app: thickness2app,
+        });
+    }
+
+
+    function thickness2app(magnit_api, newValue) {
+        //==========================================
+        // //\\ sets magnit_api to specified elements
+        //==========================================
+        magnit_api.value = newValue;
+
+        //todm ... this pollutes css by stacking the same keys
+        //         on top of each other: (the last-one takes an effect) and
+        //         interferes with other slieder css
+        globalCss.add(`
+            .tofill.tostroke.thickable,
+            .thickable.tostroke {
+                stroke-width : ${newValue.toFixed()};
+            }
+        `);
+        //==========================================
+        // \\// sets magnit_api to specified elements
+        //==========================================
+    }
+
 
     ///to inject slider near bottom of svgScene, below svgDiagram,
     function sliderTemplate({
@@ -79,16 +135,16 @@
         topos('sliderStart_' + magnit, startPos);
         topos('sliderEnd_' + magnit, endPos);
 
-        var sliderStart_rg = drawsPoint(
+        var sliderStart_rg = ssF.drawsPoint(
                 'sliderStart_' + magnit,
                 { fill: '#9999dd', tpclass: magnit, cssClass: 'tofill tostroke', },
         );
-        var sliderEnd_rg = drawsPoint(
+        var sliderEnd_rg = ssF.drawsPoint(
                 'sliderEnd_' + magnit,
                 { fill: '#9999dd', tpclass: magnit, cssClass: 'tofill tostroke', },
         );
         ///draws rails
-        var slider_rg = drawsLine(
+        var slider_rg = ssF.drawsLine(
              'slider-' + magnit,
              [sliderStart_rg, sliderEnd_rg],
              {
@@ -115,7 +171,7 @@
         // //\\ pos to pointy
         //-------------------------------------------------
         value2validate2pos(magnit_api.value);
-        drawsPoint(
+        ssF.drawsPoint(
             magnit,
             {
                 cssClass: 'tostroke' + cssClsKey,
@@ -156,7 +212,7 @@
         //----------------------------------------------------------------------------
         magnit_api.move_2_updates               = move_2_updates;
         magnit_api.value2validate2pos           = value2validate2pos;
-        magnit_api.modPos_2_GUI                 = ssF.modPos_2_GUI;
+        magnit_api.modPos_2_GUI                 = modPos_2_GUI;
         //----------------------------------------------------------------------------
         // \\// slider methods api
         //----------------------------------------------------------------------------
@@ -228,5 +284,56 @@
             var sl = rg[slname];
             sl.hideD8Dpoint = haz(rgtools, 'value') === 'on' ? false : true;
         })
+    }
+
+
+    ///==========================================
+    /// inits drag points
+    ///==========================================
+    function inits_tools_sliders(medD8D,) {
+        var toolsSliders = sn('toolsSliders', stdMod, []);
+        toolsSliders.forEach(slname => {
+            createDragger(medD8D, slname,);
+        });
+    };
+
+
+    function createDragger(medD8D, magnitude,) {
+        var pointWrap = rg[magnitude];
+        //:sets dragger handle color
+        pointWrap.spinnerClsId = 'tp-' + magnitude;
+        //todm ... not straight
+        pointWrap.dragDecorColor = pointWrap.svgel.getAttribute('stroke');
+        var argc = {
+            pointWrap,
+            doProcess,
+        };
+        medD8D.pointWrap_2_dragWrap_BSLd8d2PIPE(argc);
+        return;
+
+        function doProcess(
+            //see: **api-doProcessWrap
+            arg
+        ) {
+            var pointWrap = arg.pointWrap;
+            var ach = pointWrap.achieved;
+            switch (arg.down_move_up) {
+                case 'down':
+                     ach.achieved = [pointWrap.pos[0], pointWrap.pos[1]];
+                     break;
+                case 'move':
+                    sDomF.hideBookPicture();
+                    var mscale = sDomF.mediaUnitsPerCssPixel() / sconf.originalMod2inn_scale;
+                    var move_in_model = [ //move in model units
+                            arg.surfMove[0] * mscale,
+                            arg.surfMove[1] * mscale,
+                        ];
+                    pointWrap.move_2_updates(
+                        ach.achieved,
+                        move_in_model,
+                    );
+                    break;
+            }
+        }
     }
 })();
