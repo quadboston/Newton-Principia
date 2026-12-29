@@ -83,7 +83,7 @@
         sconf.TIME_IS_FREE_VARIABLE = true; //vs q is free variable
         sconf.CURVE_REVOLVES = false; //true for cyclic orbit
         sconf.DT_SLIDER_MAX = 1.84;
-        var Q_STEPS = 500;
+        var Q_STEPS = 2000;
         var DATA_GRAPH_STEPS = 500;
         //Scale estimated force curve by actual force max
         sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX = true;
