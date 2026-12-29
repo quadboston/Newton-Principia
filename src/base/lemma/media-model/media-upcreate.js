@@ -24,7 +24,7 @@
         stdMod.media_upcreate___before_basic?.();
 
         updatesSubessay();
-        ssF.toogle_detectablilitySliderPoints4Tools();
+        ssF.updateToolsSliders();
 
         // lines need the media positions of their ends
         eachprop(sconf.pname2point, (pos, pname) => {

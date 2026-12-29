@@ -32,8 +32,7 @@
             ssD.draggerInUse = '';
         };
         rg.B.dragPriority = 100;
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'B',
             acceptPos: (newPos) => {
                 var newPosX = ssD.getUnrotatedParameterX(
@@ -70,8 +69,7 @@
         rg.D.processOwnUpEvent = function () {
             ssD.draggerInUse = '';
         };
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'D',
             acceptPos: (newPos) => {
                 if (rg.B.pos[0] > 0.2) { // so D can't be grabbed when it is under B

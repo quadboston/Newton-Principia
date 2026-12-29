@@ -34,7 +34,7 @@
         // //\\ definitions
         //======================================================
         !haz(sconf, 'diagramPannerDisabled') &&
-                sDomF.creates_diagramPanner_in_rgX8dragWrapGenList();
+                sDomF.addDiagramPanner();
         //------------------------------------------------------------------
         // //\\ rerouts name "media_upcreate_generic"
         //------------------------------------------------------------------
@@ -50,7 +50,7 @@
         // \\// rerouts name "media_upcreate_generic"
         //------------------------------------------------------------------
         stdMod.createsModelFunctions_before___init_model_parameters?.();
-        rgDict__2__dragWrap_gen_list();
+        addPointDraggers();
         //======================================================
         // \\// definitions
         //======================================================
@@ -78,11 +78,10 @@
             stdMod.media_upcreate();
         }
         !sconf.skipGenDragList &&
-            sDomF.createsFW__8__executes_dragWr_gens_list();
+            sDomF.startDragging();
         if (fconf.sappId === 'b1sec1lemma9' ||
             fconf.sappId === 'b1sec1lemma10'
         ) {
-            //c cc( 'calls sDomF.createsFW__8__executes_dragWr_gens_list ' );
             //kvk: there was a set of bugs: stdMod.medD8D is not yet exists,
             //it is possibly created in start-dragging.js,
             //c cc( 'calling by expecting it exists, stdMod.medD8D=', !!stdMod.medD8D );
@@ -100,20 +99,14 @@
 
 
     ///adds plain point dragger if either draggableX, ...Y is defined
-    ///todo bad: dragWrap_gen_list --> rgDict__2__draggers_list
-    function rgDict__2__dragWrap_gen_list() {
+    function addPointDraggers() {
         eachprop(rg, (shape, pname) => {
             var drX = haz(shape, 'draggableX');
             var drY = haz(shape, 'draggableY');
             if (!drX && !drY) return;
-            sDomF.params__2__rgX8dragwrap_gen_list({
-                stdMod,
+            sDomF.addPointDragger({
                 pname,
                 nospinner: haz(shape, 'nospinner'),
-                //todm
-                //orientation : drY&drX ? 'rotate' : ( drX ? 'axis-x' : 'axis-y' ),
-
-                pos: rg.pos, //todo not tested app wide, and why one needs pos?
                 acceptPos: haz(shape, 'acceptPos') || (newPos => {
                     if (drX) {
                         shape.pos[0] = newPos[0];

@@ -20,8 +20,7 @@
         //-------------------------------------------------
         // //\\ dragger L for the rectilinear angle
         //-------------------------------------------------
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             orientation: 'axis-y',
             pname: 'L',
             acceptPos: (newPos) => {
@@ -49,7 +48,7 @@
         //-------------------------------------------------
         // //\\ dragger B
         //-------------------------------------------------
-        sDomF.params__2__rgX8dragwrap_gen_list({
+        sDomF.addPointDragger({
             //ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
             //apparently this is a vitual master parameter of B along x,
             //the parctical position of B obtains by rotation of line AL,
@@ -133,8 +132,7 @@
         ssF.line2abs('AD');
         const original_Dx = rg.D.pos[0];
         const half_AD = rg.AD.abs / 2; // D can move half the width of AD in either dir
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'D',
             acceptPos: (newPos) => {
                 newPos[1] = 0; // y pos doesn't change

@@ -64,11 +64,8 @@
         const oldScale = media_scale.value;
         const newScale = Math.exp(Math.log(oldScale) + logOfRatio);
         //false if the new scale is beyond the limits
-        if (!media_scale.value2validate2pos(newScale)) return;
+        if (!ssF.setToolsSlider(media_scale, newScale)) return;
 
-        media_scale.value = newScale;
-        ssF.setsZoom(newScale);
-        media_scale.modPos_2_GUI();
         panToKeepInPlace(center, newScale / oldScale);
         stdMod.model8media_upcreate();
     }

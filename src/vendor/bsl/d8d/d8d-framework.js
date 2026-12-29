@@ -14,10 +14,10 @@
     ///===========================================================
     /// //\\ inits common framework for the set of  point-draggees
     ///      There can be as many frameworks as one wishes.
-    ///this function is never called outside of createsFW__8__executes_dragWr_gens_list
+    ///this function is never called outside of startDragging
     ///(except pane-divider.js),
     ///
-    ///making start-dragging.js::findDraggee() an effective
+    ///making start-dragging.js::findDragger() an effective
     ///default finder instead of d8d-framework.js::findDraggee_default()
     ///
     ///lemma1,lemma2, possibly have own createDragModel() and finder
@@ -390,9 +390,7 @@
                 if (nonenify === 'nonenify') {
                     decPoint.style.display = 'none';
                 } else if (nonenify === 'block') {
-                    if (!pointWrap.ignore_hideD8Dpoint_for_CSS &&
-                        pointWrap.hideD8Dpoint
-                    ) {
+                    if (pointWrap.hideD8Dpoint) {
                         decPoint.style.display = 'none';
                     } else {
                         decPoint.style.display = 'block';

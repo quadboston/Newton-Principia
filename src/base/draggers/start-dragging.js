@@ -1,127 +1,80 @@
-// This module independently complements similar default module
-// bsl/d8d/d8d-framework.js
-// They have different findDraggee and findDraggee_default
-// functions, for example.
+// Turns on dragging and zooming in the diagram, once per page load.
+// Lemmas 2, 3 and 4 have their own code for this.
 (function () {
-    var {
-        ns, haz, d8dp,
+    const {
+        haz, d8dp,
         fconf,
         ssF, sDomF,
         stdMod,
     } = window.b$l.apptree({
+        sDomFExportList: { startDragging },
     });
-    sDomF.createsFW__8__executes_dragWr_gens_list =
-          createsFW__8__executes_dragWr_gens_list;
     return;
 
 
-    //==========================================
-    // //\\ inits drag model
-    //      createsFW === ? FrameWork
-    //==========================================
-    function createsFW__8__executes_dragWr_gens_list() {
-        ///creates tools for the first time and only once
+    function startDragging() {
+        ssF.createToolsSliders();
+        sDomF.setupZoom(stdMod.svgScene$);
 
-        enableZoom();
-
-        ///****************************************************************
-        /// creates a framework, medD8D,
-        /// to which arbitrary drag8droppers can be attached from different
-        /// lemma modules
-        ///****************************************************************
-        var medD8D = stdMod.medD8D =
-        d8dp.crePointFW_BSLd8d1CHAMBER({
-            findDraggee: findDraggee,
+        stdMod.medD8D = d8dp.crePointFW_BSLd8d1CHAMBER({
+            findDraggee: findDragger,
             dragSurface: stdMod.simScene,
             decPoint_parentClasses: fconf.dragPointDecoratorClasses,
             inn2outparent: sDomF.mediaToCss,
             doCreateDynamicSpinners: true,
         });
-        //vital for appearing of 'grab" right at the launch
+        // the diagram itself can be dragged
         stdMod.simScene.style.cursor = 'grab';
-        //==========================================
-        //: sets drag points
-        //==========================================
-        ///***********************************************************************
-        /// attaches drag8droppers to medD8D
-        stdMod.customDraggers_list.forEach(dcreator => { dcreator(medD8D); });
-        ssF.inits_tools_sliders(medD8D,);
-        ///***********************************************************************
 
-        ///******************************************************
-        /// todm,
-        /// nearly a bug, thickness and wheel scaling are coupled
-        /// unnecessarily
-        ///******************************************************
-        function enableZoom() {
-            ssF.createSliderPlaceholder_media_scale();
-            ssF.createSliderPlaceholder_thickness();
-            sDomF.setupZoom(stdMod.svgScene$);
-        }
-    };
-    //==========================================
-    // \\// inits drag model
-    //==========================================
+        stdMod.draggers.forEach(dragger => {
+            sDomF.attachDragger(stdMod.medD8D, dragger);
+        });
+        bringHandlesToFront();
+    }
+
+    // draws the white circles of draggable points above everything else
+    function bringHandlesToFront() {
+        const svg = document.querySelector('svg.bsl--svgscene');
+        document.querySelectorAll('circle[fill="white"]').forEach(handle => {
+            svg.appendChild(handle);
+        });
+    }
 
 
-    //====================
-    // //\\ finds draggee
-    //      overrides default finder
-    //====================
-    ///Uses:    sDomF.cssToMedia( testPoint );
-    ///
-    ///Returns: point drag Wrap
-    ///         which is closest to testPoint.
-    function findDraggee(point_on_dragSurf, dragWraps) {
-        var pOnS = point_on_dragSurf;
-        //.if distance to pOnS is "outside" of this par.,
-        //.then dragWrap is not "considered" for drag
-        var DRAGGER_TOLERANCE = fconf.DRAGGER_TOLERANCE;
+    // Finds what a drag that starts at cssPos moves. Among the points within
+    // DRAGGER_TOLERANCE, the one with the highest dragPriority wins, then the
+    // closest one. Away from all points, it's the whole diagram.
+    // draggers: the d8d framework's objects; "pointWrap" is the point
+    function findDragger(cssPos, draggers) {
+        const [x, y] = sDomF.cssToMedia(cssPos);
+        let panner = null;
+        let found = null;
+        let foundDistance, foundPriority;
 
-        var closestDragWrap = null;
-        var closestTd = null;
-        //.the bigger is priority, the more "choicable" is the drag Wrap point
-        var closestDragPriority = 0;
-
-        var testMedpos = sDomF.cssToMedia(pOnS);
-        var testMediaX = testMedpos[0];
-        var testMediaY = testMedpos[1];
-
-        var unfoundDragger = null;
-        dragWraps.forEach(function (dragWrap) {
-            var dragPoint   = dragWrap.pointWrap;
-            if (ns.haz(dragPoint, 'unfound')) {
-                unfoundDragger = dragWrap;
+        draggers.forEach(dragger => {
+            const point = dragger.pointWrap;
+            if (haz(point, 'diagramPanner')) {
+                panner = dragger;
                 return;
             }
-            if (haz(dragPoint, 'hideD8Dpoint')) return;
+            if (haz(point, 'hideD8Dpoint')) return;
 
-            var tdX = Math.abs(testMediaX - dragPoint.medpos[0]);
-            var tdY = Math.abs(testMediaY - dragPoint.medpos[1]);
-            var td  = Math.max(tdX, tdY);
+            // the area around a point that catches the mouse is a square
+            const distance = Math.max(
+                Math.abs(x - point.medpos[0]),
+                Math.abs(y - point.medpos[1])
+            );
+            if (distance > fconf.DRAGGER_TOLERANCE) return;
 
-            var distLim = haz(dragPoint, 'DRAGGER_TOLERANCE') || DRAGGER_TOLERANCE;
-            if (td <= distLim) {
-                let dpp = dragPoint.dragPriority;
-                if (!closestDragWrap ||
-                    (
-                        (dpp > closestDragPriority) ||
-                        (dpp === closestDragPriority && closestTd > td)
-                    )
-                ) {
-                    closestDragWrap = dragWrap;
-                    closestTd = td;
-                    closestDragPriority = dragPoint.dragPriority || 0;
-               }
+            const priority = point.dragPriority;
+            if (!found || priority > foundPriority ||
+                (priority === foundPriority && distance < foundDistance)
+            ) {
+                found = dragger;
+                foundDistance = distance;
+                foundPriority = priority || 0;
             }
         });
-        ///used in full model-media area drag ...
-        if (!closestDragWrap && unfoundDragger) {
-            closestDragWrap = unfoundDragger;
-        }
-        return closestDragWrap;
+        return found || panner;
     }
-    //====================
-    // \\// finds draggee
-    //====================
 })();

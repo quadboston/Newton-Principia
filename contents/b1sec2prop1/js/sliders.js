@@ -24,6 +24,8 @@
             maxValue: sconf.initialTimeStep,
             dragsTo: dragsDtTo,
         });
+        // the tools sliders go below them
+        stdMod.ownSlidersCount = 2;
     }
 
     // places the handles and writes the values; called at each drawing
@@ -66,11 +68,10 @@
     // zooms the diagram.
     function createsSlider({ name, topicId, row, maxValue, dragsTo }) {
         const color = sDomF.getFixedColor(topicId);
-        const { start, end } = railEnds(row);
+        const { start, end } = ssF.sliderRailEnds(row);
         const slider = toreg(name)({
             pos: [...start],
             pcolor: color,
-            stdMod,
             railStart: start,
             railLength: end[0] - start[0],
             maxValue,
@@ -98,25 +99,9 @@
             r: 5,
             tpclass: topicId,
         });
-        slider.modPos_2_GUI = ssF.modPos_2_GUI;
 
         createsCaption(slider, topicId, color);
         makesDraggable(slider, dragsTo);
-    }
-
-    // the first row is right below the diagram
-    function railEnds(row) {
-        const startX = -sconf.originX_onPicture +
-            sconf.innerMediaWidth * sconf.SLIDERS_OFFSET_X;
-        const endX = startX + sconf.innerMediaWidth * sconf.SLIDERS_LENGTH_X;
-        const y = sconf.originY_onPicture - sconf.innerMediaHeight +
-            sconf.SLIDERS_LEGEND_HEIGHT + sconf.SLIDERS_OFFSET_Y -
-            row * sconf.GENERIC_SLIDER_HEIGHT_Y;
-        const scale = sconf.inn2mod_scale;
-        return {
-            start: [startX * scale, y * scale],
-            end: [endX * scale, y * scale],
-        };
     }
 
     function createsCaption(slider, topicId, color) {
@@ -148,19 +133,19 @@
             slider.achieved.achieved = slider.value;
         };
         // move: from the start of the drag, in the model's units
-        slider.move_2_updates = move => {
+        slider.processMoveEvent = move => {
             sDomF.hideBookPicture();
             dragsTo(slider.achieved.achieved +
                 move[0] / slider.railLength * slider.maxValue);
         };
-        ssF.rgXSlider__2__dragwrap_gen_list({ rgX: slider, orientation: 'axis-x' });
+        sDomF.addDragger({ point: slider, orientation: 'axis-x' });
     }
 
     function updatesSlider(slider, caption) {
         const { railStart, railLength, value, maxValue } = slider;
         slider.pos = [railStart[0] + value / maxValue * railLength, railStart[1]];
         slider.slCaption = caption;
-        slider.modPos_2_GUI();
+        ssF.drawSlider(slider);
     }
     //==============================================
     // \\// one slider

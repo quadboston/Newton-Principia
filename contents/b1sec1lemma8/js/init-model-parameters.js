@@ -52,8 +52,7 @@
             ssD.draggerInUse = 'B';
         };
         rg.B.dragPriority = 100;
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'B',
             acceptPos: (newPos) => {
                 var new_unrotatedParameterX = newPos[0];
@@ -87,8 +86,7 @@
             ssD.draggerInUse = 'R';
         };
 
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'R',
             acceptPos: (newPos) => {
                 // R cannot be moved right of B on x-axis
@@ -113,8 +111,7 @@
             ssD.draggerInUse = 'D';
         };
 
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'D',
             acceptPos: (newPos) => {
                 let original_Dx = rg.D.originalPos[0];
