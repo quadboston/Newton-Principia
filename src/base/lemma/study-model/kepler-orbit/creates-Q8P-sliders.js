@@ -29,9 +29,9 @@
         /// point Q slider
         rg.Q.acceptPos = newPos => {
             const Pqix = rg.P.qix;
-            const Qqix = stdMod.gets_orbit_closest_point(newPos);
+            const Qqix = findPlaceOnOrbit(newPos);
             if (sconf.TIME_IS_FREE_VARIABLE) {
-                const timeQ = qIndexToOrbit[Qqix].timeAtQ;
+                const timeQ = orbitValueAt(Qqix, 'timeAtQ');
                 const timeP = qIndexToOrbit[Pqix].timeAtQ;
                 let Dt = timeQ - timeP;
                 if (sconf.CURVE_REVOLVES) {
@@ -45,7 +45,7 @@
                     //an angular increment instead (refer to "angleIncrement"
                     //calculation for more).
 
-                    const incrementQ = qIndexToOrbit[Qqix].angleIncrement;
+                    const incrementQ = orbitValueAt(Qqix, 'angleIncrement');
                     const incrementP = qIndexToOrbit[Pqix].angleIncrement;
                     const incrementsBtwQandP = incrementQ - incrementP;
 
@@ -74,7 +74,7 @@
                 //it has room again after being too short for it
                 ssD.DtChosen = ssD.Dt;
             } else {
-                const qQ = qIndexToOrbit[Qqix].q;
+                const qQ = orbitValueAt(Qqix, 'q');
                 const qP = qIndexToOrbit[Pqix].q;
                 let Dq = qQ - qP;
                 if (sconf.CURVE_REVOLVES) {
@@ -101,6 +101,38 @@
         if (rg.Qemphasis) {
             rg.Qemphasis.acceptPos = rg.Q.acceptPos;
         }
+    }
+
+    //Returns the place on the orbit closest to pos, as a fractional index: 7.5
+    //is halfway between points 7 and 8. The orbit is straight between points.
+    function findPlaceOnOrbit(pos) {
+        let closestDistance2 = Infinity;
+        let place = 0;
+        for (let qix = 1; qix < qIndexToOrbit.length; qix++) {
+            const start = qIndexToOrbit[qix-1].posBody;
+            const end = qIndexToOrbit[qix].posBody;
+            const dx = end[0] - start[0];
+            const dy = end[1] - start[1];
+            const x = pos[0] - start[0];
+            const y = pos[1] - start[1];
+            const alongSegment = (x*dx + y*dy) / (dx*dx + dy*dy);
+            const fraction = Math.max(0, Math.min(1, alongSegment));
+            const distance2 = (x - fraction*dx)**2 + (y - fraction*dy)**2;
+            if (distance2 < closestDistance2) {
+                closestDistance2 = distance2;
+                place = qix-1 + fraction;
+            }
+        }
+        return place;
+    }
+
+    //Returns the orbit points' property at a fractional index
+    function orbitValueAt(place, property) {
+        const start = Math.floor(place);
+        const value = qIndexToOrbit[start][property];
+        if (place === start) return value;
+        const nextValue = qIndexToOrbit[start+1][property];
+        return value + (place - start) * (nextValue - value);
     }
 
     //=====================================================================
