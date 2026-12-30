@@ -1,6 +1,6 @@
 (function () {
-    var { sn, haz, fapp, ssD, sapp, amode, stdMod, }
-        = window.b$l.apptree({ setModule, stdModExportList: {
+    var { sn, haz, fapp, ssD, stdMod, }
+        = window.b$l.apptree({ stdModExportList: {
              media_upcreate___before_basic_L2,
         },
     });
@@ -13,13 +13,6 @@
     var guiup   = sn('guiUpdate', gui);
     return;
 
-
-    function setModule() {
-        ///same in meaning to legacy !view.isNewton property
-        sapp.isLite = function () {
-            return amode.aspect === 'video';
-        };
-    }
 
     //======================================
     // //\\ view top-manager

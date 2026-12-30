@@ -15,7 +15,5 @@
             'txt/cohen.txt',
             'txt/video.txt',
         ],
-        //optional additional reference html
-        referencesForAllLemmaEssays: ``,
     }; }
 })();

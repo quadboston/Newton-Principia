@@ -15,12 +15,21 @@
     // Called by app-main.js when the page's files and essays are loaded.
     // The first drawing usually comes later, from wrkwin.laysOutPage.
     function startDiagram() {
+        // page-layout.js replaces the first two, when it fits the diagram to
+        // the window
+        stdMod.bgImgOffset = 0;
+        stdMod.bgImgW = 1000;
+        stdMod.simSceSvg_narrowestAsp =
+            sconf.innerMediaHeight / sconf.innerMediaWidth;
+
         if (!haz(sconf, 'diagramPannerDisabled')) {
             sDomF.addDiagramPanner();
         }
-        // a page may have its own function for drawing
-        stdMod.media_upcreate = haz(stdMod, 'media_upcreate') ||
-                                ssF.media_upcreate_generic;
+        stdMod.media_upcreate = ssF.media_upcreate_generic;
+        stdMod.model8media_upcreate = () => {
+            stdMod.model_upcreate();
+            stdMod.media_upcreate();
+        };
         addPointDraggers();
 
         // keeps some pages from opening scrolled down, without their header

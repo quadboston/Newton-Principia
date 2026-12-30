@@ -2,7 +2,7 @@
 //page and the front page.
 (function () {
     const {
-        ns, $$,
+        ns, $$, nsmethods,
         fapp, sapp, fconf,
         sDomN, html,
         userOptions,
@@ -17,7 +17,7 @@
     //page, hidden until the reader goes to it.
     function createPageFrame() {
         fapp.fappRoot$ = $$.create('div')
-            .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
+            .addClass('bsl-approot appid-' + nsmethods.toCssIdentifier(fconf.sappId))
             .to(document.body);
         fapp.homePage$ = $$.create('div')
             .addClass('bsl-home-pane is-hidden')

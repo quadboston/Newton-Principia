@@ -35,8 +35,6 @@
                 'txt/latin.txt',
                 'txt/cohen.txt',
             ],
-            //optional additional reference html
-            referencesForAllLemmaEssays: '',
         };
     }
 })();

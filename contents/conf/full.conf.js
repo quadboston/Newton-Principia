@@ -30,7 +30,6 @@
         mod2inn_scaleY: 1,
 
         doDisplayPageTopNavigatMenu: true,
-        lemmaHasHomeButton: true,
         homeButtonName: 'Contents',
 
         //:data

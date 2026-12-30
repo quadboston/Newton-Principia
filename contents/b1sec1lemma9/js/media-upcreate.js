@@ -4,14 +4,10 @@
         ssD, ssF,
         stdMod, rg, toreg,
     } = window.b$l.apptree({
-        setModule,
+        stdModExportList: { media_upcreate___part_of_medupcr_basic },
     });
     return;
 
-
-    function setModule() {
-        stdMod.media_upcreate___part_of_medupcr_basic = media_upcreate___part_of_medupcr_basic;
-    }
 
     //=========================================================
     // //\\ updates and creates media

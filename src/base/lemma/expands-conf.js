@@ -42,6 +42,8 @@
             originX_onPicture: originX,
             originY_onPicture: originY,
 
+            // the first scale stays when the reader zooms the diagram
+            originalMod2inn_scale: sconf.mod2inn_scale,
             inn2mod_scale: 1 / sconf.mod2inn_scale,
             // y goes up in the model and down on the screen
             MONITOR_Y_FLIP: -1 * fconf.mod2inn_scaleY,

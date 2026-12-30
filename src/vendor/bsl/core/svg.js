@@ -7,7 +7,7 @@
     const { $$, sn } = ns;
     const mat = sn('mat');
     //functions of the lemma, which are added after this file runs
-    const ssF = sn('ssFunctions', sn('ss', sn('fapp')));
+    const ssF = sn('ssFunctions', sn('fapp'));
     //far outside of the diagram
     const MAX_COORDINATE = 1e13;
 

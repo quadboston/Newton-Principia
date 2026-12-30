@@ -1,22 +1,12 @@
 (function () {
-    var { sn, $$, fapp, ssF, stdMod, }
-        = window.b$l.apptree({ setModule, });
+    var { sn, $$, fapp, stdMod, }
+        = window.b$l.apptree({
+        ssFExportList: { continue_create_8_prepopulate_svg, }, });
     var stdL2   = sn('stdL2', fapp);
     var gui     = sn('gui', stdL2);
     var guicon  = sn('guiConstruct', gui);
+    guicon.constructsCurve8Area = constructsCurve8Area;
     return;
-
-
-    function setModule() {
-        Object.assign(ssF,
-        {
-            continue_create_8_prepopulate_svg,
-        });
-        Object.assign(guicon,
-        {
-            constructsCurve8Area,
-        });
-    }
 
 
     function constructsCurve8Area(dr) {
