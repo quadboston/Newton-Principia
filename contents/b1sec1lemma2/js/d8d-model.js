@@ -82,8 +82,6 @@
             orientation = 'rotate';
         }
 
-        //Always add the arrows that appear when hovering the mouse
-        var nospinner = false;
         var decorator = Update_decPoint(pointWrap)
         var achieved = { x: pointWrap.x, y: pointWrap.y };
 
@@ -92,7 +90,6 @@
             doProcess: doProcess,
             //-------------------------
             achieved: achieved,
-            nospinner: nospinner,
             update_decPoint: decorator,
             orientation: orientation,
         });
@@ -102,18 +99,13 @@
     ///decorates DraggeeHoverer movement
     function Update_decPoint(pointWrap) {
         var pw = pointWrap;
-        return (function (decPoint, dragSurface, pointWrap, nonenify) {
+        return (function (decPoint) {
             if (pw.x || pw.x === 0) {
                 var dompos = sDomF.mediaToCss.call(
                     { medpos: [pw.x, pw.y] }
                 );
                 decPoint.style.left = dompos[0] + 'px';
                 decPoint.style.top = dompos[1] + 'px';
-            }
-
-            //Hide arrows for all the draggers (for when they are created)
-            if (nonenify === 'nonenify') {
-                decPoint.style.display = 'none';
             }
         });
     }

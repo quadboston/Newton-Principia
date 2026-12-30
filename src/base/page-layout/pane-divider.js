@@ -14,8 +14,6 @@
     //It differs from essayFraction during a drag, and while the window is so
     //wide that the essay has its maximum width.
     let baseFraction;
-
-    let dragFramework;
     return;
 
 
@@ -33,12 +31,12 @@
             .to(divider)
             ();
 
-        dragFramework = d8dp.crePointFW_BSLd8d1CHAMBER({
+        const dragFramework = d8dp.crePointFW_BSLd8d1CHAMBER({
             dragSurface: fapp.fappRoot$(),
         });
         dragFramework.pointWrap_2_dragWrap_BSLd8d2PIPE({
             pointWrap: {},
-            update_decPoint: 'update_decPoint_default',
+            nospinner: true,
             doProcess: processesDrag,
             dragHandleDOM: handle,
         });
@@ -85,7 +83,6 @@
         essayFraction = essayWidth / pageWidth;
         if (!isDragged && !isPastMaxWidth) {
             baseFraction = essayFraction;
-            dragFramework.updateAllDecPoints();
         }
         storesDividerPosition();
         return essayWidth;

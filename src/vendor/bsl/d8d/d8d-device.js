@@ -6,13 +6,9 @@
 //                  - submits results to app-processor, d8d_cb_middle2lowest
 //                    which can cancel d8d if returns "forbidden=true" ( see below ).
 //          Copyright (c) 2018-2021 Konstantin Kirillov. License MIT.
-//
-//          file history: /var/www/html/bwork/CANV-SVG-VIDEO-CSS/canvas/
-//                        diagram-editor-vladislav/prj/steps/fios-jan19-35-more/3rd/btb/d8d-device.js
 //***************************************************************************************************
 (function () {
-    var { ns, d8dp, haz, sconf } = window.b$l.apptree({});
-    var eventId = 0;
+    var { d8dp, sconf } = window.b$l.apptree({});
     var mouseMoveCount = 0;
 
 
@@ -21,151 +17,53 @@
     //  this is most basic d8d constructor sitting on the "bottom" of
     //  all d8d constructs of the application,
     ///****************************************************************
-    ns.d8d = d8dp.creFW_BSLd8d1BASE = function (arg) {
-        //------------------------------------------
-        // //\\ input arguments
-        //------------------------------------------
+    d8dp.creFW_BSLd8d1BASE = function ({
         //:application-level-handler
         // see function-call-signature in code below
-        var d8d_cb_middle2lowest  = arg.d8d_cb_middle2lowest;
+        d8d_cb_middle2lowest,
 
-        //:	where to draw:
-        //  final destination of mouse-point-coordinates detection;
-        //		can be a div or media;
-        //      media means canvas, img, or possibly video;
-        //		in general for media, finally detected mouse-point is
-        //		in internal media coordinates;
-        var surface	= arg.surface;
+        //element which gets the events and in which
+        //positions are measured
+        surface,
 
-        //:	to whom to attach events
-        var att = arg.attachee || surface;
-
-        var skipD8D = arg.skipD8D || default_skip;
-
-        var frameworkId = arg.frameworkId; //piggyback id
-
-        var dontStopDownAfteshocks = haz(arg, 'dontStopDownAfteshocks');
-        var dontStopMoveAfteshocks = haz(arg, 'dontStopMoveAfteshocks');
-        var dontStopEndAfteshocks = haz(arg, 'dontStopEndAfteshocks');
-        var doGiveClickEvent = haz(arg, 'doGiveClickEvent');
-
-        //hopes to be useful when dragging narrow scrollbar and
-        //user's hand cannot keep strict direction down
-        var dontCancelAtMouseleave = haz(arg, 'dontCancelAtMouseleave');
-        //------------------------------------------
-        // \\// input arguments
-        //------------------------------------------
-
-
-        //------------------------------------------
-        // //\\ locals
-        //------------------------------------------
+        movesAndFindsHandle, //optional
+    }) {
         //.is a d8d-in-progress-flag ...
         var startPoint	= null;
-        var lastPoint   = null;
-        //------------------------------------------
-        // \\// locals
-        //------------------------------------------
-        !doGiveClickEvent && addEvents();
 
-        let movesAndFindsHandle = haz(arg, 'movesAndFindsHandle');
+        surface.addEventListener('touchstart', doStartDown);
+        surface.addEventListener('mousedown', doStartDown);
         if (movesAndFindsHandle &&  !mouseMoveCount) {
-            att.addEventListener('mousemove', movesAndFindsHandle);
+            surface.addEventListener('mousemove', movesAndFindsHandle);
             mouseMoveCount++;
         }
-        var returned = {
-            removeEvents,
-            //givenClickEvent : doGiveClickEvent && givenClickEvent,
-            givenClickEvent, //feature added: always give option of giving event,
-            eventPos_2_surfacePos,
-        }
-        return returned; //exports d8d-object of this module
-
-
-        //******************************************************************
-        // //\\ passes down-event from application
-        //      instead of "statically" establish event to drag-surface,
-        //      this function used in case of parameter
-        //      "doGiveClickEvent===true",
-        //******************************************************************
-        function givenClickEvent(ev) {
-            doStartDown(ev);
-        }
-        //******************************************************************
-        // \\// passes down-event from application
-        //******************************************************************
-
-
-        //******************************************************************
-        // //\\ d8d-scenario root events
-        //******************************************************************
-        function addEvents() {
-            //  possible Android fix:
-            //  http://stackoverflow.com/questions/5186441/javascript-drag-and-drop-for-touch-devices
-            //. todo: touch must provide event which then tested for
-            //  Ctrl-pressed flag: use different handler
-            att.addEventListener('touchstart', doStartDown);
-            att.addEventListener('mousedown', doStartDown);
-        };
-
-        function removeEvents() {
-            att.removeEventListener('touchstart', doStartDown);
-            att.removeEventListener('mousedown', doStartDown);
-        };
-        //******************************************************************
-        // \\// d8d-scenario root events
-        //******************************************************************
+        return { eventPos_2_surfacePos };
 
 
         //*****************************************
         // //\\ DOWN SUBROUTINES
         //*****************************************
-        // //\\ root d8d handler
-        //========================================
         function doStartDown(ev) {
-            eventId++;
             var forbidden;
-
-            //vital:
-            //ns.d('\ndown: fw' + frameworkId + ' eid' + eventId);
-
             if (skipD8D(ev)) return;
 
             ///touch-down
             if (ev.touches && ev.touches.length === 1) {
-                var event = ev.touches[0];
-
-                //seems wrong: event.preventDefault(); //trying for mobiles
-                forbidden = do_complete_down(event, ev);
+                forbidden = do_complete_down(ev.touches[0]);
                 if (!forbidden) {
-                    !dontStopDownAfteshocks && stopsAftershocks(ev);
-                    att.addEventListener('touchmove',   touchMove);
-                    att.addEventListener('touchend',    touchEnd);
-                    att.addEventListener('touchcancel', touchEnd);
-                    //vital-for-mobile
-                    //ns.d('mob: fw' + frameworkId + ' eid' + eventId + ' owes drag');
-                } else {
-                    //vital-for-mobile
-                    //ns.d('mob: fw' + frameworkId + ' eid' + eventId + ' skips drag');
+                    stopsAftershocks(ev);
+                    surface.addEventListener('touchmove',   touchMove);
+                    surface.addEventListener('touchend',    touchEnd);
+                    surface.addEventListener('touchcancel', touchEnd);
                 }
             ///mouse-down
             } else {
                 forbidden = do_complete_down(ev);
                 if (!forbidden) {
-                    !dontStopDownAfteshocks && stopsAftershocks(ev);
-                    att.addEventListener('mousemove', mouseMove);
-                    att.addEventListener('mouseup',   mouseEnd);
-
-                    if (!dontCancelAtMouseleave) {
-                        //.todm suspicion: this approach seems not reliable ...
-                        // fires right after the mouseDown ...
-                        att.addEventListener('mouseleave',  mouseEnd);
-                    }
-                    //vital
-                    //ns.d('desk: fw' + frameworkId + ' eid' + eventId + ' owes drag');
-                //} else {
-                    //vital
-                    //ns.d('desk: fw' + frameworkId + ' eid' + eventId + ' skips drag');
+                    stopsAftershocks(ev);
+                    surface.addEventListener('mousemove', mouseMove);
+                    surface.addEventListener('mouseup',   mouseEnd);
+                    surface.addEventListener('mouseleave',  mouseEnd);
                 }
             }
             //If media mover is disabled only remove the event listener if not
@@ -177,47 +75,22 @@
             //clicking a dragger.
             if (movesAndFindsHandle && mouseMoveCount && (
                 !sconf.diagramPannerDisabled || !forbidden)) {
-                //c cc( mouseMoveCount + ' removes' );
-                att.removeEventListener('mousemove', movesAndFindsHandle);
+                surface.removeEventListener('mousemove', movesAndFindsHandle);
                 mouseMoveCount--;
             }
         }
-        //========================================
-        // \\// root d8d handler
-        //========================================
 
-
-        //=========================================
-        // //\\ second level of down-handling
-        //=========================================
-        function do_complete_down(childEvent, rootEvent) {
-            //ns.d( 'do_complete_down: started' );
+        function do_complete_down(childEvent) {
             if (startPoint !== null) {
                 return true;
             }
             var point_on_dragSurf = eventPos_2_surfacePos(childEvent);
-
-            if (!point_on_dragSurf) {
-                //vital-for-mobile
-                //ns.d('\nfw' + frameworkId + ' eid' + eventId + ' point is out dsurf');
-                return true;
-            }
-
-            //=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-            var forbidden = d8d_cb_middle2lowest([0, 0], 'down',
-                            point_on_dragSurf, childEvent, [0, 0]);
-            //=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+            var forbidden = d8d_cb_middle2lowest([0, 0], 'down', point_on_dragSurf);
             if (forbidden) {
                 return true;
             }
             startPoint = point_on_dragSurf;
-            //ns.d('\nfw' + frameworkId + ' eid' + eventId + ' startPoint=' +
-            //    JSON.stringify(startPoint)
-            //);
-            lastPoint = point_on_dragSurf;
         }
-        //=========================================
-        // \\// second level of down-handling
         //*****************************************
         // \\// DOWN SUBROUTINES
         //*****************************************
@@ -231,41 +104,15 @@
         }
 
         function mouseMove(childEvent, rootEvent) {
-            eventId++;
-            !dontStopMoveAfteshocks && stopsAftershocks(rootEvent || childEvent);
-            if (!startPoint) {
-                //ns.d('mouseMove: no start point exist');
-                return;
-            }
+            stopsAftershocks(rootEvent || childEvent);
             var surfPoint = eventPos_2_surfacePos(childEvent);
-            if (!surfPoint) {
-                //vital-for-mobile
-                //ns.d('\nmouseMove: media point failed');
-                return;
-            }
-            var moveIncrement = [surfPoint[0]-lastPoint[0], surfPoint[1]-lastPoint[1]];
-            lastPoint = surfPoint;
-            do_complete_move(surfPoint, childEvent, moveIncrement);
-            return false;
-        }
-
-        ///adds move - the "sugar"
-        function do_complete_move(surfPoint, childEvent, moveIncrement) {
+            //total move which begins from down event
             var surfMove = [
                 surfPoint[0] - startPoint[0],
                 surfPoint[1] - startPoint[1]
             ];
-            ///api:
-            d8d_cb_middle2lowest(
-                //todo: do name? it (drag?)SurfaceAccomulatedMove
-                surfMove, //total move which begins from down event
-                'move',
-                surfPoint,
-                childEvent,
-                moveIncrement
-            );
-            return surfMove;
-        };
+            d8d_cb_middle2lowest(surfMove, 'move', surfPoint);
+        }
         //*****************************************
         // \\// MOVE SUBROUTINES
         //*****************************************
@@ -274,36 +121,28 @@
         //*****************************************
         // //\\ END SUBROUTINES
         //*****************************************
-        function touchEnd(rootEvent) {
-            att.removeEventListener('touchmove',   touchMove);
-            att.removeEventListener('touchend',    touchEnd);
-            att.removeEventListener('touchcancel', touchEnd);
-            var childEvent = rootEvent.touches && rootEvent.touches[0];
-            do_complete_end(childEvent, rootEvent);
+        function touchEnd(ev) {
+            surface.removeEventListener('touchmove',   touchMove);
+            surface.removeEventListener('touchend',    touchEnd);
+            surface.removeEventListener('touchcancel', touchEnd);
+            do_complete_end(ev);
         }
 
-
-        function mouseEnd(child8rootEvent) {
-            eventId++;
-            //ns.d( '***eid=' + eventId + ' removing mouse events\n\n' );
-            att.removeEventListener('mousemove', mouseMove);
-            att.removeEventListener('mouseup',  mouseEnd);
-            att.removeEventListener('mouseleave', mouseEnd);
-            do_complete_end(child8rootEvent);
+        function mouseEnd(ev) {
+            surface.removeEventListener('mousemove', mouseMove);
+            surface.removeEventListener('mouseup',  mouseEnd);
+            surface.removeEventListener('mouseleave', mouseEnd);
+            do_complete_end(ev);
             if (movesAndFindsHandle && !mouseMoveCount) {
-                //c cc( mouseMoveCount + ' readds' );
                 mouseMoveCount++;
-                att.addEventListener('mousemove', movesAndFindsHandle);
+                surface.addEventListener('mousemove', movesAndFindsHandle);
             }
         }
 
-        function do_complete_end(childEvent, rootEvent) {
-            if (startPoint) {
-                //todo: dontStopEndAfteshocks is always undefined?
-                !dontStopEndAfteshocks && stopsAftershocks(rootEvent || childEvent);
-                d8d_cb_middle2lowest(null, 'up', null, childEvent);
-                startPoint = null;
-            }
+        function do_complete_end(ev) {
+            stopsAftershocks(ev);
+            d8d_cb_middle2lowest(null, 'up', null);
+            startPoint = null;
         };
         //*****************************************
         // \\// END SUBROUTINES
@@ -313,70 +152,29 @@
         //*****************************************
         // //\\ HELPERS
         //*****************************************
-        // //\\ converts event pos to domelem-css-pos
-        //===========================================
+        ///converts event pos to domelem-css-pos
         function eventPos_2_surfacePos(event) {
-            //https://developer.mozilla.org/en-US/docs/Web/API/Element.getBoundingClientRect
             var box	= surface.getBoundingClientRect();
-            var loc	= [
+            return [
                 Math.round(event.clientX - box.left),
                 Math.round(event.clientY - box.top)
             ];
-            return loc;
         }
-        //===========================================
-        // \\// converts event pos to domelem-css-pos
-        //===========================================
 
-
-        //====================================================================
-        // //\\ protects textarea, form elements ... from dragging
-        //====================================================================
-        //      to preserve ordinary clicks on form elements or other controls
-        //      disables dragging on form and other elements
-        function default_skip(ev) {
+        ///protects textarea, form elements ... from dragging
+        ///to preserve ordinary clicks on form elements or other controls
+        function skipD8D(ev) {
             var tag = ev.target.tagName.toLowerCase();
-            if (
-                    //protects wbd debugger
-                    tag === 'textarea' ||
-                    //protects forms
-                    tag === 'input' || tag === 'select' || tag === 'button'
-                    //protects firmware plugins which use svg
-                    // || tag === 'rect' || tag === 'path'
-            ) {
-                return true;
-            }
+            return tag === 'textarea' || tag === 'input' ||
+                   tag === 'select' || tag === 'button';
         }
-        //====================================================================
-        // \\// protects textarea, form elements ... from dragging
-        //====================================================================
 
-
-        //==============================================================
-        // //\\ Clears sibling events.
-        //      Can be used to prevent the events set in this module to
-        //      to be caught by native or other event-handlers.
-        //==============================================================
+        ///Can be used to prevent the events set in this module to
+        ///to be caught by native or other event-handlers.
         function stopsAftershocks(rootEvent) {
             rootEvent.preventDefault();
-            //very good:
-            //  javascript.info/bubbling-and-capturing
-            //  stackoverflow.com/questions/5299740/stoppropagation-vs-stopimmediatepropagation
-            if (rootEvent.stopImmediatePropagation) {
-                ////missed on Android 2.?.?
-                rootEvent.stopImmediatePropagation(); //IE9+
-            } else if (rootEvent.stopPropagation) {
-                rootEvent.stopPropagation();
-            }
-            /*
-            ns.d( 'fw ' + frameworkId + ' blocked dflt and prop ' +
-                'on coord surf "' + surface.getAttribute( 'class' ) + '",' +
-                'on att "' + att.getAttribute( 'class' ) + '"'
-            );
-            */
+            rootEvent.stopImmediatePropagation();
         }
-        //=========================================
-        // \\// Clears sibling events.
         //*****************************************
         // \\// HELPERS
         //*****************************************

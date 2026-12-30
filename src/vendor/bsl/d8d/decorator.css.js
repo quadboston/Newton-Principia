@@ -3,8 +3,6 @@
 // visibility of spinner is toggled in d8d-framework.js when corresponding
 // svg element is under mouse (look for decPoint.style.display)
 
-//apparently this module was a derivative from
-//  /var/www/html/bwork/vbsl/vendor/bsl/slider/slider-handler.css.js
 (function () {
     var ns     = window.b$l;
     var dpdec  = ns.sn('drag-point-decorator');
@@ -27,10 +25,6 @@
     dm.WIDTH                =  (fconf.DRAG_HANDLE_HALFHOTSPOT || 15) * 2 +
                                 5; //to overlap dragger-search-hot-spot,
     dm.HEIGHT               = dm.WIDTH;
-    dm.DISK_RADIUS          = dm.WIDTH*0.1;
-    dm.DISK_LEFT            = dm.WIDTH*0.5;
-    dm.DISK_TOP             = dm.HEIGHT*0.5;
-    dm.DISK_BORDER_RADIUS   = dm.WIDTH*0.5;
     dm.ARROWS_TOP           = dm.HEIGHT*0.3;
     dm.ARROWS_LEFT          = dm.WIDTH*0.666;
     dm.LEFT_DRAGGEE_LEFT    = dm.ARROWS_LEFT-dm.WIDTH;
@@ -54,7 +48,6 @@
     ///creates spinner own global CSS
     ///applies point specific styles like color, z-index
     function creates_spinnerOwnCss(
-        decorCount_debug,
         //appar. can be point's rgId decapitalized
         spinnerClsId,   //"upward-css-callback"
 
@@ -63,12 +56,8 @@
 
         //appar. can be essayId
         parent_classes,  //"downward-css-callback", optional
-
-        //optional
-        individual_zindex,
     ) {
         //sets up each draggable object, but does not set position here
-        //console.log('spinner: ' + spinnerClsId);
 
         //fixing missed parameters
         individual_color = individual_color || 'grey';
@@ -81,15 +70,7 @@
             ////example: dclacc = .aspect--english
             dclass = dclass ? '.' + dclass : '';
 
-            var zIndex = individual_zindex ?
-                'z-index : ' + individual_zindex + ';\n' :
-                ''
-                ;
             ret += `
-            ${dclass} .${spinnerClsId}.brc-slider-draggee {
-                ${zIndex}
-            }
-
             /*=================================================*/
             /* //\\ applies specified color to spinning arrows */
             /*=================================================*/
@@ -128,13 +109,8 @@
 
             width       : ${ds.WIDTH};
             height      : ${ds.HEIGHT};
-            /* todm HOT_ZONE_ANIM_WIDTH HOT_ZONE_ANIM_HEIGHT */
-            
             z-index     : 1000;
 
-            /* .good for devel.
-            border      : 1px solid red;
-            */
             transform   : translate(-50%, -50%);
         }
 
