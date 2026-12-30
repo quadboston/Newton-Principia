@@ -1,6 +1,6 @@
 (function () {
     var { sn, $$, fapp, sDomN, ssF, stdMod, }
-        = window.b$l.apptree({ ssFExportList: { createsLegend, }, });
+        = window.b$l.apptree({ stdModExportList: { createsLegend, }, });
     var stdL2 = sn('stdL2', fapp);
     var gui         = sn('gui', stdL2);
     var guiup       = sn('guiUpdate', gui);
@@ -87,7 +87,6 @@
 
     ///====================================================================
     /// createsLegend
-    /// Don't mix this with stdMod.createsLegend.
     /// Current function has specific to lemma construction,
     /// events, and updater.
     ///

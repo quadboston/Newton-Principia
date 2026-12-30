@@ -1,104 +1,75 @@
-// For application, creates and exports namespace tree
-// variables ("placeholders") and useful functions.
+// Creates the objects that the app's files share, and apptree, which gives
+// them to a file. A file starts like this:
+//
+//      const { rg, stdMod } = window.b$l.apptree({
+//          stdModExportList: { drawsPath },
+//      });
+//
+// It gets the names it asks for, and shares its function drawsPath with the
+// other files, as stdMod.drawsPath. The names of nstree (see ns-tree.js) can
+// be asked for, too.
 (function () {
-    var nsvars = window.b$l.nstree();
-    var { ns, sn, } = nsvars;
-    ns.apptree      = apptree;
-    var engCssMs    = sn('engCssMs');
-    var fapp        = sn('fapp');
-    var fconf       = sn('fconf', fapp);
+    const names = window.b$l.nstree();
+    const { ns, sn, fapp, sconf } = names;
 
-    //lemma-independent lemma-subapplication (aka lemma-class-functions in Java)
-    //this layer, ss, should be invisible in lemmas, but
-    //this invisibility is not yet done in many praxis sites,
-    var ss          = sn('ss', fapp);   //todm remove ss later
-    var ssF         = sn('ssFunctions', ss);
-    var ssD         = sn('ssData', ss);
+    // functions and data that all pages have
+    const ssF = sn('ssFunctions', fapp);
+    const ssD = sn('ssData', fapp);
 
-    var rgtools     = sn('tools', ssD);
-    var topicColors_repo = sn('fixed-colors', ssD);
-    var topicColors_repo_camel2col = sn('fixed-colors-original-id', ssD);
-    var wrkwin      = sn('wrkwin', ssD); //work window
-    var essays      = sn('essays', ssD);
-    var capture     = sn('capture', ssD);
-    var topicStyles = sn('topicStyles', ssD);
-    var topicLinksByConfig = sn('topicLinksByConfig', ssD);
-    var topicLinks  = sn('topicLinks', ssD, []);
+    // the page: its diagram, its text and what the reader has chosen
+    const sapp = sn('sapp');
+    // functions and data of the diagram; a page can add its own
+    const stdMod = sn('stdMod', sapp);
+    // functions and elements of the page's HTML
+    const sDomF = sn('dfunctions', sapp);
+    const sDomN = sn('dnative', sapp);
+    // the open tab, version and subessay
+    const amode = sapp.mode = { logic_phase: '', aspect: '', subessay: '' };
 
-    //lemma-dependent lemma-subapplication (aka lemma-class-instance functions in Java)
-    var sapp        = sn('sapp');
-    var stdMod      = sn('stdMod', sapp);
-    var sDomF       = sn('dfunctions', sapp);
-    var sDomN       = sn('dnative', sapp);
-    var sData       = sn('sappDat', sapp);
-    var amode       = sapp.mode = {};
+    Object.assign(names, {
+        ssF, ssD, sapp, stdMod, sDomF, sDomN, amode,
+        // other data of the page
+        sData: sn('sappDat', sapp),
 
-    var sconf       = sn('sconf', fconf);
-    var originalPoints = sn('originalPoints', sconf);
+        // the registry of the diagram's points, lines and other objects,
+        // see registry.js
+        rg: sapp.rg,
+        toreg: sapp.toreg,
+        topos: sapp.topos,
 
+        // the text, see load-essays.js
+        essays: sn('essays', ssD),
+        // states of the diagram, see diagram-states.js
+        capture: sn('capture', ssD),
+        // positions in the book's picture, see expands-conf.js
+        originalPoints: sn('originalPoints', sconf),
 
-    //site-wide user options
-    var userOptions = sn('userOptions', fapp);
-    setsEngineDefaults();
-    let ret = null;
+        // colors and links of the topics, see topic-colors.js and
+        // topic-links.js
+        topicColors_repo: sn('fixed-colors', ssD),
+        topicColors_repo_camel2col: sn('fixed-colors-original-id', ssD),
+        topicStyles: sn('topicStyles', ssD),
+        topicLinks: sn('topicLinks', ssD, []),
+        topicLinksByConfig: sn('topicLinksByConfig', ssD),
+
+        // the layout of the window, see page-layout.js
+        wrkwin: sn('wrkwin', ssD),
+        // styles made by code, see dispatch-css.js
+        engCssMs: sn('engCssMs'),
+        // the reader's choices for all pages, see user-options.js
+        userOptions: sn('userOptions', fapp),
+        // tells if the lab's tools are on, see lab-buttons.js
+        rgtools: sn('tools', ssD),
+    });
+    ns.apptree = apptree;
     return;
 
 
-    function setsEngineDefaults() {
-        //these are pre-professorscripts values: at engine level
-        amode.logic_phase = '';
-        amode.aspect = '';
-        amode.subessay = '';
-        //todm: poor? name: to be "amode.stdmod" //study model
-    }
-
-    ///be aware, this function executes multiple times, so any
-    ///"global external" calculations will be done multiple times,
-    function apptree({
-        //optional variables
-        stdModExportList,
-        ssFExportList,   //removes need to import var ssF into calling module
-        sDomFExportList,
-    }) {
-        ssFExportList && Object.assign(ssF, ssFExportList);
-
-        stdModExportList && Object.assign(stdMod, stdModExportList);
-        sDomFExportList && Object.assign(sDomF, sDomFExportList);
-
-        //-------------------------------------------------------------
-        // //\\ output
-        //-------------------------------------------------------------
-        if (ret !== null) return ret;
-        Object.assign(nsvars, {
-            engCssMs,
-            ssF,
-            ssD, topicColors_repo, topicColors_repo_camel2col,
-            originalPoints,
-            rg: sapp.rg,
-            topos: sapp.topos,
-            toreg: sapp.toreg,
-
-            rgtools, wrkwin, essays,
-
-            capture,
-            topicStyles,
-            topicLinksByConfig,
-            topicLinks,
-
-            sapp,
-            amode,
-            sDomN,
-            sDomF,
-            sData,
-
-            userOptions,
-
-            stdMod,
-        });
-        ret = nsvars;
-        //-------------------------------------------------------------
-        // \\// output
-        //-------------------------------------------------------------
-        return ret;
+    // A later file can replace a function by exporting the same name.
+    function apptree({ stdModExportList, ssFExportList, sDomFExportList }) {
+        Object.assign(stdMod, stdModExportList);
+        Object.assign(ssF, ssFExportList);
+        Object.assign(sDomF, sDomFExportList);
+        return names;
     }
 })();
