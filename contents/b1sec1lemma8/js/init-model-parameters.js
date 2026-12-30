@@ -179,17 +179,17 @@
         //=================================================
         // //\\ values for legend
         //=================================================
-        ssF.line2abs('AB');
-        ssF.line2abs('AD'); //adds length as rg.AD.abs
-        ssF.line2abs('AR');
-        ssF.line2abs('RD');
-        ssF.line2abs('RB');
+        ssF.measureLine('AB');
+        ssF.measureLine('AD'); //adds length as rg.AD.abs
+        ssF.measureLine('AR');
+        ssF.measureLine('RD');
+        ssF.measureLine('RB');
 
-        ssF.line2abs('Ab');
-        ssF.line2abs('A,d'); //Ad
-        ssF.line2abs('A,r'); // Ar
-        ssF.line2abs('r,d'); // rd
-        ssF.line2abs('r,b'); // rb
+        ssF.measureLine('Ab');
+        ssF.measureLine('A,d'); //Ad
+        ssF.measureLine('A,r'); // Ar
+        ssF.measureLine('r,d'); // rd
+        ssF.measureLine('r,b'); // rb
 
         rg.RAB = { area: getTriangleArea('AB', 'AR', 'RB') };
         rg.RAD = { area: getTriangleArea('AD', 'AR', 'RD') };

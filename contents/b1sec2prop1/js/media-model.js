@@ -7,7 +7,7 @@
         stdModExportList: {
             media_upcreate___before_basic,
             media_upcreate___after_basic,
-            subessayLaunch_definedInLemma_after_model_upcreate,
+            afterSubessayOpens,
         },
     });
     let isOrdered = false;
@@ -63,7 +63,7 @@
 
     // Each tab and corollary starts with the book's diagram, if that is turned
     // on. After the reader has moved something, the two no longer match.
-    function subessayLaunch_definedInLemma_after_model_upcreate() {
+    function afterSubessayOpens() {
         if (!stdMod.bookPicture.hasImage) return;
         if (rg.isMovedByReader) {
             sDomF.hideBookPicture();

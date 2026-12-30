@@ -1,118 +1,72 @@
+// Starts the diagram when the page loads.
 (function () {
     const {
         ns, haz, eachprop,
-        sapp, sconf, fconf, ssF, sDomF, sDomN,
+        sconf, fconf, ssF, sDomF, sDomN,
         stdMod, rg,
     } = window.b$l.apptree({
-        setModule
+        ssFExportList: {
+            startDiagram,
+        },
     });
     return;
 
 
-    ///************************************************
-    /// this module provides common subroutines
-    ///      sapp.init_sapp
-    ///      sapp.finish_sapp_UI
-    /// for case they will be not provided by
-    /// lemma-specific modules
-    /// which override common subroutines
-    ///************************************************
-    function setModule() {
-        sapp.init_sapp = init_sapp;
-        sapp.finish_sapp_UI = finish_sapp_UI;
-    }
-
-    ///*********************************************************
-    /// this is a default init_supp
-    /// it is overridden by lemmas-init_sup if lemma supplies it
-    ///*********************************************************
-    /// inits model, media, dragges, and sliders
-    /// makes loop via study-s ubmodels,
-    ///=========================================================
-    function init_sapp() {
-        //======================================================
-        // //\\ definitions
-        //======================================================
-        !haz(sconf, 'diagramPannerDisabled') &&
-                sDomF.addDiagramPanner();
-        //------------------------------------------------------------------
-        // //\\ rerouts name "media_upcreate_generic"
-        //------------------------------------------------------------------
-        //      to           "media_upcreate"
-        //      todm patch
-        //makes importan choice:
-        //      media_upcreate          -       for non-standard, past lemmas
-        //      media_upcreate_generic    -     for modern, half-automated lemmas
+    // Called by app-main.js when the page's files and essays are loaded.
+    // The first drawing usually comes later, from wrkwin.laysOutPage.
+    function startDiagram() {
+        if (!haz(sconf, 'diagramPannerDisabled')) {
+            sDomF.addDiagramPanner();
+        }
+        // a page may have its own function for drawing
         stdMod.media_upcreate = haz(stdMod, 'media_upcreate') ||
                                 ssF.media_upcreate_generic;
-        //------------------------------------------------------------------
-        // \\// rerouts name "media_upcreate_generic"
-        //------------------------------------------------------------------
         addPointDraggers();
-        //======================================================
-        // \\// definitions
-        //======================================================
 
-
-        //==============================================================
-        // //\\ shifted-landing-frames-fix-patch
-        //==============================================================
-        //todm
-        //apparently, severe, possibly year old bug of corrupt
-        //scroll/or/missed header/or unknown origin
-        //this is a partial fix: (full for Chrome, partial for FF)
+        // keeps some pages from opening scrolled down, without their header
         sDomN.currentPageButton$.attr('tabindex', '0');
-        //==============================================================
-        // \\// shifted-landing-frames-fix-patch
-        //==============================================================
-
 
         stdMod.init_model_parameters();
-
-        ssF.in_subessay_launch____amode2lemma();
-
-        !sconf.skipGenDragList &&
+        ssF.prepareSubessay();
+        if (!sconf.skipGenDragList) {
             sDomF.startDragging();
-        if (fconf.sappId === 'b1sec1lemma9' ||
-            fconf.sappId === 'b1sec1lemma10'
-        ) {
-            //kvk: there was a set of bugs: stdMod.medD8D is not yet exists,
-            //it is possibly created in start-dragging.js,
-            //this is an overengineering:
+        }
+        if (fconf.sappId === 'b1sec1lemma9' || fconf.sappId === 'b1sec1lemma10') {
+            // these two add their own draggers, to shapes already drawn
             stdMod.media_upcreate();
-            stdMod.initDragModel(stdMod.medD8D)
+            stdMod.initDragModel(stdMod.medD8D);
         }
 
+        // while the reader drags, draws at most every 20 ms
         stdMod.model8media_upcreate = ns.throttle(stdMod.model8media_upcreate, 20);
+        ssF.mediaModelInitialized = true;
     }
 
 
-    ///adds plain point dragger if either draggableX, ...Y is defined
+    // Makes the points draggable which have draggableX or draggableY.
+    // A page can limit where a point goes with rg[pname].acceptPos.
     function addPointDraggers() {
-        eachprop(rg, (shape, pname) => {
-            var drX = haz(shape, 'draggableX');
-            var drY = haz(shape, 'draggableY');
-            if (!drX && !drY) return;
+        eachprop(rg, (point, pname) => {
+            const draggableX = haz(point, 'draggableX');
+            const draggableY = haz(point, 'draggableY');
+            if (!draggableX && !draggableY) return;
             sDomF.addPointDragger({
                 pname,
-                acceptPos: haz(shape, 'acceptPos') || (newPos => {
-                    if (drX) {
-                        shape.pos[0] = newPos[0];
+                acceptPos: haz(point, 'acceptPos') || (newPos => {
+                    // newPos keeps the coordinate which can't be dragged
+                    if (draggableX) {
+                        point.pos[0] = newPos[0];
                     } else {
-                        newPos[0] = shape.pos[0]; //blocks movement
+                        newPos[0] = point.pos[0];
                     }
-                    if (drY) {
-                        shape.pos[1] = newPos[1];
+                    if (draggableY) {
+                        point.pos[1] = newPos[1];
                     } else {
-                        newPos[1] = shape.pos[1]; //blocks movement
+                        newPos[1] = point.pos[1];
                     }
                     return true;
                 }),
             });
         });
-    }
-
-    function finish_sapp_UI() {
-        ssF.mediaModelInitialized = true;
     }
 })();

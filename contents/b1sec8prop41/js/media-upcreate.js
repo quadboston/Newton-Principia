@@ -107,7 +107,7 @@
         //=============================================================
         //vital: enables curve move when dragging an entire diagram,
         //       othewise, pivots and curve are non-synched,
-        rg['approximated-curve'].poly2svg({});
+        rg['approximated-curve'].draw();
         //=============================================================
         // \\// draws curves
         //=============================================================

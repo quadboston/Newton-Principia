@@ -23,7 +23,7 @@
                 nspaste(cp.rgX.pos, ini[ix].rgX.pos);
             });
             //sets and paints initial orbit
-            stdMod.pointsArr_2_singleDividedDifferences();
+            stdMod.buildForceCurve();
         }
         var op        = sconf.orbitParameters;
         op.angleOmega = op.angleOmega_initial;

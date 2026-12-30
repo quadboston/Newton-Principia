@@ -7,7 +7,7 @@ diagram-states.js	puts the diagram in the state for a tab, a corollary, or a lin
 
 media-model/		draws points, lines, polygons, angles, curves and legends, as SVG
 study-model/		calculates a motion that several pages share, such as Kepler's
-lib/			the force graph, and measuring lines and curves
+lib/			the force graph, and measuring lines
 
 Calculations for one page only are in that page's own directory,
 in contents/[page]/js.

@@ -21,7 +21,7 @@
 
 
     //called from page's init-model-parameters.js
-    //analogy of pointsArr_2_singleDividedDifferences() (P41)
+    //analogy of buildForceCurve() (P41)
     function creates_orbitRack(vop) {
         //console.log('creates_orbitRack');
 

@@ -1,166 +1,198 @@
-//expands sconf.js into rg, topicColors_repo and
-//"unifies" and normalizes them,
+// Turns the page's settings, sconf.js, into the registered points and lines
+// of the diagram, rg[name], and into the colors of the topics.
 (function () {
     const {
         sn, haz, has, eachprop,
-        rg, fconf, sf, ssF, sDomF, topicColors_repo,
-        topicColors_repo_camel2col,
-        toreg,
-    } = window.b$l.apptree({ ssFExportList: { doExpandConfig } });
+        rg, fconf, sconf, ssF, sDomF, toreg,
+        topicColors_repo, topicColors_repo_camel2col,
+    } = window.b$l.apptree({ ssFExportList: { expandConfig } });
+
+    // for a picture of 1000 pixels
     const LETTER_ROTATION_RADIUS_PER_1000 = 30;
+    // from the start of a letter's baseline to its center
     const LETTER_CENTER_X_PER_FONT_SIZE = 0.2;
     const LETTER_CENTER_Y_PER_FONT_SIZE = 0.3;
     return;
 
 
-function doExpandConfig() {
-    var {
-        topicColors_elected,
-        originalPoints,
+    // called by app-main.js after the page's own init_conf
+    function expandConfig() {
+        setScales();
+        // later colors replace earlier ones of the same name
+        registerTopicColors();
+        expandPoints();
+        expandLines();
 
-        //required, part of sf api,
-        //done in picture-system y-coord:
-        //(pic.bottom-y=+picHeight)
-        modorInPicX,
-        modorInPicY,
+        // the thickness of highlighted and other lines
+        sn('hover_width', sconf, Math.max(1, sconf.default_tp_stroke_width));
+        sn('nonhover_width', sconf, Math.max(1, sconf.hover_width / 2));
+    }
 
-        //the same as above, but depricated:
-        originX_onPicture,
-        originY_onPicture,
 
-        pictureWidth,
-        pictureHeight,
+    // Sets the values which coordinates.js uses to convert positions.
+    function setScales() {
+        // The place of the model's origin in the book's picture, in pixels.
+        // It has two names: modorInPic changes when the reader moves the
+        // diagram, and origin_onPicture stays.
+        const originX = sconf.modorInPicX ?? sconf.originX_onPicture;
+        const originY = sconf.modorInPicY ?? sconf.originY_onPicture;
+        Object.assign(sconf, {
+            modorInPicX: originX,
+            modorInPicY: originY,
+            originX_onPicture: originX,
+            originY_onPicture: originY,
 
-        mod2inn_scale,
-    } = sf;
-    //secures omitted settings
-    originX_onPicture = typeof modorInPicX === 'undefined' ?
-                        originX_onPicture : modorInPicX;
-    originY_onPicture = typeof modorInPicY === 'undefined' ?
-                        originY_onPicture : modorInPicY;
+            inn2mod_scale: 1 / sconf.mod2inn_scale,
+            // y goes up in the model and down on the screen
+            MONITOR_Y_FLIP: -1 * fconf.mod2inn_scaleY,
 
-    modorInPicX = originX_onPicture;
-    modorInPicY = originY_onPicture;
-
-    //todo: this thing also gets more members from "dragger engine": poor job,
-    var pname2point = sn('pname2point', sf);
-
-    //----------------------------------
-    // //\\ MONITOR Y FLIP
-    //----------------------------------
-    //  application coordinate Y
-    //  -1 if it goes in opposite-to-screen
-    //      direction starting from
-    //      centerY_onPicture
-    //  1  codirectional with the screen
-    //     which means from screen-top to
-    //      screen bottom
-    var MONITOR_Y_FLIP = -1 * fconf.mod2inn_scaleY;
-    //----------------------------------
-    // \\// MONITOR Y FLIP
-    //----------------------------------
-
-    //---------------------------------------------------------------------------
-    // //\\ derives initial model parameters from picture's points
-    //---------------------------------------------------------------------------
-    var inn2mod_scale = 1/mod2inn_scale;
-
-    ///adds point's color from topicColors_elected if missed
-    eachprop(originalPoints, (point, pname) => {
-        point.pcolor = haz(point, 'pcolor') || topicColors_elected[pname];
-    });
-
-    ///it is vital to set these pars now ...
-    ///they are used in function calls a little below this block ...
-    Object.assign(sf, {
-        //----------------------------------
-        // //\\ model-view parameters
-        //----------------------------------
-        MONITOR_Y_FLIP,
-
-        inn2mod_scale,
-
-        //do use:
-        modorInPicX,
-        modorInPicY,
-        //.......................................
-        //do rid:
-        //todm: too long to fix everywhere ...
-        originX_onPicture: modorInPicX,
-        originY_onPicture: modorInPicY,
-        //.......................................
-
-        // **api innerMediaHeight
-        innerMediaHeight: pictureHeight + sf.SLIDERS_LEGEND_HEIGHT,
-        innerMediaWidth: pictureWidth,
-        //----------------------------------
-        // \\// model-view parameters
-        //----------------------------------
-    });
-
-    var estimatedPictureSize = Math.max(
-        pictureWidth,
-        pictureHeight,
-    );
-    var estimatesSizeScale = estimatedPictureSize/1000;
-
-    var factor = MONITOR_Y_FLIP * inn2mod_scale;
-    (function () {
-        ///--------------------------------------------------
-        ///equalizes repo and elected and makes place in rg
-        ///--------------------------------------------------
-        Object.keys(topicColors_elected).forEach(camelId => {
-        toreg(camelId)('pname', camelId);
-            var lowId = sDomF.toCssIdentifier(camelId);
-            let tr = topicColors_repo[lowId] = topicColors_elected[camelId];
-            topicColors_repo_camel2col[camelId] = tr;
+            innerMediaWidth: sconf.pictureWidth,
+            innerMediaHeight: sconf.pictureHeight + sconf.SLIDERS_LEGEND_HEIGHT,
         });
+    }
 
-        //--------------------------------------------------
-        // //\\ expands originalPoints placeholders
-        //--------------------------------------------------
-        eachprop(originalPoints, (op, pname) => {
-            if (Array.isArray(op)) {
-                ////handles array of originalPoints
+    // Letters are larger in a larger picture.
+    function pictureSizePer1000() {
+        return Math.max(sconf.pictureWidth, sconf.pictureHeight) / 1000;
+    }
 
-                //prepares 3 properties for batch assignment
-                var doPaintPname = has(op, 'doPaintPname') ?
-                                    op.doPaintPname : true;
-                var draggableX   = haz(op, 'draggableX');
-                var draggableY   = haz(op, 'draggableY');
 
-                op.forEach((opInArr, inIx) => {
-                    opInArr.draggableX = has(opInArr, 'draggableX') ?
-                                            opInArr.draggableX : draggableX;
-                    opInArr.draggableY = has(opInArr, 'draggableY') ?
-                                            opInArr.draggableY : draggableY;
-                    opInArr.doPaintPname = has(opInArr, 'doPaintPname') ?
-                                            opInArr.doPaintPname : doPaintPname;
-                    expandsOrPoint(opInArr, pname + '-' + inIx);
+    //==============================================
+    // //\\ colors
+    //==============================================
+    function registerTopicColors() {
+        eachprop(sconf.topicColors_elected, (color, name) => {
+            toreg(name)('pname', name);
+            registerTopicColor(name, color);
+        });
+    }
+
+    function registerTopicColor(name, color) {
+        topicColors_repo[sDomF.toCssIdentifier(name)] = color;
+        topicColors_repo_camel2col[name] = color;
+    }
+
+    // Without a color of its own, the shape gets the color of the topic with
+    // its name.
+    function setColor(shape, name, color) {
+        if (color === undefined) {
+            shape.pcolor = sDomF.getFixedColor(name);
+        } else {
+            registerTopicColor(name, color);
+            shape.pcolor = sDomF.getFixedColor(color);
+        }
+    }
+    //==============================================
+    // \\// colors
+    //==============================================
+
+
+    // A class like "subessay--goal" shows the shape in that subessay, tab or
+    // version. "hidee" hides it in the others, see essay-html.js.
+    function addHidee(cssClass) {
+        return cssClass.indexOf('--') > 0 ? cssClass + ' hidee' : cssClass;
+    }
+
+
+    //==============================================
+    // //\\ points
+    //==============================================
+    // An entry of originalPoints is a point, or an array of points which are
+    // registered as name-0, name-1, ... Settings of the array itself are for
+    // the points without their own.
+    function expandPoints() {
+        sn('pname2point', sconf);
+        eachprop(sconf.originalPoints, (conf, name) => {
+            conf.pcolor = haz(conf, 'pcolor') || sconf.topicColors_elected[name];
+            if (Array.isArray(conf)) {
+                conf.forEach((pointConf, ix) => {
+                    ['draggableX', 'draggableY', 'doPaintPname'].forEach(setting => {
+                        pointConf[setting] =
+                            haz(pointConf, setting) ?? haz(conf, setting);
+                    });
+                    expandPoint(pointConf, `${name}-${ix}`);
                 });
             } else {
-                ////handles single originalPoint
-                expandsOrPoint(op, pname);
+                expandPoint(conf, name);
             }
         });
-        //--------------------------------------------------
-        // \\// expands originalPoints placeholders
-        //--------------------------------------------------
+    }
 
-        //----------------------------------
-        // //\\ expands lines placeholders
-        //----------------------------------
-        const lines = {};
-        sf.linesArray.forEach((lineConf) => {
-            var lname = Object.keys(lineConf)[0];
-            lines[lname] = lineConf[lname];
-        });
+    function expandPoint(conf, name) {
+        const point = ssF.registersPoint({ pname: name, pos: modelPosition(conf) });
+        conf.rgX = point;
 
-        ///apparently non-unified with shapes-points, points have more properties
-        eachprop(lines, (gshape, pname) => {
-            let rgX = sn(pname, rg);
-            rgX.pname = pname;
-            [
+        // some pages have set these in rg already
+        sn('draggableX', point, haz(conf, 'draggableX') ?? false);
+        sn('draggableY', point, haz(conf, 'draggableY') ?? false);
+
+        if (has(conf, 'cssClass')) {
+            conf.cssClass = addHidee(conf.cssClass);
+            point.classmark = conf.cssClass;
+        }
+        setColor(point, name, haz(conf, 'pcolor'));
+        setLetter(point, conf);
+
+        point.undisplay = false;
+        copySettings(point, conf, [
+            'hideD8Dpoint',
+            'undisplayAlways',
+            'displayAlways',
+            'showsWhileLettersHidden',
+            'initialR', // radius of the point's circle
+            'unscalable',
+        ]);
+        point.caption = haz(conf, 'caption');
+        point.conditionalDrag = haz(conf, 'conditionalDrag');
+        point.style = haz(conf, 'style');
+    }
+
+    // conf.pos is in pixels of the book's picture
+    function modelPosition(conf) {
+        const pos = haz(conf, 'pos');
+        if (!pos) return [0, 0];
+        const scale = sconf.inn2mod_scale;
+        return [
+            (pos[0] - sconf.originX_onPicture) * scale,
+            (pos[1] - sconf.originY_onPicture) * (sconf.MONITOR_Y_FLIP * scale),
+        ];
+    }
+
+    // The letter is placed by letterShift, or else at letterAngle, in degrees,
+    // on a circle with the radius letterRotRadius around the point.
+    function setLetter(point, conf) {
+        const sizeScale = pictureSizePer1000();
+        const fontSize = sizeScale *
+            (haz(conf, 'fontSize') ?? fconf.LETTER_FONT_SIZE_PER_1000);
+        let shift = haz(conf, 'letterShift');
+        if (!shift) {
+            const radius = sizeScale *
+                (haz(conf, 'letterRotRadius') ?? LETTER_ROTATION_RADIUS_PER_1000);
+            const angle = (haz(conf, 'letterAngle') ?? 0) / 180 * Math.PI;
+            shift = [
+                radius * Math.cos(angle) - fontSize * LETTER_CENTER_X_PER_FONT_SIZE,
+                radius * Math.sin(angle) - fontSize * LETTER_CENTER_Y_PER_FONT_SIZE,
+            ];
+        }
+        point.doPaintPname = haz(conf, 'doPaintPname') ?? true;
+        point.fontSize = fontSize;
+        point.letterOffsetX = shift[0];
+        point.letterOffsetY = -shift[1]; // y goes down on the screen
+    }
+    //==============================================
+    // \\// points
+    //==============================================
+
+
+    // Each item of linesArray has one line, { name: settings }. lines.js reads
+    // some of the settings directly from there.
+    function expandLines() {
+        const fontSize = pictureSizePer1000() * fconf.LETTER_FONT_SIZE_PER_1000;
+        eachprop(Object.assign({}, ...sconf.linesArray), (conf, name) => {
+            const line = sn(name, rg);
+            line.pname = name;
+            line.fontSize = fontSize;
+            copySettings(line, conf, [
                 'caption',
                 'captionShiftNorm',
                 'undisplay',
@@ -169,146 +201,22 @@ function doExpandConfig() {
                 'tipFill',
                 'pivotNames',
                 'stroke-width',
-            ].forEach(propname => {
-                has(gshape, propname) && (rgX[propname] = gshape[propname]);
-            });
-
-            //drawsConfiguredLine() passes these settings to drawsLine(), too;
-            //pcolor is converted to a css color here
-            if (has(gshape, 'pcolor')) {
-                var tk = sDomF.toCssIdentifier(pname);
-                //concat() separates generic color-arrays from
-                let fc = topicColors_repo[tk] = gshape.pcolor.concat();
-                topicColors_repo_camel2col[pname] = fc;
-                rgX.pcolor = sDomF.getFixedColor(gshape.pcolor);
-            } else {
-                rgX.pcolor = sDomF.getFixedColor(pname);
+            ]);
+            // several lines may share one array in the settings
+            setColor(line, name, haz(conf, 'pcolor')?.concat());
+            if (haz(conf, 'cssClass')) {
+                conf.cssClass = addHidee(conf.cssClass);
             }
-
-            let gclass = haz(gshape, 'cssClass');
-            if (gclass) {
-                if (gclass.indexOf('--') > 0) {
-                    gclass += ' hidee';
-                    gshape.cssClass = gclass;
-                }
-            }
-            rgX.cssClass = gclass;
-            rgX.fontSize    = estimatesSizeScale * fconf.LETTER_FONT_SIZE_PER_1000;
-            //---------------------------------------------------------
-            // \\// transfers properties from line-options to rg-lines:
-            //---------------------------------------------------------
+            line.cssClass = haz(conf, 'cssClass');
         });
-        //----------------------------------
-        // \\// expands lines placeholders
-        //----------------------------------
-        return;
+    }
 
-        ///rg becomes normalized expansion of originalPoints
-        function expandsOrPoint(op, pname) {
-            //todo ... non-readable: it tranfers properties from
-            //??original points to here,
-            //      this must be clearly written in code,
-            var pictureP    = haz(op, 'pos');  //=media pos
-
-            //at the moment for missing flag, doPaintPname === true,
-
-            var doPaintPname = has(op, 'doPaintPname') ?
-                                op.doPaintPname : true;
-            var draggableX = has(op, 'draggableX') ? op.draggableX : false;
-            var draggableY = has(op, 'draggableY') ? op.draggableY : false;
-
-            var pos = pname2point[pname] = !pictureP ?
-                [0, 0] :
-                [(pictureP[0] - originX_onPicture) * inn2mod_scale,
-                    (pictureP[1] - originY_onPicture) * factor,
-                ];
-            //creates rgX or reuses existing one
-            var rgX = op.rgX = ssF.registersPoint({ pname, pos });
-
-            //in some weird lemmas, rgX.draggableX is defined
-            //in sf.js, don't erase it:
-            sn('draggableX', rgX, draggableX);
-            sn('draggableY', rgX, draggableY);
-
-            if (has(op, 'cssClass')) {
-                let opclass = op.cssClass;
-                if (opclass.indexOf('--') > 0) {
-                    opclass += ' hidee';
-                    op.cssClass = opclass;
-                }
-                rgX.classmark = opclass;
+    // copies the settings that the page gives
+    function copySettings(shape, conf, names) {
+        names.forEach(name => {
+            if (has(conf, name)) {
+                shape[name] = conf[name];
             }
-            rgX.doPaintPname = doPaintPname;
-
-            if (has(op, 'pcolor')) {
-                var tk = sDomF.toCssIdentifier(pname);
-                let fc = topicColors_repo[tk] = op.pcolor; //low
-                topicColors_repo_camel2col[pname] = fc;       //camel
-                rgX.pcolor = sDomF.getFixedColor(op.pcolor);
-            } else {
-                rgX.pcolor = sDomF.getFixedColor(pname);
-            }
-            rgX.undisplay = false;
-
-            //todm ... make it a stand-alone function to facilitate
-            //         dynamic points creation ... to avoid extra declaration
-            //----------------------------------------------------------
-            // //\\ sets up point letters
-            //----------------------------------------------------------
-            var letterOffset    = estimatesSizeScale * (
-                has(op, 'letterRotRadius') ?
-                op.letterRotRadius :
-                LETTER_ROTATION_RADIUS_PER_1000);
-            var fontSize        = estimatesSizeScale * (
-                has(op, 'fontSize') ?
-                   op.fontSize :
-                   fconf.LETTER_FONT_SIZE_PER_1000);
-            var letterShift     = haz(op, 'letterShift');
-            if (letterShift) {
-                rgX.letterOffsetX = letterShift[0];
-                rgX.letterOffsetY = letterShift[1];
-            } else {
-                var letterAngle     = has(op, 'letterAngle') ?
-                                        op.letterAngle : 0;
-                var rad             = letterAngle / 180 * Math.PI;
-                rgX.letterOffsetX   = letterOffset * Math.cos(rad) -
-                                        fontSize*LETTER_CENTER_X_PER_FONT_SIZE;
-                rgX.letterOffsetY   = letterOffset * Math.sin(rad) -
-                                        fontSize*LETTER_CENTER_Y_PER_FONT_SIZE;
-            }
-            rgX.letterOffsetY   *= -1; //for screen y-direction
-
-            rgX.fontSize = fontSize;
-            //----------------------------------------------------------
-            // \\// sets up point letters
-            //----------------------------------------------------------
-            [
-                'hideD8Dpoint',
-                'undisplayAlways',
-                'displayAlways',
-                'showsWhileLettersHidden',
-                //radius of the point's circle
-                'initialR',
-                'unscalable',
-            ].forEach(propname => {
-                has(op, propname) && (rgX[propname] = op[propname]);
-            });
-            [
-                'caption',
-                'conditionalDrag',
-                'style',
-            ].forEach(propname => {
-                rgX[propname] = haz(op, propname);
-            });
-        }
-    })();
-    //---------------------------------------------------------------------------
-    // \\// derives initial model parameters from picture's points
-    //---------------------------------------------------------------------------
-
-    sn('hover_width', sf,
-        Math.max(1,  sf.default_tp_stroke_width));
-    sn('nonhover_width', sf,
-        Math.max(1,  sf.hover_width/2));
-}
+        });
+    }
 })();

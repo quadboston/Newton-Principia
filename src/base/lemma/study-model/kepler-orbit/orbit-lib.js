@@ -10,7 +10,7 @@
 
 
     ///analogy of function
-    ///pointsArr_2_singleDividedDifferences()
+    ///buildForceCurve()
     function creates_createOrUpdateOrbit() {
         var polylineSvg;
         var polylineSvgMirrored;

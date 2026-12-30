@@ -2,7 +2,7 @@
 // corollaries of Proposition 1 bring up.
 (function () {
     const {
-        nspaste, capture, sconf,
+        nspaste, capture, sconf, ssD,
     } = window.b$l.apptree({ ssFExportList: { setsProp1CapturedStates } });
     return;
 
@@ -56,36 +56,41 @@
                 DF: { showsFrom: 21, showsUntil: Infinity },
                 EW: { showsFrom: 21, showsUntil: Infinity },
             },
-
-            // What to do when a tab or a corollary opens: each entry has a
-            // condition, which diagram-states.js evaluates as code,
-            // values to copy to rg and the state to bring up. If several
-            // conditions are true, the last state counts.
-            __amode2rgstate: [
-                ['true', {
-                    rg: {
-                        AC: hidden, BU: hidden, DF: hidden, EW: hidden,
-                        P: hidden, T: hidden, SP: hidden, TP: hidden,
-                        Z: { showsUntil: -1 },
-                        ABCV: { showsUntil: -1 },
-                        DEFZ: { showsUntil: -1 },
-                    },
-                }],
-                ["subessay === 'cor-2' || subessay === 'cor-3' || subessay === 'cor-4'", {
-                    rg: {
-                        Z: { showsUntil: Infinity },
-                        ABCV: { showsUntil: Infinity },
-                        DEFZ: { showsUntil: Infinity },
-                    },
-                }],
-                ["logic_phase === 'proof'", { captured: '1-0' }],
-                ["logic_phase !== 'proof'", { captured: 'initial-state' }],
-                ["subessay === 'cor-1'", { captured: 'corollary-1' }],
-                ["subessay === 'cor-2'", { captured: 'corollary-2' }],
-                ["subessay === 'cor-3'", { captured: 'corollary-3' }],
-                ["subessay === 'cor-4'", { captured: 'corollary-4' }],
-            ],
         });
+
+        // what to do when a tab or a corollary opens, see diagram-states.js
+        ssD.tabStates = [
+            {
+                when: () => true,
+                rg: {
+                    AC: hidden, BU: hidden, DF: hidden, EW: hidden,
+                    P: hidden, T: hidden, SP: hidden, TP: hidden,
+                    Z: { showsUntil: -1 },
+                    ABCV: { showsUntil: -1 },
+                    DEFZ: { showsUntil: -1 },
+                },
+            },
+            {
+                when: ({ subessay }) => ['cor-2', 'cor-3', 'cor-4'].includes(subessay),
+                rg: {
+                    Z: { showsUntil: Infinity },
+                    ABCV: { showsUntil: Infinity },
+                    DEFZ: { showsUntil: Infinity },
+                },
+            },
+            {
+                when: ({ logic_phase }) => logic_phase === 'proof',
+                captured: '1-0',
+            },
+            {
+                when: ({ logic_phase }) => logic_phase !== 'proof',
+                captured: 'initial-state',
+            },
+            { when: ({ subessay }) => subessay === 'cor-1', captured: 'corollary-1' },
+            { when: ({ subessay }) => subessay === 'cor-2', captured: 'corollary-2' },
+            { when: ({ subessay }) => subessay === 'cor-3', captured: 'corollary-3' },
+            { when: ({ subessay }) => subessay === 'cor-4', captured: 'corollary-4' },
+        ];
     }
 
     // the time is in time steps, and Δt is the one at the start

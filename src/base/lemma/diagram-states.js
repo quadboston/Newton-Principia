@@ -1,94 +1,44 @@
+// Puts the diagram in the state for a tab, a corollary, or a link in the text.
+//
+// A page prepares states of the diagram in ssD.capture, by name. A state has
+// new values for registered objects, such as { A: { pos: [1, 2] } }, which are
+// copied to rg. Three things bring up a state:
+//   links in the text, with the state's name in their class (captured-links.js)
+//   ssD.tabStates, a list of what to do when a tab or a corollary opens:
+//       when(amode)  tells if the item applies
+//       rg           values to copy to rg
+//       captured     name of a state to bring up; the last one counts
+//   ssF.amode2rgstate(captured), a function of the page, for the same purpose;
+//       it gets the name chosen so far and returns the name to use
 (function () {
-    var {
-        nspaste, eachprop, has, haz,
-        fapp, sapp, sconf, ssF, ssD, rg, sDomF,
+    const {
+        nspaste, eachprop, haz,
+        fapp, sconf, ssF, ssD, rg, sDomF,
         stdMod, amode,
     } = window.b$l.apptree({
-        setModule,
         ssFExportList: {
-            in_subessay_launch____amode2lemma,
-            captureAState_generic,
+            prepareSubessay,
+            showState,
+            captureRegistry,
         },
     });
     return;
 
 
-    ///===================================================================
-    /// app-mode to lemma states and actions,
-    ///     runs only in three? categories of click events and
-    ///     after init_model_parameters in start-diagram.js,
-    ///     more comments are in: ver/excluded/code-overview/init-params-tips.txt
-    ///===================================================================
-    function in_subessay_launch____amode2lemma(amodel2app_8_extraWork,) {
-        // called once on page load from start-diagram.js
-        // called again on tab switch from tabs.js
+    // Prepares the diagram for the chosen tab and subessay, amode. Runs when
+    // the page loads and when the reader chooses another. The caller draws
+    // the diagram afterwards.
+    function prepareSubessay() {
+        setSceneClasses();
 
-        var { logic_phase, aspect, subessay } = amode;
-        // //\\ patch. works for
-        //      hiding/unhiding optional svg-elements
-        //no other tokens allowed in class attribute for this
-        //element, they will be erased by this statement:
-        //this element is (non comfortably) made holding only
-        //class for visibility:
-        stdMod.svgScene$().setAttribute('class', 'bsl--svgscene ' +
-            'logic_phase--' + logic_phase + ' ' +
-            'aspect--' + aspect + ' ' +
-            'subessay--' + subessay
-        );
-        // \\// patch. works for
-
-        var captured = null;
-        ///------------------------------------------------------------------
-        /// //\\ takes conditions scripted at the bottom of professor-script,
-        ///      loops via these conditions and executes them,
-        ///         context is a closure of running function:
-        ///             { logic_phase, aspect, subessay ...
-        ///
-        ///      "__amode2rgstate" can come from JS-module
-        ///------------------------------------------------------------------
-        ssD.__amode2rgstate.forEach((cblock) => {
-            ///aka: "true", or "( logic_phase === 'claim' || ...
-            var cond = cblock[0];
-            if (eval(cond)) {
-                var instr = cblock[1];
-                ///latter "captured" in array overrides previous "captured"
-                captured = haz(instr, "captured") || captured;
-
-                ///core of condition: sets registry immediately
-                nspaste(rg, haz(instr, "rg") || {});
-            }
+        let captured = null;
+        ssD.tabStates?.forEach(tabState => {
+            if (!tabState.when(amode)) return;
+            nspaste(rg, tabState.rg);
+            captured = tabState.captured || captured;
         });
-        ///------------------------------------------------------------------
-        /// \\// takes conditions scripted at the bottom of professor-script,
-        ///------------------------------------------------------------------
-
-        ///enables or disables conditional drag point if preset in sconf.js,
-        eachprop(rg, (shape) => {
-            if (has(shape, 'conditionalDrag')) {
-                let dohide = true;
-                //options which do activate drag
-                'logic_phase aspect subessay'
-
-                .split(' ').forEach(
-                    aname => {
-                    //https://javascript.info/regexp-introduction
-                    //can be \-\-(\S*)(?:$|\s)/g
-                    const RE = new RegExp('\\b' + aname + '\\-\\-(\\S*)\\b', 'g');
-                    let matches = shape.conditionalDrag.matchAll(RE);
-                    for (const match of matches) {
-                        if (amode[aname] === match[1]) {
-                            dohide = false;
-                        }
-                    }
-                })
-                rg[shape.rgId].hideD8Dpoint = dohide;
-            }
-        });
-
+        setConditionalDrag();
         if (haz(ssF, 'amode2rgstate')) {
-            //appar. can do this
-            //ssF.amode2rgstate();
-            //and remove " captured " fully
             captured = ssF.amode2rgstate(captured);
         }
 
@@ -100,75 +50,70 @@
             // to reveal, so letters show from the start
             rg.isModelRevealed = true;
         }
-
-        //reminder: captured here is the last satisfied captured,
-        //the last after recent loop via code fragements above
-        stdMod.astate_2_rg8model(captured && ssD.capture[captured]);
-
-        if (!amodel2app_8_extraWork) return;
-        //patch-function,
-        //todom: must be ported to normal app-launch-subessay scenario
-        stdMod.subessayLaunch_definedInLemma_after_model_upcreate?.();
+        applyState(captured && ssD.capture[captured]);
     }
 
-
-    function setModule() {
-        sapp.init_astate2sapp = init_astate2sapp;
+    // The style sheets show and hide shapes by these classes.
+    function setSceneClasses() {
+        const { logic_phase, aspect, subessay } = amode;
+        stdMod.svgScene$().setAttribute('class',
+            `bsl--svgscene logic_phase--${logic_phase} aspect--${aspect} ` +
+            `subessay--${subessay}`);
     }
 
-    ///inits effective or empty astate_2_.... functions
-    function init_astate2sapp() {
-        ///and we add astate_2_rg8model8media to study model ...
-        stdMod.astate_2_rg8model8media  = astate_2_rg8model8media;
-        stdMod.astate_2_rg8model        = astate_2_rg8model;
-        return;
-
-        ///seems wrong approach, should be model upcreate
-        function astate_2_rg8model8media(astate4rg,) {
-            astate_2_rg8model(astate4rg);
-            stdMod.media_upcreate?.(); //todm swap to ...generic
-        }
-
-        ///poor name, should be capture_2_rg8modelUpcreate
-        ///possibly has nothing to do with amode toggler:
-        function astate_2_rg8model(astate) {
-            if (astate) {
-                nspaste(rg, astate);
-                delete rg.subessay; //should not be there
-
-                ///patch: changes non-rg property: media center:
-                ///todm: legalize;
-                var mcenter = haz(astate, 'diagram-panner');
-                if (mcenter) {
-                    var mcenterA = haz(mcenter, 'achieved');
-                    if (mcenterA) {
-                        var mcenterAA = haz(mcenterA, 'achieved');
-                        if (mcenterAA) {
-                            sconf.modorInPicX = mcenterAA[0];
-                            sconf.modorInPicY = mcenterAA[1];
-                        }
-                    }
-                }
-                var subessay = haz(astate, 'subessay');
-                if (subessay) {
-                    amode.subessay = subessay;
-                }
-            }
-            stdMod.model_upcreate?.();
-        }
-    }
-
-
-    function captureAState_generic() {
-        var clone = {};
-        eachprop(rg, (rgX, kname) => {
-            if (typeof rgX !== 'function' &&
-                kname !== 'main-legend' &&               //todm ?bug
-                kname !== 'rgId'
-            ) {
-                nspaste(clone, { [kname]: rgX });
+    // A point with the setting conditionalDrag, such as
+    // 'logic_phase--proof subessay--goal', can be dragged only in those tabs
+    // and subessays.
+    function setConditionalDrag() {
+        const { logic_phase, aspect, subessay } = amode;
+        const current = [
+            `logic_phase--${logic_phase}`, `aspect--${aspect}`, `subessay--${subessay}`,
+        ];
+        eachprop(rg, point => {
+            const places = haz(point, 'conditionalDrag');
+            if (places) {
+                point.hideD8Dpoint =
+                    !places.split(' ').some(place => current.includes(place));
             }
         });
-        fapp.captureState(clone);
+    }
+
+
+    // Brings up a state and draws the diagram.
+    function showState(state) {
+        applyState(state);
+        stdMod.media_upcreate();
+    }
+
+    // Copies the state, if any, to rg and calculates the model.
+    function applyState(state) {
+        if (state) {
+            // the lab's captures also have the subessay they were made in
+            const { subessay, ...values } = state;
+            nspaste(rg, values);
+            if (subessay) {
+                amode.subessay = subessay;
+            }
+
+            // where the reader had moved the diagram
+            const origin = state['diagram-panner']?.achieved?.achieved;
+            if (origin) {
+                sconf.modorInPicX = origin[0];
+                sconf.modorInPicY = origin[1];
+            }
+        }
+        stdMod.model_upcreate?.(); // the glossary and Lemma 4 have no model
+    }
+
+
+    // Captures the values of all registered objects, for the lab.
+    function captureRegistry() {
+        const state = {};
+        eachprop(rg, (value, name) => {
+            if (typeof value !== 'function' && name !== 'main-legend' && name !== 'rgId') {
+                nspaste(state, { [name]: value });
+            }
+        });
+        fapp.captureState(state);
     }
 })();
