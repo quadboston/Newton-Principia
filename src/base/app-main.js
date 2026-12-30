@@ -1,12 +1,10 @@
 //\\// Application Entry
-//     recommended: /doc/landing-code-overview.txt
 (function () {
 const {
-        ns, sn, $$, cssp, eachprop, nspaste, has, haz, nsmethods, html,
-        userOptions, fapp, sapp, fconf, sconf, engCssMs, sDomF, sDomN,
-    srg_modules, amode,
-        //:nearly a patch
-        stdMod, ssD, ssF, wrkwin,
+        ns, sn, $$, eachprop, nsmethods, html,
+        fapp, fconf, sconf, engCssMs, sDomF, sDomN,
+        srg_modules,
+        stdMod, ssF, wrkwin,
 } = window.b$l.apptree({});
 
     //======================================================
@@ -35,9 +33,6 @@ const {
     // //\\ begins establish home and lemmas
     //***********************************************
     function LANDING_I___app_main() {
-        // each page is independent so this gets re-run on each page load
-        // console.log('domContentLoaded - app_main');
-
         //=========================
         // //\\ home8lemmas
         // //\\ sets ids and titles
@@ -73,11 +68,6 @@ const {
             ns.scrollsToHash();
         } else {
             sDomN.toggleFrontPage(!'goToFrontPage');
-            if (!haz(fconf, 'lemmaHasHomeButton')) {
-                sDomN.homeButton$.css('display', 'none');
-            }
-            /// removed LANDING_II___main_lemma() bc it was just making redundant calls
-            ns.globalCss.disable('home');
             LANDING_III___config8run_lemmaModules(); //no home-pane modules
         }
     }
@@ -95,7 +85,6 @@ const {
         // //\\ prepares sub-application-source-code-files,
         //      sub-application === lemma
         //-------------------------------------------------
-        var codesList;
         nsmethods.loadScripts(
             [
                 { src: fconf.lemmaCode_fullpath + "/lemma-conf.js" }
@@ -139,20 +128,9 @@ const {
             // \\// loads jscodes and continues
         }
 
-        //loads images (if any) and then JS-scripts for specific lemma
+        //loads JS-scripts for specific lemma
         function LANDING_IV___loadLemmaJSCodes() {
-            let imagesToLoadList = fapp.lemmaDef.imagesToLoadList;
-            if (imagesToLoadList) {
-                ////loads images first
-                eachprop(imagesToLoadList, function (codeItem) {
-                    codeItem.src = fconf.lemmaCode_fullpath + "/img/" + codeItem.src;
-                });
-                ///loads images first and then follows to load scripts
-                nsmethods.loadImages(loadsJSScripts, imagesToLoadList);
-            } else {
-                ///follows to load scripts
-                loadsJSScripts();
-            }
+            loadsJSScripts();
 
             function loadsJSScripts() {
                 ///we complete paths for ancestor list if any
@@ -191,16 +169,10 @@ const {
                     //==========================================================
                     //adds common-module data to fconf.sconf
                     ssF.init_conf();
-                    //modifies appearance effect depending on user options
-                    fconf.timeToShowOriginalDiagram_effective =
-                        userOptions.usingBackgroundImage() ? fconf.timeToShowOriginalDiagram : 1;
-
                     {
-                        stdMod.init_conf?.();
                         //expansion patch: todm: make function for this:
                         //unscaled mediaSize = originalMod2inn_scale * modelSize,
                         sconf.originalMod2inn_scale = sconf.mod2inn_scale;
-                        //can add this here: doesImproveSconf();
                         ssF.expandConfig();
                         ns.readsConfigFromUrl(sconf);
                     }
@@ -292,7 +264,6 @@ const {
         sDomF.createTabs();
         stdMod.finishStart?.(); // for a page with more to set up
         nsmethods.establishesContentTriggers();
-        sapp.isInitialized = true;
 
         window.addEventListener('resize', () => wrkwin.laysOutPage());
         wrkwin.laysOutPage(); // initial element sizing for page layout

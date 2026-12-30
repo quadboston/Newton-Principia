@@ -32,9 +32,8 @@
         rg.isModelRevealed = false;
         rg.allLettersAreHidden = true;
         stdMod.bookPicture.dom$.removeClass('in-study');
-        if (typeof fconf.timeToShowOriginalDiagram_effective === 'number' &&
-            fconf.timeToShowOriginalDiagram_effective > 0) {
-            setTimeout(hideBookPicture, fconf.timeToShowOriginalDiagram_effective);
+        if (fconf.timeToShowOriginalDiagram > 0) {
+            setTimeout(hideBookPicture, fconf.timeToShowOriginalDiagram);
         }
     }
 

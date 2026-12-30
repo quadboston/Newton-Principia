@@ -126,8 +126,6 @@
                 if ('mediaBgImage' in header) headersWithImage.push(header);
             });
             image = (headersWithImage[0] || sconf).mediaBgImage;
-            fconf.timeToShowOriginalDiagram_effective =
-                image ? fconf.timeToShowOriginalDiagram : 1;
         } else {
             rg.isModelRevealed = true;
         }

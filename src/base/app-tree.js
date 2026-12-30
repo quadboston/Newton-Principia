@@ -2,11 +2,10 @@
 // variables ("placeholders") and useful functions.
 (function () {
     var nsvars = window.b$l.nstree();
-    var { ns, sn, haz, } = nsvars;
+    var { ns, sn, } = nsvars;
     ns.apptree      = apptree;
     var engCssMs    = sn('engCssMs');
     var fapp        = sn('fapp');
-    var fmethods    = sn('methods', fapp);
     var fconf       = sn('fconf', fapp);
 
     //lemma-independent lemma-subapplication (aka lemma-class-functions in Java)
@@ -37,8 +36,6 @@
     var sconf       = sn('sconf', fconf);
     var originalPoints = sn('originalPoints', sconf);
 
-    //non-consistent: srg should be under fapp or sapp, not both:
-    var srg         = sn('sapprg', fapp);
     var srg_modules = sn('srg_modules', sapp);
 
     //site-wide user options
@@ -60,20 +57,12 @@
     ///"global external" calculations will be done multiple times,
     function apptree({
         //optional variables
-        modName,   //default: ''+mCount.count
         setModule,
         stdModExportList,
         ssFExportList,   //removes need to import var ssF into calling module
         sDomFExportList,
-        sDomNExportList,
-        expoFun,
     }) {
-        //todo: why does it execute so many times??
-        //console.log('apptree');
-
         ssFExportList && Object.assign(ssF, ssFExportList);
-        expoFun = expoFun || ssFExportList,
-        expoFun = ssFExportList;
 
         //-------------------------------------------------------------
         // //\\ module and s ubmodel sugar
@@ -81,49 +70,29 @@
         //:advances modules registry
         var mCount      = sn('modulesCount', sapp);
         mCount.count    = mCount.count ? mCount.count + 1 : 1;
-        modName         = (modName && modName + '-') || '';
 
-        srg_modules[modName + mCount.count] = () => {
+        srg_modules[mCount.count] = () => {
             if (setModule) {
                 setModule();
             }
             //todm: why this code is delayes to srg_modules?
             if (stdModExportList) {
-                ///replaces media_upcreate if createMedia0updateMediaAUX is in the list,
-                ///removes createMedia0updateMediaAUX then,
-                var mediaUpcreate = haz(stdModExportList,
-                                         'createMedia0updateMediaAUX');
-                if (mediaUpcreate) {
-                    stdMod.media_upcreate = create_media_upcreate(
-                        ssF, stdMod, stdModExportList.createMedia0updateMediaAUX);
-                    delete stdModExportList.createMedia0updateMediaAUX;
-                }
-
                 Object.assign(stdMod, stdModExportList);
 
-                ///if "model_upcreate" does exist in the list, but
-                ///"model8media_upcreate" does not, then latter is created
-                ///and added possible "media_upcreate".
-                if (
-                    //todm patch
-                    //this condition indicates we are in module "study-model.js" now,
-                    //assuming this is a most indicative property,
-                    ns.has(stdModExportList, 'model_upcreate') &&
-                    !ns.has(stdModExportList, 'model8media_upcreate')
-                ) {
+                ///if "model_upcreate" does exist in the list, then
+                ///"model8media_upcreate" is created
+                if (ns.has(stdModExportList, 'model_upcreate')) {
                     stdMod.model8media_upcreate = () => {
                         //called once on page load and again any
                         //time the model/data changes
-                        //console.log('model and media upcreate');
                         stdMod.model_upcreate();
-                        stdMod.media_upcreate?.();
+                        stdMod.media_upcreate();
                     }
                 }
             }
             //==========================================================
             //the minor advantage of these is that client-modules do not
-            //have to import an extra vars sDomN, sDomF,
-            sDomNExportList && Object.assign(sDomN, sDomNExportList);
+            //have to import an extra var sDomF,
             sDomFExportList && Object.assign(sDomF, sDomFExportList);
             //==========================================================
         };
@@ -137,8 +106,6 @@
         if (ret !== null) return ret;
         Object.assign(nsvars, {
             engCssMs,
-            fmethods,
-            ss,
             ssF,
             ssD, topicColors_repo, topicColors_repo_camel2col,
             originalPoints,
@@ -159,14 +126,10 @@
             sDomF,
             sData,
 
-            srg,
             srg_modules,
 
             userOptions,
 
-            //sugar variables
-            mCount,
-            modName,
             stdMod,
         });
         ret = nsvars;
@@ -175,23 +138,4 @@
         //-------------------------------------------------------------
         return ret;
     }
-
-    //=========================================================
-    // //\\ updates and creates media
-    //      stdMod.createMedia0updateMediaAUX must exist
-    //      at time of inner function call
-    //=========================================================
-    function create_media_upcreate(ssF, createMedia0updateMediaAUX) {
-        return (function media_upcreate() {
-            ssF.updateToolsSliders();
-            createMedia0updateMediaAUX();
-            if (ssF.mediaModelInitialized) {
-                stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
-            }
-            ssF.mediaModelInitialized = true;
-        });
-    }
-    //=========================================================
-    // \\// updates and creates media
-    //=========================================================
 })();

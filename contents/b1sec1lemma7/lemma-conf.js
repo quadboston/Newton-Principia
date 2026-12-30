@@ -23,8 +23,6 @@
                 { src: 'amode8captures.js' },
             ],
 
-            //optional additional reference html
-            referencesForAllLemmaEssays: '',
         };
     }
 })();

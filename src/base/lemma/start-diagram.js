@@ -18,9 +18,7 @@
         if (!haz(sconf, 'diagramPannerDisabled')) {
             sDomF.addDiagramPanner();
         }
-        // a page may have its own function for drawing
-        stdMod.media_upcreate = haz(stdMod, 'media_upcreate') ||
-                                ssF.media_upcreate_generic;
+        stdMod.media_upcreate = ssF.media_upcreate_generic;
         addPointDraggers();
 
         // keeps some pages from opening scrolled down, without their header

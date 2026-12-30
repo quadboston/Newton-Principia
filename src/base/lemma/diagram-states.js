@@ -102,7 +102,7 @@
                 sconf.modorInPicY = origin[1];
             }
         }
-        stdMod.model_upcreate?.(); // the glossary and Lemma 4 have no model
+        stdMod.model_upcreate();
     }
 
 
