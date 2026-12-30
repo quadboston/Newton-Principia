@@ -67,7 +67,7 @@
                 <div class=" how-to-grid">
                 
                     <div class="how-to__cell">
-                        <p>Hover over labels to highlight corresponding items in the diagram</p>
+                        <p>Hover over colored words to highlight them in the diagram</p>
                         <div class="how-to__cell__image">
                             <img src="${subsiteImg}/hilight.gif" alt="label highlight">
                         </div>
@@ -95,14 +95,14 @@
                     </div><!--END cell-->
 
                     <div class="how-to__cell">
-                        <p>Switch horizontal tabs to focus on only what is needed for a claim, proof, or corollary</p>
+                        <p>Use the horizontal tabs to focus on a claim, proof, or corollary</p>
                         <div class="how-to__cell__image">
                             <img src="${subsiteImg}/horiz-tabs.gif" alt="horizontal tabs">
                         </div>
                     </div><!--END cell-->
 
                     <div class="how-to__cell">
-                        <p>Switch vertical tabs to watch an explanation, or to read the original text</p>
+                        <p>Use the vertical tabs to read Newton’s text in translation or, on some pages, watch a video</p>
                         <div class="how-to__cell__image">
                             <img src="${subsiteImg}/vert-tabs.gif" alt="vertical tabs">
                         </div>
@@ -127,9 +127,9 @@
                 <div>
                     <p class="option__text">
                         <label><input type="checkbox" id="fadeCheckbox">
-                            overlay original diagrams (beta)</label><br>
+                            Overlay original diagrams (beta)</label><br>
                         <label><input type="checkbox" id="latinCheckbox">
-                            Latin tabs (experimental)</label><br>
+                            Show Latin tabs (experimental)</label><br>
                     </p>
                 </div>`;
             $$.create('div').addClass('options hp-section-wrap').to(fapp.homePage$())
@@ -150,17 +150,17 @@
                     <p class="hp-text-section-body">
                         <span class="dd-label"><a href="https://www.linkedin.com/in/john-scott-61956614/">John Scott</a>:</span>
                             concept, production, programming, video<br>
-                        <span class="dd-label"><a href="https://bastyon.com/konstantin_kirillov">Konstantin Kirillov:</a></span>
+                        <span class="dd-label"><a href="https://bastyon.com/konstantin_kirillov">Konstantin Kirillov</a>:</span>
                             lead programming, UI<br>
-						<span class="dd-label"><a href=" https://sarahrosannabusch.ca">Sarah Rosanna Busch:</a></span>
+						<span class="dd-label"><a href=" https://sarahrosannabusch.ca">Sarah Rosanna Busch</a>:</span>
                             programming, UI<br>
-						<span class="dd-label"><a href="https://www.funneractic.com/About.html">David McMurtrie:</a></span>
+						<span class="dd-label"><a href="https://www.funneractic.com/About.html">David McMurtrie</a>:</span>
                             programming<br>
-                        <span class="dd-label"><a href="https://www.linkedin.com/in/kathryn-lepome">Kathryn LePome:</a></span>
+                        <span class="dd-label"><a href="https://www.linkedin.com/in/kathryn-lepome">Kathryn LePome</a>:</span>
                             voice<br>
-                        <span class="dd-label"><a href="https://github.com/quadboston/Newton-Principia">Source Code:</a></span> 
+                        <span class="dd-label"><a href="https://github.com/quadboston/Newton-Principia">Source Code</a>:</span> 
                             open source, MIT license. Built ${fapp.buildDateString}, <span style="color: ${fapp.versionColor}">Version ${fapp.version}</span><br>
-                        <span class="dd-label"><a href="changelog/changelog.html">What's New</a></span> 
+                        <span class="dd-label"><a href="changelog/changelog.html">What’s New</a></span> 
                     </p>
                 </div>`;
             $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
@@ -179,18 +179,11 @@
                 <div>
                     <h2>Translations</h2>
                     <p class="hp-text-section-body">
-                        This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
+                        This website contains copyrighted material used under the ‘fair use’ provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship.
                     </p><p class="hp-small-text-section-body">
-                        This site draws upon two English translations of Newton’s <em>Principia</em>, each with unique strengths: one by I. Bernard Cohen and Anne Whitman, assisted by Julia Budenz (<span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>The Principia: Mathematical Principles of Natural Philosophy</em></a></span>), and one by William H. Donahue, in Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
+                        The English text of Newton’s lemmas and propositions is from the translation by I. Bernard Cohen and Anne Whitman, assisted by Julia Budenz: <span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>The Principia: Mathematical Principles of Natural Philosophy</em></a></span>. It is complete, and its modern English makes Newton’s reasoning easier to follow.
                         <br><br>
-                        Cohen’s translation is the primary choice for this site due to:<br>
-                        ✔ Modernized clarity – It favors readability over strict adherence to archaic terminology. For instance, Cohen translates “subduplicate ratio” as “square root,” making the concept clearer.<br>
-                        ✔ Completeness – It covers the entire <em>Principia</em>, allowing for future expansion beyond Donahue’s coverage.
-                        <br><br>
-                        Donahue’s translation is preferred when it enhances clarity or accuracy:<br>
-                        ✔ Simplified terminology – Cohen’s “secant” (in an uncommon sense) is more intuitively rendered by Donahue as “intersecting line.”<br>
-                        ✔ Logical precision – In Lemma 4’s corollary, Donahue translates “obtain” instead of Cohen’s “maintain,” which better aligns with the proof’s reasoning.<br><br>
-                        In some cases, elements of both translations are combined.
+                        In a few places, a note uses Newton’s Latin to correct a misprint, or gives the wording of William H. Donahue’s translation, from Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
                     </p>
                 </div>`;
             $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
@@ -207,7 +200,7 @@
             var coreText =
                 `
                 <div class="feedback">
-                    <span class="feedback-label"><a href="javascript:decryptEmail('Y29udGFjdEBzY2llbmNlaGlrZS5jb20=');">Feedback</a></span> welcome, as well as donations:
+                    <span class="feedback-label"><a href="javascript:decryptEmail('Y29udGFjdEBzY2llbmNlaGlrZS5jb20=');">Feedback</a></span> is welcome, as are donations:
                 
                     &nbsp;<a href='https://ko-fi.com/L4L618688P' target='_blank'><img height='24' style='border:0px;height:24px;' 
                     src='https://storage.ko-fi.com/cdn/kofi1.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
