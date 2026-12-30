@@ -45,8 +45,8 @@
     function drawsPoints() {
         Object.keys(sconf.pname2point).forEach(pname => {
             const point = drawsPoint(pname, sconf.pointDecoration);
-            // draggable points have move_2_updates
-            if (has(point, 'move_2_updates') || has(point, 'doWhiteKernel')) {
+            // draggable points have processMoveEvent
+            if (has(point, 'processMoveEvent') || has(point, 'doWhiteKernel')) {
                 drawsKernel(point);
             }
             drawsLetter(point);

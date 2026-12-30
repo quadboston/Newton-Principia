@@ -116,35 +116,32 @@
         wpoint.spinnerClsId       = 'C';
         wpoint.dragDecorColor   = sDomF.getFixedColor('given');
 
-        if (!sconf.hideProofSliderCompletely) {
-            createDragger({
-                achieved: sconf.tC,
-                pointWrap: rg.C,
-                cssClasses: ['green'],
-                doProcess: function (arg) {
-                    var ach = arg.pointWrap.achieved;
-                    switch (arg.down_move_up) {
-                        case 'up':   //.this is done through proofSlider: ach.achieved = ssD.tC;
-                                     //.does update through proofSlider synch
-                                     sDomF.proofSlider.slider.d8d_emulateAbsFractionX(ssD.tC, 'up');
-                                     sDomF.hideBookPicture();
-                        break;
-                        case 'move':
-                             var startCx = bezier.parT2point(
-                                           ach.achieved, modCurvPivots)[0];
-                             var newCx = startCx + arg.surfMove[0] *
-                                         sconf.inn2mod_scale * sDomF.mediaUnitsPerCssPixel();
-                             newCx = Math.max(newCx, Cx_min);
+        createDragger({
+            achieved: sconf.tC,
+            pointWrap: rg.C,
+            cssClasses: ['green'],
+            doProcess: function (arg) {
+                var ach = arg.pointWrap.achieved;
+                switch (arg.down_move_up) {
+                    case 'up':
+                        ach.achieved = ssD.tC;
+                        stdMod.model8media_upcreate();
+                        sDomF.hideBookPicture();
+                    break;
+                    case 'move':
+                        var startCx = bezier.parT2point(
+                                      ach.achieved, modCurvPivots)[0];
+                        var newCx = startCx + arg.surfMove[0] *
+                                    sconf.inn2mod_scale * sDomF.mediaUnitsPerCssPixel();
+                        newCx = Math.max(newCx, Cx_min);
 
-                             var newTC = ssF.x0y_2_t(newCx, 0);
-
-                             //.does update through proofSlider synch
-                             sDomF.proofSlider.slider.d8d_emulateAbsFractionX(newTC, 'move');
-                        break;
-                    }
+                        var newTC = ssF.x0y_2_t(newCx, 0);
+                        ssD.tC = Math.min(1, Math.max(newTC, 0.001));
+                        stdMod.model8media_upcreate();
+                    break;
                 }
-            });
-        }
+            }
+        });
         //.........................................
         // \\// moves inner size, Cx
         //.........................................

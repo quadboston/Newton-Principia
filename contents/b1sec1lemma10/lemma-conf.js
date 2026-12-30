@@ -3,8 +3,6 @@
 
         codesList: [
             { src: '../../b1sec1lemma9/js/sconf.js' },
-            { src: '../../b1sec1lemma9/js/main.js' },
-            { src: '../../b1sec1lemma9/js/create-proof-slider.js' },
             { src: '../../b1sec1lemma9/js/init-model-parameters.js' },
             { src: '../../b1sec1lemma9/js/model-upcreate.js' },
             { src: '../../b1sec1lemma9/js/media-upcreate.js' },

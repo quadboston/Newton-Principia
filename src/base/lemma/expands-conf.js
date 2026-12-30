@@ -381,10 +381,8 @@ function doExpandConfig() {
     //----------------------------------------------------
     // //\\  prepares sf data holder
     //----------------------------------------------------
-    sn('hideProofSlider', sf, true);
     Object.assign(sf, {
         //:scenario
-        hideProofSlider: true,
         enableCapture: true,
     });
 

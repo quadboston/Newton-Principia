@@ -2,7 +2,7 @@
     var {
         mat,
         ssF, ssD, sDomF,
-        stdMod, rg,
+        rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -17,7 +17,7 @@
     ///****************************************************
     function init_model_parameters() {
         rg.B.dragPriority = 2; // highest value gets priority
-        sDomF.pname__2__rgX8dragwrap_gen_list('B', stdMod)
+        sDomF.addPointDragger({ pname: 'B' })
             .acceptPos = function (newPos) {
                 ///restricts point B
                 if (newPos[0] < 0.00001) {
@@ -56,7 +56,7 @@
             };
 
         rg.D.dragPriority = 1;
-        sDomF.pname__2__rgX8dragwrap_gen_list('D', stdMod)
+        sDomF.addPointDragger({ pname: 'D' })
             .acceptPos = function (newPos) {
                 ///restricts point D
                 if (newPos[0] < 0.00001) {
@@ -78,7 +78,7 @@
             };
 
         rg.b.dragPriority = 3;
-        sDomF.pname__2__rgX8dragwrap_gen_list('b', stdMod)
+        sDomF.addPointDragger({ pname: 'b' })
             .acceptPos = function (newPos) {
                 ///restricts point b
                 if (newPos[0] < 0.000001) {

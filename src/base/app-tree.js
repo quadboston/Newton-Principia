@@ -127,7 +127,6 @@
             sDomFExportList && Object.assign(sDomF, sDomFExportList);
             //==========================================================
         };
-        sn('customDraggers_list', stdMod, []); //todm: fake
         //-------------------------------------------------------------
         // \\// module and s ubmodel sugar
         //-------------------------------------------------------------
@@ -184,8 +183,7 @@
     //=========================================================
     function create_media_upcreate(ssF, createMedia0updateMediaAUX) {
         return (function media_upcreate() {
-            //refreshes detectability
-            ssF.toogle_detectablilitySliderPoints4Tools();
+            ssF.updateToolsSliders();
             createMedia0updateMediaAUX();
             if (ssF.mediaModelInitialized) {
                 stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
