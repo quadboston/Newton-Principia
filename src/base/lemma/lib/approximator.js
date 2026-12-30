@@ -1,182 +1,48 @@
 (function () {
-    var {
-        sn, $$, mat, nssvg, mcurve, haz,
-        ssF, ssD, sDomF, toreg,
-        stdMod, sconf, rg,
+    const {
+        $$, mat, nssvg, haz,
+        ssF, toreg,
+        stdMod, sconf,
     } = window.b$l.apptree({
         stdModExportList: {
-            //pointsArr_2_doubledDividedDifferences,
             pointsArr_2_singleDividedDifferences,
         },
     });
-    var pname2point = sn('pname2point', sconf);
-    //test
-    /*
-        var { q2xy, trange2points } =
-            stdMod.pointsArr_2_doubledDividedDifferences();
-
-        var curvePoints = trange2points({ tStart:0, tEnd:9, stepsCount:180 });
-        var medpoints = curvePoints.map( cp => ssF.modelToMedia( cp, ) );
-        var psvg = nssvg.polyline({
-            pivots  : medpoints,
-            svgel   : psvg,
-            parent  : stdMod.svgScene,
-        });
-    */
     return;
 
 
     ///*********************************************************
-    ///Does:   all at once: approximates and paints and
-    ///        ready for calculation at any poit,
-    ///Inputs: sconf.originalPoints.curvePivots
-    ///Avoids: using "traditional way" curves.js::ssF.drawsCurve
-    ///        which uses function as input,
+    ///Does:   approximates and paints the curve through the
+    ///        points sconf.originalPoints.curvePivots
     ///*********************************************************
-    function pointsArr_2_singleDividedDifferences(
-        separateXYforParamT, //optional, approximates x(q) and y(q) independently,
-        curveName,           //to generate registry name
-        pivotsName,
-        approxCurveName,
-        //optionals
-
-        //truthy, swaps only internal array xy and rg[ approxCurveName ].xy,
-        //so, outcome, rg[ 'approximated-curve' ].curvePoints, is not swapped,
-        //i.e. swaps only in two places,
-        doSwapXY,
-    ) {
-        curveName = curveName || 'orbit';
-        pivotsName = pivotsName || 'curvePivots';
-        approxCurveName = approxCurveName || 'approximated-curve';
-
-        qmax = sconf.originalPoints.curvePivots.length-1;
-
-        //pivots
-        var xy = [];
-        var xt = [];
-        var yt = [];
-        var antider = [0];
-        var curvePoints = [];
-
-        var lowname = sDomF.toCssIdentifier(curveName);
-
-        ///creates pivots array xy
-        sconf.originalPoints.curvePivots.forEach((pivot, pix) => {
-            var pname = pivotsName + '-' + pix;
-            var p = pname2point[pname]; //p has format [xx,xx],
-            if (separateXYforParamT) {
-                xt[pix] = [pix, p[0]];
-                yt[pix] = [pix, p[1]];
-            }
-            xy[pix] = doSwapXY ? [p[1], p[0]] : [p[0], p[1]];
+    function pointsArr_2_singleDividedDifferences() {
+        //x and y are swapped here: the curve is a function of the height
+        const pivots = sconf.originalPoints.curvePivots.map(({ rgX }) => {
+            const [x, y] = rgX.pos;
+            return [y, x];
         });
-        var rgX = toreg(approxCurveName)();
-        //prevents leaks polylineSvg from js-prototype
-        rgX.polylineSvg = haz(rgX, 'polylineSvg');
+        const polynomial = mat.newtonPolynomial(pivots);
 
-        //sets the function:
-        if (separateXYforParamT) {
-            var axt = rg[approxCurveName].xt = mat.newtonPolynomial(xt);
-            var ayt = rg[approxCurveName].yt = mat.newtonPolynomial(yt);
-        } else {
-            var axy = rg[approxCurveName].xy = mat.newtonPolynomial(xy);
-        }
-        var result = {
-            t2xy: q2xy, //transition from former notations
-            q2xy,        //f : q |-> rr, rr is in |R^2
-            poly2svg,
-            smin: 0,
-            qmax: qmax,
-            antider,
-            curvePoints, //they are x/y-swapped for case
-        };
-        Object.assign(rgX, result);
-        buildsCurvePoints({ doIntegrate: true })
-        buildsPlot(); //( arg );
-        //poly2svg({});
-        return result;
-
-
-        function q2xy(q) {
-            return separateXYforParamT ?
-                [
-                    axt.valueAt(q),
-                    ayt.valueAt(q),
-                ] :
-                [q, axy.valueAt(q)];
+        const STEPS_COUNT = 1000;
+        const start = pivots[0][0];
+        const step = (pivots[pivots.length - 1][0] - start) / STEPS_COUNT;
+        const curvePoints = [];
+        for (let ix = 0; ix <= STEPS_COUNT; ix++) {
+            const y = start + step * ix;
+            curvePoints.push([polynomial.valueAt(y), y]);
         }
 
-        ///generates array of xy where x is par. "t" and is from
-        ///the set x = tStart + tstep * tix
-        function trange2points({ tStart, tEnd, stepsCount, doIntegrate }) {
-            var newpoints = [];
-            var area = 0;
-            var antid = antider;
-            antid.length = 1;
-            var tstep = (tEnd - tStart) / stepsCount;
-            for (var tix = 0; tix <= stepsCount; tix++) {
-                var q = tStart + tstep * tix;
-                var pos = q2xy(q);
-                if (doIntegrate && tix) {
-                    area += tstep * pos[1];
-                    antid[tix] = area;
-                }
-                //deswaps if swap mode is on
-                curvePoints[tix] = doSwapXY ? [pos[1], pos[0]] : pos;
-                newpoints.push(pos);
-            }
-            return newpoints;
-        }
+        const curve = toreg('approximated-curve')({ curvePoints, poly2svg })();
+        poly2svg();
 
 
-        ///generates array of xy where x
-        ///is from range xy[ 0 ][0] till xy[ xy.length-1 ][0]
-        function ownrange2points({ stepsCount, doIntegrate }) {
-            var tStart = xy[0][0];
-            var tEnd = xy[qmax][0];
-            return trange2points({ tStart, tEnd, stepsCount, doIntegrate });
-        }
-
-        function buildsCurvePoints({ doIntegrate }) {
-            separateXYforParamT ?
-            trange2points({
-                tStart: 0,
-                tEnd: qmax,
-                stepsCount: 1000,
-                doIntegrate,
-            }) :
-            ownrange2points({ stepsCount: 1000, doIntegrate });
-        }
-
-
-        function poly2svg(arg) {
-            buildsCurvePoints({});
-            buildsPlot(); //( arg );
-        }
-
-        function buildsPlot() {
-            var medpoints = curvePoints.map(cp => {
-                return ssF.modelToMedia(cp,);
-            });
-            var polylineSvg = rgX.polylineSvg = nssvg.polyline({
-                pivots: medpoints,
-                svgel: rgX.polylineSvg,
+        function poly2svg() {
+            curve.polylineSvg = nssvg.polyline({
+                pivots: curvePoints.map(ssF.modelToMedia),
+                svgel: haz(curve, 'polylineSvg'),
                 parent: stdMod.svgScene,
-
-                //should be overridden by ##tp-machine
-                //stroke           : haz( arg, 'stroke' ),
-                //'stroke-width'   : haz( arg, 'stroke-width' ),
-                //fill             : haz( arg, 'fill' ),
             });
-            //##tp-machine
-            $$.wrap(polylineSvg).addClass('tostroke thickable tp-'+lowname);
-
-            /*
-            var strokeWidth = haz( arg, 'stroke-width' );
-            if( strokeWidth ) {
-                polylineSvg.setAttribute( 'stroke-width', strokeWidth );
-            }
-            */
+            $$.wrap(curve.polylineSvg).addClass('tostroke thickable tp-force');
         }
     }
 })();

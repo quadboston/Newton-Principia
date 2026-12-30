@@ -9,13 +9,12 @@
     return;
 
 
-    function captureAState_generic(ast) {
+    function captureAState_generic() {
         var clone = {};
         eachprop(rg, (rgX, kname) => {
             if (typeof rgX !== 'function' &&
                 kname !== 'main-legend' &&               //todm ?bug
-                kname !== 'rgId' &&
-                true //for "&&" at the end of line
+                kname !== 'rgId'
             ) {
                 nspaste(clone, { [kname]: rgX });
             }

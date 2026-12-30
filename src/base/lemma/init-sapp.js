@@ -1,8 +1,8 @@
 (function () {
     const {
-        ns, sn, nspaste, has, haz, eachprop,
-        sapp, fapp, sconf, fconf, ssF, sDomF, sDomN, ssD,
-        stdMod, amode, rg,
+        ns, haz, eachprop,
+        sapp, sconf, fconf, ssF, sDomF, sDomN,
+        stdMod, rg,
     } = window.b$l.apptree({
         setModule
     });
@@ -43,13 +43,11 @@
         //makes importan choice:
         //      media_upcreate          -       for non-standard, past lemmas
         //      media_upcreate_generic    -     for modern, half-automated lemmas
-        //ccc( 'Remodel: media_upcreate exists = ' + !!haz( stdMod, 'media_upcreate' ) );
         stdMod.media_upcreate = haz(stdMod, 'media_upcreate') ||
                                 ssF.media_upcreate_generic;
         //------------------------------------------------------------------
         // \\// rerouts name "media_upcreate_generic"
         //------------------------------------------------------------------
-        stdMod.createsModelFunctions_before___init_model_parameters?.();
         addPointDraggers();
         //======================================================
         // \\// definitions
@@ -72,11 +70,7 @@
         stdMod.init_model_parameters();
 
         ssF.in_subessay_launch____amode2lemma();
-        stdMod.sliders_value2pos?.();
 
-        if (fconf.sappId === 'b3lemma5') {
-            stdMod.media_upcreate();
-        }
         !sconf.skipGenDragList &&
             sDomF.startDragging();
         if (fconf.sappId === 'b1sec1lemma9' ||
@@ -84,17 +78,12 @@
         ) {
             //kvk: there was a set of bugs: stdMod.medD8D is not yet exists,
             //it is possibly created in start-dragging.js,
-            //c cc( 'calling by expecting it exists, stdMod.medD8D=', !!stdMod.medD8D );
             //this is an overengineering:
             stdMod.media_upcreate();
             stdMod.initDragModel(stdMod.medD8D)
         }
 
-        if (has(stdMod, 'model8media_upcreate')) {
-            ////to=200 feels choppy,
-            ////to=100 helps,
-            stdMod.model8media_upcreate = ns.throttle(stdMod.model8media_upcreate, 20);
-        }
+        stdMod.model8media_upcreate = ns.throttle(stdMod.model8media_upcreate, 20);
     }
 
 
@@ -106,7 +95,6 @@
             if (!drX && !drY) return;
             sDomF.addPointDragger({
                 pname,
-                nospinner: haz(shape, 'nospinner'),
                 acceptPos: haz(shape, 'acceptPos') || (newPos => {
                     if (drX) {
                         shape.pos[0] = newPos[0];

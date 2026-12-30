@@ -19,10 +19,8 @@
 
     function createLabButtons() {
         createToolsButton();
-        if (sconf.enableCapture) {
-            createCaptureButton();
-            sDomF.createCaptureWindow();
-        }
+        createCaptureButton();
+        sDomF.createCaptureWindow();
         if (sconf.enableStudylab) {
             createLabButton();
         }

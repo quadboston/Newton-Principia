@@ -8,35 +8,6 @@
     return;
 
 
-    //test
-    /*
-    var myumbr = toreg('my')
-        ('k1','v1')
-        ('k2','v2')
-        ({
-            k3:'v3',
-            k4:'v4',
-        })
-        ();
-    console.log( 'myumbr=', JSON.stringify( myumbr, null, '    ' ) );
-    var myprop = toreg('my')
-        ('k1','v1')
-        ('k2','v2')
-        ({
-            k3:'v3',
-            k4:'v4',
-        })
-        ('k3');
-    console.log( 'myumbr.my.k3=', myprop );
-    var myfun = toreg('my')
-        ('k1','v1')
-        ({
-            k3:'v3',
-        });
-    console.log( 'myfun=', myfun('k5','v5')() );
-    */
-
-
     ///================================================
     /// //\\ creates or updates registry rg entry
     ///================================================
@@ -49,8 +20,7 @@
             rg[kname] :
             {
                 rgId: kname,
-            }
-        ;
+            };
         return (rg[kname].pos = val);
     }
 
@@ -86,7 +56,6 @@
                 case 2:
                         rg[id][key] = val;
                         return updateMe;
-                default:
             }
         };
     }

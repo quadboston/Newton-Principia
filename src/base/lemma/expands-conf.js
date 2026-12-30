@@ -28,31 +28,12 @@ function doExpandConfig() {
         originX_onPicture,
         originY_onPicture,
 
-        pictureWidth,   //todm: do phase out ... to svgModel_width
+        pictureWidth,
         pictureHeight,
-        svgModel_width,
-        svgModel_height,
 
         mod2inn_scale,
     } = sf;
     //secures omitted settings
-    //-----------------------------------------------------------
-    // //\\ transition from poor name in legacy code
-    //      , removing "pictureWidth", ...
-    //-----------------------------------------------------------
-    pictureWidth = (svgModel_width || svgModel_width === 0) ?
-                        svgModel_width : pictureWidth;
-    sf.pictureWidth = pictureWidth;
-    sf.svgModel_width = pictureWidth;
-
-    pictureHeight = (svgModel_height || svgModel_height === 0) ?
-                        svgModel_height : pictureHeight;
-    sf.pictureHeight = pictureHeight;
-    sf.svgModel_height = pictureHeight;
-    //-----------------------------------------------------------
-    // \\// transition from poor name in legacy code
-    //-----------------------------------------------------------
-
     originX_onPicture = typeof modorInPicX === 'undefined' ?
                         originX_onPicture : modorInPicX;
     originY_onPicture = typeof modorInPicY === 'undefined' ?
@@ -60,10 +41,6 @@ function doExpandConfig() {
 
     modorInPicX = originX_onPicture;
     modorInPicY = originY_onPicture;
-
-    //allocates missed placeholders
-    originalPoints = originalPoints || sn('originalPoints', sf);
-    Object.assign(sf.originalPoints, originalPoints);
 
     //todo: this thing also gets more members from "dragger engine": poor job,
     var pname2point = sn('pname2point', sf);
@@ -102,9 +79,6 @@ function doExpandConfig() {
         MONITOR_Y_FLIP,
 
         inn2mod_scale,
-
-        //mod2inn_scale_initial : mod2inn_scale,
-        //inn2mod_scale_initial : inn2mod_scale,
 
         //do use:
         modorInPicX,
@@ -186,13 +160,7 @@ function doExpandConfig() {
         eachprop(lines, (gshape, pname) => {
             let rgX = sn(pname, rg);
             rgX.pname = pname;
-            rgX.tostroke = true;
-            rgX.isPoint = false;
-            rgX.isLine = true;
             [
-                //'cssClass', //converts later below
-                //'pcolor',   //converts later below
-                //'fontSize', //converts later
                 'caption',
                 'captionShiftNorm',
                 'undisplay',
@@ -202,13 +170,7 @@ function doExpandConfig() {
                 'pivotNames',
                 'stroke-width',
             ].forEach(propname => {
-                if (propname === 'pivotNames') {
-                    if (has(gshape, propname)) {
-                        rgX[propname] = gshape[propname];
-                    }
-                } else {
                 has(gshape, propname) && (rgX[propname] = gshape[propname]);
-                }
             });
 
             //drawsConfiguredLine() passes these settings to drawsLine(), too;
@@ -219,12 +181,8 @@ function doExpandConfig() {
                 let fc = topicColors_repo[tk] = gshape.pcolor.concat();
                 topicColors_repo_camel2col[pname] = fc;
                 rgX.pcolor = sDomF.getFixedColor(gshape.pcolor);
-                rgX.opaqueColor = sDomF.getFixedColor(
-                                    gshape.pcolor, !!'makeOpacity1');
             } else {
                 rgX.pcolor = sDomF.getFixedColor(pname);
-                rgX.opaqueColor = sDomF.getFixedColor(pname,
-                                    !!'makeOpacity1');
             }
 
             let gclass = haz(gshape, 'cssClass');
@@ -232,12 +190,10 @@ function doExpandConfig() {
                 if (gclass.indexOf('--') > 0) {
                     gclass += ' hidee';
                     gshape.cssClass = gclass;
-                    //c cc( pname +' gclass='+ gclass );
                 }
             }
             rgX.cssClass = gclass;
-            rgX.fontSize    = estimatesSizeScale * (has(gshape, 'fontSize') ?
-                                gshape.fontSize : fconf.LETTER_FONT_SIZE_PER_1000);
+            rgX.fontSize    = estimatesSizeScale * fconf.LETTER_FONT_SIZE_PER_1000;
             //---------------------------------------------------------
             // \\// transfers properties from line-options to rg-lines:
             //---------------------------------------------------------
@@ -256,12 +212,10 @@ function doExpandConfig() {
 
             //at the moment for missing flag, doPaintPname === true,
 
-            // //\\ todm: automate property transfer
             var doPaintPname = has(op, 'doPaintPname') ?
                                 op.doPaintPname : true;
             var draggableX = has(op, 'draggableX') ? op.draggableX : false;
             var draggableY = has(op, 'draggableY') ? op.draggableY : false;
-            // \\// todm: automate property transfer
 
             var pos = pname2point[pname] = !pictureP ?
                 [0, 0] :
@@ -283,11 +237,6 @@ function doExpandConfig() {
                     op.cssClass = opclass;
                 }
                 rgX.classmark = opclass;
-            } else if (has(op, 'classmark')) {
-                if (op.classmark.indexOf('--') > 0) {
-                    op.classmark += ' hidee';
-                }
-                rgX.classmark = op.classmark;
             }
             rgX.doPaintPname = doPaintPname;
 
@@ -296,14 +245,10 @@ function doExpandConfig() {
                 let fc = topicColors_repo[tk] = op.pcolor; //low
                 topicColors_repo_camel2col[pname] = fc;       //camel
                 rgX.pcolor = sDomF.getFixedColor(op.pcolor);
-                rgX.opaqueColor = sDomF.getFixedColor(op.pcolor,
-                                    !!'makeOpacity1');
             } else {
                 rgX.pcolor = sDomF.getFixedColor(pname);
-                rgX.opaqueColor = sDomF.getFixedColor(pname,
-                                    !!'makeOpacity1');
             }
-            rgX.undisplay = has(op, 'undisplay') ? op.undisplay : false;
+            rgX.undisplay = false;
 
             //todm ... make it a stand-alone function to facilitate
             //         dynamic points creation ... to avoid extra declaration
@@ -333,28 +278,12 @@ function doExpandConfig() {
             }
             rgX.letterOffsetY   *= -1; //for screen y-direction
 
-            var letterColor = haz(op, 'letterColor');
-            if (letterColor) {
-                //todm ...
-                //rgX.letterColor = haz( op, 'letterColor' ) || rgX.pcolor;
-                rgX.letterColor = sDomF.getFixedColor(letterColor);
-            }
             rgX.fontSize = fontSize;
             //----------------------------------------------------------
             // \\// sets up point letters
             //----------------------------------------------------------
             [
-                // //\\ dragging
                 'hideD8Dpoint',
-                'nospinner',
-                'dragDecorColor',
-                'DRAGGEE_HALF_SIZE',
-                'dragDecorColor',
-
-                'fill',
-                'individual_zindex',
-                // \\// dragging
-
                 'undisplayAlways',
                 'displayAlways',
                 'showsWhileLettersHidden',
@@ -366,7 +295,6 @@ function doExpandConfig() {
             });
             [
                 'caption',
-                'title',
                 'conditionalDrag',
                 'style',
             ].forEach(propname => {
@@ -378,59 +306,9 @@ function doExpandConfig() {
     // \\// derives initial model parameters from picture's points
     //---------------------------------------------------------------------------
 
-    //----------------------------------------------------
-    // //\\  prepares sf data holder
-    //----------------------------------------------------
-    Object.assign(sf, {
-        //:scenario
-        enableCapture: true,
-    });
-
-    /*
-    // //\\ do implement this
-    sf.realSvgSize = sf.realSvgSize ||
-        ( sf.pictureWidth + sf.pictureHeight );
-    const DIAGRAM_SCALE = sf.realSvgSize / sf.standardSvgSize;
-    const GRAPH_SCALE = 4* sf.graphSvgSize / sf.standardSvgSize;
-    //=========================================
-    // //\\ thickness
-    //=========================================
-    [
-        'default_tp_stroke_width',
-        'defaultLineWidth',
-        'hover_width',
-        'nonhover_width',
-        'text_hover_width',
-        'text_nonhover_width',
-        'handleRadius',
-    ]
-    .forEach( pn => {
-        diagramCss[pn] = ( sf[pn] * DIAGRAM_SCALE ).toFixed(2) + 'px';
-        graphCss[pn] = ( sf[pn] * GRAPH_SCALE ).toFixed(2) + 'px';
-        sf[pn] *= DIAGRAM_SCALE; //do remove
-        sf[pn] = sf[pn].toFixed(2);
-    });
-    //this looks not very consistent because of
-    //this object takes special attention:
-    sf.pointDecoration.r *= DIAGRAM_SCALE;
-    sf.pointDecoration['stroke-width'] *= DIAGRAM_SCALE;
-    //=========================================
-    // \\// thickness
-    //=========================================
-   // \\//
-   */
-
-    //check or remove this section
     sn('hover_width', sf,
         Math.max(1,  sf.default_tp_stroke_width));
-    sn('text_hover_width', sf,
-        Math.max(1,  sf.hover_width));
     sn('nonhover_width', sf,
         Math.max(1,  sf.hover_width/2));
-    sn('text_nonhover_width', sf,
-        Math.max(1,  sf.text_hover_width/2));
-    //----------------------------------
-    // \\// prepares sf data holder
-    //----------------------------------------------------
 }
 })();

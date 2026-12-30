@@ -19,8 +19,7 @@
         sconf.originalPoints.curvePivots_initial = nspaste({}, sconf.originalPoints.curvePivots);
 
         //sets and paints initial orbit
-        stdMod.pointsArr_2_singleDividedDifferences(
-            false, 'force', false, false, 'swap');
+        stdMod.pointsArr_2_singleDividedDifferences();
 
         //this sub is half-standardized: it is not in src/base, but
         //apparently similar to what is in many lemmas,

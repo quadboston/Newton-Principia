@@ -31,7 +31,7 @@
     //
     // If a page needs to do more when a drag starts or ends, it gives the
     // point the method processOwnDownEvent or processOwnUpEvent.
-    function addPointDragger({ pname, acceptPos = () => true, orientation, nospinner }) {
+    function addPointDragger({ pname, acceptPos = () => true, orientation }) {
         const point = toreg(pname)({
             pname,
             pos: sconf.pname2point[pname],
@@ -44,7 +44,6 @@
         addDragger({
             point,
             orientation: orientation || findOrientation(point),
-            nospinner,
         });
         return point;
     }

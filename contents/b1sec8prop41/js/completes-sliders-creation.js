@@ -68,8 +68,7 @@
                     //calculates new curve
                     pos1[0] = newPos[0];
                     pos1[1] = newPos[1];
-                    stdMod.pointsArr_2_singleDividedDifferences(
-                        false, 'force', false, false, 'swap');
+                    stdMod.pointsArr_2_singleDividedDifferences();
                     let { solvable, fr } = stdMod.forceIsBounded(
                         rg['approximated-curve'].curvePoints);
                     if (solvable) {
@@ -87,8 +86,7 @@
                 } else {
                     pos1[0] = stashedPos[0];
                     pos1[1] = stashedPos[1];
-                    stdMod.pointsArr_2_singleDividedDifferences(
-                        false, 'force', false, false, 'swap');
+                    stdMod.pointsArr_2_singleDividedDifferences();
                 }
                 return returnValue;
             };

@@ -184,7 +184,6 @@
     //Updates the page after the reader has chosen a tab or a subessay.
     function showChosenSubessay() {
         ssF.in_subessay_launch____amode2lemma(true);
-        stdMod.sliders_value2pos?.();
         wrkwin.loadsDividerPosition();
         wrkwin.laysOutPage();
 

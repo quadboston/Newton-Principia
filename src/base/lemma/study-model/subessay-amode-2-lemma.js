@@ -1,9 +1,8 @@
 (function () {
     var {
         nspaste, eachprop, has, haz,
-        fconf, ssF, ssD, rg, sDomF,
+        ssF, ssD, rg, sDomF,
         stdMod, amode,
-        //**************************************************
     } = window.b$l.apptree({
         ssFExportList: {
             in_subessay_launch____amode2lemma,
@@ -55,11 +54,6 @@
 
                 ///core of condition: sets registry immediately
                 nspaste(rg, haz(instr, "rg") || {});
-
-                if (has(instr, 'action')) {
-                    ////aka: sDomF.hideBookPicture()
-                    eval(instr.action);
-                }
             }
         });
         ///------------------------------------------------------------------
@@ -71,7 +65,7 @@
             if (has(shape, 'conditionalDrag')) {
                 let dohide = true;
                 //options which do activate drag
-                'logic_phase aspect subessay sappId'
+                'logic_phase aspect subessay'
 
                 .split(' ').forEach(
                     aname => {
@@ -80,9 +74,7 @@
                     const RE = new RegExp('\\b' + aname + '\\-\\-(\\S*)\\b', 'g');
                     let matches = shape.conditionalDrag.matchAll(RE);
                     for (const match of matches) {
-                        if (amode[aname] === match[1] ||
-                            (aname === 'sappId' && fconf.sappId === match[1])
-                        ) {
+                        if (amode[aname] === match[1]) {
                             dohide = false;
                         }
                     }
@@ -111,14 +103,9 @@
         //the last after recent loop via code fragements above
         stdMod.astate_2_rg8model(captured && ssD.capture[captured]);
 
-        var wwLaunch = haz(stdMod, 'subessayLaunch_definedInLemma_universal');
-        if (wwLaunch) {
-            wwLaunch();
-        } else {
-            if (!amodel2app_8_extraWork) return;
-            //patch-function,
-            //todom: must be ported to normal app-launch-subessay scenario
-            stdMod.subessayLaunch_definedInLemma_after_model_upcreate?.();
-        }
+        if (!amodel2app_8_extraWork) return;
+        //patch-function,
+        //todom: must be ported to normal app-launch-subessay scenario
+        stdMod.subessayLaunch_definedInLemma_after_model_upcreate?.();
     }
 })();

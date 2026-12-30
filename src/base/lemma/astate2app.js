@@ -1,7 +1,7 @@
 (function () {
     var {
-        nspaste, eachprop, haz,
-        sconf, sapp, ssF, rg,
+        nspaste, haz,
+        sconf, sapp, rg,
         stdMod, amode,
     } = window.b$l.apptree({
         setModule,
@@ -23,13 +23,12 @@
         ///seems wrong approach, should be model upcreate
         function astate_2_rg8model8media(astate4rg,) {
             astate_2_rg8model(astate4rg);
-            stdMod.sliders_value2pos?.();
             stdMod.media_upcreate?.(); //todm swap to ...generic
         }
 
         ///poor name, should be capture_2_rg8modelUpcreate
         ///possibly has nothing to do with amode toggler:
-        function astate_2_rg8model(astate, dontRun_model_upcreate) {
+        function astate_2_rg8model(astate) {
             if (astate) {
                 nspaste(rg, astate);
                 delete rg.subessay; //should not be there
@@ -52,7 +51,7 @@
                     amode.subessay = subessay;
                 }
             }
-            !dontRun_model_upcreate && stdMod.model_upcreate?.();
+            stdMod.model_upcreate?.();
         }
     }
 })();

@@ -1,17 +1,10 @@
 (function () {
     var {
-        ns, sn,
-        nspaste, mat, has, haz,
-        fconf, sconf,
         rg, toreg,
-        ssF, ssD,
-        sDomF, sDomN, amode,
     } = window.b$l.apptree({
         ssFExportList: {
             line2abs,
             linePoints2abs,
-            dropPerpend,
-            dropPoint,
             gets_orbit_closest_point,
         },
     });
@@ -24,11 +17,7 @@
     ///returns      .. .. abs, abs2, dx, dy,
     ///             angle = Math.atan2( dy, dx );
     ///todm         reduce this to "linePoints2abs"
-    function line2abs(
-        lineName,
-        dropPointParam,     //optional
-        dropPointParam_t,   //optional, unitless parameter counted from point A
-    ) {
+    function line2abs(lineName) {
         var splitToken = lineName.indexOf(',') > -1 ? ',' : '';
         var points = lineName.split(splitToken);
         var AB = toreg(lineName)();
@@ -42,19 +31,6 @@
         AB.abs2 = d2;
         AB.x = dx;
         AB.y = dy;
-        if (Math.abs(d) > 1E-100) {
-            AB.unitX = dx/d;
-            AB.unitY = dy/d;
-        } else {
-            AB.unitX = 0;
-            AB.unitY = 0;
-        }
-        dropPointParam = dropPointParam_t ?
-                            dropPointParam_t * d :
-                            (dropPointParam || 0);
-        AB.dropX = A[0] + AB.unitX * dropPointParam;
-        AB.dropY = A[1] + AB.unitY * dropPointParam;
-
         AB.angle = Math.atan2(dy, dx);
         return AB;
     }
@@ -63,8 +39,6 @@
     function linePoints2abs(
         posA, // [ x, y ]
         posB, // [ x, y ]
-        dropPointParam, //=t, adds point p=u*t along the line, u is unit vector
-                        //    applied to point posA.
     ) {
         var AB = {};
         var dx = posB[0]-posA[0];
@@ -75,52 +49,9 @@
         AB.abs2 = d2;
         AB.x = dx;
         AB.y = dy;
-        if (Math.abs(d) > 1E-100) {
-            AB.unitX = dx/d;
-            AB.unitY = dy/d;
-        } else {
-            AB.unitX = 0;
-            AB.unitY = 0;
-        }
-        dropPointParam = dropPointParam || 0;
-        AB.dropX = posA[0] + AB.unitX * dropPointParam;
-        AB.dropY = posA[1] + AB.unitY * dropPointParam;
-
         AB.angle = Math.atan2(dy, dx);
         return AB;
     }
-
-    //===============================================================
-    // //\\ scriptable arguments in string
-    //===============================================================
-    ///Assigns: "A=B,C,D"
-    ///         Draws perpend from B to line CD and assigns pos to A.
-    ///         A,B,C,D are registry names.
-    function dropPerpend(assigneeTopPoint1Point2_str) {
-        var assigmentPoints = assigneeTopPoint1Point2_str.split('=');
-        var points = assigmentPoints[1].split(',');
-        nspaste(
-            rg[assigmentPoints[0]].pos,
-            mat.dropPerpendicular(
-                rg[points[0]].pos,
-                rg[points[1]].pos,
-                rg[points[2]].pos,
-            )
-        );
-    }
-
-    ///Assigns: "A=B"
-    ///          A,B are registry names.
-    function dropPoint(operands_str) {
-        var operands = operands_str.split('=');
-        nspaste(
-            rg[operands[0]].pos,
-            rg[operands[1]].pos,
-        );
-    }
-    //===============================================================
-    // \\// scriptable arguments in string
-    //===============================================================
 
     function gets_orbit_closest_point(
         r, //distance to which point
