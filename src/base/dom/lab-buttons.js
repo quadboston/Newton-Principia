@@ -19,10 +19,8 @@
 
     function createLabButtons() {
         createToolsButton();
-        if (sconf.enableCapture) {
-            createCaptureButton();
-            sDomF.createCaptureWindow();
-        }
+        createCaptureButton();
+        sDomF.createCaptureWindow();
         if (sconf.enableStudylab) {
             createLabButton();
         }
@@ -89,7 +87,7 @@
         (
             ns.haz(stdMod, 'captureAState') ||
             ns.haz(ssF, 'captureAState') ||
-            ssF.captureAState_generic
+            ssF.captureRegistry
         )(state);
     }
 })();

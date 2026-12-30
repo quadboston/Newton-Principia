@@ -1,7 +1,7 @@
 //The links in the essays that put the diagram in a prepared state.
 (function () {
     const {
-        stdMod,
+        ssF,
         ssD,
         sDomF,
     } = window.b$l.apptree({
@@ -17,7 +17,7 @@
             link.setAttribute('title', 'click to go to episode');
             link.addEventListener('click', () => {
                 sDomF.hideBookPicture();
-                stdMod.astate_2_rg8model8media?.(ssD.capture[stateId]);
+                ssF.showState(ssD.capture[stateId]);
             });
         });
     }

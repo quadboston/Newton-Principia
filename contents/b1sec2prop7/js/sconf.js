@@ -47,15 +47,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(9*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        //overrides hover_width for texts
-        //for activation, needs class "hover-width" in element
-
-        sconf.text_nonhover_width   = 1;
-        sconf.text_hover_width      = 1;
         // \\// principal tp-css pars
         // \\// do override engine defaults,
         // \\// decorational parameters

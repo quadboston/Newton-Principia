@@ -1,96 +1,44 @@
-//registry is used for study-model-elements or media-model-elements
+// The registry, rg, keeps the points, lines and other objects of the diagram
+// by name: rg.A is the point A, and rg.A.rgId is its name, 'A'.
 (function () {
-    var { sn } = window.b$l.nstree();
-    var sapp   = sn('sapp');
-    var rg     = sn('rg', sapp);
+    const { sn } = window.b$l.nstree();
+    const sapp = sn('sapp');
+    const rg = sn('rg', sapp);
     sapp.toreg = toreg;
-    sapp.topos = topos; // legacy specific case of property "pos"
+    sapp.topos = topos;
     return;
 
 
-    //test
-    /*
-    var myumbr = toreg('my')
-        ('k1','v1')
-        ('k2','v2')
-        ({
-            k3:'v3',
-            k4:'v4',
-        })
-        ();
-    console.log( 'myumbr=', JSON.stringify( myumbr, null, '    ' ) );
-    var myprop = toreg('my')
-        ('k1','v1')
-        ('k2','v2')
-        ({
-            k3:'v3',
-            k4:'v4',
-        })
-        ('k3');
-    console.log( 'myumbr.my.k3=', myprop );
-    var myfun = toreg('my')
-        ('k1','v1')
-        ({
-            k3:'v3',
-        });
-    console.log( 'myfun=', myfun('k5','v5')() );
-    */
-
-
-    ///================================================
-    /// //\\ creates or updates registry rg entry
-    ///================================================
-    ///constructed function
-    ///     generates/reuses rg[ kname ],
-    ///     assigns val to rg[ kname ].pos,
-    ///     returns val
-    function topos(kname, val) {
-        rg[kname] = rg.hasOwnProperty(kname) ?
-            rg[kname] :
-            {
-                rgId: kname,
-            }
-        ;
-        return (rg[kname].pos = val);
-    }
-
-
-    ///creates or updates registered umbrella-object rg[id] and its properties
-    ///hopefully more useful: allows chained assignments
-    /*
-        var registry_object = toreg( 'myid' )
-            ( mykey2,    myval2 )
-            ( mykey3,    myval3 )
-            ({
-                mykey4 : myval4,
-                mykey5 : myval5,
-            })
-
-            //alternatevely returns umbrella-object, rg[ id ]
-            ();
-            //alternatively returns a specific property
-            ('mykey4'); //returns myval4
-    */
+    // Registers the object rg[id], unless it is registered already, and
+    // returns a function which sets its properties. Calls can be chained:
+    //      toreg('A')
+    //          ('caption', 'A′')
+    //          ({ undisplay: true, pos: [1, 2] })
+    // toreg('A')() returns the object, and toreg('A')('pos') the property.
     function toreg(id) {
-        rg[id] = rg.hasOwnProperty(id) ? rg[id] : { rgId: id, };
-        return updateMe;
+        register(id);
+        return update;
 
-        function updateMe(key, val) {
-            switch (arguments.length) {
-                case 0: return rg[id];
-                case 1:
-                        if (typeof key === 'string') return rg[id][key]; //returns value
-                        ////otherwise, keeps chain going
-                        Object.assign(rg[id], key);
-                        return updateMe;
-                case 2:
-                        rg[id][key] = val;
-                        return updateMe;
-                default:
+        function update(key, value) {
+            if (arguments.length === 0) return rg[id];
+            if (arguments.length === 2) {
+                rg[id][key] = value;
+            } else if (typeof key === 'string') {
+                return rg[id][key];
+            } else {
+                Object.assign(rg[id], key);
             }
-        };
+            return update;
+        }
     }
-    ///================================================
-    /// \\// creates or updates registry rg entry
-    ///================================================
+
+    // Sets the position of rg[id], and returns the position.
+    function topos(id, pos) {
+        register(id).pos = pos;
+        return pos;
+    }
+
+    function register(id) {
+        return sn(id, rg, { rgId: id });
+    }
 })();

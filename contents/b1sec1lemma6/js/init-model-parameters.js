@@ -129,7 +129,7 @@
         //-------------------------------------------------
         // //\\ dragger D
         //-------------------------------------------------
-        ssF.line2abs('AD');
+        ssF.measureLine('AD');
         const original_Dx = rg.D.pos[0];
         const half_AD = rg.AD.abs / 2; // D can move half the width of AD in either dir
         sDomF.addPointDragger({
@@ -205,7 +205,7 @@
         rg.B.pos[1] = newPos[1];
 
         //: getting "main" angle ABD for data legend
-        ssF.line2abs('AB');
+        ssF.measureLine('AB');
         rg.AB.angleGrad = rg.AB.angle * 180 / Math.PI;
 
         let C = ssD.curveFun(rg.B.pos[0] * 0.7);

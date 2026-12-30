@@ -90,7 +90,7 @@
         const topicColor = sDomF.getFixedColor(topicId);
         point.pname = pname;
         point.stroke = haz(point, 'stroke') || options.stroke || topicColor;
-        point.fill = haz(point, 'fill') || options.fill || topicColor;
+        point.fill = options.fill || topicColor;
         point.initialR = haz(point, 'initialR') ?? options.r ?? 4;
 
         const attributes = {
@@ -147,7 +147,7 @@
             return;
         }
 
-        const color = haz(point, 'letterColor') || point.pcolor || 'black';
+        const color = point.pcolor || 'black';
         point.pnameLabelsvg = nssvg.printText({
             text: point.caption || point.pname,
             'stroke-width': 1,

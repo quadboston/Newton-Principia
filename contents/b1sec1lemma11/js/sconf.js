@@ -47,10 +47,6 @@
 
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
-
-        sconf.text_hover_width = 2; //needs hover-width cls at svg-text-el,
-                                    //aka for: Δsin(φ),
-
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
         //--------------------------------------
         // \\// do override engine defaults,

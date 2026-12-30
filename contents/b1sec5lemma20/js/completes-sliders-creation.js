@@ -1,6 +1,6 @@
 (function () {
     var {
-        mat, sconf, rg, stdMod, sData, ssF,
+        mat, sconf, rg, stdMod, sData,
     } = window.b$l.apptree({
         stdModExportList: {
             completesSlidersCreation,
@@ -25,7 +25,7 @@
         }
         rg.D.acceptPos = function (newPos) {
             const pem = sData.polar_ell_model;
-            const pix = ssF.gets_orbit_closest_point(newPos, pem.points);
+            const pix = closestPointIx(newPos, pem.points);
             const Dpos = pem.points[pix];
             const Tpos = mat.lineSegmentsCross(Dpos, rg.B.pos, rg.P.pos, rg.t.pos);
             const T = rg.T;
@@ -34,6 +34,24 @@
             T.value = T.pos2Tpar(Tpos);
             stdMod.model8media_upcreate();
         }
+    }
+
+    // Finds the point of the orbit closest to pos, checking about a thousand
+    // of the points.
+    function closestPointIx(pos, points) {
+        const step = Math.max(1, Math.floor(points.length / 1000));
+        let closestIx = null;
+        let min2 = Infinity;
+        for (let ix = step; ix < points.length; ix += step) {
+            const dx = pos[0] - points[ix][0];
+            const dy = pos[1] - points[ix][1];
+            const distance2 = dx * dx + dy * dy;
+            if (distance2 < min2) {
+                min2 = distance2;
+                closestIx = ix;
+            }
+        }
+        return closestIx;
     }
 
     ///does newPos -> value -> pos (pos -> value in model)

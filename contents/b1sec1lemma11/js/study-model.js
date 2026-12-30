@@ -142,10 +142,9 @@
         rg.M.pos = [Mx, My];
 
         //mostly for demo purposes
-        var line2abs = ssF.line2abs;
-        line2abs('AB');
-        line2abs('Ab');
-        line2abs('BD');
-        line2abs('bd');
+        ssF.measureLine('AB');
+        ssF.measureLine('Ab');
+        ssF.measureLine('BD');
+        ssF.measureLine('bd');
     }
 })();

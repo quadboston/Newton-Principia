@@ -44,7 +44,8 @@ const {
         //===============================
         // if fconf.sappId is undefined, sets it to 'home-pane' (otherwise it's the page id, ex b1sec1lemma6)
         sn('sappId', fconf, 'home-pane');
-        ssF.spawns_lemsDefArr(); // contents/content-list.js to fconf
+        fconf.sappId2lemmaDef = Object.fromEntries(
+            fconf.ix2lemmaDef.map(page => [page.sappId, page]));
         fapp.setUIConstants();
         fapp.setColors();
         fapp.lemmaDef = fconf.sappId2lemmaDef[fconf.sappId];
@@ -200,7 +201,7 @@ const {
                         //unscaled mediaSize = originalMod2inn_scale * modelSize,
                         sconf.originalMod2inn_scale = sconf.mod2inn_scale;
                         //can add this here: doesImproveSconf();
-                        ssF.doExpandConfig();
+                        ssF.expandConfig();
                         ns.readsConfigFromUrl(sconf);
                     }
                     ns.readsConfigFromUrl(fconf); //overriding url-query one more time
@@ -259,9 +260,6 @@ const {
     function LANDING_VI___buildsEssays8majorInit() {
         ssF.buildsEssays();
 
-        ///inits effective or empty astate_2_.... functions
-        sapp.init_astate2sapp();
-
         // init legends here to ensure they are in DOM when layout it calculated
         // todo: some pages use stdMod, others ssF - should be same
         stdMod.createsLegend?.();
@@ -289,10 +287,10 @@ const {
         //======================================================
         // \\// stdModPatch
         //======================================================
-        sapp.init_sapp();
+        ssF.startDiagram();
 
         sDomF.createTabs();
-        sapp.finish_sapp_UI?.();
+        stdMod.finishStart?.(); // for a page with more to set up
         nsmethods.establishesContentTriggers();
         sapp.isInitialized = true;
 

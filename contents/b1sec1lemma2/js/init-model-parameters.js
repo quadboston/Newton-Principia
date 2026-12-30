@@ -1,9 +1,9 @@
 // //\\// Main entrance into sub-application.
 
 (function () {
-    var { sn, fapp, sapp, ssF, sData, stdMod, }
-        = window.b$l.apptree({ setModule,
-        stdModExportList: { init_model_parameters, }, });
+    var { sn, fapp, ssF, sData, stdMod, }
+        = window.b$l.apptree({
+        stdModExportList: { init_model_parameters, finishStart, }, });
     var stdL2       = sn('stdL2', fapp);
     var study       = sn('study', stdL2);
     var gui         = sn('gui', stdL2);
@@ -12,14 +12,7 @@
     return;
 
 
-    function setModule() {
-        ///this thing works in context of
-        ///LANDING_IV___loadLemmaJSCodes() after
-        ///and overrided setModule of Landing II
-        sapp.finish_sapp_UI = finish_sapp_UI;
-    }
-
-    ///one of the first thing called in app-wide sapp.init_sapp
+    // one of the first things that ssF.startDiagram calls
     function init_model_parameters() {
         {
             let pid = 'proof-pop-up';
@@ -100,7 +93,8 @@
     }
 
 
-    function finish_sapp_UI() {
+    // called by app-main.js after the tabs are created
+    function finishStart() {
         gui.createDragModel();
         study.setupEventsAreasLegend?.();
     }

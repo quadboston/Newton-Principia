@@ -147,13 +147,13 @@
         //=================================================
 
         //: adds length of line seg as rg["xx"].abs
-        ssF.line2abs('AB');
-        ssF.line2abs('BG');
-        ssF.line2abs('AD');
-        ssF.line2abs('AE');
-        ssF.line2abs('BF');
-        ssF.line2abs('Ab');
-        ssF.line2abs('Ad');
+        ssF.measureLine('AB');
+        ssF.measureLine('BG');
+        ssF.measureLine('AD');
+        ssF.measureLine('AE');
+        ssF.measureLine('BF');
+        ssF.measureLine('Ab');
+        ssF.measureLine('Ad');
 
         stdMod.updateArcLengths();
 

@@ -11,7 +11,7 @@
 (function () {
     const {
         ns, sn, nsmethods, haz, eachprop,
-        fconf, sconf, ssD, sDomN, capture, rg,
+        fconf, sconf, sDomN, rg,
         topicColors_repo, topicColors_repo_camel2col, essays,
         stdMod, amode, userOptions
     } = window.b$l.apptree({
@@ -44,7 +44,6 @@
     function parsesEssays(text) {
         text.split('*::*').forEach(parsesSubessay);
         addsMissingEssays();
-        setsCapturedStates();
     }
 
     //subessayText is like:
@@ -110,18 +109,6 @@
                 });
             });
         });
-    }
-
-    //Makes the diagram states captured for each mode available to
-    //in_subessay_launch____amode2lemma, which applies them.
-    function setsCapturedStates() {
-        const states = haz(capture, '__amode2rgstate');
-        if (states) {
-            ssD.__amode2rgstate = states;
-            delete capture.__amode2rgstate;
-        } else {
-            sn('__amode2rgstate', ssD, []);
-        }
     }
     //==================================================
     // \\// parsing

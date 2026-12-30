@@ -8,6 +8,7 @@
         return {
             codesList: [
                 { src: sm + 'sconf.js' },
+                { src: sm + 'force-curve.js' },
                 { src: sm + 'init-model-parameters.js' },
                 { src: sm + 'model-upcreate.js' },
                 { src: sm + 'completes-sliders-creation.js' },
