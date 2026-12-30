@@ -1,7 +1,7 @@
 // Polygons and triangles: draws them as svg polylines.
 (function () {
     const {
-        $$, sv, haz,
+        $$, nssvg, haz,
         ssF, sDomF, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
@@ -22,7 +22,7 @@
         const polygon = toreg(name)();
         polygon.pname = name;
         polygon.pivotNames = pivotNames;
-        polygon.svgel = sv.polyline({
+        polygon.svgel = nssvg.polyline({
             stroke: sDomF.getFixedColor(topicId),
             parent: stdMod.svgScene,
             pivots: closedOutline(polygon),
@@ -35,7 +35,7 @@
 
     // moves the polygon to the current positions of its corners
     function updatesPolygon(polygon) {
-        sv.updatePolyline({
+        nssvg.updatePolyline({
             svgel: polygon.svgel,
             pivots: closedOutline(polygon),
         });
@@ -55,9 +55,9 @@
         const triangle = rg[name];
         const pivots = triangle.vertices.map(ssF.modelToMedia);
         if (haz(triangle, 'svgel')) {
-            sv.updatePolyline({ pivots, svgel: triangle.svgel });
+            nssvg.updatePolyline({ pivots, svgel: triangle.svgel });
         } else {
-            triangle.svgel = sv.polyline({ pivots, parent: stdMod.svgScene });
+            triangle.svgel = nssvg.polyline({ pivots, parent: stdMod.svgScene });
             triangle.svgel$ = $$.wrap(triangle.svgel)
                 .addClass(`tofill ${cssClass} tp-${sDomF.toCssIdentifier(topicId)}`);
         }

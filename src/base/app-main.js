@@ -51,7 +51,7 @@
         sDomF.createHelpBox();
         sDomF.createLabButtons();
         sDomF.createDiagramElements();
-        await new Promise(resolve => ssF.loadsEssays(resolve));
+        await ssF.loadsEssays();
         engCssMs.dispatches_css();
         await new Promise(resolve => sDomF.loadBookPicture(resolve));
 
@@ -125,7 +125,7 @@
         ssF.startDiagram();
         sDomF.createTabs();
         stdMod.finishStart?.(); // for a page with more to set up
-        nsmethods.establishesContentTriggers();
+        sDomF.setupOpeners();
 
         window.addEventListener('resize', () => wrkwin.laysOutPage());
         wrkwin.laysOutPage();

@@ -1,7 +1,7 @@
 // //\\// site-wide conf
 (function () {
     var {
-        ns, readsConfigFromUrl,
+        readsConfigFromUrl,
         fconf,
     } = window.b$l.apptree({
     });
@@ -31,10 +31,6 @@
 
         doDisplayPageTopNavigatMenu: true,
         homeButtonName: 'Contents',
-
-        //:data
-        svgNS: ns.svgNS,
-
 
         //--------------------
         // //\\ page-wide

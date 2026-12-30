@@ -10,7 +10,7 @@
 // expands-conf.js fills them in from the page's settings.
 (function () {
     const {
-        $$, sv, haz, mat,
+        $$, nssvg, haz, mat,
         sconf, ssF, sDomF, rg, toreg,
         stdMod,
     } = window.b$l.apptree({
@@ -75,14 +75,14 @@
         const isNew = !haz(line, 'svgel$');
         if (isNew) {
             line.pname = name;
-            line.svgel = sv.polyline({
+            line.svgel = nssvg.polyline({
                 parent: stdMod.svgScene,
                 pivots: ends,
                 'stroke-width': strokeWidth.toFixed(4),
             });
             line.svgel$ = $$.wrap(line.svgel).addClass(cssClass);
         } else {
-            sv.updatePolyline({
+            nssvg.updatePolyline({
                 pivots: ends,
                 svgel: line.svgel,
                 strokeWidth: strokeWidth.toFixed(4),
@@ -140,7 +140,7 @@
         const base = [tip[0] - unit[0] * length, tip[1] - unit[1] * length];
         const corner1 = [base[0] + normal[0] * halfWidth, base[1] + normal[1] * halfWidth];
         const corner2 = [base[0] - normal[0] * halfWidth, base[1] - normal[1] * halfWidth];
-        line.vectorArrowSvg = sv.polyline({
+        line.vectorArrowSvg = nssvg.polyline({
             svgel: haz(line, 'vectorArrowSvg'),
             parent: stdMod.svgScene,
             pivots: [corner1, corner2, tip, corner1],
@@ -160,7 +160,7 @@
     // //\\ label
     //==============================================
     function createsLabel({ line, cssClass, strokeWidth, color, caption }) {
-        line.pnameLabelsvg = sv.printText({
+        line.pnameLabelsvg = nssvg.printText({
             text: caption,
             stroke: color,
             fill: color,

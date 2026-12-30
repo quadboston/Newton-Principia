@@ -22,19 +22,22 @@
     return;
 
 
-    function loadsEssays(essaysAreReady_cb) {
-        const files = fconf.sappId2lemmaDef[fconf.sappId]['contents-list']
-            .filter(name => name.trim())
-            .map(name => ({
-                id: name,
-                link: `${fconf.pathToContentSite}/contents/${fconf.sappId}/${name}`,
-            }));
-        nsmethods.loadAjaxFiles(files, loadedFiles => {
-            parsesEssays(files.map(file => loadedFiles[file.id].text).join(''));
-            setsBackgroundImage();
-            setsTabMenus();
-            essaysAreReady_cb();
-        });
+    async function loadsEssays() {
+        const names = fconf.sappId2lemmaDef[fconf.sappId]['contents-list']
+            .filter(name => name.trim());
+        const texts = await Promise.all(names.map(loadText));
+        parsesEssays(texts.join(''));
+        setsBackgroundImage();
+        setsTabMenus();
+    }
+
+    async function loadText(name) {
+        const link = `${fconf.pathToContentSite}/contents/${fconf.sappId}/${name}`;
+        const response = await fetch(link);
+        if (!response.ok) {
+            throw new Error(`${link}: ${response.status}`);
+        }
+        return response.text();
     }
 
 

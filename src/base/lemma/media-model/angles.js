@@ -1,7 +1,7 @@
 // Angles: draws them as filled sectors of a circle, with captions.
 (function () {
     const {
-        $$, sv, haz,
+        $$, nssvg, haz,
         sconf, sDomF, toreg,
         stdMod,
     } = window.b$l.apptree({
@@ -32,7 +32,7 @@
         }
         const radius = diameter / 2 * sconf.mod2inn_scale;
 
-        angle.svgel = sv.ellipseSector({
+        angle.svgel = nssvg.ellipseSector({
             stepsCount: 20,
             x0: vertex.medpos[0],
             y0: vertex.medpos[1],
@@ -72,7 +72,7 @@
         const x = vertex.medpos[0] + distance * Math.cos(direction) -
             (isAboveOrBelow ? FONT_SIZE / 2 : 0);
         const y = vertex.medpos[1] + distance * Math.sin(direction) - FONT_SIZE * 0.2;
-        angle.pnameLabelsvg = sv.printText({
+        angle.pnameLabelsvg = nssvg.printText({
             text: caption,
             stroke: vertex.pcolor,
             'stroke-width': 1,

@@ -1,13 +1,13 @@
 //default app wide settings for lemmas
 //may be overriden later by URL-query or lemma sconf.js,
 (function () {
-    const { fapp, sf } =
+    const { fapp, sconf } =
            window.b$l.apptree({});
     fapp.normalizeSliders = normalizeSliders;
     fapp.setUIConstants = setUIConstants;
 
     //MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD is in fconf
-    //todm ... merge some fconf and sf ... anyway, they
+    //todm ... merge some fconf and sconf ... anyway, they
     //do ? override from URL-query,
     return;
 
@@ -15,14 +15,14 @@
     function setUIConstants() {
         // runs once per page load
 
-        sf.default_tp_stroke_width = 10;
+        sconf.default_tp_stroke_width = 10;
         ///for default points (and draggers???)
         ///in module points.js
-        sf.handleRadius = 8;
-        sf.standardSvgSize = 1000;
-        sf.PATH_WIDTH = '2';
+        sconf.handleRadius = 8;
+        sconf.standardSvgSize = 1000;
+        sconf.PATH_WIDTH = '2';
 
-        Object.assign(sf, {
+        Object.assign(sconf, {
 
             //***************************************************
             // ??? in better design, this setting should come
@@ -50,10 +50,10 @@
             SLIDERS_LENGTH_X: 0.70, //in respect to background-image-width
         });
 
-        sf.pointDecoration = {
+        sconf.pointDecoration = {
             cssClass: 'tostroke tofill thickable',
             'stroke-width': 3,
-            r: sf.handleRadius,
+            r: sconf.handleRadius,
         };
         //====================================================
         // \\// optionally overriden by url-query-config
@@ -61,9 +61,9 @@
     }
 
     function normalizeSliders(sscale) {
-        sf.GENERIC_SLIDERS_FONT_SIZE *= sscale;
-        sf.GENERIC_SLIDER_HEIGHT_Y *= sscale;
-        sf.SLIDERS_LEGEND_HEIGHT *= sscale;
-        sf.SLIDERS_OFFSET_Y *= sscale;
+        sconf.GENERIC_SLIDERS_FONT_SIZE *= sscale;
+        sconf.GENERIC_SLIDER_HEIGHT_Y *= sscale;
+        sconf.SLIDERS_LEGEND_HEIGHT *= sscale;
+        sconf.SLIDERS_OFFSET_Y *= sscale;
     }
 })();

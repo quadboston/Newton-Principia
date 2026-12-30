@@ -16,11 +16,11 @@
         ];
         const proof = [
             [
-                ['ABD', 'ABD', () => scaledArea('AFD')],
+                ['ABD', 'ABD', () => scaledArea('ABD')],
                 ['ABDPerACE', 'ABD : ACE', ratioOfAreas],
             ],
             [
-                ['ACE', 'ACE', () => scaledArea('AGE')],
+                ['ACE', 'ACE', () => scaledArea('ACE')],
                 ['AD2PerAE2', 'AD² : AE²', ratioOfSquares],
             ],
         ];
@@ -30,12 +30,12 @@
 
     function scaledArea(name) {
         const scale = sconf.LEGEND_NUMERICAL_SCALE ** 2;
-        return (scale * ssD.calculatedAreas[name].total).toFixed(4);
+        return (scale * ssD.calculatedAreas[name]).toFixed(4);
     }
 
     function ratioOfAreas() {
         const areas = ssD.calculatedAreas;
-        return areas.AFD.total / areas.AGE.total;
+        return areas.ABD / areas.ACE;
     }
 
     function ratioOfSquares() {

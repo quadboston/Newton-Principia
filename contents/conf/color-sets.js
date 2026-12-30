@@ -1,13 +1,13 @@
 //default app wide settings for lemmas
 //may be overriden later by URL-query or lemma sconf.js,
 (function () {
-    const { fapp, sf, topicColors_repo } =
+    const { fapp, sconf, topicColors_repo } =
            window.b$l.apptree({});
     fapp.setColors = setColors;
     const tr = topicColors_repo;
 
     //MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD is in fconf
-    //todm ... merge some fconf and sf ... anyway, they
+    //todm ... merge some fconf and sconf ... anyway, they
     //do ? override from URL-query,
     return;
 
@@ -111,7 +111,7 @@
         setL20andL21Colors();
         setProp41Colors();
 
-        Object.assign(sf, {
+        Object.assign(sconf, {
             //***************************************************
             // //\\ tp color
             //===================================================

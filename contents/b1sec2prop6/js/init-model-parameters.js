@@ -39,8 +39,7 @@
             }); //map
 
             //bezier framework generates Optimized Bezier Framework:
-            const bezio = ssD.bezio = bezier.preparesOptimizedBezier(pivotsPos); ;
-            bezio.pivotsPos = pivotsPos;
+            const bezio = ssD.bezio = bezier.preparesOptimizedBezier(pivotsPos);
 
             //reasonable aliasing
             stdMod.q2xy = bezio.fun;
