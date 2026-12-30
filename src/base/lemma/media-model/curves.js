@@ -1,7 +1,7 @@
 // Curves: draws them as svg polylines.
 (function () {
     const {
-        sn, haz, sv,
+        sn, haz, nssvg,
         ssF, sDomF, rg,
         stdMod,
     } = window.b$l.apptree({
@@ -36,7 +36,7 @@
         step = (pointB.pos[0] - start) / stepsCount,
     }) {
         const curve = sn(name, rg);
-        sv.curve({
+        nssvg.curve({
             rgX: curve,
             svgel: haz(curve, 'svgel'),
             parent: stdMod.svgScene,

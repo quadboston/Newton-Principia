@@ -1,7 +1,7 @@
 // The sliders of the time and of the time step Δt, below the diagram.
 (function () {
     const {
-        $$, sv, globalCss, sconf, sDomF, ssF, toreg, rg, stdMod,
+        $$, nssvg, globalCss, sconf, sDomF, ssF, toreg, rg, stdMod,
     } = window.b$l.apptree({
         stdModExportList: { createsSliders, updatesSliders },
     });
@@ -106,7 +106,7 @@
     }
 
     function createsCaption(slider, topicId, color) {
-        slider.text_svg = sv.printText({
+        slider.text_svg = nssvg.printText({
             parent: stdMod.svgScene,
             text: topicId,
             'stroke-width': 1,

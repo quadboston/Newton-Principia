@@ -1,63 +1,60 @@
-// For b$l framework, creates and exports namespace tree
-// variables ("placeholders") and useful functions.
+// Collects the objects and functions that the app's files share. A file gets
+// the ones it needs with
+//
+//      const { $$, mat } = window.b$l.nstree();
+//
+// Files of src/base and contents use apptree (see app-tree.js), which adds
+// its own names to the same object.
 (function () {
-    const ns        = window.b$l;
-    const sn        = ns.sn;
-    const mat       = sn('mat');
-    const fapp      = sn('fapp');
-    const fconf     = sn('fconf', fapp);
-    const sconf     = sn('sconf', fconf);
-    ns.nstree       = nstree;
-    //true in development, where index.src.html loads this file by itself;
-    //false in production, where it's part of prod/app.src.js
+    const ns = window.b$l;
+    const { sn } = ns;
+    const mat = sn('mat');
+    const fapp = sn('fapp');
+    const fconf = sn('fconf', fapp);
+    const nstreeNames = {
+        ns, sn,
+
+        // the page's elements and styles
+        $$: ns.$$,
+        globalCss: ns.globalCss,
+        cssp: ns.CSS_PREFIX,
+        svgNS: ns.svgNS,
+
+        // properties of objects
+        haz: ns.haz,
+        has: ns.has,
+        eachprop: ns.eachprop,
+        nspaste: ns.paste,
+
+        // the libraries of src/vendor/bsl
+        nsmethods: sn('methods'),
+        nssvg: sn('svg'),
+        mat,
+        mcurve: sn('mcurve', mat),
+        bezier: sn('bezier'),
+        d8dp: sn('d8dp'),
+        dpdec: sn('drag-point-decorator'),
+
+        // the app, its settings and those of the page
+        fapp,
+        fconf,
+        sconf: sn('sconf', fconf),
+        readsConfigFromUrl: ns.readsConfigFromUrl,
+        // functions that create parts of the page
+        html: sn('html'),
+    };
+    // true in development, where index.src.html loads this file by itself;
+    // false in production, where it's part of prod/app.src.js
     const isOwnScript = /\/ns-tree\.js$/.test(document.currentScript.src);
-    let ret = null;
+    const names = isOwnScript ? throwsOnUnknownNames(nstreeNames) : nstreeNames;
+    ns.nstree = () => names;
     return;
 
 
-    function nstree() {
-        if (ret !== null) return ret;
-
-        ret = {
-            ns,
-
-            //:frequent functions
-            sn,
-            $$: ns.$$,
-            haz: ns.haz,
-            has: ns.has,
-            globalCss: ns.globalCss,
-            readsConfigFromUrl: ns.readsConfigFromUrl,
-            eachprop: ns.eachprop,
-            nspaste: ns.paste,
-            svgNS: ns.svgNS,
-
-            cssp: ns.CSS_PREFIX,
-            nsmethods: sn('methods'),
-            html: sn('html'),
-            bezier: sn('bezier'),
-            mat,
-            mcurve: sn('mcurve', mat),
-            dpdec: sn('drag-point-decorator'),
-            sv: sn('svg'),
-            nssvg: sn('svg'),
-            d8dp: sn('d8dp'),
-
-            fapp,
-            fconf,
-            sconf,
-            sf: sconf, //just providing a shorter name,
-        };
-        if (isOwnScript) {
-            ret = throwsOnUnknownNames(ret);
-        }
-        return ret;
-    }
-
-    ///makes a misspelled name in a file's
-    ///"var { ... } = window.b$l.apptree({})" an error where it's read,
-    ///rather than an undefined variable that fails later;
-    ///apptree adds its names to the same object, so they're checked too
+    // makes a misspelled name in a file's
+    // "const { ... } = window.b$l.apptree({})" an error where it's read,
+    // rather than an undefined variable that fails later;
+    // apptree adds its names to the same object, so they're checked too
     function throwsOnUnknownNames(names) {
         return new Proxy(names, {
             get(target, name) {

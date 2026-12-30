@@ -5,7 +5,7 @@
 // Prop 1 has sliders of its own, which use sliderRailEnds and drawSlider.
 (function () {
     const {
-        $$, haz, has, sv, globalCss,
+        $$, haz, has, nssvg, globalCss,
         sconf, ssF, sDomF, rgtools, topos, toreg,
         stdMod, rg,
     } = window.b$l.apptree({
@@ -121,7 +121,7 @@
             tpclass: name,
         });
 
-        slider.text_svg = sv.printText({
+        slider.text_svg = nssvg.printText({
             parent: stdMod.svgScene,
             text: caption,
             style: { 'font-size': sconf.GENERIC_SLIDERS_FONT_SIZE + 'px' },
