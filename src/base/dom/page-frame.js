@@ -110,7 +110,7 @@
         return coreText;
     }
 
-    //A click on the list's own button opens or closes it (see trigger.js); a
+    //A click on the list's own button opens or closes it (see openers.js); a
     //click anywhere else closes it.
     function closeContentsList(event) {
         if (event.target.closest('.trigger-option')) return;

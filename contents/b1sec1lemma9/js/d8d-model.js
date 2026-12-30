@@ -151,8 +151,6 @@
         // //\\ moves bezier middle pivot
         //.........................................
         //A few different points could be used for the following, pivotPoint1 was choosen
-        //-mainCurve.mediael.pivotPoints[1]
-        //  -Used previously, however is undefined when second paint pivot is hidden ("media-upcreate.js" near beginning of "does paint view" section)
         //-point g
         //  -Note that lemma 10 shares code with lemma 9
         //  -Would work well for lemma 9 as the bezier middle pivot and point g are supposed to be the same point
@@ -208,7 +206,7 @@
         // //\\ moves bezier end pivot
         //.........................................
         var mainCurve           = rg['mainCurve'];
-        var wpoint              = mainCurve.mediael.pivotPoints[2];
+        var wpoint              = mainCurve.endPivot;
         wpoint.dragDecorColor   = ns.haz(rg.pivotPoint2, 'pcolor') || sDomF.getFixedColor('given');
         wpoint.spinnerClsId        = 'pivotPoint2';
 

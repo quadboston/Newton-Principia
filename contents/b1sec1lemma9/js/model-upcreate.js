@@ -95,8 +95,7 @@
         var tB          = ssF.tB = bezier.line2bezier(
                             modD,
                             [directionX, directionY],
-                            modCurvPivots[1],
-                            modCurvPivots[2]
+                            modCurvPivots
         )[0];
         var modB        = topos('B', bezier.parT2point(tB, modCurvPivots));
         // \\// looking for pointB
@@ -124,42 +123,18 @@
         //=======================
         // //\\ calculates areas
         //=======================
-        var calcAreas = ssD.calculatedAreas = ssD.calculatedAreas || {};
-        var rr2 = ssD.remoteRatio * ssD.remoteRatio;
-        var rr_2 = 1/rr2;
-        var remote = ssD.modRemoteCurPivots = const2positions(ssD.remoteRatio, modCurvPivots);
-        var tiltEC = (modC[1] - Ey) / modC[0];
-        var areas = bezier.zbezier2areas(
-                    [remote[1], remote[2]], tC, tiltEC, mod_g, sconf.areaScale);
-
-        //proof biggest linear
-        var areas = calcAreas['Age'] = {
-            total: areas.areaBetweenTanT_8_curve,
-            base: areas.areaUnderTan1,
-            delta: areas.areaBetween_Tan1_Tan2_Curve
-        };
-
-        //given biggest linear
-        calcAreas['AGE'] = {
-            total: areas.total * rr_2,
-            base: areas.base * rr_2,
-            delta: areas.delta * rr_2
-        };
-        var areas = bezier.zbezier2areas(
-                    [remote[1], remote[2]], tB, tiltEC, mod_f, sconf.areaScale);
-
-        //proof smalles curved
-        var areas = calcAreas['Afd'] = {
-            total: areas.areaBetweenTanT_8_curve,
-            base: areas.areaUnderTan1,
-            delta: areas.areaBetween_Tan1_Tan2_Curve
-        };
-
-        //given  smallest curved
-        calcAreas['AFD'] = {
-            total: areas.total * rr_2,
-            base: areas.base * rr_2,
-            delta: areas.delta * rr_2
+        const remote = ssD.modRemoteCurPivots = const2positions(ssD.remoteRatio, modCurvPivots);
+        const slopeEC = (modC[1] - Ey) / modC[0];
+        const areaACE = curvedArea(remote, tC, slopeEC) * sconf.areaScale;
+        const areaABD = curvedArea(remote, tB, slopeEC) * sconf.areaScale;
+        const toGiven = 1 / (ssD.remoteRatio * ssD.remoteRatio);
+        ssD.calculatedAreas = {
+            //the proof's figures
+            Ace: areaACE,
+            Abd: areaABD,
+            //the given figures
+            ACE: areaACE * toGiven,
+            ABD: areaABD * toGiven,
         };
         //=======================
         // \\// calculates areas
@@ -215,6 +190,14 @@
     //==========================================
     // \\// calculates area similar to AGE
     //==========================================
+
+
+    //Returns the area of a figure like ACE: between the curve from A to its
+    //point at t, the y axis, and the line of the given slope to that point.
+    function curvedArea(pivots, t, slope) {
+        const x = bezier.parT2point(t, pivots)[0];
+        return bezier.areaToYAxis(pivots, t) - 0.5 * slope * x * x;
+    }
 
 
     //==========================================

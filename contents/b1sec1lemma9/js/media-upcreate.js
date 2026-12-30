@@ -1,6 +1,6 @@
 (function () {
     var {
-        $$, nspaste, haz, bezier, nssvg,
+        $$, nspaste, haz, nssvg,
         ssD, ssF,
         stdMod, rg, toreg,
     } = window.b$l.apptree({
@@ -49,29 +49,27 @@
 
         // //\\ paints curve with pivot points
         var mainCurve = toreg('mainCurve')();
-        mainCurve.mediael = bezier.mediafy({
-            mediael: mainCurve.mediael, //this is a rack, not svg: goal?: not to recreate DOM.
-            parentSVG: stdMod.svgScene,
-            pivots: medCurvPivots,
-            bcurve: {
-                'stroke-width': 1
-            },
-            //Ensure second paint pivot is hidden.  Otherwise a small dot will be in its location for the claim tab, since the point that would
-            //cover it for other tabs is hidden.
-            paintPivots: {
-                topaint: [null, null, true],
-                attrs: {
-                    'stroke-width': 1,
-                    //r : 4
-                    r: 0.7
-                }
-            }
+        mainCurve.curveSvg = drawCurve(mainCurve.curveSvg, medCurvPivots, 'rgba( 0,255,0, 1 )');
+        //the dragger of the curve's end needs a point here, in a tab that
+        //hides pivotPoint2, too
+        const endPivot = mainCurve.endPivot = mainCurve.endPivot || {};
+        endPivot.medpos = medCurvPivots[2];
+        endPivot.svgel = nssvg.createsOrUpdates({
+            svgel: endPivot.svgel,
+            parent: stdMod.svgScene,
+            type: 'circle',
+            fill: 'transparent',
+            stroke: 'rgba(255,0,0,1)',
+            'stroke-width': 1,
+            cx: medCurvPivots[2][0],
+            cy: medCurvPivots[2][1],
+            r: 0.7,
         });
 
         //--------------------------------------------------------------
         // //\\ helps to draw hollow dragee-points on diagram
         //--------------------------------------------------------------
-        $$.wrap(mainCurve.mediael.paintedCurve).addClass('tostroke tp-_a_b_c');
+        $$.wrap(mainCurve.curveSvg).addClass('tostroke tp-_a_b_c');
         rg['pivotPoint1'].doWhiteKernel = true;
         rg['pivotPoint2'].doWhiteKernel = true;
         nspaste(rg.pivotPoint1.pos, modCurvPivots[1]);
@@ -81,16 +79,8 @@
         //--------------------------------------------------------------
 
         var remoteCurve = toreg('remoteCurve')();
-        remoteCurve.mediael = bezier.mediafy({
-            mediael: remoteCurve.mediael,
-            parentSVG: stdMod.svgScene,
-            pivots: medRemoteCurPivots,
-            bcurve: {
-                stroke: 'transparent', //todm add to bsl core
-                'stroke-width': 1
-            }
-        });
-        $$.wrap(remoteCurve.mediael.paintedCurve)
+        remoteCurve.curveSvg = drawCurve(remoteCurve.curveSvg, medRemoteCurPivots, 'transparent');
+        $$.wrap(remoteCurve.curveSvg)
             .addClass('tostroke tp-_abc')
             .toggleClass('undisplay', haz(remoteCurve, 'undisplay'))
             ;
@@ -143,6 +133,20 @@
 
         return;
         // \\//\\// ends imperative part of the module
+
+
+        //draws a Bezier curve with three pivots
+        function drawCurve(svgel, [A, B, C], stroke) {
+            return nssvg.createsOrUpdates({
+                svgel,
+                parent: stdMod.svgScene,
+                type: 'path',
+                fill: 'transparent',
+                stroke,
+                'stroke-width': 1,
+                d: `M${A[0]} ${A[1]} Q ${B[0]} ${B[1]} ${C[0]} ${C[1]}`,
+            });
+        }
 
 
         //==========================================

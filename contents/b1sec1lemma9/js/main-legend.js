@@ -30,12 +30,12 @@
 
     function ratioOfAreas() {
         const areas = ssD.calculatedAreas;
-        return areas.AFD.total / areas.AGE.total;
+        return areas.ABD / areas.ACE;
     }
 
     function ratioOfProofAreas() {
         const areas = ssD.calculatedAreas;
-        return areas.Afd.total / areas.Age.total;
+        return areas.Abd / areas.Ace;
     }
 
     //AD : AE and Ad : Ae are the same ratio

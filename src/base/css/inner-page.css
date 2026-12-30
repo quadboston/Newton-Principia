@@ -267,8 +267,8 @@
 
 
 /*---------------------------------------------
-    From src/vendor/bsl/gui/local-content-trigger
-    styles book refs at bottom of text area
+    the list of contents and the book details at the end of essays,
+    which src/base/dom/openers.js opens
   --------------------------------------------*/
 
 div.trigger-option {
