@@ -74,6 +74,7 @@
             pcolor: color,
             railStart: start,
             railLength: end[0] - start[0],
+            unscalable: true,
             maxValue,
         })();
 
