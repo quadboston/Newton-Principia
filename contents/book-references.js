@@ -30,20 +30,6 @@
             </div>
         `,
 
-        Donahue: `
-            <div class="isclosed">
-                <div class="trigger-option">
-                    The <i>Principia</i>, Donahue translation
-                </div>
-                <div class="trigger-content">
-                    Dana Densmore and William H. Donahue (2003, 2010).<br>
-                    <a href="https://www.greenlion.com/books/NewtonPrincipia.html">
-                    <i>Newton’s Principia: The Central Argument</i> (3rd ed.)</a><br>
-                    Green Lion Press.<br>
-                </div>
-            </div>
-        `,
-
         Densmore: `
             <div class="isclosed">
                 <div class="trigger-option">

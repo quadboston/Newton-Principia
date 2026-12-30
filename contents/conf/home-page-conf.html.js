@@ -181,16 +181,9 @@
                     <p class="hp-text-section-body">
                         This website contains copyrighted material used under the 'fair use' provisions of copyright law (17 U.S.C. § 107) for the purpose of scholarship. No copyright infringement is intended.
                     </p><p class="hp-small-text-section-body">
-                        This site draws upon two English translations of Newton’s <em>Principia</em>, each with unique strengths: one by I. Bernard Cohen and Anne Whitman, assisted by Julia Budenz (<span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>The Principia: Mathematical Principles of Natural Philosophy</em></a></span>), and one by William H. Donahue, in Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
+                        The English text of Newton’s lemmas and propositions is from the translation by I. Bernard Cohen and Anne Whitman, assisted by Julia Budenz: <span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z"><em>The Principia: Mathematical Principles of Natural Philosophy</em></a></span>. It is complete, and its modern English makes Newton’s reasoning easier to follow.
                         <br><br>
-                        Cohen’s translation is the primary choice for this site due to:<br>
-                        ✔ Modernized clarity – It favors readability over strict adherence to archaic terminology. For instance, Cohen translates “subduplicate ratio” as “square root,” making the concept clearer.<br>
-                        ✔ Completeness – It covers the entire <em>Principia</em>, allowing for future expansion beyond Donahue’s coverage.
-                        <br><br>
-                        Donahue’s translation is preferred when it enhances clarity or accuracy:<br>
-                        ✔ Simplified terminology – Cohen’s “secant” (in an uncommon sense) is more intuitively rendered by Donahue as “intersecting line.”<br>
-                        ✔ Logical precision – In Lemma 4’s corollary, Donahue translates “obtain” instead of Cohen’s “maintain,” which better aligns with the proof’s reasoning.<br><br>
-                        In some cases, elements of both translations are combined.
+                        In a few places, a note uses Newton’s Latin to correct a misprint, or gives the wording of William H. Donahue’s translation, from Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html"><em>Newton’s Principia: The Central Argument</em></a></span>.
                     </p>
                 </div>`;
             $$.create('div').addClass('hp-text-section hp-section-wrap').to(fapp.homePage$())
