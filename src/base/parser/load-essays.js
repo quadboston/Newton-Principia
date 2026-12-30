@@ -164,10 +164,6 @@
         });
         sDomN.logic_phaseMenuMembersCount = menus.logic_phase.list.length;
         sDomN.aspectionMenuMembersCount = menus.aspect.list.length;
-
-        //the diagram's points can be dragged in every version
-        fconf.dragPointDecoratorClasses =
-            menus.aspect.list.map(version => 'aspect--' + version.id);
     }
 
     //returns the menu's choice with this id, adding it if it's new

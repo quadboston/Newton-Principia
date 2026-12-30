@@ -16,19 +16,15 @@
         ssF.createToolsSliders();
         sDomF.setupZoom(stdMod.svgScene$);
 
-        stdMod.medD8D = d8dp.crePointFW_BSLd8d1CHAMBER({
-            findDraggee: findDragger,
-            dragSurface: stdMod.simScene,
-            decPoint_parentClasses: fconf.dragPointDecoratorClasses,
-            inn2outparent: sDomF.mediaToCss,
-            doCreateDynamicSpinners: true,
+        stdMod.dragArea = d8dp.createDragArea({
+            element: stdMod.simScene,
+            findDragger,
+            arrowsPosition: point => sDomF.mediaToCss(point.medpos),
         });
         // the diagram itself can be dragged
         stdMod.simScene.style.cursor = 'grab';
 
-        stdMod.draggers.forEach(dragger => {
-            sDomF.attachDragger(stdMod.medD8D, dragger);
-        });
+        stdMod.draggers.forEach(sDomF.attachDragger);
         bringHandlesToFront();
     }
 
@@ -44,7 +40,7 @@
     // Finds what a drag that starts at cssPos moves. Among the points within
     // DRAGGER_TOLERANCE, the one with the highest dragPriority wins, then the
     // closest one. Away from all points, it's the whole diagram.
-    // draggers: the d8d framework's objects; "pointWrap" is the point
+    // draggers: see drag-area.js
     function findDragger(cssPos, draggers) {
         const [x, y] = sDomF.cssToMedia(cssPos);
         let panner = null;
@@ -52,7 +48,7 @@
         let foundDistance, foundPriority;
 
         draggers.forEach(dragger => {
-            const point = dragger.pointWrap;
+            const point = dragger.point;
             if (haz(point, 'diagramPanner')) {
                 panner = dragger;
                 return;

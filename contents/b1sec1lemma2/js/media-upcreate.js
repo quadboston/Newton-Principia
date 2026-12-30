@@ -1,5 +1,5 @@
 (function () {
-    var { sn, haz, fapp, ssD, stdMod, }
+    var { sn, fapp, ssD, stdMod, }
         = window.b$l.apptree({ stdModExportList: {
              media_upcreate___before_basic_L2,
         },
@@ -22,11 +22,8 @@
             guiup.paints_curve8axes(dr);
             guiup.updatePtsRectsLabelsAreas(dr);
         });
-        let medD8D = haz(stdMod, 'medD8D');
-        if (medD8D) {
-            ////it may be not defined at application landing up
-            medD8D.updateAllDecPoints();
-        }
+        //the first drawing comes before the draggers
+        stdMod.dragArea?.placeArrows();
         Object.values(dataregs).forEach(dr => {
             stdMod.syncPoints(dr);
             {

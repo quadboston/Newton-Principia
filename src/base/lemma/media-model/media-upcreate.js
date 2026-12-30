@@ -37,7 +37,7 @@
         ssF.drawsPoints();
 
         if (ssF.mediaModelInitialized) {
-            stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
         updatesLegend();
 

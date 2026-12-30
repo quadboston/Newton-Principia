@@ -43,7 +43,7 @@
         if (fconf.sappId === 'b1sec1lemma9' || fconf.sappId === 'b1sec1lemma10') {
             // these two add their own draggers, to shapes already drawn
             stdMod.media_upcreate();
-            stdMod.initDragModel(stdMod.medD8D);
+            stdMod.initDragModel();
         }
 
         // while the reader drags, draws at most every 20 ms

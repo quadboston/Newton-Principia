@@ -7,37 +7,24 @@
     var gui         = sn('gui', stdL2);
     var guiup       = sn('guiUpdate', gui);
     var appstate    = sn('appstate', stdL2);
-    var medD8D;
 
     gui.createDragModel = createDragModel;
     return;
 
 
     function createDragModel() {
-        medD8D = stdMod.medD8D =
-            d8dp.crePointFW_BSLd8d1CHAMBER({
-                findDraggee: findDraggee,
-                dragSurface: stdMod.simScene,
-                detected_user_interaction_effect: sDomF.hideBookPicture,
-                processMouseDown: processMouseDown,
-                //Enabled the following so only the arrows for the dragger
-                //closest to the mouse will be shown.  Otherwise when
-                //draggers are close together, arrows are sometimes shown
-                //for a different dragger than the one which gets selected.
-                doCreateDynamicSpinners: true,
-            });
+        stdMod.dragArea = d8dp.createDragArea({
+            element: stdMod.simScene,
+            findDragger,
+            arrowsPosition: ({ x, y }) => sDomF.mediaToCss([x, y]),
+        });
         Object.values(dataregs).forEach(dr => {
             setDragPoints(dr);
         });
     }
 
-    function processMouseDown(cPW) {
-        cPW.achieved.achieved.x = cPW.x; //point_on_dragSurf[0];
-        cPW.achieved.achieved.y = cPW.y; //point_on_dragSurf[1];
-    }
-
     function setDragPoints(dr) {
-        //In terms of drag priority see "findDraggee" function for more.
+        //In terms of drag priority see "findDragger" function for more.
 
         ///Points on x-axis, on the base of the figure.
         if (dr.BASE_PT_DRAGGERS_ENABLED) {
@@ -45,106 +32,69 @@
             const DRAGGABLE_BASE_POINTS = sconf.DRAGGABLE_BASE_POINTS;
             const iMax = Math.min(bplist.length, DRAGGABLE_BASE_POINTS);
             for (let ix = 1; ix < iMax; ix++) {
-                setPoint(dr, bplist[ix], ix);
+                setPoint(dr, bplist[ix]);
             }
         }
 
         dr.ctrlPts.list.forEach((pointWrap) => {
-            setPoint(dr, pointWrap, pointWrap.index);
+            setPoint(dr, pointWrap);
         });
 
         Object.values(dr.transforms.pts).forEach((pointWrap) => {
-            setPoint(dr, pointWrap, pointWrap.index);
+            setPoint(dr, pointWrap);
         });
     }
 
 
-    function setPoint(dr, pointWrap, pwix) {
-        let orientation = false;
+    function setPoint(dr, pointWrap) {
         pointWrap.datareg = dr;
-
-        if (pointWrap.type === 'base') {
-            pointWrap.spinnerClsId = 'base-'+pwix;
-            pointWrap.dragDecorColor = sDomF.getFixedColor('given');
-            orientation = false;
-        } else if (pointWrap.type === 'trans') {
-            pointWrap.spinnerClsId = 'trans-'+pwix;   //optional for css
-            pointWrap.dragDecorColor = sDomF.getFixedColor('given');
-            if (pointWrap.draggableX && pointWrap.draggableY)
-                orientation = 'rotate';
-            else if (pointWrap.draggableX)
-                orientation = false;
-            else if (pointWrap.draggableY)
-                orientation = 'axis-y';
-        } else {
-            pointWrap.spinnerClsId = 'ctrl-'+pwix;   //optional for css
-            pointWrap.dragDecorColor = sDomF.getFixedColor('given');
-            orientation = 'rotate';
-        }
-
-        var decorator = Update_decPoint(pointWrap)
-        var achieved = { x: pointWrap.x, y: pointWrap.y };
-
-        medD8D.pointWrap_2_dragWrap_BSLd8d2PIPE({
-            pointWrap: pointWrap,
-            doProcess: doProcess,
-            //-------------------------
-            achieved: achieved,
-            update_decPoint: decorator,
-            orientation: orientation,
+        const { type, draggableX, draggableY } = pointWrap;
+        const orientation =
+            type === 'base' ? 'axis-x' :
+            type !== 'trans' ? 'rotate' :
+            draggableX && draggableY ? 'rotate' :
+            draggableY ? 'axis-y' : 'axis-x';
+        stdMod.dragArea.addDragger({
+            point: pointWrap,
+            onDrag,
+            achieved: { x: pointWrap.x, y: pointWrap.y },
+            arrows: { color: sDomF.getFixedColor('given'), orientation },
         });
     }
 
 
-    ///decorates DraggeeHoverer movement
-    function Update_decPoint(pointWrap) {
-        var pw = pointWrap;
-        return (function (decPoint) {
-            if (pw.x || pw.x === 0) {
-                var dompos = sDomF.mediaToCss.call(
-                    { medpos: [pw.x, pw.y] }
-                );
-                decPoint.style.left = dompos[0] + 'px';
-                decPoint.style.top = dompos[1] + 'px';
-            }
-        });
-    }
-
-
-    function doProcess(arg) {
-        if (arg.down_move_up === 'move') {
-            var pw = arg.pointWrap;
-            if (pw.type === 'base') {
-                move2js(pw, [arg.surfMove[0], 0], pw.achieved);
+    function onDrag({ stage, move, point }) {
+        if (stage === 'down') {
+            sDomF.hideBookPicture();
+            point.achieved.achieved.x = point.x;
+            point.achieved.achieved.y = point.y;
+        } else if (stage === 'move') {
+            if (point.type === 'base') {
+                move2js(point, [move[0], 0], point.achieved);
             } else {
                 //reshapes the curve
-                move2js(pw, arg.surfMove, pw.achieved);
+                move2js(point, move, point.achieved);
             }
-            guiup.xy2shape(pw.dom, "cx", pw.x, "cy", pw.y);
+            guiup.xy2shape(point.dom, "cx", point.x, "cy", point.y);
             stdMod.model8media_upcreate();
         }
     }
 
 
     //====================
-    // //\\ finds draggee
+    // //\\ finds dragger
     //====================
     ///Gets movable and visible point which is closest to mousePoint.
-    function findDraggee(mousePoint, dragWraps) {
-        //////////////////////////////////////////////////////////
-        // //\\ todo. d8d points tmp patch.
-        mousePoint = sDomF.cssToMedia(mousePoint);
-        // \\// todo. d8d points tmp patch.
-        //////////////////////////////////////////////////////////
-
-        var closest = null;
-        dragWraps.forEach(function (dwrap) {
-            closest = findClosestPoint(closest, mousePoint, dwrap);
+    function findDragger(cssPos, draggers) {
+        const mousePoint = sDomF.cssToMedia(cssPos);
+        let closest = null;
+        draggers.forEach(dragger => {
+            closest = findClosestPoint(closest, mousePoint, dragger);
         });
-        return closest ? closest.dwrap : null;
+        return closest ? closest.dragger : null;
     }
-    function findClosestPoint(closest, mousePoint, dwrap) {
-        var pointWrap = dwrap.pointWrap;
+    function findClosestPoint(closest, mousePoint, dragger) {
+        var pointWrap = dragger.point;
         var DRAGGER_TOLERANCE = sconf.DRAGGER_TOLERANCE;
 
         if (
@@ -161,13 +111,13 @@
         var td  = Math.max(tdX, tdY);
         if (td <= DRAGGER_TOLERANCE) {
             if (!closest || closest.td > td) {
-                closest = { td, dwrap };
+                closest = { td, dragger };
             }
         }
         return closest;
     }
     //====================
-    // \\// finds draggee
+    // \\// finds dragger
     //====================
 
 

@@ -33,7 +33,6 @@
         mcurve: sn('mcurve', mat),
         bezier: sn('bezier'),
         d8dp: sn('d8dp'),
-        dpdec: sn('drag-point-decorator'),
 
         // the app, its settings and those of the page
         fapp,

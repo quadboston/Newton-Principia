@@ -18,7 +18,6 @@
     // //\\ put configuration parameters here
     //====================================================
     const to_fconf = {
-        DRAG_HANDLE_HALFHOTSPOT: 15, // size of spinner
         hideSingleItemContentMenus: true, //todm fails to work at once
         SHOW_EVEN_SINGLE_SUBESSAY_MENU_ITEM: false,
 
