@@ -1,11 +1,13 @@
-The intended purpose for media-model and study-model:
+What the files of src/base/lemma do:
 
-media-model:
-	Common code for painting the shapes, points, lines, and curves using SVG.
+start-diagram.js	starts the diagram when the page loads
+expands-conf.js		turns the page's settings, sconf.js, into points, lines and colors
+registry.js		keeps the points, lines and other objects of the diagram, as rg[name]
+diagram-states.js	puts the diagram in the state for a tab, a corollary, or a link in the text
 
-study-model:
-	Model-calculational code specific to certain motion. 
-	For example, to Kepler-motion (motion with constant sectorial speed.)
-	Such code that is specific to a single model is intended to be found
-	in that model's 'model-upcreate.js' file
-	(contents/[model]/js/model-upcreate.js).
+media-model/		draws points, lines, polygons, angles, curves and legends, as SVG
+study-model/		calculates a motion that several pages share, such as Kepler's
+lib/			the force graph, and measuring lines and curves
+
+Calculations for one page only are in that page's own directory,
+in contents/[page]/js.

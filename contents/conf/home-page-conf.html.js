@@ -243,7 +243,7 @@
         var landingPath = window.location.pathname;
         var book = null;
         var coreText = '';
-        fconf.ix2lemmaDefAllowed.forEach(function (sappItem) {
+        fconf.ix2lemmaDef.forEach(function (sappItem) {
             if (sappItem.sappId === 'home-pane') return;
             if (book === null || book !== sappItem.book) {
                 if (book !== null) {

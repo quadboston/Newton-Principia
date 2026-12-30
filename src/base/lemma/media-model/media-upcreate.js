@@ -13,7 +13,7 @@
 
 
     // This is stdMod.media_upcreate, unless the page has its own
-    // (see init-sapp.js). A page adds its own drawing with the functions
+    // (see start-diagram.js). A page adds its own drawing with the functions
     // stdMod.media_upcreate___before_basic,
     // stdMod.media_upcreate___part_of_medupcr_basic (after lines, before points)
     // and stdMod.media_upcreate___after_basic.

@@ -1,11 +1,13 @@
 (function () {
     var {
         nspaste, eachprop, has, haz,
-        ssF, ssD, rg, sDomF,
+        fapp, sapp, sconf, ssF, ssD, rg, sDomF,
         stdMod, amode,
     } = window.b$l.apptree({
+        setModule,
         ssFExportList: {
             in_subessay_launch____amode2lemma,
+            captureAState_generic,
         },
     });
     return;
@@ -14,11 +16,11 @@
     ///===================================================================
     /// app-mode to lemma states and actions,
     ///     runs only in three? categories of click events and
-    ///     after init_model_parameters in init-sapp.js::init_sapp...s tudyMods,
+    ///     after init_model_parameters in start-diagram.js,
     ///     more comments are in: ver/excluded/code-overview/init-params-tips.txt
     ///===================================================================
     function in_subessay_launch____amode2lemma(amodel2app_8_extraWork,) {
-        // called once on page load from init-sapp.js
+        // called once on page load from start-diagram.js
         // called again on tab switch from tabs.js
 
         var { logic_phase, aspect, subessay } = amode;
@@ -107,5 +109,66 @@
         //patch-function,
         //todom: must be ported to normal app-launch-subessay scenario
         stdMod.subessayLaunch_definedInLemma_after_model_upcreate?.();
+    }
+
+
+    function setModule() {
+        sapp.init_astate2sapp = init_astate2sapp;
+    }
+
+    ///inits effective or empty astate_2_.... functions
+    function init_astate2sapp() {
+        ///and we add astate_2_rg8model8media to study model ...
+        stdMod.astate_2_rg8model8media  = astate_2_rg8model8media;
+        stdMod.astate_2_rg8model        = astate_2_rg8model;
+        return;
+
+        ///seems wrong approach, should be model upcreate
+        function astate_2_rg8model8media(astate4rg,) {
+            astate_2_rg8model(astate4rg);
+            stdMod.media_upcreate?.(); //todm swap to ...generic
+        }
+
+        ///poor name, should be capture_2_rg8modelUpcreate
+        ///possibly has nothing to do with amode toggler:
+        function astate_2_rg8model(astate) {
+            if (astate) {
+                nspaste(rg, astate);
+                delete rg.subessay; //should not be there
+
+                ///patch: changes non-rg property: media center:
+                ///todm: legalize;
+                var mcenter = haz(astate, 'diagram-panner');
+                if (mcenter) {
+                    var mcenterA = haz(mcenter, 'achieved');
+                    if (mcenterA) {
+                        var mcenterAA = haz(mcenterA, 'achieved');
+                        if (mcenterAA) {
+                            sconf.modorInPicX = mcenterAA[0];
+                            sconf.modorInPicY = mcenterAA[1];
+                        }
+                    }
+                }
+                var subessay = haz(astate, 'subessay');
+                if (subessay) {
+                    amode.subessay = subessay;
+                }
+            }
+            stdMod.model_upcreate?.();
+        }
+    }
+
+
+    function captureAState_generic() {
+        var clone = {};
+        eachprop(rg, (rgX, kname) => {
+            if (typeof rgX !== 'function' &&
+                kname !== 'main-legend' &&               //todm ?bug
+                kname !== 'rgId'
+            ) {
+                nspaste(clone, { [kname]: rgX });
+            }
+        });
+        fapp.captureState(clone);
     }
 })();

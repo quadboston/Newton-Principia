@@ -58,7 +58,7 @@
             },
 
             // What to do when a tab or a corollary opens: each entry has a
-            // condition, which subessay-amode-2-lemma.js evaluates as code,
+            // condition, which diagram-states.js evaluates as code,
             // values to copy to rg and the state to bring up. If several
             // conditions are true, the last state counts.
             __amode2rgstate: [

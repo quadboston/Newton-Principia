@@ -44,7 +44,8 @@ const {
         //===============================
         // if fconf.sappId is undefined, sets it to 'home-pane' (otherwise it's the page id, ex b1sec1lemma6)
         sn('sappId', fconf, 'home-pane');
-        ssF.spawns_lemsDefArr(); // contents/content-list.js to fconf
+        fconf.sappId2lemmaDef = Object.fromEntries(
+            fconf.ix2lemmaDef.map(page => [page.sappId, page]));
         fapp.setUIConstants();
         fapp.setColors();
         fapp.lemmaDef = fconf.sappId2lemmaDef[fconf.sappId];
