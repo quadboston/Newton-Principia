@@ -2,24 +2,20 @@
     var {
         ///standard levels of application
         sn, svgNS, fapp, sconf, stdMod, topicColors_repo }
-        = window.b$l.apptree({ setModule, });
+        = window.b$l.apptree({});
     var stdL2               = sn('stdL2', fapp);
     var gui                 = sn('gui', stdL2);
     var guicon              = sn('guiConstruct', gui);
     var guiup               = sn('guiUpdate', gui);
+    Object.assign(guicon, {
+        constructsRects_tillExtraOffset_parlessDom,
+        constructsControlPoints,
+        constructBasePts_domParless,
+        constructTransformPoints,
+        reset_hollowPoints,
+    });
     return;
 
-
-    function setModule() {
-        Object.assign(guicon,
-        {
-            constructsRects_tillExtraOffset_parlessDom,
-            constructsControlPoints,
-            constructBasePts_domParless,
-            constructTransformPoints,
-            reset_hollowPoints,
-        });
-    }
 
     //======================================================
     // //\\ rects

@@ -19,6 +19,10 @@
             sDomF.addDiagramPanner();
         }
         stdMod.media_upcreate = ssF.media_upcreate_generic;
+        stdMod.model8media_upcreate = () => {
+            stdMod.model_upcreate();
+            stdMod.media_upcreate();
+        };
         addPointDraggers();
 
         // keeps some pages from opening scrolled down, without their header

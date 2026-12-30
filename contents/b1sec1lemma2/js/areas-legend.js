@@ -1,97 +1,88 @@
 (function () {
     var { sn, $$, fapp, sDomN, ssF, stdMod, }
-        = window.b$l.apptree({ setModule, });
+        = window.b$l.apptree({ ssFExportList: { createsLegend, }, });
     var stdL2 = sn('stdL2', fapp);
+    var gui         = sn('gui', stdL2);
+    var guiup       = sn('guiUpdate', gui);
+    var study       = sn('study', stdL2);
+    var sdata       = sn('sdata', study);
+
+    study.eventHandlers = {
+        toggleInscribed,
+        toggleCircumscribed,
+    };
+    study.setupEventsAreasLegend = setupEventsAreasLegend;
+
+    Object.assign(guiup, {
+        updateLegendAmounts,
+    });
     return;
 
 
-    function setModule() {
-        var gui         = sn('gui', stdL2);
-        var guiup       = sn('guiUpdate', gui);
-        var study       = sn('study', stdL2);
-        var sdata       = sn('sdata', study);
-
-        study.eventHandlers = {
-            toggleInscribed,
-            toggleCircumscribed,
-        };
-        study.setupEventsAreasLegend = setupEventsAreasLegend;
-
-        Object.assign(ssF, {
-            createsLegend,
+    function setupEventsAreasLegend() {
+        Object.keys(study.eventHandlers).forEach(function (methodName) {
+            document.getElementById(methodName)
+                .addEventListener('change', study.eventHandlers[methodName]);
         });
 
-        Object.assign(guiup, {
-            updateLegendAmounts,
-        });
-        return;
 
-
-        function setupEventsAreasLegend() {
-            Object.keys(study.eventHandlers).forEach(function (methodName) {
-                document.getElementById(methodName)
-                    .addEventListener('change', study.eventHandlers[methodName]);
-            });
-
-
-            // //\\ copy-pasted from gui-art
-            gui.showFig = function () {
-                //https://stackoverflow.com/questions/4754699/
-                //  how-do-i-determine-if-a-checkbox-is-checked
-                //no good: var cbox = document.getElementById(
-                //'checkbox_4').getAttribute('checked');
-                //no good: if($('.figur').is(':checked'))  {
-                var checked = document.getElementById('checkbox_4').checked;
-                sdata.view.isFigureChecked = checked;
-                if (!checked)  {
-                    let view = sdata.view;
-                    let isIn = view.isInscribed;
-                    let isCir = view.isCircumscribed;
-                    if (!isIn && !isCir) {
-                        document.getElementById('checkbox_4').checked = true;
-                        sdata.view.isFigureChecked = true;
-                        return;
-                    }
+        // //\\ copy-pasted from gui-art
+        gui.showFig = function () {
+            //https://stackoverflow.com/questions/4754699/
+            //  how-do-i-determine-if-a-checkbox-is-checked
+            //no good: var cbox = document.getElementById(
+            //'checkbox_4').getAttribute('checked');
+            //no good: if($('.figur').is(':checked'))  {
+            var checked = document.getElementById('checkbox_4').checked;
+            sdata.view.isFigureChecked = checked;
+            if (!checked)  {
+                let view = sdata.view;
+                let isIn = view.isInscribed;
+                let isCir = view.isCircumscribed;
+                if (!isIn && !isCir) {
+                    document.getElementById('checkbox_4').checked = true;
+                    sdata.view.isFigureChecked = true;
+                    return;
                 }
-                ssF.media_upcreate_generic();
             }
-            // \\// copy-pasted from gui-art
-        };
-
-
-        //======================================
-        // //\\ event-handlers
-        //======================================
-        function toggleInscribed() {
-            let view = sdata.view;
-            let isFig = view.isFigureChecked;
-            let isCir = view.isCircumscribed;
-            if (!isFig && !isCir) {
-                document.getElementById('toggleInscribed').checked = true;
-                sdata.view.isInscribed = 1;
-                return;
-            }
-            sdata.view.isInscribed ^= 1;
-            //has: stdMod.media_upcreate___before_basic_L2
             ssF.media_upcreate_generic();
         }
+        // \\// copy-pasted from gui-art
+    };
 
-        function toggleCircumscribed() {
-            let view = sdata.view;
-            let isFig = view.isFigureChecked;
-            let isIn = view.isInscribed;
-            if (!isFig && !isIn) {
-                document.getElementById('toggleCircumscribed').checked = true;
-                view.isCircumscribed = 1;
-                return;
-            }
-            sdata.view.isCircumscribed ^= 1;
-            ssF.media_upcreate_generic();
+
+    //======================================
+    // //\\ event-handlers
+    //======================================
+    function toggleInscribed() {
+        let view = sdata.view;
+        let isFig = view.isFigureChecked;
+        let isCir = view.isCircumscribed;
+        if (!isFig && !isCir) {
+            document.getElementById('toggleInscribed').checked = true;
+            sdata.view.isInscribed = 1;
+            return;
         }
-        //======================================
-        // \\// event-handlers
-        //======================================
+        sdata.view.isInscribed ^= 1;
+        //has: stdMod.media_upcreate___before_basic_L2
+        ssF.media_upcreate_generic();
     }
+
+    function toggleCircumscribed() {
+        let view = sdata.view;
+        let isFig = view.isFigureChecked;
+        let isIn = view.isInscribed;
+        if (!isFig && !isIn) {
+            document.getElementById('toggleCircumscribed').checked = true;
+            view.isCircumscribed = 1;
+            return;
+        }
+        sdata.view.isCircumscribed ^= 1;
+        ssF.media_upcreate_generic();
+    }
+    //======================================
+    // \\// event-handlers
+    //======================================
 
 
     ///====================================================================

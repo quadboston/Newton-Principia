@@ -1,9 +1,8 @@
 //\\// Application Entry
 (function () {
 const {
-        ns, sn, $$, eachprop, nsmethods, html,
+        ns, sn, $$, nsmethods, html,
         fapp, fconf, sconf, engCssMs, sDomF, sDomN,
-        srg_modules,
         stdMod, ssF, wrkwin,
 } = window.b$l.apptree({});
 
@@ -151,19 +150,6 @@ const {
                 nsmethods.loadScripts(fapp.jsCodesList, loadsJSScripts_atLastLoadedScript);
 
                 function loadsJSScripts_atLastLoadedScript() {
-                    //----------------------------------------------------------
-                    ///module can be executed right after load if it is safe or
-                    ///module can register subs. in setModule and execute them
-                    ///here right below after all lemma-modules are loaded,
-                    ///
-                    ///executes loaded modules from modules registry
-                    ///this is a second and a last round of executing setModule for
-                    ///lemma modules
-                    eachprop(srg_modules, function (setModule, wwProp) {
-                        setModule();
-                    });
-                    //----------------------------------------------------------
-
                     //==========================================================
                     // //\\ init_conf for models
                     //==========================================================

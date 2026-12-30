@@ -36,7 +36,6 @@
     var sconf       = sn('sconf', fconf);
     var originalPoints = sn('originalPoints', sconf);
 
-    var srg_modules = sn('srg_modules', sapp);
 
     //site-wide user options
     var userOptions = sn('userOptions', fapp);
@@ -57,48 +56,14 @@
     ///"global external" calculations will be done multiple times,
     function apptree({
         //optional variables
-        setModule,
         stdModExportList,
         ssFExportList,   //removes need to import var ssF into calling module
         sDomFExportList,
     }) {
         ssFExportList && Object.assign(ssF, ssFExportList);
 
-        //-------------------------------------------------------------
-        // //\\ module and s ubmodel sugar
-        //-------------------------------------------------------------
-        //:advances modules registry
-        var mCount      = sn('modulesCount', sapp);
-        mCount.count    = mCount.count ? mCount.count + 1 : 1;
-
-        srg_modules[mCount.count] = () => {
-            if (setModule) {
-                setModule();
-            }
-            //todm: why this code is delayes to srg_modules?
-            if (stdModExportList) {
-                Object.assign(stdMod, stdModExportList);
-
-                ///if "model_upcreate" does exist in the list, then
-                ///"model8media_upcreate" is created
-                if (ns.has(stdModExportList, 'model_upcreate')) {
-                    stdMod.model8media_upcreate = () => {
-                        //called once on page load and again any
-                        //time the model/data changes
-                        stdMod.model_upcreate();
-                        stdMod.media_upcreate();
-                    }
-                }
-            }
-            //==========================================================
-            //the minor advantage of these is that client-modules do not
-            //have to import an extra var sDomF,
-            sDomFExportList && Object.assign(sDomF, sDomFExportList);
-            //==========================================================
-        };
-        //-------------------------------------------------------------
-        // \\// module and s ubmodel sugar
-        //-------------------------------------------------------------
+        stdModExportList && Object.assign(stdMod, stdModExportList);
+        sDomFExportList && Object.assign(sDomF, sDomFExportList);
 
         //-------------------------------------------------------------
         // //\\ output
@@ -125,8 +90,6 @@
             sDomN,
             sDomF,
             sData,
-
-            srg_modules,
 
             userOptions,
 
