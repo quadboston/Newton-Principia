@@ -4,15 +4,9 @@
     var bezier  = sn('bezier');
 
 
-    bezier.weightify        = weightify;
-    bezier.weightify        = weightify;
-    bezier.points2bezier    = points2bezier;
     bezier.parT2point       = parT2point;
     bezier.line2bezier      = line2bezier;
-    bezier.zeroBezier2zeroSubbezier = zeroBezier2zeroSubbezier;
-    bezier.bezier2upper     = bezier2upper;
     bezier.bezier2lower     = bezier2lower;
-    bezier.t_2_3Dpoint      = t_2_3Dpoint;
 
     bezier.preparesOptimizedBezier = preparesOptimizedBezier;
     return;
@@ -23,11 +17,7 @@
     function preparesOptimizedBezier(pivots) {
         let rack = {};
         rack.pivots = pivots;
-        rack.dimension = 1;
-        if (Array.isArray(pivots[0])) {
-            rack.dimension = pivots[0].length;
-        }
-        let dim = rack.dimension;
+        let dim = pivots[0].length;
         let factorial = [1];
         let rank = pivots.length-1;
         let rankBase = 0;
@@ -39,29 +29,24 @@
             }
         }
         rack.rankBase = rankBase;
-        for (i = 1; i <= rank; i++) {
+        for (let i = 1; i <= rank; i++) {
             factorial[i] = factorial[i-1]*i;
         }
         let binom = rack.binom = [];
         let coefficients = rack.coefficients = [];
         let ix2parameter = [];
-        for (i = 0; i <= rank; i++) {
+        for (let i = 0; i <= rank; i++) {
             ix2parameter.push(i/rank);
             binom[i] = factorial[rank]
                 / (factorial[rank-i] * factorial[i]);
-            if (dim === 1) {
-                coefficients[i] = pivots[i] * binom[i];
-            } else {
-                coefficients[i] = [];
-                for (j = 0; j < dim; j++) {
-                    coefficients[i][j] = pivots[i][j] * binom[i];
-                }
+            coefficients[i] = [];
+            for (let j = 0; j < dim; j++) {
+                coefficients[i][j] = pivots[i][j] * binom[i];
             }
         }
         rack.ix2parameter = ix2parameter;
         rack.fun = fun;
         rack.updatesPivot = updatesPivot;
-        rack.updatesArrayOfPoints = updatesArrayOfPoints;
         rack.curvePivots2bezierPivots = curvePivots2bezierPivots();
         return rack;
 
@@ -69,14 +54,9 @@
         function fun(t) {
             let pivots = rack.pivots;
             let rank = pivots.length-1
-            let dim = rack.dimension;
-            if (dim === 1) {
-                var result = 0;
-            } else {
-                var result = [];
-                for (j = 0; j < dim; j++) {
-                    result[j] = 0;
-                }
+            var result = [];
+            for (let j = 0; j < dim; j++) {
+                result[j] = 0;
             }
 
             ///flag for subalgorithm to prevent loss of
@@ -96,20 +76,12 @@
                 //changes order of summation to from small members first
                 let i = large_t ? ii : rank-ii;
                 ////algo: Poly = ((( a*x + b)*x+...
-                if (dim === 1) {
-                    result = result * multiplier + coefficients[i];
-                } else {
-                    for (j = 0; j < dim; j++) {
-                        result[j] = result[j] * multiplier + coefficients[i][j];
-                    }
+                for (let j = 0; j < dim; j++) {
+                    result[j] = result[j] * multiplier + coefficients[i][j];
                 }
             }
-            if (dim === 1) {
-                result *= polScale;
-            } else {
-                for (j = 0; j < dim; j++) {
-                    result[j]  *= polScale;
-                }
+            for (let j = 0; j < dim; j++) {
+                result[j]  *= polScale;
             }
             return result;
         }
@@ -118,14 +90,9 @@
             let pivots = rack.pivots;
             let coefficients = rack.coefficients;
             let binom = rack.binom;
-            if (dim === 1) {
-                pivots[i] = pivot;
-                coefficients[i] = pivot * binom[i];
-            } else {
-                for (j = 0; j < dim; j++) {
-                    pivots[i][j] = pivot[j];
-                    coefficients[i][j] = pivot[j] * binom[i];
-                }
+            for (let j = 0; j < dim; j++) {
+                pivots[i][j] = pivot[j];
+                coefficients[i][j] = pivot[j] * binom[i];
             }
         }
 
@@ -146,7 +113,6 @@
                     //fails on Safari:
                     //let rs = binom[tix]*Array(rank).keys().reduce(acc => (acc * ct),1);
                     let rs = binom[tix]*((new Array(rank)).fill(1)).reduce(acc => (acc * ct), 1);
-                    new Array(4).fill(1)
                     let multiplier = t/ct;
                     for (var j = 0; j < tix; j++) {
                          rs *= multiplier;
@@ -155,17 +121,6 @@
                 }
             }
             return res;
-        }
-
-        ///"sugar-function"
-        ///makes points uniformely distributed
-        function updatesArrayOfPoints(arr, n) {
-            arr.length = 0;
-            let step = 1/(n-1);
-            let fun = rack.fun;
-            for (i = 0; i < n; i++) {
-                arr.push(fun(i*step));
-            }
         }
     }
 
@@ -189,36 +144,12 @@
         }
     }
 
-    ///Sugar subroutine.
-    ///Calculates array of points on besier curve,
-    ///Input:   points - array of t-parameters on besier curve
-    function points2bezier(points, pivots) {
-        var plen = pivots.length;
-        return points.map(function (paramT) {
-                    return [weightify(paramT, pivots, 0, 0, plen),
-                             weightify(paramT, pivots, 1, 0, plen)
-                    ];
-        });
-    }
-
     ///=============================================================
     ///Calculates point on bezier curve by given point's t-parameter
     ///=============================================================
     function parT2point(parT, pivots) {
         return [weightify(parT, pivots, 0, 0, pivots.length),
                  weightify(parT, pivots, 1, 0, pivots.length)
-        ];
-    }
-
-
-    ///=============================================================
-    ///3d poiont
-    ///=============================================================
-    function t_2_3Dpoint(parT, pivots) {
-        return [
-            weightify(parT, pivots, 0, 0, pivots.length),
-            weightify(parT, pivots, 1, 0, pivots.length),
-            weightify(parT, pivots, 2, 0, pivots.length)
         ];
     }
 
@@ -336,82 +267,6 @@
             linearCombination(tS, B),
             linearCombination(u*u, linearCombination(C, -2, B), 2*u, B)
         ];
-
-        /*
-        ///explicit working variant
-        return [
-            [ B[0]*tS, B[1]*tS ],
-            [ tS*(tS*(C[0]-2*B[0])+2*B[0]),
-              tS*(tS*(C[1]-2*B[1])+2*B[1])
-            ]
-        ];
-        */
-    }
-
-
-    //***********************************************************
-    // //\\ zeroBezier2upperSubbezier
-    //***********************************************************
-    /*
-        Action:     creates fragment of bezier curve above the
-                    division parameter T
-        Inputs:     T - division point
-                    B,C - poivots of zero-based-bezier Bz,
-        Returns:    three bezier pivots for the fragment above T for
-                    parameter s<-[0,1] where
-                        0 is mapped to Bz(T),
-                        1 is mapped to C
-    */
-    /*
-    function zeroBezier2upperSubbezier( B, C, T )
-    {
-        const linearCombination = mat.linearCombination;
-        //:converts to coordinate system with origin in C
-        var Cq = linearCombination(-1,C);
-        var Bq = linearCombination(B,Cq);
-
-        var Q  = 1-T;
-        var newPivots = zeroBezier2zeroSubbezier( Bq, Cq, Q );
-        ////now we have the solution with param u with starting point
-        ////at C, middle point Bs, and ending point mapped to Q.
-        ////it can be returned at this point
-
-        ////but we add the following sugar
-        ////converts pivots to original coordinate system
-        var As = linearCombination(newPivots[1],C);
-        var Bs = linearCombination(newPivots[0],C);
-        var Cs = C;
-        return [As,Bs,Cs];
-    }
-    */
-    //***********************************************************
-    // \\// zeroBezier2upperSubbezier
-    //***********************************************************
-
-
-    ///The same as zeroBezier2upperSubbezier( B, C, T ), but
-    ///with 3 input pivots with A in an orbitrary position
-    function bezier2upper(pivots, T) {
-        const linearCombination = mat.linearCombination;
-        var A = pivots[0];
-        var B = pivots[1];
-        var C = pivots[2];
-
-        //:converts to coordinate system with origin in C
-        var Cq = linearCombination(A, -1, C);
-        var Bq = linearCombination(B, -1, C);
-        var Q  = 1-T;
-        var newPivots = zeroBezier2zeroSubbezier(Bq, Cq, Q);
-        ////now we have the solution with param u with starting point
-        ////at C, middle point Bs, and ending point mapped to Q.
-        ////it can be returned at this point
-
-        ////but we add the following sugar
-        ////converts pivots to original coordinate system
-        var As = linearCombination(newPivots[1], C);
-        var Bs = linearCombination(newPivots[0], C);
-        var Cs = C;
-        return [As, Bs, Cs];
     }
 
 
@@ -437,5 +292,4 @@
         var Cs = linearCombination(newPivots[1], A);
         return [A, Bs, Cs];
     }
-    // //\\// helpers
 })();

@@ -3,8 +3,6 @@
 (function () {
     const ns        = window.b$l;
     const sn        = ns.sn;
-    //simplifies adding test-modules designed for
-    //master b$l application,
     const mat       = sn('mat');
     const fapp      = sn('fapp');
     const fconf     = sn('fconf', fapp);
@@ -20,15 +18,7 @@
     function nstree() {
         if (ret !== null) return ret;
 
-        //do this first:
-        // var ret = Object( {}, ns );
-
-        //why this function cannot be passed?:
-        //let ow = Object.prototype.hasOwnProperty.call;
-
-        let ow = Object.prototype.hasOwnProperty;
         ret = {
-            ow: function (ob, prop) { return ow.call(ob, prop); },
             ns,
 
             //:frequent functions
@@ -43,18 +33,15 @@
             svgNS: ns.svgNS,
 
             cssp: ns.CSS_PREFIX,
-            nsheap: sn('heap'),
             nsmethods: sn('methods'),
             html: sn('html'),
             bezier: sn('bezier'),
             mat,
             mcurve: sn('mcurve', mat),
-            integral: sn('integral', mat),
             dpdec: sn('drag-point-decorator'),
             sv: sn('svg'),
             nssvg: sn('svg'),
             d8dp: sn('d8dp'),
-            plugins: sn('plugins'),
 
             fapp,
             fconf,

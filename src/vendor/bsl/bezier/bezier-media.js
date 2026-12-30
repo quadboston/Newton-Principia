@@ -1,6 +1,5 @@
 (function () {
     var {
-        sn,
         bezier,
         nssvg,
     } = window.b$l.nstree();
@@ -9,8 +8,7 @@
 
 
     ///==============================================================
-    ///does paint bezier curve and optionally related shapes: pivots,
-    ///tangents, and points on curve
+    ///does paint bezier curve and optionally its pivots
     ///==============================================================
     ///API
     /*
@@ -20,19 +18,15 @@
             .mediael //returned API with properties on following strings
 
                .paintedCurve = svgel
-               .points[ pix ] = { ix: , point:resultBPoints_model[ pix ], svgel: }
-               .points_model[ pix ] = { ix: , point:resultBPoints_model[ pix ] }
+               .pivotPoints[ pix ] = { ix: , medpos: , svgel: }
 
     */
     function mediafy({
         parentSVG,
-        pivots, //appar. for lines, not for the curve
+        pivots,
 
         //:optional args for data and styles
-        modelPivots,
         paintPivots, //appar logicall array of flags to show/hide pivots
-        blines,
-        bpoints,
 
         bcurve,
         mediael, //framwork container to be returned
@@ -41,41 +35,6 @@
         mediael     = mediael || {};
         //:local
         var plen    = pivots.length;
-
-
-        //--------------------------------------------------------
-        // //\\ prepares string-parameter for pivot-lines
-        //--------------------------------------------------------
-        var pivotsStr = pivots.reduce(function (acc, point) {
-                if (acc) {
-                    acc += ' '; //provides space after points
-                }
-                return acc += point[0] + ',' + point[1];
-            },
-            ''
-        );
-        //--------------------------------------------------------
-        // \\// prepares string-parameter for pivot-lines
-        //--------------------------------------------------------
-
-        //--------------------------------------------------------
-        // //\\ paints bezier-pivot-lines
-        //--------------------------------------------------------
-        if (blines) {
-            mediael.paintedLines = nssvg.createsOrUpdates({
-                svgel: mediael.paintedLines,
-                parent: parentSVG,
-                type: 'polyline',
-                points: '' + pivotsStr,
-                style: blines.style,
-                stroke: blines.stroke || 'rgba( 0,0,0, 1 )',
-                fill: blines.fill || 'transparent',
-                'stroke-width': blines['stroke-width'] || 1
-            });
-        }
-        //--------------------------------------------------------
-        // \\// paints bezier-pivot-lines
-        //--------------------------------------------------------
 
 
         //--------------------------------------------------------
@@ -117,51 +76,6 @@
         //--------------------------------------------------------
 
 
-        //--------------------------------------------------------
-        // //\\ paints points on bezier curve
-        //--------------------------------------------------------
-        if (bpoints) {
-            sn('points', mediael, []);
-            sn('points_model', mediael, []);
-            //--------------------------------------------------------
-            // //\\ calculates points
-            //--------------------------------------------------------
-            var resultBPoints = bezier.points2bezier(bpoints.points, pivots);
-            var resultBPoints_model = bezier.points2bezier(bpoints.points, modelPivots);
-            //--------------------------------------------------------
-            // \\// calculates points
-            //--------------------------------------------------------
-            bpoints.points.forEach(function (paramT, pix) {
-                //--------------------------------------------------------
-                // //\\ paints point on bezier curve
-                //--------------------------------------------------------
-                var attrs = bpoints.attrs || {};
-                var point = resultBPoints[pix];
-
-                //in the same space as pivots: if mod then mod, if in media, than med:
-                var mp      = mediael.points[pix] = mediael.points[pix] || {};
-                mp.ix       = pix;
-                mp.point    = point;
-                //stashes model-twin of media point
-                var mpm     = mediael.points_model[pix] = {};
-                mpm.ix      = pix;
-                mpm.point   = resultBPoints_model[pix];
-                mediael.points[pix].svgel =
-                    nssvg.createsOrUpdates({
-                        svgel: mp.svgel,
-                        parent: parentSVG,
-                        type: 'circle',
-                        fill: attrs.fill || 'rgba(255,0,0,1)',
-                        cx: point[0],
-                        cy: point[1],
-                        r: attrs.r || 4,
-                        style: attrs.style
-                    });
-                //--------------------------------------------------------
-                // \\// paints point on bezier curve
-                //--------------------------------------------------------
-            });
-        }
         if (paintPivots) {
             mediael.pivotPoints = mediael.pivotPoints || [];
             paintPivots.topaint.forEach(function (topaint, pix) {
@@ -192,9 +106,6 @@
                 //--------------------------------------------------------
             });
         }
-        //--------------------------------------------------------
-        // \\// paints points on bezier curve
-        //--------------------------------------------------------
         return mediael;
     }
 })();

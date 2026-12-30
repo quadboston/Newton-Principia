@@ -5,7 +5,6 @@
     var bezier      = sn('bezier');
 
 
-    //bezier.zbezier2integralY = zbezier2integralY;
     bezier.zbezier2areas = zbezier2areas;
 
     ///Returns: integral on [0,t] S = I[0,t]y*dx
@@ -26,11 +25,6 @@
         return S;
     }
 
-    //:tests
-    //c cc( zbezier2integralY( [[0.5,0.5],[1,1]], 1 ) ); //0.5
-    //c cc( zbezier2integralY( [[0.5,1],[1,1]], 1 ) );   //1-1/3
-    //c cc( zbezier2integralY( [[1,0.5],[1,1]], 1 ) );   //1/3
-
     ///Returns: S = Ix(y)dy
     function zbezier2integralX(pivots, t) {
         return zbezier2integralY(
@@ -45,29 +39,13 @@
             t
         );
     }
-    //c cc( zbezier2integralX( [[0.5,1],[1,1]], 1 ) );   //1/3
 
     function zbezier2areas(pivots, t, tanT, tanCross, scale) {
         scale = scale || 1;
         var end = bezier.parT2point(t, [[0, 0], pivots[0], pivots[1]]);
         var endX = end[0];
-        var endY = end[1];
 
-        var tan1 = pivots[0][0]/pivots[0][1];
         var fullAreaBetweenBx8axisY   = zbezier2integralX(pivots, t);
-
-        //---------------------------------------
-        // //\\ development prints
-        //---------------------------------------
-        /*
-        var compareWithTriangularArea = endX * endY / 2;
-        c cc( '****\nfull=' + (fullAreaBetweenBx8axisY*scale).toFixed(6) );
-        c cc( 'triangle=' + (compareWithTriangularArea*scale).toFixed(6) );
-        */
-        //---------------------------------------
-        // \\// development prints
-        //---------------------------------------
-
 
         var areaUnderTangentLine_tanT = 0.5 * tanT * endX * endX;
         var areaBetweenTanT_8_curve     = fullAreaBetweenBx8axisY - areaUnderTangentLine_tanT;
@@ -86,8 +64,4 @@
         };
         return result;
     }
-
-    //:tests
-    //c cc( zbezier2areas( [[0.5,1],[1,1]], 1, 0.5, [ 1/4 + 1/12, 1/2+2/12 ] ) );   //1/3 - 1/4 = 1/12,
-    //c cc( zbezier2areas( [[0.5,1],[1,1]], 1, 0.5, [ 1/3, 2/3 ] ) );   //1/3 - 1/4 = 1/12,
 })();

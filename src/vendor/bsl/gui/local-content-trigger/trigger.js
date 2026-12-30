@@ -8,7 +8,7 @@
     // \\// to link to app
     //================================
 
-    function establishesContentTriggers(postExecutionCallBack) {
+    function establishesContentTriggers() {
         //================================
         // //\\ to link to app
         //      based on b$l framwork
@@ -17,7 +17,6 @@
         //================================
         // \\// to link to app
         //================================
-        //can be either like const IMAGE_PATH = '../../local-content-trigger';
 
         ///distributes images
         var divs = document.querySelectorAll('.trigger-option').forEach(div => {
@@ -31,14 +30,6 @@
         var divs = document.querySelectorAll('div.trigger-option').forEach(div => {
             div.addEventListener('click', clicker);
         });
-
-        ///purely decorational block:
-        var divs = document.querySelectorAll('.trigger-content').forEach(div => {
-            div.innerHTML = div.innerHTML;
-        });
-
-        postExecutionCallBack && postExecutionCallBack();
-        return;
 
         function clicker() {
             let p = this.parentNode;

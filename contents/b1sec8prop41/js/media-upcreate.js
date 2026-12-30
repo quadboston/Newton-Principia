@@ -1,6 +1,6 @@
 (function () {
     var {
-        ow, has, eachprop,
+        has, eachprop,
         ssF, sData,
         stdMod, rg, toreg,
     } = window.b$l.apptree({
@@ -15,12 +15,11 @@
     function makesArc({
         radius,
         angleMax,
-        angleMin,   //optional, 0 by default
+        angleMin = 0,
         circleName
     }) {
         let rgX = toreg(circleName)();
         let len = 200;
-        angleMin = ow(arguments[0], 'angleMin') ? angleMin : 0;
         let angleStep = (angleMax-angleMin) / len;
         rgX.pivots = has(rgX, 'pivots') ? rgX.pivots : [];
         for (var ix = 0; ix < len; ix++) {
