@@ -347,8 +347,6 @@
                         cssClass: 'subessay--goal subessay--solution', }, },
             { PT: { pcolor: proofHover,
                         cssClass: 'subessay--solution', }, },
-            { AT: { pcolor: proofColor,
-                        cssClass: 'subessay--solution', }, },
             { Pv: { pcolor: proofColor,
                         cssClass: 'subessay--solution', }, },
             { xv: { pcolor: proofColor,

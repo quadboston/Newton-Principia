@@ -44,6 +44,9 @@ from the ratio of ¦BD¦¦ to ¦bd¦𝑏𝑑¦¦ by less than any assigned diffe
 by lem. 1, the ultimate ratio of ¦AB¦¦² to ¦Ab¦A𝑏¦¦² is the same as the ultimate ratio
 of ¦BD¦¦ to ¦bd¦𝑏𝑑¦¦. &nbsp;&nbsp; Q.E.D.
 <br><br>
+[In “points A, B, G and A, 𝑏, 𝑔”, Cohen and Whitman print 𝑎, 𝑏, 𝑔. It is corrected
+here from Newton’s Latin.]
+<br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 439.</div>
 
 
