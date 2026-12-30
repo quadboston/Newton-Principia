@@ -127,8 +127,7 @@
         //==========================================
 
         if (ssF.mediaModelInitialized) {
-            var ww = stdMod.medD8D;
-            ww && ww.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
 
         return;

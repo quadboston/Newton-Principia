@@ -43,7 +43,7 @@
         })();
         addDragger({
             point,
-            orientation: orientation || findOrientation(point),
+            arrows: { orientation: orientation || findOrientation(point) },
         });
         return point;
     }
@@ -53,12 +53,13 @@
         const x = haz(point, 'draggableX');
         const y = haz(point, 'draggableY');
         if (x && y) return 'rotate';
-        return y ? 'axis-y' : x ? 'axis-x' : '';
+        return y ? 'axis-y' : 'axis-x';
     }
 
     // Lists a point for start-dragging.js, which makes it draggable
     // when the page is ready.
-    // nospinner: true to show no arrows
+    // arrows: { color, orientation }, both optional; without arrows, the point
+    // shows none. See drag-area.js.
     function addDragger(dragger) {
         sn('draggers', stdMod, []).push(dragger);
     }
@@ -93,25 +94,18 @@
     //==============================================
 
 
-    // medD8D: the drag framework, see d8d-framework.js
-    function attachDragger(medD8D, { point, orientation, nospinner }) {
-        // the color and the css class of the arrows
-        point.dragDecorColor = haz(point, 'dragDecorColor') || point.pcolor;
-        point.spinnerClsId = haz(point, 'spinnerClsId') ||
-            `point-${sDomF.toCssIdentifier(point.pname)}-slider`;
-
-        medD8D.pointWrap_2_dragWrap_BSLd8d2PIPE({
-            pointWrap: point,
-            orientation,
-            nospinner,
-            doProcess: ({ down_move_up, surfMove }) => {
-                switch (down_move_up) {
+    function attachDragger({ point, arrows }) {
+        stdMod.dragArea.addDragger({
+            point,
+            arrows: arrows && { color: point.pcolor, ...arrows },
+            onDrag: ({ stage, move }) => {
+                switch (stage) {
                     case 'down':
                         point.processDownEvent?.();
                         break;
                     case 'move': {
                         const scale = unitsPerCssPixel(point);
-                        point.processMoveEvent?.([surfMove[0] * scale, surfMove[1] * scale]);
+                        point.processMoveEvent?.([move[0] * scale, move[1] * scale]);
                         break;
                     }
                     case 'up':

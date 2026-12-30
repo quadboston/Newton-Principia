@@ -139,7 +139,7 @@
             dragsTo(slider.achieved.achieved +
                 move[0] / slider.railLength * slider.maxValue);
         };
-        sDomF.addDragger({ point: slider, orientation: 'axis-x' });
+        sDomF.addDragger({ point: slider, arrows: {} });
     }
 
     function updatesSlider(slider, caption) {

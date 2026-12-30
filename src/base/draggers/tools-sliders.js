@@ -88,8 +88,6 @@
             railStart: start,
             railLength: end[0] - start[0],
             unscalable: true,
-            dragDecorColor: COLOR,
-            spinnerClsId: 'tp-' + name, // inner-page.css hides it by this class
         })();
         sliders.push(slider);
 
@@ -155,7 +153,7 @@
                 stdMod.model8media_upcreate();
             }
         };
-        sDomF.addDragger({ point: slider });
+        sDomF.addDragger({ point: slider, arrows: { color: COLOR } });
     }
     //==============================================
     // \\// one slider

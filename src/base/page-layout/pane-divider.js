@@ -14,8 +14,6 @@
     //It differs from essayFraction during a drag, and while the window is so
     //wide that the essay has its maximum width.
     let baseFraction;
-
-    let dragFramework;
     return;
 
 
@@ -33,25 +31,31 @@
             .to(divider)
             ();
 
-        dragFramework = d8dp.crePointFW_BSLd8d1CHAMBER({
-            dragSurface: fapp.fappRoot$(),
-        });
-        dragFramework.pointWrap_2_dragWrap_BSLd8d2PIPE({
-            pointWrap: {},
-            update_decPoint: 'update_decPoint_default',
-            doProcess: processesDrag,
-            dragHandleDOM: handle,
-        });
+        d8dp.createDragArea({
+            element: fapp.fappRoot$(),
+            findDragger: (pos, [dragger]) => isNear(pos, handle) ? dragger : null,
+        }).addDragger({ onDrag: processesDrag });
         loadsDividerPosition();
     }
 
 
-    function processesDrag({ down_move_up, surfMove }) {
-        if (down_move_up === 'down') {
+    //pos is in css pixels, from the top left corner of the page
+    function isNear(pos, handle) {
+        const page = fapp.fappRoot$().getBoundingClientRect();
+        const { left, top, width, height } = handle.getBoundingClientRect();
+        return Math.max(
+            Math.abs(pos[0] - (left - page.left + width / 2)),
+            Math.abs(pos[1] - (top - page.top + height / 2)),
+        ) <= fconf.DRAGGER_TOLERANCE;
+    }
+
+
+    function processesDrag({ stage, move }) {
+        if (stage === 'down') {
             baseFraction = essayFraction;
             storesDividerPosition();
-        } else if (down_move_up === 'move') {
-            wrkwin.laysOutPage(surfMove[0]);
+        } else if (stage === 'move') {
+            wrkwin.laysOutPage(move[0]);
         }
     }
 
@@ -85,7 +89,6 @@
         essayFraction = essayWidth / pageWidth;
         if (!isDragged && !isPastMaxWidth) {
             baseFraction = essayFraction;
-            dragFramework.updateAllDecPoints();
         }
         storesDividerPosition();
         return essayWidth;

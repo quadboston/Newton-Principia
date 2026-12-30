@@ -26,7 +26,7 @@
         branches2svg();
         createMedia0updateMediaAUX();
         if (ssF.mediaModelInitialized) {
-            stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
         ssF.mediaModelInitialized = true;
     }

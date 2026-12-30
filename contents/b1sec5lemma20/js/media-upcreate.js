@@ -18,7 +18,7 @@
     function media_upcreate___part_of_medupcr_basic() { //media_upcreate()
         branches2svg();
         if (ssF.mediaModelInitialized) {
-            stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
         {
             const e = sData.polar_ell_model.e;

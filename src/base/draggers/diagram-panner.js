@@ -37,7 +37,7 @@
                 stdMod.model8media_upcreate();
             },
         })();
-        sDomF.addDragger({ point: panner, nospinner: true });
+        sDomF.addDragger({ point: panner });
     }
 
     // moves the diagram back to where it was when the page loaded

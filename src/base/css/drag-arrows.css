@@ -1,0 +1,67 @@
+/*
+    The spinning arrows around a point that can be dragged. They show while the
+    mouse is over the point. src/vendor/bsl/d8d/drag-area.js creates them.
+*/
+.drag-arrows {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+    /* a bit larger than the area around the point that catches the mouse */
+    width: 35px;
+    height: 35px;
+    transform: translate(-50%, -50%);
+    color: grey;
+    /* lets the mouse wheel zoom the diagram */
+    pointer-events: none;
+}
+
+.drag-arrows.axis-y {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.drag-arrows.rotate {
+    animation: drag-arrows-rotate 2s linear infinite;
+}
+
+@keyframes drag-arrows-rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+/* each arrow is a triangle: one border of an element without a size of its own */
+.drag-arrows::before,
+.drag-arrows::after {
+    content: '';
+    position: absolute;
+    top: 10.5px;
+    width: 1px;
+    height: 1px;
+    border: 5.83px solid transparent;
+}
+
+/* the arrow that points left */
+.drag-arrows::before {
+    border-right: 11.67px solid currentColor;
+    animation: drag-arrows-left 4s ease-out infinite;
+}
+
+/* the arrow that points right */
+.drag-arrows::after {
+    border-left: 11.67px solid currentColor;
+    animation: drag-arrows-right 4s ease-out infinite;
+}
+
+/* the arrows move outwards one after the other, and fade in and out */
+@keyframes drag-arrows-right {
+    0% { left: 15px; opacity: 0; }
+    12.5% { opacity: 1; }
+    25%, 100% { left: 30px; opacity: 0; }
+}
+
+@keyframes drag-arrows-left {
+    0%, 12.5% { left: -10px; opacity: 0; }
+    25% { opacity: 1; }
+    37.5% { left: -25px; opacity: 0; }
+    100% { left: -35px; opacity: 0; }
+}
