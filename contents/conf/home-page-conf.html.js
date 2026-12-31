@@ -61,57 +61,58 @@
         // //\\ how-to
         //==================================================
         function buildHowTo() {
-            var coreText = `
+            const videoExample = fapp.pageQuery('b1sec1lemma2', 'claim', 'video');
+            const coreText = `
             <div class="hp-section-wrap">
-                <h2>Usage Tips</h2>
-                <div class=" how-to-grid">
-                
-                    <div class="how-to__cell">
-                        <p>Hover over colored words to highlight them in the diagram</p>
-                        <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/hilight.gif" alt="label highlight">
-                        </div>
-                    </div><!--END cell-->
-
-                    <div class="how-to__cell">
-                        <p>Drag hollow points to manipulate the models</p>
-                        <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/manipulate.gif" alt="manipulate points">
-                        </div>
-                    </div><!--END cell-->
-
-                    <div class="how-to__cell">
-                        <p>Go through complicated proofs step by step</p>
-                        <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/steps.gif" alt="step through">
-                        </div>
-                    </div><!--END cell-->
-
-                    <div class="how-to__cell">
-                        <p>View quantitative data as you manipulate the models</p>
-                        <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/data.gif" alt="quantitative data">
-                        </div>
-                    </div><!--END cell-->
-
-                    <div class="how-to__cell">
-                        <p>Use the horizontal tabs to focus on a claim, proof, or corollary</p>
-                        <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/horiz-tabs.gif" alt="horizontal tabs">
-                        </div>
-                    </div><!--END cell-->
-
-                    <div class="how-to__cell">
-                        <p>Use the vertical tabs to read Newton’s text in translation or, on some pages, watch a video</p>
-                        <div class="how-to__cell__image">
-                            <img src="${subsiteImg}/vert-tabs.gif" alt="vertical tabs">
-                        </div>
-                    </div><!--END cell-->
-
+                <h2>How it works</h2>
+                <div class="how-to__rows">
+                    ${buildHowToRow({
+                        caption: 'See what Newton means',
+                        text: 'Hover over or tap colored words to highlight what they refer to in the diagram.',
+                        link: fapp.pageQuery('b1sec2prop2', 'proof'),
+                        image: 'colored-words',
+                        alt: 'words in the proof of Proposition 2 highlight parts of its diagram',
+                    })}
+                    ${buildHowToRow({
+                        caption: 'Explore the figure',
+                        text: 'Drag the hollow points to change the diagram, along with any data or graph.',
+                        link: fapp.pageQuery('b1sec2prop7', 'proof'),
+                        image: 'hollow-points',
+                        alt: 'dragging points of Proposition 7 changes its diagram and graph',
+                    })}
+                    ${buildHowToRow({
+                        caption: 'Watch a limit being approached',
+                        text: 'Here, adding more rectangles brings the areas together.',
+                        link: fapp.pageQuery('b1sec1lemma2'),
+                        image: 'limit',
+                        alt: 'more rectangles bring the areas of Lemma 2 closer to each other',
+                    })}
                 </div>
+                <p>
+                    Use the tabs across the top to read the proof or solution, along with any corollaries.
+                    On some pages, the Video tab at the left edge explains the text in plain language
+                    (<a href="${window.location.pathname}${videoExample}">see an example</a>).
+                </p>
             </div>`;
             $$.create('div').addClass('how-to').to(fapp.homePage$())
                 .html(coreText);
+        }
+
+        function buildHowToRow({ caption, text, link, image, alt }) {
+            return `
+                <div class="how-to__row">
+                    <div>
+                        <h3>${caption}</h3>
+                        <p>${text}</p>
+                        <p><a href="${window.location.pathname}${link}">Try it</a></p>
+                    </div>
+                    <picture>
+                        <source srcset="${subsiteImg}/${image}-still.webp"
+                                media="(prefers-reduced-motion: reduce)">
+                        <img src="${subsiteImg}/${image}.webp" alt="${alt}"
+                             width="1056" height="594" loading="lazy">
+                    </picture>
+                </div>`;
         }
         //==================================================
         // \\// how-to

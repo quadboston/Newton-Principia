@@ -2,6 +2,8 @@
 
 ## Unreleased
 ### Improved
+* Homepage
+	* new animations show how the models work
 * All lemmas and propositions
 	* clearer book credits
 * Lemmas 2 and 3

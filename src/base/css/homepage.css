@@ -237,7 +237,6 @@ good: transform : scale(1.1, 1.0);
 
 .how-to {
     padding: 5vh 0;
-    text-align: center;
     background: #E9E2DA;
     grid-area: howTo;
     font-family: var(--default-font);
@@ -245,36 +244,52 @@ good: transform : scale(1.1, 1.0);
 
 .how-to h2 {
     color: var(--color-main) !important;
-    text-align: left; }
-    .how-to-grid {
+    margin-bottom: 48px;
+}
+
+.how-to h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.how-to p {
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--color-main);
+}
+
+.how-to a {
+    color: var(--color-main);
+    text-decoration: underline;
+}
+
+.how-to__row a {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.how-to__row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-column-gap: 52px;
-}
-
-.how-to__cell {
-    p {
-        font-size: 20px;
-    }
-    padding: 0 14px;
-}
-
-.how-to__cell__image {
-    display: flex;
+    grid-template-columns: 2fr 3fr;
+    column-gap: 40px;
     align-items: center;
-    justify-content: center;
-    height: auto;
-    margin-top: 16px;
-    margin-bottom: 66px;
+    margin-bottom: 48px;
+    picture {
+        width: 100%;
+        max-width: 640px;
+        aspect-ratio: 1056 / 594;
+    }
     img {
-        max-width: 100%;
+        display: block;
+        width: 100%;
         height: auto;
     }
 }
 
-.how-to__cell h4 {
-    font-size: 24px;
-    color: var(--color-main) !important;
+/* the hidden homepage is close enough to the screen for lazy images to load */
+.is-hidden .how-to__row img {
+    display: none;
 }
 
 
@@ -401,13 +416,40 @@ good: transform : scale(1.1, 1.0);
 Media Queries
 ~~~~~~~~~~~~~~~~~~~~*/
 
-@media only screen and (max-width: 720px) {
-    .how-to-grid {
+/* three animations side by side, each below its caption */
+@media only screen and (min-width: 1800px) {
+    .how-to__rows {
         display: grid;
-        grid-template-columns: 1fr;
-        grid-column-gap: 12px;
-        grid-row-gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 640px));
+        column-gap: 40px;
+        /* the gaps grow until the window is 2560px wide */
+        justify-content: space-between;
+        max-width: 2480px;
     }
+    .how-to__row {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        row-gap: 16px;
+    }
+    /* lines up the links, also when some captions are longer than others */
+    .how-to__row > div {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+    }
+    .how-to__row > div > p:last-child {
+        margin-top: auto;
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .how-to__row {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+    }
+}
+
+@media only screen and (max-width: 720px) {
     .about {
         flex-direction: column;
     }
