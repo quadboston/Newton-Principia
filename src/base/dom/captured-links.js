@@ -14,7 +14,7 @@
     function setupCapturedLinks() {
         document.querySelectorAll('.captured-reference').forEach(link => {
             const stateId = link.getAttribute('class').match(/\sid-(\S+)/)[1];
-            link.setAttribute('title', 'click to go to episode');
+            link.setAttribute('title', 'Show this step in the diagram');
             link.addEventListener('click', () => {
                 sDomF.hideBookPicture();
                 ssF.showState(ssD.capture[stateId]);

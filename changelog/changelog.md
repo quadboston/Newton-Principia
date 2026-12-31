@@ -8,6 +8,8 @@
 	* clearer book credits
 * Lemmas 2 and 3
 	* more accurate areas
+* Lemma 6 and Proposition 1
+	* clearer that some phrases can be clicked to change the diagram
 * Propositions 1 and 2
 	* fixed bug resulting in sliders that moved slower or faster than the mouse when the diagram was zoomed
 * Propositions 6, 7, and 9 - 13
