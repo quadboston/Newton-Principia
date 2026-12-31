@@ -4,11 +4,10 @@
 }
 *..*
 <div style="padding:56.25% 0 0 0;position:relative;">
-  <iframe src="https://player.vimeo.com/video/1025811811"
+  <iframe loading="lazy" src="https://player.vimeo.com/video/1025811811"
     allow="fullscreen; picture-in-picture;"
     style="position:absolute;top:0;left:0;width:100%;height:100%;">
   </iframe></div>
-<script src="https://player.vimeo.com/api/player.js"></script>
 
 <br>
 
@@ -43,11 +42,10 @@ or it can be obtuse. You can drag point R to have the model show any of these si
 }
 *..*
 <div style="padding:56.25% 0 0 0;position:relative;">
-  <iframe src="https://player.vimeo.com/video/1025811816"
+  <iframe loading="lazy" src="https://player.vimeo.com/video/1025811816"
     allow="fullscreen; picture-in-picture;"
     style="position:absolute;top:0;left:0;width:100%;height:100%;">
   </iframe></div>
-<script src="https://player.vimeo.com/api/player.js"></script>
 
 <br>
 To prove lemma 8’s claim, we start by enlarging each item in the claim such that the enlarged item 
@@ -84,11 +82,10 @@ and we keep all enlarged items similar to their diminishing counterpart. As the
 }
 *..*
 <div style="padding:56.25% 0 0 0;position:relative;">
-  <iframe src="https://player.vimeo.com/video/1025811814"
+  <iframe loading="lazy" src="https://player.vimeo.com/video/1025811814"
     allow="fullscreen; picture-in-picture;"
     style="position:absolute;top:0;left:0;width:100%;height:100%;">
   </iframe></div>
-<script src="https://player.vimeo.com/api/player.js"></script>
 
 <br>
 As those ¦RAB RACB RAD area-RAB area-RACB area-RAD¦triangles¦¦ are ultimately equal, they can be used interchangeably when we discuss ultimate ratios.
