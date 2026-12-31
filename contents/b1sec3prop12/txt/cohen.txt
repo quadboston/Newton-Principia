@@ -9,7 +9,7 @@
 Let a ¦P¦body¦¦ move in a ¦orbit¦hyperbola¦¦; it is required to find the law of the
 centripetal ¦force¦¦ tending toward the ¦S¦focus¦¦ of the ¦orbit¦figure¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 463.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 463</div>
 
 
 
@@ -151,10 +151,9 @@ Therefore
 the centripetal ¦force¦¦ is inversely as ¦L,LL¦L¦¦&nbsp;×&nbsp;¦SP¦¦², that is, inversely
 as the square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
 <br><br>
-[In “Q𝑥² or Q𝑣² is to QT²”, Cohen and Whitman print AT². It is corrected here
-from Newton’s Latin.]
-<br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 463.</div>
+<div class="site-note">In “Q𝑥² or Q𝑣² is to QT²”, Cohen and Whitman print AT². It is corrected here
+from Newton’s Latin.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 463</div>
 
 
 
@@ -183,7 +182,7 @@ the ¦force¦¦ tending toward the focus ¦S¦¦ will be as
 that is, because ¦PE¦¦ is
 given, inversely as ¦SP¦¦². &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 465.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 465</div>
 
 
 
@@ -197,4 +196,4 @@ given, inversely as ¦SP¦¦². &nbsp;&nbsp; Q.E.I.
 It is shown in the same way that if this centripetal ¦force¦¦ is turned into a
 centrifugal force, a body will move in the opposite branch of the hyperbola.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 465.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 465</div>

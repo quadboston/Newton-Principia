@@ -8,7 +8,7 @@
 With the same suppositions, I say that the ultimate ratios of the ¦arc-AB¦arc¦¦,
 the ¦AB¦chord¦¦, and the ¦AD¦tangent¦¦ ¦givenData¦to one another ¦¦ are ratios of equality.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
 
 
 
@@ -29,11 +29,10 @@ will coincide and therefore ¦proofRatio¦will be equal¦¦. Hence, the straight
 lines ¦Ab¦A𝑏¦¦ and ¦Ad¦A𝑑¦¦ and the arc ¦arc-Ab¦A𝑐𝑏¦¦ respectively) will also vanish and will
 have to one another an ¦givenData¦ultimate ratio of equality¦¦. &nbsp;&nbsp; Q.E.D.
 <br><br>
-[“Secant BD” here means only a line that cuts other lines, not a line through two
+<div class="site-note">“Secant BD” here means only a line that cuts other lines, not a line through two
 points of the curve. Donahue has “the intersecting line BD”
-(<i>Newton’s Principia: The Central Argument</i>, p. 83).]
-<br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+(<i>Newton’s Principia: The Central Argument</i>, p. 83).</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
 
 
 
@@ -50,7 +49,7 @@ and always cutting at ¦F¦¦ any straight line ¦AF¦¦ passing through ¦A¦¦
 will ultimately have a ratio of equality to the vanishing arc ¦arc-AB¦ACB¦¦, because, if
 parallelogram ¦AF BF AD BD¦AFBD¦¦ is completed, ¦BF proofData¦BF¦¦ always has a ratio of equality to ¦AD¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
 
 
 
@@ -66,7 +65,7 @@ And if through ¦B¦¦ and ¦A¦¦ additional straight lines ¦BE¦¦,
 ¦givenData¦ultimate ratios¦¦ of all the abscissas ¦AD¦¦, ¦AE¦¦, ¦BF¦¦, and ¦BG¦¦ and of the ¦AB¦chord¦¦ 
 and arc ¦arc-AB¦AB¦¦ to one another will be ratios of equality.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
 
 
 
@@ -80,4 +79,4 @@ and arc ¦arc-AB¦AB¦¦ to one another will be ratios of equality.
 And therefore all these lines can be used for one another
 interchangeably in any argumentation concerning ultimate ratios.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>

@@ -25,8 +25,7 @@
 If two movable and infinite straight lines BM and CM, drawn through given points B and C as poles, describe by their meeting-point M a third straight line MN given in position, and if two other infinite straight lines BD and CD are drawn, making ¦angle-alpha angle-beta¦given¦¦ angles MBD and MCD with the first two lines at those given points B and C; then I say that the point ¦D¦¦, where these two lines BD and CD meet, will describe a conic passing through points B and C. And conversely, if the point ¦D¦¦, where the straight lines BD and CD meet, describes a conic passing through the given points B, C, and ¦A¦¦, and the angle DBM is always equal to the given angle ABC, and the angle DCM is always equal to the given angle ACB; then point M will lie in a ¦MN¦straight line¦¦ given in position.
 
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman"></div>
-Page 486.
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 486</div>
 
 
 *::*proof|english
@@ -55,8 +54,7 @@ the point ¦D¦¦, the perpetual meeting-point of the movable straight lines BT 
 
 
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman"></div>
-Page 487.
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 487</div>
 
 
 *::*proof|english
@@ -77,5 +75,4 @@ Therefore, it is absurd to suppose the point M to be moving in a curved line. Q.
 
 
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman"></div>
-Page 487.
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 487</div>

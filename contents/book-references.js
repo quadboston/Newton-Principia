@@ -12,7 +12,7 @@
         'latin-on-e-rara': `
             <div class="isclosed">
                 <div class="trigger-option">
-                    <i>Philosophiae Naturalis Principia Mathematica</i>
+                    <span class="reference-title"><i>Philosophiae Naturalis Principia Mathematica</i></span>
                 </div>
                 <div class="trigger-content">
                     Auctore Isaaco Newtono<br><br>
@@ -30,7 +30,7 @@
         Densmore: `
             <div class="isclosed">
                 <div class="trigger-option">
-                    <i>Newton’s Principia: The Central Argument</i>
+                    <span class="reference-title"><i>Newton’s Principia: The Central Argument</i></span>
                 </div>
                 <div class="trigger-content">
                     Dana Densmore, with translation and diagrams by William H. Donahue.<br>
@@ -45,7 +45,7 @@
         'Bernard-Cohen-Anne-Whitman': `
             <div class="isclosed">
                 <div class="trigger-option">
-                    The <i>Principia</i>, Cohen and Whitman translation
+                    <span class="reference-title">The <i>Principia</i>, Cohen and Whitman translation</span>
                 </div>
                 <div class="trigger-content">
                     Cohen, I. B., Whitman, A., & Budenz, J. (1999).<br>
@@ -59,7 +59,7 @@
             'Bernard-Cohen-guide': `
             <div class="isclosed">
                 <div class="trigger-option">
-                    <i>A Guide to Newton’s Principia</i>
+                    <span class="reference-title"><i>A Guide to Newton’s Principia</i></span>
                 </div>
                 <div class="trigger-content">
                     Cohen, I. B. (1999). <i>A Guide to Newton’s Principia</i>. In

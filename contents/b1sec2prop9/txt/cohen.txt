@@ -11,7 +11,7 @@ Let a ¦body P¦body¦¦ revolve in a spiral ¦orbit¦PQS¦¦ intersecting all i
 given ¦SP PY¦angle¦¦; it is required to find the law of the ¦force¦centripetal force¦¦ tending toward
 the ¦S¦center of the spiral¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 458.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 458</div>
 
 
 
@@ -79,7 +79,7 @@ is as ¦SP¦¦³, and thus
 the ¦force¦centripetal force¦¦ is inversely
 as the cube of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 458.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 458</div>
 
 
 
@@ -101,4 +101,4 @@ that is
 (by prop. 6, corols. 3 and 5),</a>
 inversely as the ¦force¦centripetal force¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 458.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 458</div>

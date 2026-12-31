@@ -88,7 +88,7 @@
 Supposing a ¦force¦centripetal force¦¦ of any kind and granting the ¦VSarea Tarea fiArea¦quadratures¦¦ of ¦force Tkernel Fkernel¦curvilinear figures¦¦, it is required to find the ¦orbit¦trajectories¦¦ in which bodies will move and
 also the ¦Tarea¦times¦¦ of their motions in the ¦orbit¦trajectories¦¦ so found.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 529.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 529</div>
 
 
 
@@ -212,7 +212,7 @@ the sector VCX along with its angle VCI. And given the angle VCI and the
 height CI, the place I will be given, in which the body will be found at the
 end of that time. &nbsp;&nbsp; Q<!--  comment prevents parsing -->.E.I<!--  -->.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 529.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 529</div>
 
 <!-- include?
 <br><br>
@@ -238,7 +238,7 @@ are those points in which the straight line IC drawn through the ¦C¦center¦¦
 perpendicularly upon the trajectory VIK, which happens when the straight
 lines IK and NK are equal, and thus when the area ABFD is equal to Z².
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 531.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 531</div>
 
 
 
@@ -254,4 +254,4 @@ the line IC, is also expeditiously found from the given height IC of the body,
 namely, by taking its sine to the radius as KN to IK, that is, as Z to the
 square root of the area ABFD.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 531.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 531</div>
