@@ -4,6 +4,8 @@
 ### Improved
 * All lemmas and propositions
 	* clearer book credits
+* Lemmas 2 and 3
+	* more accurate areas
 * Propositions 1 and 2
 	* fixed bug resulting in sliders that moved slower or faster than the mouse when the diagram was zoomed
 * Propositions 6, 7, and 9 - 13
