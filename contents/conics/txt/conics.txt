@@ -36,7 +36,7 @@ on an ellipse or ¦orbit¦hyperbola¦¦ to its ¦S H¦foci¦¦ make ¦PH SP PZ¦
   "subessay" : "iii48-parabola"
 }
 *..*
-Although Apollonius’s <i>Conics</i> III..48 only covers
+Although Apollonius’s <i>Conics</i> III.48 only covers
 ellipses and hyperbolas, one can conceive of it being
 extended to ¦orbit¦parabolas¦¦ and being used by Newton in 
 Proposition 13 to determine that sides ¦SM¦¦ and ¦SP¦¦ are 

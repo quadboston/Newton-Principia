@@ -12,20 +12,17 @@
         'latin-on-e-rara': `
             <div class="isclosed">
                 <div class="trigger-option">
-                    Philosophiae Naturalis Principia Mathematica.
+                    <i>Philosophiae Naturalis Principia Mathematica</i>
                 </div>
                 <div class="trigger-content">
-                    Auctore Isaaco<br><br>
+                    Auctore Isaaco Newtono<br><br>
                     Newton, Isaac<br>
                     Londini [i.e. London], 1726<br>
                     3rd Edition<br>
                     ETH-Bibliothek Zürich<br>
                     Shelf Mark: Rar 4176<br>
                     License: public domain<br>
-                    Persistent Link: <a href="http://dx.doi.org/10.3931/e-rara-1235">
-						http://dx.doi.org/10.3931/e-rara-1235<br>
-                        http://www.e-rara.ch/<br>
-                    </a>
+                    Persistent Link: <a href="https://doi.org/10.3931/e-rara-1235">https://doi.org/10.3931/e-rara-1235</a>
                 </div>
             </div>
         `,
@@ -33,12 +30,13 @@
         Densmore: `
             <div class="isclosed">
                 <div class="trigger-option">
-                    Newton's <i>Principia</i>: The Central Argument
+                    <i>Newton’s Principia: The Central Argument</i>
                 </div>
                 <div class="trigger-content">
-                    Dana Densmore and William H. Donahue (2003, 2010).<br>
+                    Dana Densmore, with translation and diagrams by William H. Donahue.<br>
                     <a href="https://www.greenlion.com/books/NewtonPrincipia.html">
-                    <i>Newton’s Principia: The Central Argument</i> (3rd ed.)</a><br>
+                    <i>Newton’s Principia: The Central Argument</i></a>
+                    (3rd ed., 2003; reprinted 2010 with minor revisions).<br>
                     Green Lion Press.<br>
                 </div>
             </div>
@@ -52,7 +50,7 @@
                 <div class="trigger-content">
                     Cohen, I. B., Whitman, A., & Budenz, J. (1999).<br>
                     <a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z">
-                    <i>The Principia: Mathematical Principles of Natural Philosophy</i> (1st ed.)</a>.<br>
+                    <i>The Principia: Mathematical Principles of Natural Philosophy</i></a> (1st ed.).<br>
                     University of California Press.<br>
                 </div>
             </div>
@@ -61,12 +59,12 @@
             'Bernard-Cohen-guide': `
             <div class="isclosed">
                 <div class="trigger-option">
-                    A Guide to Newton's <i>Principia</i>
+                    <i>A Guide to Newton’s Principia</i>
                 </div>
                 <div class="trigger-content">
-                    Cohen, I. B., Whitman, A., & Budenz, J. (1999).<br>
+                    Cohen, I. B. (1999). <i>A Guide to Newton’s Principia</i>. In
                     <a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z">
-                    <i>The Principia: Mathematical Principles of Natural Philosophy</i> (1st ed.)</a>.<br>
+                    <i>The Principia: Mathematical Principles of Natural Philosophy</i></a> (1st ed.).<br>
                     University of California Press.<br>
                 </div>
             </div>
