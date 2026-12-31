@@ -167,10 +167,6 @@
                 element.querySelector('.trigger-option').insertAdjacentHTML(
                     'beforeend', `, <span class="reference-page">${page}</span>`);
             }
-            const style = haz(ssD.bookReferences, id + '---inline-style');
-            if (style) {
-                element.style.cssText = style;
-            }
         });
     }
 })();
