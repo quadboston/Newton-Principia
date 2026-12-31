@@ -14,6 +14,8 @@
 	* fixed bug resulting in sliders that moved slower or faster than the mouse when the diagram was zoomed
 * Propositions 6, 7, and 9 - 13
 	* Q can be dragged smoothly along the orbit, rather than from point to point
+* Proposition 7
+	* fixed bug resulting in an error message and an empty graph in Corollary 1
 * Proposition 12
 	* corrected a misprint in the translation (QT², not AT²)
 * Propositions 12 and 13, Glossary, and Conics

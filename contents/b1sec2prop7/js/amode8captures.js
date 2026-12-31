@@ -25,6 +25,8 @@
         //----------------------------------
 
 
+        // corollary 1 is about S on the circle, so S slides along it there
+        ssD.orbitPassesThroughS = subessay === 'corollary1';
         if (subessay === 'corollary2' || subessay === 'corollary3') {
             var Ss = Math.PI * 1.2;
             var S = q2xy(Ss);
