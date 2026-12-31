@@ -8,6 +8,8 @@
     var guiup       = sn('guiUpdate', gui);
     var appstate    = sn('appstate', stdL2);
 
+    //the circle of the draggable point set last
+    let circleAbove = null;
     gui.createDragModel = createDragModel;
     return;
 
@@ -60,6 +62,10 @@
             achieved: { x: pointWrap.x, y: pointWrap.y },
             arrows: { color: sDomF.getFixedColor('given'), orientation },
         });
+        //where points coincide, findDragger picks the one set first, so the
+        //first is on top and each of the others is just below the one before
+        stdMod.svgScene.insertBefore(pointWrap.dom, circleAbove);
+        circleAbove = pointWrap.dom;
     }
 
 
