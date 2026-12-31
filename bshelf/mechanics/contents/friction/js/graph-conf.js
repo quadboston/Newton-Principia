@@ -18,7 +18,7 @@ function creates_lemma_graph_fw({
     const gwrap = {};
     gwrap.sets_axes = sets_axes;
     gwrap.setsGraphTpClasses = setsGraphTpClasses;
-    gwrap.makes_pix2color = makes_pix2color;
+    gwrap.makes_yix2color = makes_yix2color;
     gwrap.creates_global_css = creates_global_css;
     gwrap.creates_chain_of_containers_under_parent =
         creates_chain_of_containers_under_parent;
@@ -49,21 +49,21 @@ function creates_lemma_graph_fw({
         return tpnames;
     }
 
-    function makes_pix2color (){
-        var pix2color = RETURNS_TP_NAMES().map(
+    function makes_yix2color (){
+        var yix2color = RETURNS_TP_NAMES().map(
             c => sDomF.rgn0arrc_2_rgba( c ));
-        gcontent.pix2color = pix2color;
+        gcontent.yix2color = yix2color;
     }
 
     function sets_axes (){
         //==================================================
         // //\\ calls api
         //==================================================
-        const mask = gcontent.pix2mask;
+        const mask = gcontent.yix2mask;
         //axis x and legend x color:
         //manually picked color, not from plot,
         //y-legend color; taken from first plot color:
-        const yColor = gcontent.pix2color[ 0 ];
+        const yColor = gcontent.yix2color[ 0 ];
         const TP_TXT = '<tspan class="' +
                        'tofill tobold hover-width ';
         let n2c = sDomF.rgn0arrc_2_rgba; //name to color
@@ -145,7 +145,7 @@ function creates_lemma_graph_fw({
     ///this thing fails if not to synch it with mask,
     ///the unmasked indices must be the same as here:
     function setsGraphTpClasses (){
-        const i2c = gcontent.pix2tpcls;
+        const i2c = gcontent.yix2tpcls;
         const conv = nsmethods.rgn2snake;
         RETURNS_TP_NAMES().forEach( (nam,ix) => {
             i2c[ ix ] = conv( 'tp-' + nam );
@@ -157,7 +157,7 @@ function creates_lemma_graph_fw({
         //const TIME = sconf.FORCE_CALCULATION_IS_BASED_ON_TIME;
         const TIME = sconf.FREEv === CONST_MODEL.FREEt;
         const solvable_orbit = fldo.solvable_orbit;
-        const mask = gcontent.pix2mask;
+        const mask = gcontent.yix2mask;
         mask[0] = solvable_orbit;
         mask[1] = solvable_orbit;
             //&& (
@@ -170,7 +170,7 @@ function creates_lemma_graph_fw({
     //=====================================
 
     function plotLabels_2_plotsPars (){
-        const pix2color = gcontent.pix2color;
+        const yix2color = gcontent.yix2color;
         //if( !sn( 'solvable', ssD, true ) ) return;
         ///make sure, the number of plot labels
         //is equal to plot functions y(x)
@@ -183,7 +183,7 @@ function creates_lemma_graph_fw({
                 fontShiftY : 0,
                 style : {
                     'font-size' : '60px', //'40px',
-                    'stroke'  : pix2color[0],
+                    'stroke'  : yix2color[0],
                 },
             },
             {
@@ -194,7 +194,7 @@ function creates_lemma_graph_fw({
                 fontShiftY : 0,
                 style : {
                     'font-size' : '60px', //'40px',
-                    'stroke'  : pix2color[1],
+                    'stroke'  : yix2color[1],
                 },
             },
         ];
@@ -206,7 +206,7 @@ function creates_lemma_graph_fw({
     function createsToolLineConfig (){
         return {
             toollineStyle: {
-                stroke: gcontent.pix2color[0],
+                stroke: gcontent.yix2color[0],
                 'stroke-width': 3,
             },
             abscissaIxValue: q2qix(),
@@ -256,12 +256,12 @@ function creates_lemma_graph_fw({
         drawDecimalX = typeof drawDecimalX === 'undefined' ?
                         true : drawDecimalX;
         gwrap.setsGraphTpClasses();
-        gwrap.makes_pix2color();
+        gwrap.makes_yix2color();
         hafff( gwrap, 'makes_mask' );
         if( mask ){
             //// mask is directly overriden by painter call,
             mask.forEach( (m,ix) => {
-                gwrap.fw.content.pix2mask[ix] = m;
+                gwrap.fw.content.yix2mask[ix] = m;
             });
         }
         const { yColor, xColor, axisYLegend, axisXLegend, } =
@@ -281,7 +281,6 @@ function creates_lemma_graph_fw({
                 printAxisDigits : true,
                 axisYLegend,
                 axisXLegend,
-                plotsCount_overrider : 1000,
                 plotsPars : gwrap.plotLabels_2_plotsPars(),
                 doPaintGridOnlyOnce : false,
                 toolLineConfig : gwrap.createsToolLineConfig(),
@@ -293,7 +292,7 @@ function creates_lemma_graph_fw({
 
 function q2qix(){
     const q = rg.t.val;
-    const cur = rg.graph.graphFW_lemma.fw.content.pix2values;
+    const cur = rg.graph.graphFW_lemma.fw.content.xix2ycolumn;
     const tmax = rg.t.gconf.max;
     const tmin = rg.t.gconf.min;
     const len1 = cur.length-1;

@@ -29,7 +29,7 @@
         leftBarsAreas
     ){
         let graph_fw = rg.pHGraph.fw;
-        const graphArray = graph_fw.content.pix2values;
+        const graphArray = graph_fw.content.xix2ycolumn;
 
         var DD               = rg.ptransform.val;
         var transformVolume = DD[0][0] * DD[1][1];
@@ -46,7 +46,7 @@
             if( left0right !== 'left' ) {
                 if( PP_COUNT === sconf.BARS_NUMBER_INITIAL + 1 ) {
                     //starts bar sequence over
-                    graph_fw.content.pix2values.length = 0;
+                    graph_fw.content.xix2ycolumn.length = 0;
                 }
                 graphArray[ BCOUNT ] = {
                     x : BCOUNT,

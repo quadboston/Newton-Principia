@@ -30,6 +30,11 @@ Graph.
     they are aways 0, and sconf.qPONTS.
     Plot-curve can have gaps encoded with .skipPoint.
 
+    Minor changes:
+        Dec. 30. 2026.
+            drawAllAxesInGrid and drawAllAxes on the right of the plots removed.
+            Possibly it did work well for praxis framework.
+
 Main Legend.
     Lemmas are more unified via common script legend.js
     towards gshapes scenatio.

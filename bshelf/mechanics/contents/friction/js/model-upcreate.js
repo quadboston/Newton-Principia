@@ -86,7 +86,7 @@ function model_upcreate(){
 
         function borbit2graphData(){
             const TSTEPS = 100;
-            const cur = rg.graph.graphFW_lemma.fw.content.pix2values;
+            const cur = rg.graph.graphFW_lemma.fw.content.xix2ycolumn;
             cur.length = 0;
             for( var tix=0; tix<TSTEPS; tix++ ){
                 const t = (tmax-tmin)/TSTEPS*tix;

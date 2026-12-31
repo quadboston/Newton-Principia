@@ -88,7 +88,7 @@
                     stdMod.sliderN_mastN2caption();
                 }
                 //perhaps graph must be redrawn:
-                rg.pHGraph.fw.content.pix2values.length = 0;
+                rg.pHGraph.fw.content.xix2ycolumn.length = 0;
                 return true;
             };
             //--------------------------------------------------------
@@ -210,7 +210,7 @@
                     stdMod.sliderN_mastN2caption();
                 }
                 //perhaps graph must be redrawn:
-                rg.pHGraph.fw.content.pix2values.length = 0;
+                rg.pHGraph.fw.content.xix2ycolumn.length = 0;
                 return true;
             };
         });
@@ -295,7 +295,7 @@
                     ssD.zebraCols.multicolor = wwCols;
                 }
             });
-        //rg.pHGraph.fw.content.pix2color = ssD.zebraCols.multicolor
+        //rg.pHGraph.fw.content.yix2color = ssD.zebraCols.multicolor
         //  .map( col => col.rgba_high );
 
         //bar sides stoke is redundant and proliferates bar area ...

@@ -83,7 +83,7 @@
         //=================================================
         // //\\ prepares params
         //=================================================
-        pix2color = ns.builds_zebraNColors_array({
+        yix2color = ns.builds_zebraNColors_array({
             maxColors   : ORDINATES_MAX,
             SATUR       : 100,
             LIGHT       : 50,
@@ -106,7 +106,7 @@
         });
         fw.drawGraph({
             graphArray,
-            pix2color,
+            yix2color,
                 style   : {
                'stroke-width' : 2,
             },

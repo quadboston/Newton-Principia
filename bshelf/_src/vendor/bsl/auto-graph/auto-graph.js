@@ -30,7 +30,7 @@
         //=================================================
         // //\\ prepares params
         //=================================================
-        pix2color =
+        yix2color =
             ns.builds_zebraNColors_array({
                 maxColors   : ZEBRA_COLORS*2,
                 SATUR       : 100,
@@ -41,7 +41,7 @@
 
         /*
         for manual setup
-        pix2color = [
+        yix2color = [
             equilibConst,
             dColor,
             inputColor,
@@ -170,11 +170,11 @@
             if( printAxisDigits ) {
 
                 //y-legend color; taken from first plot color:
-                var yColor      = pix2color[ 0 ];
+                var yColor      = yix2color[ 0 ];
 
                 //axis x and legend x color:
                 //manually picked color, not from plot,
-                var xColor      = pix2color[ 0 ];
+                var xColor      = yix2color[ 0 ];
 
                 var axisYLegend =
                 [
@@ -232,8 +232,8 @@
             }
 
             fw.drawGraph({
-                pix2values : arrayToPaint,
-                pix2color,
+                xix2ycolumn : arrayToPaint,
+                yix2color,
                 style,
                 xMin,
                 xMax,
@@ -263,7 +263,6 @@
                 printAxisDigits,
                 axisYLegend,
                 axisXLegend,
-                plotsCount_overrider : 1000,
                 plotsPars : nspaste(
                     plotLabels_2_plotsPars( arrayToPaint ),
                     //recall: pasting "undefined" changes nothing:

@@ -37,7 +37,7 @@ function creates_lemma_graph_fw({
     const gwrap = {};
     gwrap.sets_axes = sets_axes;
     gwrap.setsGraphTpClasses = setsGraphTpClasses;
-    gwrap.makes_pix2color = makes_pix2color;
+    gwrap.makes_yix2color = makes_yix2color;
     gwrap.creates_global_css = creates_global_css;
     gwrap.creates_chain_of_containers_under_parent =
         creates_chain_of_containers_under_parent;
@@ -73,18 +73,18 @@ function creates_lemma_graph_fw({
         return tpnames;
     }
 
-    ///pix2color is used directly in vendor's drawGraph for
+    ///yix2color is used directly in vendor's drawGraph for
     ///plots, labels, etc
-    function makes_pix2color (){
+    function makes_yix2color (){
         const multi = ssD?.zebraCols?.multicolor;
         if( multi ){
-            var pix2color = multi.map(
+            var yix2color = multi.map(
                 col => col.rgba_high );
         } else {
-            var pix2color = SETS_PLOTS_TP_NAME().map(
+            var yix2color = SETS_PLOTS_TP_NAME().map(
                 c => sDomF.rgn0arrc_2_rgba( c ));
         }
-        gcontent.pix2color = pix2color;
+        gcontent.yix2color = yix2color;
     }
 
     ///setsAxes8captions
@@ -96,19 +96,19 @@ function creates_lemma_graph_fw({
         // //\\ calls api
         //==================================================
         const fsign =
-            sn('forceSign', gcontent.pix2values, 1) < 0 ? '-' : '';
-        const mask = gcontent.pix2mask;
+            sn('forceSign', gcontent.xix2ycolumn, 1) < 0 ? '-' : '';
+        const mask = gcontent.yix2mask;
         //axis x and legend x color:
         //manually picked color, not from plot,
         //y-legend color; taken from first plot color:
-        const yColor = gcontent.pix2color[ 0 ];
+        const yColor = gcontent.yix2color[ 0 ];
 
         let n2c = sDomF.rgn0arrc_2_rgba; //name to color
         const c_orbit = n2c( 'borbit' );
         const c_body = n2c( 'body' );
         const c_force = n2c( 'force' );
         const c_sagitta = n2c( 'sagitta' );
-        const c_formula = gcontent.pix2color[ 4 ];
+        const c_formula = gcontent.yix2color[ 4 ];
         const c_fQR = n2c( 'fQR' );
         const xColor =
             sData.PATH_IS_GRAPH_ABSCISS ? c_orbit : c_force;
@@ -176,18 +176,18 @@ function creates_lemma_graph_fw({
     ///this thing fails if not to synch it with mask,
     ///the unmasked indices must be the same as here:
     function setsGraphTpClasses (){
-        const pix2tpcls = gcontent.pix2tpcls;
+        const yix2tpcls = gcontent.yix2tpcls;
         const tpnames = SETS_PLOTS_TP_NAME();
         const tplen = tpnames.length;
         const conv = nsmethods.rgn2snake;
         tpnames.forEach( (nam,ix) => {
-            pix2tpcls[ ix ] = conv( 'tp-' + nam );
+            yix2tpcls[ ix ] = conv( 'tp-' + nam );
         });
         ///overrides classes if preset in sconf
         sconf.SHOW_FORMULAS.forEach( (f,fix) => {
             const cssclass = haz(f, 'cssclass');
             if( cssclass ){
-                pix2tpcls[ tpnames.length + fix ] = cssclass;
+                yix2tpcls[ tpnames.length + fix ] = cssclass;
             }
         });
     }
@@ -197,7 +197,7 @@ function creates_lemma_graph_fw({
         const ULTIM_NORM = !ADDENDUM &&
                 haz( sconf, 'NORMALIZE_BY_ULTIM_IN_NON_ADDEN' );
         const solvable_orbit = fldo.solvable_orbit;
-        const mask = gcontent.pix2mask;
+        const mask = gcontent.yix2mask;
         mask[0] = true; //instantForce
         mask[1] = solvable_orbit;  //fRQ
             //   subessay === 'corollary1' ||
@@ -218,9 +218,9 @@ function creates_lemma_graph_fw({
     // //\\ labels and style.stroke
     //=====================================
     function plotLabels_2_plotsPars (){
-        const pix2color = gcontent.pix2color;
+        const yix2color = gcontent.yix2color;
         const fsign =
-            sn('forceSign', gcontent.pix2values, 1) < 0 ? '-' : '';
+            sn('forceSign', gcontent.xix2ycolumn, 1) < 0 ? '-' : '';
         const addendum = amode.aspect === 'addendum';
         ///make sure, the number of plot labels
         //is equal to plot functions y(x)
@@ -228,25 +228,25 @@ function creates_lemma_graph_fw({
             {
                 fraqX : 0.2,
                 pcaption :
-                    'f<tspan baseline-shift="sub">ultim</tspan>',
+                    'f<tspan baseline-shift="sub">ult</tspan>',
                 //t/class : 'tp-force',
                 fontShiftX : 0,
-                fontShiftY : 0,
+                fontShiftY : 40,
                 style : {
                     'font-size' : '40px',
-                    'stroke'  : pix2color[0],
+                    'stroke'  : yix2color[0],
                 },
             },
             {
                 fraqX : addendum ? 0.25 : 0.3,
-                pcaption: 'F<tspan baseline-shift="sub">Δs</tspan>',
+                pcaption: 'f<tspan baseline-shift="sub">Δs</tspan>',
                 //pcaption : 'fΔs',
                 //t/'class' : 'tp-f_q_r',
-                fontShiftX : 0,
+                fontShiftX : 70,
                 fontShiftY : 0,
                 style : {
                     'font-size' : '40px',
-                    'stroke'  : pix2color[1],
+                    'stroke'  : yix2color[1],
                 },
             },
             {   //ix=2
@@ -256,19 +256,19 @@ function creates_lemma_graph_fw({
                 fontShiftY : 0,
                 style : {
                     'font-size' : '40px',
-                    'stroke'  : pix2color[2],
+                    'stroke'  : yix2color[2],
                 },
             },
             {
                 //ix = 3
                 fraqX : 0.9,
-                pcaption: 'F<tspan baseline-shift="sub">Δt</tspan>',
-                fontShiftX : 0,
+                pcaption: 'f<tspan baseline-shift="sub">Δt</tspan>',
+                fontShiftX : 40,
                 fontShiftY : 0,
                 //'class': 'tp-sagitta',
                 style : {
                     'font-size' : '40px',
-                    'stroke'  : pix2color[3],
+                    'stroke'  : yix2color[3],
                 },
             },
         ];
@@ -284,7 +284,7 @@ function creates_lemma_graph_fw({
                 //t/cssclass : 'tp-formula-' + fix,
                 style : {
                     'font-size' : '40px',
-                    'stroke'  : pix2color[ pix ],
+                    'stroke'  : yix2color[ pix ],
                 },
             };
         });
@@ -299,7 +299,7 @@ function creates_lemma_graph_fw({
     function createsToolLineConfig (){
         return {
             toollineStyle : {
-                stroke : gcontent.pix2color[2],
+                stroke : gcontent.yix2color[2],
                 'stroke-width' : 3,
             },
             abscissaIxValue : stdMod.P2gix(),
@@ -349,12 +349,12 @@ function creates_lemma_graph_fw({
         drawDecimalX = typeof drawDecimalX === 'undefined' ?
                         true : drawDecimalX;
         gwrap.setsGraphTpClasses();
-        gwrap.makes_pix2color();
+        gwrap.makes_yix2color();
         hafff( gwrap, 'makes_mask' );
         if( mask ){
             //// mask is directly overriden by painter call,
             mask.forEach( (m,ix) => {
-                gwrap.fw.content.pix2mask[ix] = m;
+                gwrap.fw.content.yix2mask[ix] = m;
             });
         }
         const { yColor, xColor, axisYLegend, axisXLegend, } =
@@ -368,13 +368,13 @@ function creates_lemma_graph_fw({
             xMax,
             yMin,
             yMax,
+                //normalizePiecesByOwnYabsMax: false,
                 axisX : gwrap.graphAxisX( xColor ),
                 axisY : gwrap.graphAxisY( yColor ),
                 doSideAxes : true,
                 printAxisDigits : true,
                 axisYLegend,
                 axisXLegend,
-                plotsCount_overrider : 1000,
                 plotsPars : gwrap.plotLabels_2_plotsPars(),
                 doPaintGridOnlyOnce : false,
                 toolLineConfig : gwrap.createsToolLineConfig(),

@@ -42,17 +42,17 @@
                     true : drawDecimalX;
 
                 graph_wrap.setsGraphTpClasses();
-                graph_wrap.makes_pix2color();
+                graph_wrap.makes_yix2color();
                 hafff( graph_wrap, 'makes_mask' );
                 var { yColor, xColor, axisYLegend, axisXLegend, } =
                     graph_wrap.sets_axes();
 
                 graph_wrap.fw.drawGraph({
                     //first array must be enabled
-                    pix2mask :
-                        graph_wrap.fw.content.pix2mask,
-                    graphArray : graph_wrap.fw.content.pix2values,
-                    pix2color : graph_wrap.fw.content.pix2color,
+                    yix2mask :
+                        graph_wrap.fw.content.yix2mask,
+                    graphArray : graph_wrap.fw.content.xix2ycolumn,
+                    yix2color : graph_wrap.fw.content.yix2color,
                     style : {
                     //'stroke-width' : 2, //destroys tp-machine
                     },
@@ -84,13 +84,12 @@
 
                     axisYLegend,
                     axisXLegend,
-                    plotsCount_overrider : 1000,
                     plotsPars : graph_wrap.plotLabels_2_plotsPars(
-                                graph_wrap.fw.content.pix2color ),
+                                graph_wrap.fw.content.yix2color ),
                     doPaintGridOnlyOnce : false,
                     toolLineConfig : graph_wrap?.createsToolLineConfig() || {
                         toollineStyle : {
-                            stroke : graph_wrap.fw.content.pix2color[2],
+                            stroke : graph_wrap.fw.content.yix2color[2],
                             'stroke-width' : 3,
                         },
                         abscissaIxValue : stdMod.P2gix(),

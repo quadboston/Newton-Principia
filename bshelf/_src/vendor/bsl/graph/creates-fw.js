@@ -1,6 +1,6 @@
 (function(){
 
-const {sn, $$, nsmethods, haz, nssvg, } = window.b$l.nstree();
+const {sn, $$, nsmethods, haz, nssvg, stripp} = window.b$l.nstree();
 nsmethods.createsGraphFW = createsGraphFW;
 let FW_ID_INDEX = 0;
 return;
@@ -8,7 +8,6 @@ return;
 
 //functional class constructor
 function createsGraphFW ( gwrap ){
-    ///API
     const {
         parent,
         svgWidthCssValue,
@@ -34,18 +33,16 @@ function createsGraphFW ( gwrap ){
     };
     ///placeholds externally accessible properties:
     fw_self.content = {
-        pix2mask : [],
-        pix2values : [],
-        pix2color : [],
-        pix2tpcls : [],
+        yix2mask : [],
+        xix2ycolumn : [],
+        yix2color : [],
+        yix2tpcls : [],
         style : {},
     };
     gwrap.fw = fw_self;
     return fw_self;
 
-
-
-    function drawGraph({
+    function drawGraph(fargs){ let {
         //optional, if not set will be found,
         //does not find yMin, yMax for each
         //single function y(x), finds
@@ -54,6 +51,7 @@ function createsGraphFW ( gwrap ){
         xMax,
         yMin,
         yMax,
+        normalizePiecesByOwnYabsMax = true,
         //yRangeFromAverageY //todm a flage to
         //set meaningful y-max,
 
@@ -76,53 +74,70 @@ function createsGraphFW ( gwrap ){
         axisYLegend,
         axisXLegend,
         title,
-        drawAllAxes,
-        plotsCount_overrider,
+
+        //drawAllAxes,
+        //todm what is this?
+        //plotsCount = 1000,
+
         plotsPars,  //curveLabels
         doTruncateOutOfRangeY,
         doPaintGridOnlyOnce,
         toolLineConfig,
         brightenGrid,
-    }){
+    } = stripp( fargs );
+        if( !doSideAxes )
+            ccc( "***** DO SET doSideAxes TO false in calls" );
         const gcontent = fw_self.content;
-        const pix2values = gcontent.pix2values;
-        const graphlen = pix2values.length;
+        const xix2ycolumn = gcontent.xix2ycolumn;
+        const graphlen = xix2ycolumn.length;
         if( graphlen === 0 ) return;
 
-        const pix2mask = gcontent.pix2mask;
-        const pix2color = gcontent.pix2color;
+        const yix2mask = gcontent.yix2mask;
+        const yix2color = gcontent.yix2color;
         const pstyle = gcontent.style;
+
         //==================================
         // //\\ sets defaults if missed
+        // //\\ sets default mask
+        //==================================
+        if( yix2mask.length === 0 ){
+            ////if no mask, draws all
+            const graphlen = xix2ycolumn.length;
+            for( let ix=0; ix<graphlen; ix++ ){
+                if( xix2ycolumn[ix] ){
+                    xix2ycolumn[ix].y.forEach( (v,ix) => {
+                        yix2mask[ix] = true;
+                    });
+                    break;
+                }
+            }
+        }
+        //==================================
+        // \\// sets default mask
         //==================================
 
-        if( pix2mask.length === 0 ){
-            ////if no mask, draws all
-            const graphlen = pix2values.length;
-            for( let ix=0; ix<graphlen; ix++ ){
-                if( pix2values[ix] ){
-                    pix2values[ix].y.forEach( (v,ix) => {
-                        pix2mask[ix] = true;
-                    });
-                    break;
-                }
-            }
-        }
-        if( pix2color.length === 0 ){
+        //==================================
+        // //\\ sets default black color
+        //==================================
+        if( yix2color.length === 0 ){
             ////if no colors, draws black
             for( let ix=0; ix<graphlen; ix++ ){
-                if( pix2values[ix] ){
-                    pix2values[ix].y.forEach( (v,ix) => {
-                        pix2color[ix] = 'rgb(0.0.0)';
+                if( xix2ycolumn[ix] ){
+                    xix2ycolumn[ix].y.forEach( (v,ix) => {
+                        yix2color[ix] = 'rgb(0.0.0)';
                     });
                     break;
                 }
             }
         }
         //==================================
+        // \\// sets default black color
         // \\// sets defaults if missed
         //==================================
 
+        //==================================
+        // //\\ prepares empty media
+        //==================================
         fw_self.gmedia$.css( 'display', 'block' );
         if( !doPaintGridOnlyOnce || !fw_self.gridIsPainted ){
             //perhaps too expensive ... we already do
@@ -131,7 +146,14 @@ function createsGraphFW ( gwrap ){
             //hell expesive ... plot is nothing,
             fw_self.gmedia$.html( '' );
         }
+        //==================================
+        // \\// prepares empty media
+        //==================================
 
+        //----------------------------------------
+        // //\\ autosets x and y ranges preventing
+        //      x and y to go outside dimX, dimY
+        //----------------------------------------
         var rangeX;
         var find_xMin = typeof xMin === 'undefined';
         var find_xMax = typeof xMax === 'undefined';
@@ -139,83 +161,44 @@ function createsGraphFW ( gwrap ){
         var find_yMax = typeof yMax === 'undefined';
         var find_y    = find_yMin || find_yMax;
         var doFind    = find_xMin || find_xMax || find_y;
-        //----------------------------------------------
-        // //\\ finds number of polylines,
-        //      here polyline = "horizontal-plot",
-        //      plotsScaffold - format definition
-        //----------------------------------------------
-        //we need the height of column later for
-        //setting up the gaps in plot branch,
-        var collen = null;
-        var plotsScaffold = [];
-        pix2values.forEach( (xcolumn,pix) => {
-            if( xcolumn.skipPoint ) return;
-            if( collen === null ||
-                xcolumn.y.length > collen //todo bad design
-            ){
-                collen = xcolumn.y.length;
-            }
-            //"undefined", '' skipped
-            //they are skipped anyway:
-            //if( !xcolumn ) return;
-
-            //xcolumn.y is a "vertical column of values",
-            //n-th column element is a part of n-th graph
-            //horizontal-plot,
-            xcolumn.y.forEach( (pointY,yix) => {
-                if( !pix2mask[yix] ) return;
-                //plotsScaffold[ yix ] is a
-                //"horizontal plot array" indexed by ix.
-                plotsScaffold[ yix ] = plotsScaffold[ yix ] || [];
-                // plotsScaffold - format definition
-                plotsScaffold[ yix ].push( [xcolumn.x, pointY] );
-            });
-        });
-        var plotsCount = plotsScaffold.length;
-        plotsCount = plotsCount_overrider || plotsCount;
-        var plotCurvesCount = plotsCount;
-        //----------------------------------------------
-        // \\// finds number of polylines
-        //----------------------------------------------
-
-        //----------------------------------------
-        // //\\ autosets x and y ranges preventing
-        //      x and y to go outside dimX, dimY
-        //----------------------------------------
         if( doFind ) {
-            pix2values.forEach( (xcolumn,pix) => {
+            xix2ycolumn.forEach( (ycol,pix) => {
                 //"undefined", null, '' skipped
-                if( !xcolumn ) return;
+                if( !ycol ) return;
                 if( find_xMin ) {
                     if( typeof xMin === 'undefined' ) {
-                        xMin = xcolumn.x;
+                        xMin = ycol.x;
                     }
                 }
                 if( find_xMax ) {
                     if( typeof xMax === 'undefined' ) {
-                        xMax = xcolumn.x;
+                        xMax = ycol.x;
                     }
                 }
-                if( find_xMin && xMin > xcolumn.x ) {
-                    xMin = xcolumn.x;
+                if( find_xMin && xMin > ycol.x ) {
+                    xMin = ycol.x;
                 }
-                if( find_xMax && xMax < xcolumn.x ) {
-                    xMax = xcolumn.x;
+                if( find_xMax && xMax < ycol.x ) {
+                    xMax = ycol.x;
                 }
-                if( !xcolumn.skipPoint ){
+                //==================================
+                // //\\ makes norming along
+                //      all pieces in the plot
+                //==================================
+                if( !ycol.skipPoint ){
                     if( find_yMin ) {
                         if( typeof yMin === 'undefined' ) {
-                            yMin = xcolumn.y[0];
+                            yMin = ycol.y[0];
                         }
                     }
                     if( find_yMax ) {
                         if( typeof yMax === 'undefined' ) {
-                            yMax = xcolumn.y[0];
+                            yMax = ycol.y[0];
                         }
                     }
                     if( find_y ) {
-                        xcolumn.y.forEach( (pointY,yix) => {
-                            if( pix2mask && !pix2mask[yix] ) return;
+                        ycol.y.forEach( (pointY,yix) => {
+                            if( yix2mask && !yix2mask[yix] ) return;
                             if( find_yMin && yMin > pointY ) {
                                 yMin = pointY;
                             }
@@ -224,35 +207,51 @@ function createsGraphFW ( gwrap ){
                             }
                         });
                     }
+                    //==================================
+                    // \\// makes norming along
+                    //==================================
                 }
             });
         }
         if( typeof yMin === 'undefined' ) return; //bs of empty array
         //todm patch
         var rangeX = xMax - xMin;
+
         var rangeY = yMax - yMin;
         var SMALLNESS = 1e-150;
         if( Math.abs( rangeX ) < SMALLNESS ) {
             rangeX =  rangeX < 0 ? -SMALLNESS : SMALLNESS;
             xMax = xMin + rangeX;
         }
+
+        //==================================
+        // //\\ makes norming along
+        //      all pieces in the plots
+        //==================================
         if( Math.abs( rangeY ) < SMALLNESS ) {
             rangeY =  rangeY < 0 ? -SMALLNESS : SMALLNESS;
             yMax = yMin + rangeY;
         }
-        //----------------------------------------
+        //==================================
+        // \\// makes norming along
         // \\// autosets x and y ranges preventing
         //----------------------------------------
 
-
         if( doSideAxes ) {
             //shrinks graph area to leave space for axes
+            //todom rethink and explain
             var SHRINK_RATIO = 0.2;
             var marginY = dimY * SHRINK_RATIO / 2;
             var marginX = dimX * SHRINK_RATIO / 2;
             var dimY_withMarg = dimY - marginY*2;
             var dimX_withMarg = dimX - marginX*2;
-            if( drawAllAxes ) {
+
+
+            //====================================
+            // //\\ draw all axes
+            //====================================
+            /*
+            //if( drawAllAxes ) {
                 ////possibly decreases available plotsCount
                 ////from available
                 ////graph container width
@@ -263,7 +262,11 @@ function createsGraphFW ( gwrap ){
                     extraAxisWidth = marginX/2 * (plotsCount-1);
                 }
                 dimX_withMarg -= extraAxisWidth;
-            }
+            //}
+            */
+            //====================================
+            // \\// draw all axes
+            //====================================
         } else {
             var marginY = 0;
             var marginX = 0;
@@ -272,35 +275,34 @@ function createsGraphFW ( gwrap ){
         }
 
         //==================================================
-        // //\\ converts pix2values to polylines
+        // //\\ converts xix2ycolumn to polylines
         //==================================================
-        ///effective polylines - masked lines are erased,
-        ///
-        ///note: this must work for sparse array too
-        //column length
-        const pieces = Array(collen).fill(1).map( ()=>[] );
-
-        let branchesEndIx = Array(collen).fill(1).map( ()=>-2 );
-        pix2values.forEach( (xcolumn,pix) => {
+        const piecewised_polylines = [];
+        const branchesEndIx = [];
+        xix2ycolumn.forEach( (ycol,pix) => {
             //"undefined", null, '' skipped
-            if( !xcolumn || xcolumn.skipPoint ) return;
-            var x = xcolumn.x;
-            var mediaX = marginX +
-                (xcolumn.x - xMin) / rangeX * dimX_withMarg;
+            if( !ycol || ycol.skipPoint ) return;
+            var x = ycol.x;
             if( xRangeFilter ) {
                 if( x < xRangeFilter.min ) return;
                 if( x > xRangeFilter.max ) return;
             }
-            xcolumn.y.forEach( (pointY,yix) => {
-                //creates holes in polylines array
-                if( !pix2mask[yix] || pointY === null ) return;
+            ycol.y.forEach( (pointY,yix) => {
+                if( typeof branchesEndIx[yix] === 'undefined' ){
+                    branchesEndIx[yix] = -2;
+                }
+                if( typeof piecewised_polylines[yix] === 'undefined' ){
+                    piecewised_polylines[yix] = [];
+                }
+                //creates gaps in polylines array
+                if( !yix2mask[yix] || pointY === null ) return;
 
-                if( plotCurvesCount <= yix ) return;
+                //if( plotCurvesCount <= yix ) return;
                 if( doTruncateOutOfRangeY &&
                     ( pointY < yMin || pointY > yMax ) ) {
                     return;
                 }
-                const piecesY = pieces[yix];
+                const piecesY = piecewised_polylines[yix];
                 if( branchesEndIx[yix]+1 < pix ){
                     ////there is a gap,
                     ////we start a new piece, the former piece
@@ -309,16 +311,14 @@ function createsGraphFW ( gwrap ){
                 }
                 const pLen1 = piecesY.length-1;
 
-                var mediaY = marginY + dimY_withMarg -
-                    ( pointY - yMin ) / rangeY * dimY_withMarg;
                 //makes holes in array:
                 piecesY[pLen1] = piecesY[pLen1] || [];
-                piecesY[pLen1].push( [ mediaX, mediaY ] );
+                piecesY[pLen1].push( [ x, pointY ] );
                 branchesEndIx[yix] = pix;
             });
         });
         //==================================================
-        // \\// converts pix2values to polylines
+        // \\// converts xix2ycolumn to polylines
         //==================================================
         if( !fw_self.gridIsPainted ) {
             nsmethods.drawGrid8Axes({
@@ -343,9 +343,8 @@ function createsGraphFW ( gwrap ){
                 dimX_withMarg,
                 dimY_withMarg,
 
-                drawAllAxes, //flag and its params
-                    plotsScaffold, //optional flag to draw extra Y-axes
-                    plotsCount,
+                //drawAllAxes, //flag and its params
+                //    plotsCount,
                 brightenGrid,
             });
             nsmethods.drawGraphLegend({
@@ -361,22 +360,58 @@ function createsGraphFW ( gwrap ){
                 fw_self.gridIsPainted = true;
             }
         }
+        // //\\ normalizes piecewised_polylines
+        piecewised_polylines.forEach( (piecesY, yix) => {
+            if( !piecesY ) return;
+            piecesY.forEach( pivots => {
+                let len = pivots.length;
+                if( !pivots || !len ) return;
+                {
+                    if( normalizePiecesByOwnYabsMax ){
+                        ////collects yabsMax
+                        var yabsMax = -1;
+                        //finds max abs
+                        for( var ix=0; ix<len; ix++){
+                            const abs = Math.abs( pivots[ix][1] );
+                            if( yabsMax < abs ){
+                                yabsMax = abs;
+                            }
+                        }
+                        yabsMax = yabsMax === 0 ? 1 : yabsMax;
+                    }
+                    for( var ix=0; ix<len; ix++){
+                        let y = pivots[ix][1];
+                        const x = pivots[ix][0];
+                        if( normalizePiecesByOwnYabsMax ){
+                            y /= yabsMax;
+                        }
+                        //converts x,y to graph context:
+                        const mediaY = marginY + dimY_withMarg -
+                            ( y - yMin ) / rangeY * dimY_withMarg;
+                        const mediaX = marginX +
+                            ( x - xMin) / rangeX * dimX_withMarg;
+                        pivots[ix] = [mediaX, mediaY];
+                    }
+                }
+            });
+        });
+        // \\// normalizes piecewised_polylines
 
         //======================================================
         // //\\ draws svg-plots from polylines
         //======================================================
-        const pix2bc = gcontent.pix2tpcls;
-        let gMedia = fw_self.gmedia$();
         //at fixed level of column at x, polyline is a set
         //of piecesY "divided by gaps along x array".
-        //and piecesY have common index with pix2color and
+        //and piecesY have common index with yix2color and
         //with plotsPars,
-        pieces.forEach( (piecesY, yix) => {
+        let gMedia = fw_self.gmedia$();
+        piecewised_polylines.forEach( (piecesY, yix) => {
             if( !piecesY ) return;
+            const yix2tpcls = gcontent.yix2tpcls;
             piecesY.forEach( pivots => {
                 if( !pivots ) return;
                 var effStyle = Object.assign( {}, pstyle );
-                effStyle.stroke = pix2color[ yix ];
+                effStyle.stroke = yix2color[ yix ];
                 var plotStyle =
                     haz( plotsPars && plotsPars[yix], 'plotStyle');
                 if( plotStyle ) {
@@ -390,10 +425,12 @@ function createsGraphFW ( gwrap ){
                     style: effStyle,
                 });
                 //hoverizing
-                let csscls = (plotsPars && haz( plotsPars[yix], 'class' ))
-                             || pix2bc[yix] || '';
+                let csscls =
+                    (plotsPars && haz( plotsPars[yix], 'class' )) ||
+                    yix2tpcls[yix] || '';
                 if( csscls ){
-                    $$.$( svg ).addClass( csscls + ' hover-width tostroke');
+                    $$.$( svg )
+                        .addClass( csscls + ' hover-width tostroke');
                 }
             }); //pieceY loop
         }); //piecesY loop
@@ -404,480 +441,48 @@ function createsGraphFW ( gwrap ){
         //======================================================
         // //\\ user plotPars to legens and more
         //======================================================
-        ///unmasked, full length array for all plots
-        if( plotsPars ) {//curveLabels
-            const pix2bc = gcontent.pix2tpcls;
-            plotsPars.forEach( (pp,pix) => {//curveLabels
-                var ownPolyline = pieces[0][ pix ];
+        if( plotsPars ){
+            ////prints curveLabels
+            const yix2tpcls = gcontent.yix2tpcls;
+            plotsPars.forEach( (pp,pwp_yix) => {
+                ////extracts curveLabels
+                var plot_pieces = piecewised_polylines[pwp_yix];
+                //occasionally and conveniently there can
+                //be more labels, just skip them:
+                if( !plot_pieces ) return;
+                plot_pieces.forEach( (piece, pi_ix ) => {
+                    var xIndex = Math.floor(
+                        ( piece.length - 0.001 ) * pp.fraqX );
+                    xIndex = Math.min( piece.length-1, xIndex );
+                    var [ mediaX, mediaY ] = piece[ xIndex ];
 
-                //occasionally and conveniently there can be more labels,
-                //just skip them:
-                //if( typeof ownPolyline === 'undefined' ) return;
-                if( !ownPolyline ) return;
-
-                var xIndex = Math.floor(
-                    ( ownPolyline.length - 0.001 ) * pp.fraqX );
-                xIndex = Math.min( ownPolyline.length-1, xIndex );
-                var [ mediaX, mediaY ] = ownPolyline[ xIndex ];
-
-                let txtarg = {
-                    svgel   : !doPaintGridOnlyOnce ?
-                        null : haz( pp, 'svgTextEl' ),
-                    innerHTML : pp.pcaption,
-                    x       : mediaX + pp.fontShiftX,
-                    y       : mediaY + pp.fontShiftY,
-                    parent  : fw_self.gmedia$(),
-                    //svgel   : polylinesLablesSVGs$[ pix ],
-                    style   : Object.assign( {
-                                    stroke : pix2color[ pix ],
-                                    fill : pix2color[ pix ],
-                                    },
-                                    pp.style
+                    let txtarg = {
+                        svgel: !doPaintGridOnlyOnce ?
+                            null : haz( pp, 'svgTextEl' ),
+                        innerHTML: pp.pcaption,
+                        x: mediaX + pp.fontShiftX,
+                        y: mediaY + pp.fontShiftY,
+                        parent: fw_self.gmedia$(),
+                        style: Object.assign( {
+                                    stroke: yix2color[ pwp_yix ],
+                                    fill: yix2color[ pwp_yix ],
+                                },
+                                pp.style
                                 ),
-                };
-                //hoverizing
-                let csscls = haz( pp, 'class' ) || pix2bc[pix] || '';
-                if( csscls ){
-                    //here is a default 'tobold' flag is added,
-                    //tobold is a hard-coded defaut flag here,
-                    txtarg['class'] =
-                        csscls + ' hover-width tostroke tobold';
-                }
-                pp.svgTextEl = nssvg.printTextInnerHTML(txtarg);
-            });
-        }
-        //======================================================
-        // \\// user plotPars to legens and more
-        //======================================================
-
-        if( toolLineConfig ) {
-            nsmethods.drawToolline({
-                polylines: pieces[0],
-                plotsPars, //curveLabels
-                fw_self,
-                pix2values,
-
-                pix2color,
-                marginX,
-                marginY,
-
-                rangeY,
-                rangeX,
-
-                yMax,
-                yMin,
-                xMax,
-                xMin,
-
-                dimB : dimY_withMarg,
-                dimA : dimX_withMarg,
-                toollineStyle : toolLineConfig.toollineStyle,
-                abscissaIxValue : toolLineConfig.abscissaIxValue,
-                numberMarks : toolLineConfig.numberMarks,
-            });
-        }
-        return;
-    }
-
-    function drawGraphN({
-        //optional, if not set will be found,
-        //does not find yMin, yMax for each
-        //single function y(x), finds
-        //only for an entire population of functions y(x),
-        xMin,
-        xMax,
-        yMin,
-        yMax,
-        //yRangeFromAverageY //todm a flage to
-        //set meaningful y-max,
-
-        //optional, restricts data arrays:
-        //ignores abscissas out of
-        //prescribed range
-        xRangeFilter,
-        drawDecimalY,
-        drawDecimalX,
-        doSideAxes,
-        printAxisDigits,
-            printAxisXDigits,
-            printAxisYDigits,
-        //optional, set to default if missed,
-        //API is as in default below
-        axisX,
-        //optional, set to default if missed,
-        //API is as in default below
-        axisY,
-        axisYLegend,
-        axisXLegend,
-        title,
-        drawAllAxes,
-        plotsCount_overrider,
-        plotsPars,  //curveLabels
-        doTruncateOutOfRangeY,
-        doPaintGridOnlyOnce,
-        toolLineConfig,
-        brightenGrid,
-    }){
-        const gcontent = fw_self.content;
-        const pix2values = gcontent.pix2values;
-        const graphlen = pix2values.length;
-        if( graphlen === 0 ) return;
-
-        const pix2mask = gcontent.pix2mask;
-        const pix2color = gcontent.pix2color;
-        const pstyle = gcontent.style;
-        //==================================
-        // //\\ sets defaults if missed
-        //==================================
-
-        if( pix2mask.length === 0 ){
-            ////if no mask, draws all
-            const graphlen = pix2values.length;
-            for( let ix=0; ix<graphlen; ix++ ){
-                if( pix2values[ix] ){
-                    pix2values[ix].y.forEach( (v,ix) => {
-                        pix2mask[ix] = true;
-                    });
-                    break;
-                }
-            }
-        }
-        if( pix2color.length === 0 ){
-            ////if no colors, draws black
-            for( let ix=0; ix<graphlen; ix++ ){
-                if( pix2values[ix] ){
-                    pix2values[ix].y.forEach( (v,ix) => {
-                        pix2color[ix] = 'rgb(0.0.0)';
-                    });
-                    break;
-                }
-            }
-        }
-        //==================================
-        // \\// sets defaults if missed
-        //==================================
-
-        fw_self.gmedia$.css( 'display', 'block' );
-        if( !doPaintGridOnlyOnce || !fw_self.gridIsPainted ){
-            //perhaps too expensive ... we already do
-            //reattach plots later, but not
-            //preserve grid yet .. but grid is a
-            //hell expesive ... plot is nothing,
-            fw_self.gmedia$.html( '' );
-        }
-
-        var rangeX;
-        var find_xMin = typeof xMin === 'undefined';
-        var find_xMax = typeof xMax === 'undefined';
-        var find_yMin = typeof yMin === 'undefined';
-        var find_yMax = typeof yMax === 'undefined';
-        var find_y    = find_yMin || find_yMax;
-        var doFind    = find_xMin || find_xMax || find_y;
-        //----------------------------------------------
-        // //\\ finds number of polylines,
-        //      here polyline = "horizontal-plot",
-        //      plotsScaffold - format definition
-        //----------------------------------------------
-        //we need the height of column later for
-        //setting up the gaps in plot branch,
-        var collen = null;
-        var plotsScaffold = [];
-        pix2values.forEach( (xcolumn,pix) => {
-            if( xcolumn.skipPoint ) return;
-            if( collen === null ||
-                xcolumn.y.length > collen //todo bad design
-            ){
-                collen = xcolumn.y.length;
-            }
-            //"undefined", '' skipped
-            //they are skipped anyway:
-            //if( !xcolumn ) return;
-
-            //xcolumn.y is a "vertical column of values",
-            //n-th column element is a part of n-th graph
-            //horizontal-plot,
-            xcolumn.y.forEach( (pointY,yix) => {
-                if( !pix2mask[yix] ) return;
-                //plotsScaffold[ yix ] is a
-                //"horizontal plot array" indexed by ix.
-                plotsScaffold[ yix ] = plotsScaffold[ yix ] || [];
-                // plotsScaffold - format definition
-                plotsScaffold[ yix ].push( [xcolumn.x, pointY] );
-            });
-        });
-        var plotsCount = plotsScaffold.length;
-        plotsCount = plotsCount_overrider || plotsCount;
-        var plotCurvesCount = plotsCount;
-        //----------------------------------------------
-        // \\// finds number of polylines
-        //----------------------------------------------
-
-        //----------------------------------------
-        // //\\ autosets x and y ranges preventing
-        //      x and y to go outside dimX, dimY
-        //----------------------------------------
-        if( doFind ) {
-            pix2values.forEach( (xcolumn,pix) => {
-                //"undefined", null, '' skipped
-                if( !xcolumn ) return;
-                if( find_xMin ) {
-                    if( typeof xMin === 'undefined' ) {
-                        xMin = xcolumn.x;
+                    };
+                    //hoverizing
+                    let csscls =
+                        haz( pp, 'class' ) ||
+                        yix2tpcls[pwp_yix] ||
+                        '';
+                    if( csscls ){
+                        //here is a default 'tobold' flag is added,
+                        //tobold is a hard-coded defaut flag here,
+                        txtarg['class'] =
+                            csscls + ' hover-width tostroke tobold';
                     }
-                }
-                if( find_xMax ) {
-                    if( typeof xMax === 'undefined' ) {
-                        xMax = xcolumn.x;
-                    }
-                }
-                if( find_xMin && xMin > xcolumn.x ) {
-                    xMin = xcolumn.x;
-                }
-                if( find_xMax && xMax < xcolumn.x ) {
-                    xMax = xcolumn.x;
-                }
-                if( !xcolumn.skipPoint ){
-                    if( find_yMin ) {
-                        if( typeof yMin === 'undefined' ) {
-                            yMin = xcolumn.y[0];
-                        }
-                    }
-                    if( find_yMax ) {
-                        if( typeof yMax === 'undefined' ) {
-                            yMax = xcolumn.y[0];
-                        }
-                    }
-                    if( find_y ) {
-                        xcolumn.y.forEach( (pointY,yix) => {
-                            if( pix2mask && !pix2mask[yix] ) return;
-                            if( find_yMin && yMin > pointY ) {
-                                yMin = pointY;
-                            }
-                            if( find_yMax && yMax < pointY ) {
-                                yMax = pointY;
-                            }
-                        });
-                    }
-                }
-            });
-        }
-        if( typeof yMin === 'undefined' ) return; //bs of empty array
-        //todm patch
-        var rangeX = xMax - xMin;
-        var rangeY = yMax - yMin;
-        var SMALLNESS = 1e-150;
-        if( Math.abs( rangeX ) < SMALLNESS ) {
-            rangeX =  rangeX < 0 ? -SMALLNESS : SMALLNESS;
-            xMax = xMin + rangeX;
-        }
-        if( Math.abs( rangeY ) < SMALLNESS ) {
-            rangeY =  rangeY < 0 ? -SMALLNESS : SMALLNESS;
-            yMax = yMin + rangeY;
-        }
-        //----------------------------------------
-        // \\// autosets x and y ranges preventing
-        //----------------------------------------
-
-
-        if( doSideAxes ) {
-            //shrinks graph area to leave space for axes
-            var SHRINK_RATIO = 0.2;
-            var marginY = dimY * SHRINK_RATIO / 2;
-            var marginX = dimX * SHRINK_RATIO / 2;
-            var dimY_withMarg = dimY - marginY*2;
-            var dimX_withMarg = dimX - marginX*2;
-            if( drawAllAxes ) {
-                ////possibly decreases available plotsCount
-                ////from available
-                ////graph container width
-                var extraAxisWidth = marginX/2 * (plotsCount-1);
-                if( extraAxisWidth > dimX_withMarg/2 ) {
-                    plotsCount = Math.floor(
-                        (dimX_withMarg/2) / (marginX/2) + 1 );
-                    extraAxisWidth = marginX/2 * (plotsCount-1);
-                }
-                dimX_withMarg -= extraAxisWidth;
-            }
-        } else {
-            var marginY = 0;
-            var marginX = 0;
-            var dimY_withMarg = dimY;
-            var dimX_withMarg = dimX;
-        }
-
-        //==================================================
-        // //\\ converts pix2values to polylines
-        //==================================================
-        ///effective polylines - masked lines are erased,
-        ///
-        ///note: this must work for sparse array too
-        //column length
-        const pieces = Array(collen).fill(1).map( ()=>[] );
-
-        let branchesEndIx = Array(collen).fill(1).map( ()=>-2 );
-        pix2values.forEach( (xcolumn,pix) => {
-            //"undefined", null, '' skipped
-            if( !xcolumn || xcolumn.skipPoint ) return;
-            var x = xcolumn.x;
-            var mediaX = marginX +
-                (xcolumn.x - xMin) / rangeX * dimX_withMarg;
-            if( xRangeFilter ) {
-                if( x < xRangeFilter.min ) return;
-                if( x > xRangeFilter.max ) return;
-            }
-            xcolumn.y.forEach( (pointY,yix) => {
-                //creates holes in polylines array
-                if( !pix2mask[yix] || pointY === null ) return;
-
-                if( plotCurvesCount <= yix ) return;
-                if( doTruncateOutOfRangeY &&
-                    ( pointY < yMin || pointY > yMax ) ) {
-                    return;
-                }
-                const piecesY = pieces[yix];
-                if( branchesEndIx[yix]+1 < pix ){
-                    ////there is a gap,
-                    ////we start a new piece, the former piece
-                    ////no longer changes,
-                    piecesY.push([]);
-                }
-                const pLen1 = piecesY.length-1;
-
-                var mediaY = marginY + dimY_withMarg -
-                    ( pointY - yMin ) / rangeY * dimY_withMarg;
-                //makes holes in array:
-                piecesY[pLen1] = piecesY[pLen1] || [];
-                piecesY[pLen1].push( [ mediaX, mediaY ] );
-                branchesEndIx[yix] = pix;
-            });
-        });
-        //==================================================
-        // \\// converts pix2values to polylines
-        //==================================================
-        if( !fw_self.gridIsPainted ) {
-            nsmethods.drawGrid8Axes({
-                fw_self,
-                marginX,
-                marginY,
-                printAxisDigits,
-
-                printAxisXDigits,
-                printAxisYDigits,
-
-                drawDecimalX,
-                drawDecimalY,
-                rangeY,
-                rangeX,
-                axisX,
-                axisY,
-                yMax,
-                yMin,
-                xMax,
-                xMin,
-                dimX_withMarg,
-                dimY_withMarg,
-
-                drawAllAxes, //flag and its params
-                    plotsScaffold, //optional flag to draw extra Y-axes
-                    plotsCount,
-                brightenGrid,
-            });
-            nsmethods.drawGraphLegend({
-                fw_self,
-                axisXLegend,
-                axisYLegend,
-                dimX_withMarg,
-                marginX,
-                dimY_withMarg,
-                marginY,
-            });
-            if( doPaintGridOnlyOnce ) {
-                fw_self.gridIsPainted = true;
-            }
-        }
-
-        //======================================================
-        // //\\ draws svg-plots from polylines
-        //======================================================
-        const pix2bc = gcontent.pix2tpcls;
-        let gMedia = fw_self.gmedia$();
-        //at fixed level of column at x, polyline is a set
-        //of piecesY "divided by gaps along x array".
-        //and piecesY have common index with pix2color and
-        //with plotsPars,
-        pieces.forEach( (piecesY, yix) => {
-            if( !piecesY ) return;
-            piecesY.forEach( pivots => {
-                if( !pivots ) return;
-                var effStyle = Object.assign( {}, pstyle );
-                effStyle.stroke = pix2color[ yix ];
-                var plotStyle =
-                    haz( plotsPars && plotsPars[yix], 'plotStyle');
-                if( plotStyle ) {
-                    Object.assign( effStyle, plotStyle );
-                }
-                let svg = haz( pivots, 'svg' );
-                svg = pivots.svg = nssvg.polyline({
-                    svgel: svg,
-                    pivots,
-                    parent: gMedia,
-                    style: effStyle,
+                    pp.svgTextEl = nssvg.printTextInnerHTML(txtarg);
                 });
-                //hoverizing
-                let csscls = (plotsPars && haz( plotsPars[yix], 'class' ))
-                             || pix2bc[yix] || '';
-                if( csscls ){
-                    $$.$( svg ).addClass( csscls + ' hover-width tostroke');
-                }
-            }); //pieceY loop
-        }); //piecesY loop
-        //======================================================
-        // \\// draws svg-plots from polylines
-        //======================================================
-
-        //======================================================
-        // //\\ user plotPars to legens and more
-        //======================================================
-        ///unmasked, full length array for all plots
-        if( plotsPars ) {//curveLabels
-            const pix2bc = gcontent.pix2tpcls;
-            plotsPars.forEach( (pp,pix) => {//curveLabels
-                var ownPolyline = pieces[0][ pix ];
-
-                //occasionally and conveniently there can be more labels,
-                //just skip them:
-                //if( typeof ownPolyline === 'undefined' ) return;
-                if( !ownPolyline ) return;
-
-                var xIndex = Math.floor(
-                    ( ownPolyline.length - 0.001 ) * pp.fraqX );
-                xIndex = Math.min( ownPolyline.length-1, xIndex );
-                var [ mediaX, mediaY ] = ownPolyline[ xIndex ];
-
-                let txtarg = {
-                    svgel   : !doPaintGridOnlyOnce ?
-                        null : haz( pp, 'svgTextEl' ),
-                    innerHTML : pp.pcaption,
-                    x       : mediaX + pp.fontShiftX,
-                    y       : mediaY + pp.fontShiftY,
-                    parent  : fw_self.gmedia$(),
-                    //svgel   : polylinesLablesSVGs$[ pix ],
-                    style   : Object.assign( {
-                                    stroke : pix2color[ pix ],
-                                    fill : pix2color[ pix ],
-                                    },
-                                    pp.style
-                                ),
-                };
-                //hoverizing
-                let csscls = haz( pp, 'class' ) || pix2bc[pix] || '';
-                if( csscls ){
-                    //here is a default 'tobold' flag is added,
-                    //tobold is a hard-coded defaut flag here,
-                    txtarg['class'] =
-                        csscls + ' hover-width tostroke tobold';
-                }
-                pp.svgTextEl = nssvg.printTextInnerHTML(txtarg);
             });
         }
         //======================================================
@@ -886,12 +491,12 @@ function createsGraphFW ( gwrap ){
 
         if( toolLineConfig ) {
             nsmethods.drawToolline({
-                polylines: pieces[0],
+                polylines: piecewised_polylines[0],
                 plotsPars, //curveLabels
                 fw_self,
-                pix2values,
+                xix2ycolumn,
 
-                pix2color,
+                yix2color,
                 marginX,
                 marginY,
 

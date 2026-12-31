@@ -15,7 +15,7 @@
     function attach_graph_methods ( graph_wrap, graph_methods ){
         graph_wrap.sets_axes = sets_axes;
         graph_wrap.setsGraphTpClasses = setsGraphTpClasses;
-        graph_wrap.makes_pix2color = makes_pix2color;
+        graph_wrap.makes_yix2color = makes_yix2color;
         graph_wrap.creates_global_css = creates_global_css;
         graph_wrap.creates_chain_of_containers_under_parent =
                    creates_chain_of_containers_under_parent;
@@ -42,14 +42,14 @@
             return tpnames;
         }
 
-        function makes_pix2color (){
-            let pix2color = [
+        function makes_yix2color (){
+            let yix2color = [
                 sDomF.rgn0arrc_2_rgba( 'proof' ),
                 sDomF.rgn0arrc_2_rgba( 'borbit' ),
                 sDomF.rgn0arrc_2_rgba( 'force' ),
                 sDomF.rgn0arrc_2_rgba( 'semiaxes' ),
             ];
-            graph_wrap.fw.content.pix2color = pix2color;
+            graph_wrap.fw.content.yix2color = yix2color;
         }
 
         ///this thing fails if not to synch it with mask,
@@ -71,7 +71,7 @@
             // //\\ calls api
             //==================================================
             //y-legend color; taken from first plot color:
-            const yColor = graph_wrap.fw.content.pix2color[ 0 ];
+            const yColor = graph_wrap.fw.content.yix2color[ 0 ];
 
             //axis x and legend x color:
             //manually picked color, not from plot,
@@ -185,7 +185,7 @@
         //=========================================
 
         function plotLabels_2_plotsPars( //curveLabels
-            pix2color ){
+            yix2color ){
             ///make sure, the number of plot labels is equal to plot functions y(x)
             return [
                 {
@@ -196,8 +196,8 @@
                     fontShiftY : 15,
                     style : {
                         'font-size' : '40px',
-                        'stroke'  : pix2color[0],
-                        //'fill' : pix2color[0],
+                        'stroke'  : yix2color[0],
+                        //'fill' : yix2color[0],
                     },
                     //overrides tp class
                     //plotStyle : {
@@ -213,7 +213,7 @@
                     fontShiftY : 15,
                     style : {
                         'font-size' : '40px',
-                        'stroke'  : pix2color[1],
+                        'stroke'  : yix2color[1],
                     },
                 },
 
@@ -225,7 +225,7 @@
                     fontShiftY : 15,
                     style : {
                         'font-size' : '40px',
-                        'stroke'  : pix2color[2],
+                        'stroke'  : yix2color[2],
                     },
                 },
 
@@ -237,7 +237,7 @@
                     fontShiftY : 15,
                     style : {
                         'font-size' : '40px',
-                        'stroke'  : pix2color[3],
+                        'stroke'  : yix2color[3],
                     },
                 },
             ];
@@ -246,7 +246,7 @@
         function createsToolLineConfig (){
             return {
                 toollineStyle : {
-                        stroke : graph_wrap.fw.content.pix2color[2],
+                        stroke : graph_wrap.fw.content.yix2color[2],
                     'stroke-width' : 3,
                 },
                 abscissaIxValue : stdMod.P2gix(),

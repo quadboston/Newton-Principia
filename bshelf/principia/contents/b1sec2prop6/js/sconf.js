@@ -586,7 +586,8 @@ function init_conf (){
          letterAngle : 0,
          captionConf : [
             {
-                caption: 'Orbits are disconnected where curve`s',
+                caption:
+                    'Adjacent orbits are unrelated where curve`s',
                 x:0, //in font size units:
                 y:0, //in font size units:
             },

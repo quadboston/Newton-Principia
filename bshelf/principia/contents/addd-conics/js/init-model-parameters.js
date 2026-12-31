@@ -13,6 +13,6 @@ function init_lemma(){
     stdMod.graphFW_lemma = stdMod.creates_lemma_graph_fw({
         digramParentDom$:stdMod.legendRoot$
     });
-    stdMod.graphFW_lemma.fw.content.pix2values = graphArray;
+    stdMod.graphFW_lemma.fw.content.xix2ycolumn = graphArray;
 }
 })();

@@ -1,5 +1,6 @@
 (function(){
-const { nspaste, capture, toreg, sDomF, ssF, stdMod, amode, rg, sconf, } =
+const { nspaste, capture, toreg, sDomF, ssF, stdMod, amode, rg,
+        ssD, CONST_MODEL, sconf, } =
         window.b$l.atree({ ssFList : { amode2rgstate, }, });
 return;
 

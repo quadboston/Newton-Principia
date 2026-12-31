@@ -154,7 +154,7 @@ ssF.init_conf=function(){
                 digramParentDom$:stdMod.legendRoot$
             });
             const graphArray = sn( 'graphArray', stdMod, [] );
-            stdMod.graphFW_lemma.fw.content.pix2values = graphArray;
+            stdMod.graphFW_lemma.fw.content.xix2ycolumn = graphArray;
             //==================================================
             // \\// decoration graph
             //==================================================

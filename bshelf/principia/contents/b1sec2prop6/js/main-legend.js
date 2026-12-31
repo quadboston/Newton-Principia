@@ -51,10 +51,10 @@ function creates_mlegend(){
             cssClass: '',
             clusters: [
                 [   'force data-monospace',
-                    'f<sub>ultim</sub> = sign/(SY²PV)&nbsp;:',
+                    'f<sub>ult</sub> = sign/(SY²PV)&nbsp;:',
                     _=>(rg.P.skipPoint ) ? '' :
                         " "+rg.borbit.graphFW_lemma.fw.content.
-                        pix2values[stdMod.P2gix()].y[0].toFixed(4)
+                        xix2ycolumn[stdMod.P2gix()].y[0].toFixed(4)
                 ]
             ]
         },
@@ -70,7 +70,7 @@ function creates_mlegend(){
                     'sign*(PQ<sub>Δt</sub>)/(Δt)²',
                     _=>(ssD.qix2orb[rg.P.qix].sagitta === null) ? '' :
                     ' '+rg.borbit.graphFW_lemma.fw.content.
-                    pix2values[stdMod.P2gix()].y[3].toFixed(4),
+                    xix2ycolumn[stdMod.P2gix()].y[3].toFixed(4),
                 ]
             ]
         },
@@ -85,7 +85,7 @@ function creates_mlegend(){
                     'sign*(PQ<sub>Δt</sub>)',
                     _=>(ssD.qix2orb[rg.P.qix].sagitta === null) ? '' :
                     ' '+rg.borbit.graphFW_lemma.fw.content.
-                    pix2values[stdMod.P2gix()].y[3].toFixed(4),
+                    xix2ycolumn[stdMod.P2gix()].y[3].toFixed(4),
                 ]
             ]
         },        ///row fQR
@@ -99,7 +99,7 @@ function creates_mlegend(){
                     'f<sub>Δs</sub> = sign*QR/(QT*SP)²&nbsp;:',
                     _=>(ssD.qix2orb[rg.P.qix].fQR === null ) ? '' :
                     ' '+rg.borbit.graphFW_lemma.fw.content.
-                    pix2values[stdMod.P2gix()].y[1].toFixed(4)
+                    xix2ycolumn[stdMod.P2gix()].y[1].toFixed(4)
                 ]
             ]
         },

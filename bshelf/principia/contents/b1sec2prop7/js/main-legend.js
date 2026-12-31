@@ -47,7 +47,7 @@ function creates_mlegend(){
                     'f<sub>ultimate</sub> = sign/(SY²PV)&nbsp;:',
                     _=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
                     " "+rg.borbit.graphFW_lemma.fw.content.
-                    pix2values[stdMod.P2gix()].y[0].toFixed(4)
+                    xix2ycolumn[stdMod.P2gix()].y[0].toFixed(4)
                 ]
             ]
         },
@@ -63,7 +63,7 @@ function creates_mlegend(){
                     'sign*(PQₘ)&nbsp;:',
                     _=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
                     ' '+rg.borbit.graphFW_lemma.fw.content.
-                    pix2values[stdMod.P2gix()].y[3].toFixed(4),
+                    xix2ycolumn[stdMod.P2gix()].y[3].toFixed(4),
                 ]
             ]
         },
@@ -78,7 +78,7 @@ function creates_mlegend(){
                     'F<sub>QR</sub> = sign*QR/(QT*SP)²&nbsp;:',
                     _=>(ssD.qix2orb[rg.P.qix].skipPoint ) ? '' :
                     ' '+rg.borbit.graphFW_lemma.fw.content.
-                    pix2values[stdMod.P2gix()].y[1].toFixed(4)
+                    xix2ycolumn[stdMod.P2gix()].y[1].toFixed(4)
                 ]
             ]
         },

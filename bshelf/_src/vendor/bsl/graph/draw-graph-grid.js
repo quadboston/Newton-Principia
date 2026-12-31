@@ -17,7 +17,7 @@
     ///==========================================
     function drawGrid8Axes({
         fw_self,
-        pix2color,
+        yix2color,
         marginX,
         marginY,
         printAxisDigits,
@@ -39,10 +39,9 @@
         brightenGrid,   //how much to brighten, 1 and 'undefined' for non-brighting
                         //from 0 to 1, 0 for hiding,
         //:optionals
-        drawAllAxes,    //flag and its params
-            plotsScaffold, //optional flag to draw extra Y-axes
-            plotsCount,
-            extraAxisY,
+        //drawAllAxes,    //flag and its params
+        //    plotsCount,
+        //    extraAxisY,
     }){
         brightenGrid = typeof brightenGrid === 'undefined' ?
                        1 : brightenGrid;
@@ -76,7 +75,7 @@
             axisY || {},
         );
 
-        extraAxisY = stripp(
+        var extraAxisY = stripp(
             {
                 'font-size'     : '15px',
                 'font-weight'   : 'normal',
@@ -87,7 +86,8 @@
                 fill            : 'black', //optional
                 'stroke-width'  : '0.1',   //optional
             },
-            extraAxisY || {},
+            //extraAxisY ||
+            {},
         );
         //------------------------------------------------------
         // \\// axisX, axisY API
@@ -106,10 +106,10 @@
                 rangeA : rangeY,
                 subDecimal : true,
 
-                drawAllAxesInGrid : drawAllAxes,    //flag and its params
-                    plotsCount,
-                    extraAxisY,
-                    pix2color,
+                //drawAllAxesInGrid : drawAllAxes,    //flag and its params
+                //    plotsCount,
+                //    extraAxisY,
+                //    yix2color,
             });
         }
         if( drawDecimalX && rangeX > 1e-100 ) {
@@ -145,10 +145,10 @@
             dimA,
             rangeA,
             subDecimal,
-            drawAllAxesInGrid,
-                plotsCount,
-                extraAxisY,
-                pix2color,
+
+            //drawAllAxesInGrid,
+            //    plotsCount,
+            //    yix2color,
         }){
             var style = {};
 
@@ -213,10 +213,6 @@
                     //dimB is live len, no any margins or idle fields,
                     //gridAlongY: paint horizontal lines indexed along axis y
                     var horizontAxisEndX = marginX + dimB;
-                           //creates unncessary details:
-                               //gridAlongY && drawAllAxesInGrid && !drawSubdecimal?
-                               //marginX*2 + dimB :
-                               //marginX + dimB;
                     var pivots = gridAlongY ?
                             [ [ marginX, l_media ], [ horizontAxisEndX, l_media ], ]
                             :
@@ -244,14 +240,20 @@
                     var EXTRA_AXIS_OFFSET_STEP = marginX/2;
                     var EXTRA_AXIS_DIGITS = 3;
                     if( prnAxisDigits ) {
-                        var axesCount = drawAllAxesInGrid && gridAlongY ? plotsCount : 1;
+
+                        //var axesCount = drawAllAxesInGrid && gridAlongY ? plotsCount : 1;
+                        var axesCount = 1;
                         for( var aIx=0; aIx<axesCount; aIx++ ) {
                             var effectiveAxis = axisA;
 
-                            var fontStroke = drawAllAxesInGrid ?
-                                                pix2color[ aIx ] : axisA[ 'stroke' ];
-                            var fontFill = drawAllAxesInGrid ?
-                                                pix2color[ aIx ] : axisA[ 'fill' ];
+                            //remnants of previous features
+                            //var fontStroke = drawAllAxesInGrid ?
+                            //                    yix2color[ aIx ] : axisA[ 'stroke' ];
+                            //var fontFill = drawAllAxesInGrid ?
+                            //                    yix2color[ aIx ] : axisA[ 'fill' ];
+
+                            var fontStroke = axisA[ 'stroke' ];
+                            var fontFill = axisA[ 'fill' ];
 
                             if( gridAlongY ) {
                                 ////we have horiz. line, putting a serie of dig.
@@ -260,8 +262,8 @@
                                     var x = pivots[0][0] + axisA.fontShiftX;
                                 } else {
                                     var effectiveAxis = extraAxisY;
-                                    var fontStroke = pix2color[ aIx ];
-                                    var fontFill = pix2color[ aIx ];
+                                    var fontStroke = yix2color[ aIx ];
+                                    var fontFill = yix2color[ aIx ];
                                     var x = pivots[0][0] + marginX +
                                             dimB + (aIx-1) * EXTRA_AXIS_OFFSET_STEP +
                                             effectiveAxis.fontShiftX;
@@ -309,10 +311,10 @@
         polylines,
         plotsPars, //curveLabels
         fw_self,
-        pix2values,
+        xix2ycolumn,
         abscissaIxValue,
 
-        pix2color,
+        yix2color,
         marginX,
         marginY,
 
@@ -331,7 +333,7 @@
     }){
         toollineStyle = toollineStyle || {};
         sn( 'stroke', toollineStyle, 'rgba( 0,0,0, 1 )' );
-        var graphElement = pix2values[ Math.floor( abscissaIxValue ) ];
+        var graphElement = xix2ycolumn[ Math.floor( abscissaIxValue ) ];
         var svgParent = fw_self.gmedia$();
 
         var l_media = marginX + ( graphElement.x - xMin ) / rangeX * dimA;
@@ -363,14 +365,14 @@
                         graphIx : yix,
                         decimalDigits : 2,
                         fontSize : 22,
-                        fontFill : pix2color[ yix ],
+                        fontFill : yix2color[ yix ],
                         fontWeight : 'normal',
                         strokeWidth : 0.1,
                     }
                 ));
             }
             ///prints labels only on live numberMarks
-            let pix2bc = fw_self.content.pix2tpcls;
+            let pix2bc = fw_self.content.yix2tpcls;
             numberMarks.forEach( (nm,pix) => {
                 if( !polylines[pix] ) return;
                 var gix = nm.graphIx;

@@ -34,7 +34,7 @@ function builds_orbGraphData( rgOrb ){
     const graphPeriod = Math.max( 1, Math.floor( qSTEPS/gSTEPS ) );
 
     const known_force_law = sconf.force_law;
-    rgOrb.graphFW_lemma.fw.content.pix2values = graphArray;
+    rgOrb.graphFW_lemma.fw.content.xix2ycolumn = graphArray;
 
     //=================================================
     // //\\ finds max and establishes graphArray
@@ -52,7 +52,7 @@ function builds_orbGraphData( rgOrb ){
 
         //todm poor design: should put data directly into bP
         bP.gix = Math.max(0,graphArray.length-1);
-        if( qix%graphPeriod && qix!==qSTEPS ) continue;
+        //if( qix%graphPeriod && qix!==qSTEPS ) continue;
 
         let graphColumn = {
             qix,

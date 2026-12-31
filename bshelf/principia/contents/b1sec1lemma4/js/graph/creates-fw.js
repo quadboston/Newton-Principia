@@ -44,9 +44,9 @@
         ///does defaults: put in base:
         ///===========================================
         {
-            fw.content.pix2color = ssD.zebraCols.multicolor
+            fw.content.yix2color = ssD.zebraCols.multicolor
                 .map( col => col.rgba_high );
-            //t/ fw.content.pix2tpcls = ['tp-given', 'tp-proof',];
+            //t/ fw.content.yix2tpcls = ['tp-given', 'tp-proof',];
         }
         //creates_global_css();
         return graph_wrap;
@@ -128,7 +128,6 @@
             printAxisDigits,
             axisYLegend,
             axisXLegend,
-            //drawAllAxes : false,
         });
 
         //: post graph-draw changes
