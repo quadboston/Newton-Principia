@@ -17,7 +17,7 @@ will ultimately
 ¦ABDPerACE¦be to each other¦¦
 as the ¦AD2PerAE2¦squares of the sides¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 437.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 437</div>
 
 
 
@@ -52,4 +52,4 @@ and sides ¦AD¦¦ and ¦AE¦¦ to these sides.
 Therefore areas ¦ABD¦¦ and ¦ACE¦¦ also are ultimately 
 in the ¦AD2PerAE2¦squared ratio¦¦ of the sides ¦AD¦¦ and ¦AE¦¦. &nbsp;&nbsp; Q.E.D.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 437.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 437</div>

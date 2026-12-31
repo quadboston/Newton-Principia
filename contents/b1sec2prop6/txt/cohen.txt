@@ -12,7 +12,7 @@ to pass through the ¦S¦center of forces¦¦, the ¦force¦centripetal force¦�
 will be as the ¦P,sagitta¦sagitta¦¦ directly and as the ¦time¦¦ twice [i.e., as the square of the ¦time¦¦]
 inversely.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 453.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 453</div>
 
 
 
@@ -36,7 +36,7 @@ ratio of the ¦time¦¦, and the ¦force¦¦ will become as the ¦P,sagitta¦sag
 &emsp; This proposition is also easily proved by 
 <a href="?conf=sappId=b1sec1lemma10,logic_phaseId=corollary,aspectId=english,subessayId=cor-4">lem. 10, corol. 4</a>.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 454.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 454</div>
 
 
 
@@ -69,7 +69,7 @@ the ¦P,sagitta¦sagitta¦¦ of an arc that is ¦timearc¦twice the length of ar
 middle; and twice the triangle ¦SQ QP SP¦SQP¦¦ (or ¦SP¦¦ × ¦QT¦¦) is proportional to the ¦time¦¦
 in which ¦timearc¦twice that arc¦¦ is described and therefore can stand for the ¦time¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 454.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 454</div>
 
 
 
@@ -92,7 +92,7 @@ curvature and the same ¦PC¦radius of curvature¦¦ at point ¦P¦¦, and if th
 ¦QP¦¦</mi><mn>2</mn></msup></mrow><mi>
 ¦QR¦¦</mi></mfrac></math>.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 455.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 455</div>
 
 
 
@@ -119,4 +119,4 @@ or the solid ¦SY¦¦² × ¦PV¦¦, inversely proportional to this ¦force¦¦,
 to be found by computation. We will give examples of this in the following
 problems.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 455.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 455</div>

@@ -21,7 +21,7 @@
         and the ¦figure-area figure-area-txt¦curvilinear figure A𝑎𝑏𝑐𝑑E¦¦
         have to one another are ratios of equality.
             
-        <br><br><div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 433.</div>
+        <br><br><div book-reference-id="Bernard-Cohen-Anne-Whitman">page 433</div>
 
 
 
@@ -51,4 +51,4 @@
             Therefore (by lem. 1) the ¦inscribed-rectangles insc-txt¦inscribed figure¦¦ and the ¦circumscribed-rectangles circ-txt¦circumscribed figure¦¦ and,
             all the more, the intermediate ¦figure-area figure-area-txt¦curvilinear figure¦¦ become ultimately equal. &nbsp;&nbsp; Q.E.D.
             
-            <br><br><div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 433.</div>
+            <br><br><div book-reference-id="Bernard-Cohen-Anne-Whitman">page 433</div>

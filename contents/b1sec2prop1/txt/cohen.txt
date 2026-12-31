@@ -9,9 +9,8 @@
 The ¦kepler-triangle-odd kepler-triangle-even¦areas¦¦ which bodies made to move in ¦bodyColor¦orbits¦¦ describe by radii drawn to an unmoving
 ¦S¦center¦¦ of forces lie in unmoving planes and are proportional to the times.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 444.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 444</div>
 
- 
 
 
 *::*proof|english
@@ -71,8 +70,7 @@ the tangent of this curve will act uninterruptedly, while any areas described,
 ¦SAB SBC SCD¦SADS¦¦ and ¦SAB SBC SCD SDE SEF¦SAFS¦¦, which are always proportional to the times of description,
 will be proportional to those times in this case. &nbsp;&nbsp; Q.E.D.
 <br><br>
-
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 444.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 444</div>
 
 
 
@@ -91,7 +89,7 @@ in those places ¦A¦¦, ¦B¦¦, ¦C¦¦, ¦D¦¦, and ¦E¦¦ are respectively
 triangles ¦AB¦¦, ¦BC¦¦, ¦CD¦¦, ¦DE¦¦, and ¦EF¦¦, and these bases are inversely as the
 ¦SP¦perpendiculars¦¦ dropped to them.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 445.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 445</div>
 
 
 
@@ -108,7 +106,7 @@ parallelogram ¦ABCV¦¦, and diagonal ¦force-0-applied¦BV¦¦ (in the positio
 when those arcs are decreased indefinitely) is produced in both directions, it
 will ¦SB¦pass through¦¦ the ¦S¦center of forces¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 445.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 445</div>
 
 
 
@@ -129,7 +127,7 @@ proposition ¦force-0-applied¦BV¦¦ and ¦force-3-applied¦EZ¦¦, equal to ¦
 of the centripetal force at ¦B¦¦ and ¦E¦¦, and thus are proportional to these
 impulses.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 445.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 445</div>
 
 
 
@@ -148,7 +146,7 @@ converge to the ¦S¦center of forces¦¦ and bisect the ¦AC DF¦chords¦¦ whe
 decreased indefinitely. For these ¦BU EW¦sagittas¦¦ are halves of the ¦force-0-applied force-3-applied¦diagonals¦¦ with
 which we dealt in corol. 3.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 446.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 446</div>
 
 
 
@@ -163,7 +161,7 @@ And therefore these forces are to the force of gravity as
 these sagittas are to the sagittas, perpendicular to the horizon, of the parabolic
 arcs that projectiles describe in the same time.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 446.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 446</div>
 
 
 
@@ -179,4 +177,4 @@ the planes in which the bodies are moving, together with the centers of forces
 that are situated in those planes, are not at rest but move uniformly straight
 forward.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 446.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 446</div>

@@ -10,8 +10,8 @@ Part of Apollonius’s <i>Conics</i> I.21 proves that when an ellipse's diameter
 ¦CD¦¦²&nbsp;:&nbsp;¦Qv¦Q𝑣¦¦² = ¦CG¦GC¦¦&nbsp×&nbsp¦PC¦¦&nbsp:&nbsp¦Pv¦P𝑣¦¦&nbsp×&nbsp¦CG vC¦𝑣G¦¦.
 <br><br>
 For more, see 
-<div book-reference-id="Densmore" style="margin-bottom: 0.3em;">Page 211</div>
-<div book-reference-id="Bernard-Cohen-guide">Page 330</div>
+<div book-reference-id="Densmore" style="margin-bottom: 0.3em; border-top: none;">page 211</div>
+<div book-reference-id="Bernard-Cohen-guide">page 330</div>
 
 
 
@@ -36,7 +36,7 @@ on an ellipse or ¦orbit¦hyperbola¦¦ to its ¦S H¦foci¦¦ make ¦PH SP PZ¦
   "subessay" : "iii48-parabola"
 }
 *..*
-Although Apollonius’s <i>Conics</i> III..48 only covers
+Although Apollonius’s <i>Conics</i> III.48 only covers
 ellipses and hyperbolas, one can conceive of it being
 extended to ¦orbit¦parabolas¦¦ and being used by Newton in 
 Proposition 13 to determine that sides ¦SM¦¦ and ¦SP¦¦ are 

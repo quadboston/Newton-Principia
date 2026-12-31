@@ -12,7 +12,7 @@ and the tangent ¦AD¦¦, constitute three triangles
 then points ¦A¦¦ and ¦B¦¦ approach each other, I say that the ¦area-RAB area-RACB area-RAD RAB RACB RAD¦ triangles ¦¦ as they vanish
 are similar in their ultimate form, and that their ¦RACB-RAB RAD-RAB¦ultimate ratio is one of equality¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
 
 
 
@@ -40,7 +40,7 @@ also ¦RAB area-RAB¦RAB¦¦, ¦RACB area-RACB¦RACB¦¦,
 and ¦RAD area-RAD¦RAD¦¦, which will always be similar and proportional
 to these, will ultimately become similar and ¦RACB-RAB RAD-RAB¦equal to one another¦¦. &nbsp; Q.E.D.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 436.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
 
 
 
@@ -52,4 +52,4 @@ to these, will ultimately become similar and ¦RACB-RAB RAD-RAB¦equal to one an
 *..*
 And hence ¦RAB RACB RAD area-RAB area-RACB area-RAD¦those triangles¦¦ can be used for one another interchangeably in any argumentation concerning ultimate ratios.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 437.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 437</div>

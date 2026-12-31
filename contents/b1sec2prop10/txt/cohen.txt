@@ -10,7 +10,7 @@ Let a ¦body P¦body¦¦ revolve in an ¦orbit¦ellipse¦¦; it is required to f
 of the centripetal
 ¦force¦¦ tending toward the ¦C¦center of the ellipse¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 459.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 459</div>
 
 
 
@@ -180,7 +180,7 @@ is (because 2¦CB¦BC¦¦² × ¦CA¦¦² is given), as
 inversely, that is, as the distance ¦PC¦¦
 directly. &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 459.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 459</div>
 
 
 
@@ -230,7 +230,7 @@ be as
  × ¦PF¦¦² inversely,
 that is (because 2¦DC¦¦² × ¦PF¦¦² is given), as ¦PC¦¦ directly. Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 460.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 460</div>
 
 
 
@@ -248,7 +248,7 @@ if the ¦force¦¦ is as the ¦PC¦distance¦¦, the
 body will move in an ellipse having ¦C¦its center¦¦ in the center of ¦force¦forces¦¦, or
 perhaps it will move in a circle, into which an ellipse can be changed.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 460.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 460</div>
 
 
 
@@ -268,7 +268,7 @@ vertices inversely; that is, as those ¦B,BB¦minor axes¦¦ directly and the or
 to the same point of the common axis inversely; and therefore (because of
 the equality of the direct and inverse ratios) in the ratio of equality.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 460.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 460</div>
 
 
 
@@ -297,4 +297,4 @@ same, the ¦force¦forces¦¦ tending toward any ¦C¦center¦¦ located in the 
 each individual ordinate, increased or decreased in the ratio of the distances
 from the ¦C¦center¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 460.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 460</div>

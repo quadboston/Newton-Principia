@@ -20,7 +20,7 @@ that the angle ¦angleBAD AB AD *anch-color*given¦BAD¦¦ contained by the
 ¦AB¦chord¦¦ and the ¦AD¦tangent¦¦ will be indefinitely diminished and will ultimately
 vanish.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 435.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 435</div>
 
 
 
@@ -36,4 +36,4 @@ vanish.
     and therefore the curvature at point ¦A¦¦ will not be continuous,
     contrary to the hypothesis.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 435.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 435</div>
