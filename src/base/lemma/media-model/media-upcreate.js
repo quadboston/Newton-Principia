@@ -42,6 +42,7 @@
         updatesLegend();
 
         stdMod.media_upcreate___after_basic?.();
+        ssF.putDraggablePointsInFront();
         ssF.mediaModelInitialized = true;
     }
 

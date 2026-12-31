@@ -25,15 +25,6 @@
         stdMod.simScene.style.cursor = 'grab';
 
         stdMod.draggers.forEach(sDomF.attachDragger);
-        bringHandlesToFront();
-    }
-
-    // draws the white circles of draggable points above everything else
-    function bringHandlesToFront() {
-        const svg = document.querySelector('svg.bsl--svgscene');
-        document.querySelectorAll('circle[fill="white"]').forEach(handle => {
-            svg.appendChild(handle);
-        });
     }
 
 

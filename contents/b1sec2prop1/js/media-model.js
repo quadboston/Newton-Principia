@@ -48,11 +48,7 @@
         const Bc = rg.Bc.svgel;
         Bc.parentNode.prepend(Bc);
         stdMod.putsPathInFront();
-        ['B', 'C', 'D', 'E', 'F'].forEach((name, stepIx) => {
-            putsInFront(name);
-            // the white disc of the force's handle
-            putsInFront(`forceTip-${stepIx}-kernel`);
-        });
+        ['B', 'C', 'D', 'E', 'F'].forEach(putsInFront);
         isOrdered = true;
     }
 
