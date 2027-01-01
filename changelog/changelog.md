@@ -4,6 +4,8 @@
 ### Added
 * Proposition 15
 	* new model of how periods depend on major axes, as in Kepler's third law
+* Proposition 6
+	* parabola in the menu of curve shapes
 ### Improved
 * Homepage
 	* new animations show how the models work
