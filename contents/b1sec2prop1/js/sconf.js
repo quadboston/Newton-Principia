@@ -60,6 +60,8 @@
         sconf.hover_width = Math.max(10, Math.floor(7 * scale / 1.6));
         sconf.nonhover_width = 5;
 
+        // the sliders start below S
+        sconf.SLIDERS_OFFSET_X = sconf.modorInPicX / sconf.pictureWidth;
         sconf.GENERIC_SLIDER_HEIGHT_Y = 30;
         sconf.SLIDER_TEXT_POZ_Y_FACTOR = 0.7;
         sconf.default_tp_lightness = 30;
