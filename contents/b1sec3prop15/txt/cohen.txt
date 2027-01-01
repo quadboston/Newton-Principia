@@ -1,0 +1,57 @@
+
+*::*claim|english
+{
+  "default" : "1",
+  "menuCaption" : "Text",
+  "logic_phaseCaption" : "Theorem 7"
+}
+*..*
+Under the same suppositions as in prop. 14, I say that the squares of the
+¦outerPeriod innerPeriod¦periodic times¦¦ in ¦outerOrbit innerOrbit¦ellipses¦¦
+are as the cubes of the ¦outerAxis innerAxis¦major axes¦¦.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 468</div>
+
+
+
+
+*::*proof|english
+{
+  "logic_phaseCaption" : "Proof"
+}
+*..*
+For the ¦outerMinor innerMinor¦minor axis¦¦ is a mean proportional between the
+¦outerAxis innerAxis¦major axis¦¦ and the
+¦outerLatus innerLatus *href*?conf=sappId=glossary,logic_phaseId=claim,aspectId=english,subessayId=latus-rectum¦latus rectum¦¦,
+and thus the ¦outerRectangle innerRectangle¦rectangle contained by the axes¦¦ is
+¦outerFromAxis innerFromAxis¦as the square root of the latus rectum and as the 3/2
+power of the major axis¦¦.
+<br><br>
+
+But this ¦outerRectangle innerRectangle¦rectangle¦¦ (by prop. 14, corol.) is
+¦outerFromPeriod innerFromPeriod¦as the square root of the latus rectum and as the
+periodic time¦¦.
+<br><br>
+
+¦outerFromAxis innerFromAxis outerFromPeriod innerFromPeriod¦Take away from both
+sides¦¦ [i.e., divide through by] the square root of the
+¦outerLatus innerLatus *href*?conf=sappId=glossary,logic_phaseId=claim,aspectId=english,subessayId=latus-rectum¦latus rectum¦¦,
+and the result will be that the squares of the
+¦outerPeriod innerPeriod¦periodic times¦¦ are as the cubes of the
+¦outerAxis innerAxis¦major axes¦¦. &nbsp;&nbsp; Q.E.D.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 468</div>
+
+
+
+
+*::*corollary|english
+{
+  "logic_phaseCaption" : "Corollary"
+}
+*..*
+Therefore the ¦outerPeriod circlePeriod¦periodic times¦¦ in ¦outerOrbit¦ellipses¦¦
+are the same as in ¦circle¦circles¦¦ whose ¦circleDiameter¦diameters¦¦ are equal to the
+¦outerAxis¦major axes¦¦ of the ellipses.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 468</div>
