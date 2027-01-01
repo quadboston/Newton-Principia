@@ -142,6 +142,13 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
     border-right: 2px solid var(--border-color);
 }
 
+/* the name of a column of values, lined up with them */
+.main-legend td.column-heading {
+    padding-left: 0.5rem !important;
+    text-align: left;
+    border-right: 2px solid var(--border-color);
+}
+
 /* small gap row for logical grouping */
 .main-legend .tp-spacer {
     height: 1px !important;

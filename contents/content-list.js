@@ -168,6 +168,14 @@
             caption : 'Sec. 3, Proposition 16',
         },*/
 
+        {   sappId: 'b1sec3prop15',
+            book: 'Book 1',
+            caption: 'Sec. 3, Proposition 15',
+            title: 'Prop. 15: Periods and major axes of orbits – Newton’s Principia',
+            description: 'The squares of the periodic times in ellipses are as the cubes of the major ' +
+                'axes: Kepler’s third law. Race two bodies around the same center of force.',
+        },
+
         {   sappId: 'b1sec3prop17',
             book: 'Book 1',
             caption: 'Sec. 3, Proposition 17',

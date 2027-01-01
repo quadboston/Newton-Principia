@@ -1,6 +1,9 @@
 # Change Log
 
 ## Unreleased
+### Added
+* Proposition 15
+	* new model of Kepler's third law
 ### Improved
 * Homepage
 	* new animations show how the models work
