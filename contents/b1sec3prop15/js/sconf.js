@@ -10,7 +10,8 @@
 // the orbit it's compared with. The other things of the theorem have givenColor,
 // and what the proof and the corollary add has proofColor or corollaryColor.
 //
-// The points of the diagram:
+// The points of the diagram, of which only S shows its letter; in the table,
+// A, B and L are the lengths of the major axis, minor axis and latus rectum:
 //   A, nearEnd              ends of the outer ellipse's major axis
 //   B, lowerEnd             ends of its minor axis
 //   L, lowerL               ends of its latus rectum, which goes through S
@@ -160,8 +161,8 @@
             outerBody: { ...body },
             innerBody: { ...body, cssClass: IN_THEOREM_AND_PROOF },
             circleBody: { ...body, cssClass: IN_COROLLARY },
-            A: { letterAngle: 45, draggableX: true },
-            B: { letterAngle: 70, draggableX: true, draggableY: true },
+            A: { doPaintPname: false, draggableX: true },
+            B: { doPaintPname: false, draggableX: true, draggableY: true },
         });
     }
 
