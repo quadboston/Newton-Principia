@@ -133,10 +133,11 @@
         function resetPoint(pt) {
             const pdom = pt.dom;
             pdom.style.fill = 'rgba(255,255,255,1)'; //makes the point hollow
-             const ptColor =
-                pt.type === "base" || pt.index == 0 || pt.index == 3 ?
-                topicColors_repo.figureColor :
-                topicColors_repo.infoColor;
+            //the handles between the ends of the curve aren't in Newton's diagram
+            const isHandle = pt.type === "ctrl" && pt.index > 0 && pt.index < 3;
+            const ptColor = isHandle ?
+                topicColors_repo.infoColor :
+                topicColors_repo.figureColor;
             pdom.style.stroke = 'rgba(' + ptColor.join() + ')';
         }
     }
