@@ -3,7 +3,7 @@
 ## Unreleased
 ### Added
 * Proposition 15
-	* new model of Kepler's third law
+	* new model of how periods depend on major axes, as in Kepler's third law
 ### Improved
 * Homepage
 	* new animations show how the models work

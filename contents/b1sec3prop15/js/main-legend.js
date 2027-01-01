@@ -5,6 +5,7 @@
     const {
         $$, ssF, sDomF, rg, toreg, stdMod,
     } = window.b$l.apptree({ stdModExportList: { createsLegend } });
+    const ROOT_OF_L = '√<span class="under-root">L</span>';
     return;
 
 
@@ -35,11 +36,17 @@
                 { caption: 'rectangle A × B', part: 'Rectangle', value: rectangle },
                 {
                     // the raised 3/2 doesn't make the row higher
-                    caption: '√L × A<sup style="line-height: 0">3/2</sup>',
+                    caption: ROOT_OF_L + ' × A<sup style="line-height: 0">3/2</sup>',
                     part: 'FromAxis',
                     value: fromAxis,
+                    hasRoot: true,
                 },
-                { caption: '√L × T', part: 'FromPeriod', value: fromPeriod },
+                {
+                    caption: ROOT_OF_L + ' × T',
+                    part: 'FromPeriod',
+                    value: fromPeriod,
+                    hasRoot: true,
+                },
             ],
         });
         createTable({
@@ -117,8 +124,9 @@
         });
 
         const updates = [];
-        rows.forEach(({ caption, part, value }) => {
+        rows.forEach(({ caption, part, value, hasRoot }) => {
             const row = $$.create('tr').to(table)();
+            if (hasRoot) row.classList.add('row-with-root');
             $$.create('td').html(caption).to(row);
             columns.forEach(({ orbit }) => {
                 const topicId = topicOf(orbit, part);
