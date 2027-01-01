@@ -2,7 +2,8 @@
 // They show while the "tools" button of the lab is on (see lab-buttons.js).
 // Zooming with the mouse wheel goes through the zoom slider, too.
 //
-// Prop 1 has sliders of its own, which use sliderRailEnds and drawSlider.
+// page-sliders.js, for the sliders of single pages, uses sliderRailEnds and
+// drawSlider, too.
 (function () {
     const {
         $$, haz, has, nssvg, globalCss,
@@ -161,7 +162,7 @@
 
 
     //==============================================
-    // //\\ shared with Prop 1's sliders
+    // //\\ shared with page-sliders.js
     //==============================================
     // The ends of a slider's rail, in the model's units before zooming.
     // Row 0 is right below the diagram.
@@ -196,6 +197,6 @@
         }
     }
     //==============================================
-    // \\// shared with Prop 1's sliders
+    // \\// shared with page-sliders.js
     //==============================================
 })();
