@@ -9,7 +9,7 @@ In all ¦curve-AB¦curves¦¦ having a ¦AJ circleJA¦finite curvature¦¦ at th
 ¦BD¦subtense¦¦ of the ¦AD arc-AB¦angle of contact¦¦ is ultimately in the squared ratio of the ¦AB¦subtense¦¦
 of the ¦arc-AB¦conterminous arc¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 439.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 439</div>
 
 
 
@@ -44,7 +44,9 @@ from the ratio of ¦BD¦¦ to ¦bd¦𝑏𝑑¦¦ by less than any assigned diffe
 by lem. 1, the ultimate ratio of ¦AB¦¦² to ¦Ab¦A𝑏¦¦² is the same as the ultimate ratio
 of ¦BD¦¦ to ¦bd¦𝑏𝑑¦¦. &nbsp;&nbsp; Q.E.D.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 439.</div>
+<div class="site-note">In “points A, B, G and A, 𝑏, 𝑔”, Cohen and Whitman print 𝑎, 𝑏, 𝑔. It is corrected
+here from Newton’s Latin.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 439</div>
 
 
 
@@ -59,7 +61,7 @@ Now let ¦BD¦¦ be inclined to ¦AD¦¦ at any given angle, and the
 ultimate ratio of ¦BD¦¦ to ¦bd¦𝑏𝑑¦¦ will always be the same as before and thus the
 same as ¦AB¦¦² to ¦Ab¦A𝑏¦¦². &nbsp;&nbsp; Q.E.D.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 439.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 439</div>
 
 
 
@@ -77,7 +79,7 @@ that their difference will be less than any assigned quantity, and thus will
 ultimately be equal, by lem. 1; and therefore lines ¦BD¦¦ and ¦bd¦𝑏𝑑¦¦ are in the
 same ratio to each other as before. &nbsp;&nbsp; Q.E.D.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 439.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 439</div>
 
 
 
@@ -93,7 +95,7 @@ Hence, since tangents ¦AD¦¦ and ¦Ad¦A𝑑¦¦, arcs ¦arc-AB¦AB¦¦ and ¦
 their sines ¦BC¦¦ and ¦bc¦𝑏𝘤¦¦ become ultimately equal to chords ¦AB¦¦ and ¦Ab¦A𝑏¦¦, their
 squares will also be ultimately as the subtenses ¦BD¦¦ and ¦bd¦𝑏𝑑¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 440.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 440</div>
 
 
 
@@ -108,7 +110,7 @@ The squares of these ¦AD Ad¦tangents¦¦, ¦arc-AB arc-Ab¦arcs¦¦, and ¦BC 
 ultimately as the ¦bM¦sagittas¦¦ of the ¦arc-AB arc-Ab¦arcs¦¦, which bisect the ¦AB Ab¦chords¦¦ and converge
 to a given point. For these ¦bM¦sagittas¦¦ are as the subtenses ¦BD¦¦ and ¦bd¦𝑏𝑑¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 440.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 440</div>
 
 
 
@@ -122,4 +124,4 @@ to a given point. For these ¦bM¦sagittas¦¦ are as the subtenses ¦BD¦¦ and
 And thus the ¦bM¦sagitta¦¦ is in the squared ratio of the time
 in which a body describes the ¦arc-AB¦arc¦¦ with a given velocity.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 440.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 440</div>

@@ -9,7 +9,7 @@
 Let a ¦P¦body¦¦ move in a ¦orbit¦hyperbola¦¦; it is required to find the law of the
 centripetal ¦force¦¦ tending toward the ¦S¦focus¦¦ of the ¦orbit¦figure¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 463.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 463</div>
 
 
 
@@ -126,7 +126,7 @@ nature of conics) the rectangle ¦CG CP Pv¦G𝑣¦¦&nbsp;×&nbsp;¦Pv¦𝑣P¦
 <a href="?conf=sappId=b1sec1lemma7,logic_phaseId=corollary,aspectId=english">
 lem. 7, corol. 2</a>)
 the ratio of ¦Qv¦Q𝑣¦¦² to ¦Qx¦Q𝑥¦¦², the points ¦Q¦¦ and ¦P¦¦ coming
-together, comes to be the ratio of equality; and ¦Qx¦Q𝑥¦¦² or ¦Qv¦Q𝑣¦¦² is to ¦AT¦¦² as ¦PE¦EP¦¦²
+together, comes to be the ratio of equality; and ¦Qx¦Q𝑥¦¦² or ¦Qv¦Q𝑣¦¦² is to ¦QT¦¦² as ¦PE¦EP¦¦²
 to ¦PF¦¦², that is, as ¦CA¦¦² to ¦PF¦¦², or (by lem. 12) as ¦CD¦¦² to ¦CB¦¦²; and if all these
 ratios are combined, ¦L,LL¦L¦¦&nbsp;×&nbsp;¦QR¦¦ will be to ¦QT¦¦² as ¦CA¦AC¦¦&nbsp;×&nbsp;¦L,LL¦L¦¦&nbsp;×&nbsp;¦PC¦¦²&nbsp;×&nbsp;¦CD¦¦² or
 2¦CB¦¦²&nbsp;×&nbsp;¦PC¦¦²&nbsp;×&nbsp;¦CD¦¦² to ¦PC¦¦&nbsp;×&nbsp;¦CG CP Pv¦G𝑣¦¦&nbsp;×&nbsp;¦CD¦¦²&nbsp;×&nbsp;¦CB¦¦², or as 2¦PC¦¦ to ¦CG CP Pv¦G𝑣¦¦. But, the points
@@ -151,7 +151,9 @@ Therefore
 the centripetal ¦force¦¦ is inversely as ¦L,LL¦L¦¦&nbsp;×&nbsp;¦SP¦¦², that is, inversely
 as the square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 463.</div>
+<div class="site-note">In “Q𝑥² or Q𝑣² is to QT²”, Cohen and Whitman print AT². It is corrected here
+from Newton’s Latin.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 463</div>
 
 
 
@@ -180,7 +182,7 @@ the ¦force¦¦ tending toward the focus ¦S¦¦ will be as
 that is, because ¦PE¦¦ is
 given, inversely as ¦SP¦¦². &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 465.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 465</div>
 
 
 
@@ -194,4 +196,4 @@ given, inversely as ¦SP¦¦². &nbsp;&nbsp; Q.E.I.
 It is shown in the same way that if this centripetal ¦force¦¦ is turned into a
 centrifugal force, a body will move in the opposite branch of the hyperbola.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 465.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 465</div>

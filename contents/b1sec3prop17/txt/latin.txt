@@ -37,7 +37,7 @@
 ¦PR PH¦RPH¦¦¦
 ¦PR SP¦RPS¦¦¦
 
-<img src="contents/b1sec3prop17/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop17/img/latin.jpg" style="width:100%">
 <br>
 <div book-reference-id="latin-on-e-rara"></div>
 
@@ -48,7 +48,7 @@
   "menuCaption" : "Latin"
 }
 *..*
-<img src="contents/b1sec3prop17/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop17/img/latin.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
 
@@ -60,6 +60,6 @@
   "subessay" : "corollary1"
 }
 *..*
-<img src="contents/b1sec3prop17/img/latin.png" style="width:100%">
+<img src="contents/b1sec3prop17/img/latin.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>

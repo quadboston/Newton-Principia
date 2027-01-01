@@ -1,5 +1,5 @@
 (function () {
-    var { ns, sn, bezier, fapp, fconf, sconf, sDomF, sDomN, amode, ssD, ssF, rg, stdMod, }
+    var { ns, sn, bezier, fconf, sconf, sDomF, ssD, ssF, rg, stdMod, }
         = window.b$l.apptree({ stdModExportList: { initDragModel, }, });
     return;
 
@@ -7,7 +7,7 @@
     //==========================================
     // //\\ inits drag points
     //==========================================
-    function initDragModel(medD8D) {
+    function initDragModel() {
         var modCurvPivots   = ssD.curvePivots;
         var yflip           = sconf.MONITOR_Y_FLIP;
         var yRange          = sconf.APP_MODEL_Y_RANGE;
@@ -22,16 +22,17 @@
         //.........................................
         var claimRatio_max = sconf.claimRatio_max;
         var wpoint              = rg.B;
-        wpoint.dragDecorColor   = sDomF.getFixedColor('given');
         wpoint.dragPriority     = 9;
-        wpoint.spinnerClsId       = 'B';
-        createDragger({
+        stdMod.dragArea.addDragger({
             achieved: sconf.claimRatio,
-            pointWrap: wpoint,
-            cssClasses: ['axis-y'],
-            doProcess: function (arg) {
-                var ach = arg.pointWrap.achieved;
-                switch (arg.down_move_up) {
+            point: wpoint,
+            arrows: {
+                color: sDomF.getFixedColor('given'),
+                orientation: 'axis-y',
+            },
+            onDrag: function (arg) {
+                var ach = arg.point.achieved;
+                switch (arg.stage) {
                     case 'up':   ach.achieved = ssD.claimRatio;
                                  sDomF.hideBookPicture();
                     break;
@@ -45,7 +46,7 @@
                         var startDy = ach.achieved * Ey;
                         var newDy   = Math.min(
                                         Ey * claimRatio_max,
-                                        startDy - arg.surfMove[1] * sconf.inn2mod_scale *
+                                        startDy - arg.move[1] * sconf.inn2mod_scale *
                                         sDomF.mediaUnitsPerCssPixel()
                                       );
                         newDy = Math.max(newDy, Ey*0.01); //todm make ranges in conf
@@ -67,15 +68,16 @@
         //moves when the tiltAngle changes.  The following needs the initial E y position.  This could be computed using the initial tiltAngle and initial
         //point C y.  However if achieved stored the initial the tiltAngle, it would not have access to the initial point C y.
         var wpoint              = rg.E;
-        wpoint.dragDecorColor   = ns.haz(rg.E, 'pcolor') || sDomF.getFixedColor('given');
-        wpoint.spinnerClsId       = 'E';
-        createDragger({
+        stdMod.dragArea.addDragger({
             achieved: rg.E.pos.concat([]),
-            pointWrap: wpoint,
-            cssClasses: ['axis-y'],
-            doProcess: function (arg) {
-                var ach = arg.pointWrap.achieved;
-                switch (arg.down_move_up) {
+            point: wpoint,
+            arrows: {
+                color: ns.haz(rg.E, 'pcolor') || sDomF.getFixedColor('given'),
+                orientation: 'axis-y',
+            },
+            onDrag: function (arg) {
+                var ach = arg.point.achieved;
+                switch (arg.stage) {
                     case 'down':
                         //Update ach.achieved to prevent 'jumping' in case point E moved (eg. point C was moved).
                         ach.achieved = rg.E.pos.concat([]);
@@ -88,7 +90,7 @@
                         const modC = bezier.parT2point(ssD.tC, modCurvPivots);
 
                         //Dragger offset in y direction relative to initial dragger position (note dragger offset and diagram use different scales).
-                        const yOffset = sDomF.mediaUnitsPerCssPixel() * sconf.inn2mod_scale * arg.surfMove[1] * yflip;
+                        const yOffset = sDomF.mediaUnitsPerCssPixel() * sconf.inn2mod_scale * arg.move[1] * yflip;
 
                         //Calculate and constrain the new tiltAngle (angle of line EC from perspective of E)
                         const newEy = ach.achieved[1] + yOffset;
@@ -113,38 +115,36 @@
         var Cx_min              = sconf.Cx_min;
         var wpoint              = rg.C;
         wpoint.dragPriority     = 10;
-        wpoint.spinnerClsId       = 'C';
-        wpoint.dragDecorColor   = sDomF.getFixedColor('given');
 
-        if (!sconf.hideProofSliderCompletely) {
-            createDragger({
-                achieved: sconf.tC,
-                pointWrap: rg.C,
-                cssClasses: ['green'],
-                doProcess: function (arg) {
-                    var ach = arg.pointWrap.achieved;
-                    switch (arg.down_move_up) {
-                        case 'up':   //.this is done through proofSlider: ach.achieved = ssD.tC;
-                                     //.does update through proofSlider synch
-                                     sDomF.proofSlider.slider.d8d_emulateAbsFractionX(ssD.tC, 'up');
-                                     sDomF.hideBookPicture();
-                        break;
-                        case 'move':
-                             var startCx = bezier.parT2point(
-                                           ach.achieved, modCurvPivots)[0];
-                             var newCx = startCx + arg.surfMove[0] *
-                                         sconf.inn2mod_scale * sDomF.mediaUnitsPerCssPixel();
-                             newCx = Math.max(newCx, Cx_min);
+        stdMod.dragArea.addDragger({
+            achieved: sconf.tC,
+            point: rg.C,
+            arrows: {
+                color: sDomF.getFixedColor('given'),
+                orientation: 'axis-x',
+            },
+            onDrag: function (arg) {
+                var ach = arg.point.achieved;
+                switch (arg.stage) {
+                    case 'up':
+                        ach.achieved = ssD.tC;
+                        stdMod.model8media_upcreate();
+                        sDomF.hideBookPicture();
+                    break;
+                    case 'move':
+                        var startCx = bezier.parT2point(
+                                      ach.achieved, modCurvPivots)[0];
+                        var newCx = startCx + arg.move[0] *
+                                    sconf.inn2mod_scale * sDomF.mediaUnitsPerCssPixel();
+                        newCx = Math.max(newCx, Cx_min);
 
-                             var newTC = ssF.x0y_2_t(newCx, 0);
-
-                             //.does update through proofSlider synch
-                             sDomF.proofSlider.slider.d8d_emulateAbsFractionX(newTC, 'move');
-                        break;
-                    }
+                        var newTC = ssF.x0y_2_t(newCx, 0);
+                        ssD.tC = Math.min(1, Math.max(newTC, 0.001));
+                        stdMod.model8media_upcreate();
+                    break;
                 }
-            });
-        }
+            }
+        });
         //.........................................
         // \\// moves inner size, Cx
         //.........................................
@@ -154,8 +154,6 @@
         // //\\ moves bezier middle pivot
         //.........................................
         //A few different points could be used for the following, pivotPoint1 was choosen
-        //-mainCurve.mediael.pivotPoints[1]
-        //  -Used previously, however is undefined when second paint pivot is hidden ("media-upcreate.js" near beginning of "does paint view" section)
         //-point g
         //  -Note that lemma 10 shares code with lemma 9
         //  -Would work well for lemma 9 as the bezier middle pivot and point g are supposed to be the same point
@@ -166,16 +164,17 @@
         //Ensure only draggable for lemma 9, as lemma 10 no longer has this point.
         if (fconf.sappId === "b1sec1lemma9") {
             var wpoint              = rg.pivotPoint1;
-            wpoint.dragDecorColor   = ns.haz(rg.pivotPoint1, 'pcolor') || sDomF.getFixedColor('proof');
-            wpoint.spinnerClsId     = 'pivotPoint1';
-            createDragger({
+            stdMod.dragArea.addDragger({
                 achieved: ssD.curvePivots[1].concat([]),
-                pointWrap: wpoint,
-                cssClasses: ['axis-x'],
-                doProcess: function (arg) {
-                    var ach = arg.pointWrap.achieved;
+                point: wpoint,
+                arrows: {
+                    color: ns.haz(rg.pivotPoint1, 'pcolor') || sDomF.getFixedColor('proof'),
+                    orientation: 'axis-x',
+                },
+                onDrag: function (arg) {
+                    var ach = arg.point.achieved;
                     var pv = ssD.curvePivots[1];
-                    switch (arg.down_move_up) {
+                    switch (arg.stage) {
                         case 'down':
                             //Update ach.achieved to prevent 'jumping' in case the bezier middle pivot moved (eg. point E was moved and constrained it).
                             ach.achieved = pv.concat([]);
@@ -186,7 +185,7 @@
                         case 'move':
                             //Dragger offset in x direction relative to initial dragger position (note dragger offset and diagram use different scales).
                             const wwMed = sDomF.mediaUnitsPerCssPixel();
-                            const xOffset = wwMed * sconf.inn2mod_scale * arg.surfMove[0];
+                            const xOffset = wwMed * sconf.inn2mod_scale * arg.move[0];
 
                             //Calculate the new bezier middle pivot, ensure it's on line ec.
                             //Would be (newX, yRange) if line ec was horizontal.  Then tiltAngle adds or subtracts in the y direction.
@@ -211,25 +210,26 @@
         // //\\ moves bezier end pivot
         //.........................................
         var mainCurve           = rg['mainCurve'];
-        var wpoint              = mainCurve.mediael.pivotPoints[2];
-        wpoint.dragDecorColor   = ns.haz(rg.pivotPoint2, 'pcolor') || sDomF.getFixedColor('given');
-        wpoint.spinnerClsId        = 'pivotPoint2';
+        var wpoint              = mainCurve.endPivot;
 
-        createDragger({
+        stdMod.dragArea.addDragger({
             achieved: sconf.curvePivots[2].concat([]),
-            pointWrap: wpoint,
-            cssClasses: ['given', 'rotate'],
-            doProcess: function (arg) {
-                var ach = arg.pointWrap.achieved;
+            point: wpoint,
+            arrows: {
+                color: ns.haz(rg.pivotPoint2, 'pcolor') || sDomF.getFixedColor('given'),
+                orientation: 'rotate',
+            },
+            onDrag: function (arg) {
+                var ach = arg.point.achieved;
                 var pv = ssD.curvePivots[2];
-                switch (arg.down_move_up) {
+                switch (arg.stage) {
                     case 'up':   ach.achieved = pv.concat([]);
                                  sDomF.hideBookPicture();
                     break;
                     case 'move':
                         var wwMed = sDomF.mediaUnitsPerCssPixel();
-                        var mx = wwMed * sconf.inn2mod_scale * arg.surfMove[0];
-                        var my = wwMed * sconf.inn2mod_scale * arg.surfMove[1] * yflip;
+                        var mx = wwMed * sconf.inn2mod_scale * arg.move[0];
+                        var my = wwMed * sconf.inn2mod_scale * arg.move[1] * yflip;
 
                         var newX = ach.achieved[0] + mx;
                         var newY = ach.achieved[1] + my;
@@ -247,76 +247,8 @@
         //.........................................
         // \\// moves bezier end pivot
         //.........................................
-        return;
-
-
-        function createDragger(argc) {
-            var pointWrap        = argc.pointWrap;
-            pointWrap.dragDecorColor = pointWrap.dragDecorColor || 'red';
-
-            if (argc.cssClasses) {
-                var orientation = '';
-                argc.cssClasses.forEach(function (cls) {
-                    orientation += orientation ? ' ' + cls : cls;
-                });
-                argc.orientation = orientation;
-            }
-            medD8D.pointWrap_2_dragWrap_BSLd8d2PIPE(argc);
-        }
     };
     //==========================================
     // \\// inits drag points
     //==========================================
-
-
-    /*
-    //====================
-    // //\\ finds draggee
-    //====================
-    ///Uses:    sDomF.cssToMedia( testPoint );
-    ///
-    ///Returns: point drag Wrap
-    ///         which is closest to testPoint.
-    function findDraggee( testPoint, dragWraps )
-    {
-        //.if distance to testPoint is "outside" of this par.,
-        //.then dragWrap is not "considered" for drag
-        var DRAGGEE_HALF_SIZE = fconf.DRAGGEE_HALF_SIZE;
-
-        //:for Pif. metric
-        //var DRAGGEE_HALF_SIZE2 = sconf.DRAGGEE_HALF_SIZE;
-        //DRAGGEE_HALF_SIZE2 *= DRAGGEE_HALF_SIZE2;
-
-        var closestDragWrap = null;
-        var closestTd = null;
-        //.the bigger is priority, the more "choicable" is the drag Wrap point
-        var closestDragPriority = 0;
-
-        var testMedpos = sDomF.cssToMedia( testPoint );
-        var testMediaX = testMedpos[0];
-        var testMediaY = testMedpos[1];
-
-        dragWraps.forEach( function( dragWrap, dix ) {
-            var dragPoint   = dragWrap.pointWrap;
-            var tdX         = Math.abs( testMediaX - dragPoint.medpos[0] );
-            var tdY         = Math.abs( testMediaY - dragPoint.medpos[1] );
-            var td          = Math.max( tdX, tdY );
-            //Pif. metric: var td2     = tdX*tdX + tdY*tdY;
-
-            //.td is a "rect-metric" for distance between testPoint and drag-point-candidate
-            if( td <= DRAGGEE_HALF_SIZE ) {
-                if( !closestDragWrap || closestTd > td ||
-                    (dragPoint.dragPriority || 0 ) > closestDragPriority ) {
-                    closestDragWrap = dragWrap;
-                    closestTd = td;
-                    closestDragPriority = dragPoint.dragPriority || 0;
-               }
-            }
-        });
-        return closestDragWrap;
-    }
-    */
-    //====================
-    // \\// finds draggee
-    //====================
 })();

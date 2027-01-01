@@ -23,12 +23,14 @@
                 nspaste(cp.rgX.pos, ini[ix].rgX.pos);
             });
             //sets and paints initial orbit
-            stdMod.pointsArr_2_singleDividedDifferences(
-                false, 'force', false, false, 'swap');
+            stdMod.buildForceCurve();
         }
         var op        = sconf.orbitParameters;
         op.angleOmega = op.angleOmega_initial;
         op.Kepler_v   = op.Kepler_v_initial;
+
+        //D stays where the reader left it, if the restored orbit reaches E
+        stdMod.keepPointEOnOrbit();
 
 
         // //\\ hiding

@@ -28,7 +28,6 @@
         var C = [376,
                     587
                 ];
-        sconf.Fi_distance = 1.8;
         sconf.insertDelayedBatch = true;
         sconf.dRo = 0.075; //dr - infinitesimal interval
 
@@ -70,9 +69,9 @@
         //--------------------------------------
         sconf.default_tp_lightness = 30;
 
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.25 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.25 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -81,12 +80,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        sconf.text_nonhover_width   = 0.2; //vital to fix too thick font
-        sconf.text_hover_width      = 1.5;
         // \\// principal tp-css pars
         // \\// does override engine defaults,
         // \\// decorational parameters
@@ -104,8 +97,7 @@
         //=============================================
 
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         var {
             given,
@@ -199,7 +191,7 @@
 
             [657, 412],
         ];
-        curvePivots = curvePivots.map((pivot, ix) => ({
+        curvePivots = curvePivots.map(pivot => ({
             pos: pivot,
             pcolor: forceColor,
             letterAngle: 45,
@@ -284,7 +276,6 @@
             Zgpoint: {
                 caption: 'Z',
                 pos: A,
-                //pcolor : Zgraph,
                 letterAngle: 45,
             },
 
@@ -492,7 +483,6 @@
             },
         ];
 
-        //stdMod.init_sliders_conf();
         nspaste(sconf, {
             mediaBgImage: "diagram.jpg",
             topicColors_elected,

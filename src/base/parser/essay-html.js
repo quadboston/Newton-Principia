@@ -153,17 +153,19 @@
         });
     }
 
-    //Puts the reference named by each "book-reference-id" attribute at the
-    //start of its element.
+    //Fills each element that has a "book-reference-id" attribute with the
+    //reference it names. The element's own text, such as "page 486", goes after
+    //the title.
     function insertsBookReferences(domEl) {
         domEl.querySelectorAll('[book-reference-id]').forEach(element => {
             const id = element.getAttribute('book-reference-id');
             const reference = haz(ssD.bookReferences, id);
             if (!reference) return;
-            element.innerHTML = reference + element.innerHTML;
-            const style = haz(ssD.bookReferences, id + '---inline-style');
-            if (style) {
-                element.style.cssText = style;
+            const page = element.innerHTML.trim();
+            element.innerHTML = reference;
+            if (page) {
+                element.querySelector('.trigger-option').insertAdjacentHTML(
+                    'beforeend', `, <span class="reference-page">${page}</span>`);
             }
         });
     }

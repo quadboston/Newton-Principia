@@ -1,0 +1,82 @@
+*::*claim|english
+{
+  "default" : "1",
+  "menuCaption" : "Text",
+  "logic_phaseCaption" : "Claim"
+}
+*..*
+With the same suppositions, I say that the ultimate ratios of the ¦arc-AB¦arc¦¦,
+the ¦AB¦chord¦¦, and the ¦AD¦tangent¦¦ ¦givenData¦to one another ¦¦ are ratios of equality.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
+
+
+
+
+*::*proof|english
+{
+  "logic_phaseCaption" : "Proof"
+}
+*..*
+For while point ¦B¦¦ approaches point ¦A¦¦, let ¦AB¦¦ and ¦AD¦¦ be understood
+always to be produced to the distant points ¦b¦𝑏¦¦ and ¦d¦𝑑¦¦; and let ¦bd¦𝑏𝑑¦¦ be drawn
+parallel to secant ¦BD¦¦. And let arc ¦arc-Ab¦A𝑐𝑏¦¦ be always similar to arc ¦arc-AB¦ACB¦¦. Then as
+points ¦A¦¦ and ¦B¦¦ come together, the angle ¦Ab Ad *anch-color*proof¦𝑑A𝑏¦¦ will vanish (by
+<a href="?conf=sappId=b1sec1lemma6">lem. 6</a>), and thus the
+straight lines ¦Ab¦A𝑏¦¦ and ¦Ad¦A𝑑¦¦ (which are always finite) and the intermediate arc ¦arc-Ab¦A𝑐𝑏¦¦
+will coincide and therefore ¦proofRatio¦will be equal¦¦. Hence, the straight lines ¦AB¦¦ and
+¦AD¦¦ and the intermediate arc ¦arc-AB¦ACB¦¦ (which are always proportional to the
+lines ¦Ab¦A𝑏¦¦ and ¦Ad¦A𝑑¦¦ and the arc ¦arc-Ab¦A𝑐𝑏¦¦ respectively) will also vanish and will
+have to one another an ¦givenData¦ultimate ratio of equality¦¦. &nbsp;&nbsp; Q.E.D.
+<br><br>
+<div class="site-note">“Secant BD” here means only a line that cuts other lines, not a line through two
+points of the curve. Donahue has “the intersecting line BD”
+(<i>Newton’s Principia: The Central Argument</i>, p. 83).</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
+
+
+
+
+*::*corollary|english
+{
+  "subessayCaption" : "Cᴏʀᴏʟʟᴀʀʏ 1",
+  "subessay" : "cor-1",
+  "logic_phaseCaption" : "Corollaries"
+}
+*..*
+Hence, if ¦BF proofData¦BF¦¦ is drawn through ¦B¦¦ parallel to the ¦AD¦tangent¦¦ 
+and always cutting at ¦F¦¦ any straight line ¦AF¦¦ passing through ¦A¦¦, then ¦BF proofData¦BF¦¦ 
+will ultimately have a ratio of equality to the vanishing arc ¦arc-AB¦ACB¦¦, because, if
+parallelogram ¦AF BF AD BD¦AFBD¦¦ is completed, ¦BF proofData¦BF¦¦ always has a ratio of equality to ¦AD¦¦.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
+
+
+
+
+*::*corollary|english
+{
+  "subessayCaption" : "Cᴏʀᴏʟʟᴀʀʏ 2",
+  "subessay" : "cor-2"
+}
+*..*
+And if through ¦B¦¦ and ¦A¦¦ additional straight lines ¦BE¦¦,
+¦BD¦¦, ¦AF¦¦, and ¦AG¦¦ are drawn cutting the tangent ¦AD¦¦ and its parallel ¦BF¦¦, the
+¦givenData¦ultimate ratios¦¦ of all the abscissas ¦AD¦¦, ¦AE¦¦, ¦BF¦¦, and ¦BG¦¦ and of the ¦AB¦chord¦¦ 
+and arc ¦arc-AB¦AB¦¦ to one another will be ratios of equality.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>
+
+
+
+
+*::*corollary|english
+{
+  "subessayCaption" : "Cᴏʀᴏʟʟᴀʀʏ 3",
+  "subessay" : "cor-3"
+}
+*..*
+And therefore all these lines can be used for one another
+interchangeably in any argumentation concerning ultimate ratios.
+<br><br>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 436</div>

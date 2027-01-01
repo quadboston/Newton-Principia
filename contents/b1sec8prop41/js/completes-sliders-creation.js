@@ -1,15 +1,15 @@
 (function () {
     var {
-        sn, $$, has, mat, mcurve, nspaste,
-        fconf, sData,
-        amode, stdMod, sconf, rg,
+        mat, nspaste,
+        sData,
+        stdMod, sconf, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             completesSlidersCreation,
             drop8pointE,
+            keepPointEOnOrbit,
         },
     });
-    var op = sn('orbitParameters', sconf);
     return;
 
 
@@ -68,8 +68,7 @@
                     //calculates new curve
                     pos1[0] = newPos[0];
                     pos1[1] = newPos[1];
-                    stdMod.pointsArr_2_singleDividedDifferences(
-                        false, 'force', false, false, 'swap');
+                    stdMod.buildForceCurve();
                     let { solvable, fr } = stdMod.forceIsBounded(
                         rg['approximated-curve'].curvePoints);
                     if (solvable) {
@@ -87,8 +86,7 @@
                 } else {
                     pos1[0] = stashedPos[0];
                     pos1[1] = stashedPos[1];
-                    stdMod.pointsArr_2_singleDividedDifferences(
-                        false, 'force', false, false, 'swap');
+                    stdMod.buildForceCurve();
                 }
                 return returnValue;
             };
@@ -101,9 +99,7 @@
         //=========================================================================
         // //\\ instant point's "r"
         //=========================================================================
-        rg.D.acceptPos = (newPos, dragMove) => {
-            var { logic_phase, aspect, subessay } = amode;
-            //var stash = [ newPos[0], newPos[1] ];
+        rg.D.acceptPos = newPos => {
             var inc = pointEisIncluded(newPos[1]);
             inc = inc && newPos[1] < rg.V.pos[1];
             newPos[0] = rg.D.pos[0];
@@ -133,7 +129,6 @@
         };
 
         rg.v.acceptPos = (newPos, dragMove) => {
-            var { logic_phase, aspect, subessay } = amode;
             var newPos0  = dragMove[0] + sData.vbpos[0];
             var newPos1  = -dragMove[1] + sData.vbpos[1];
             //-------------------------------------------------------------------
@@ -144,22 +139,20 @@
             var returnValue = true;
 
             var PROTECTS_KERNEL_SINGULARITY = 0.05;
-            //if( aspect !== 'model' ) {
-                const pp      = rg.V.pos;
-                const sl      = mat.p1_to_p2(pp, newPos); //slider
-                if (sl.abs < 0.1) return;
-                let angleOmega = mat.angleBetweenLines([
-                    [[0, 0], pp],
-                    [[0, 0], sl.vector],
-                ]);
-                if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
-                    ///restricst speed to single quadrant
-                    angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
-                    var returnValue = false;
-                } else {
-                    op.angleOmega = angleOmega;
-                }
-            //}
+            const pp      = rg.V.pos;
+            const sl      = mat.p1_to_p2(pp, newPos); //slider
+            if (sl.abs < 0.1) return;
+            let angleOmega = mat.angleBetweenLines([
+                [[0, 0], pp],
+                [[0, 0], sl.vector],
+            ]);
+            if (angleOmega < Math.PI/2+PROTECTS_KERNEL_SINGULARITY) {
+                ///restricst speed to single quadrant
+                angleOmega = Math.PI/2+PROTECTS_KERNEL_SINGULARITY;
+                var returnValue = false;
+            } else {
+                op.angleOmega = angleOmega;
+            }
             //-------------------------------------------------------------------
             // \\// prevents angle from falling > PI/2+eps
             //-------------------------------------------------------------------
@@ -192,28 +185,28 @@
     ///does not rebuild quadSolved
     function pointEisIncluded(DposY) {
         DposY = DposY || DposY === 0 ? DposY : rg.D.pos[1];
-        let xy = rg['approximated-curve'].curvePoints;
-        let endIx = sData.quadSolved.roMinusIx === null ? xy.length-1 :
-                    sData.quadSolved.roMinusIx;
-        let roEnd = xy[endIx][1];
         let EposY = DposY - sconf.dRo;
-        let included = EposY > roEnd;
+        let included = EposY > findOrbitEnd();
         return included;
     }
 
-    /*
-    function setsOmegaHandle( angleOmega, sliderAbs )
-    {
-        const pp = rg.V.pos;
-        const up = mat.unitVector( pp ).unitVec;
-        const rv = mat.rotatesVect( up, angleOmega );
-        const np = mat.linearCombination( pp, sliderAbs, rv ); //A,b,B
-        nspaste( rg.omegaHandle.pos, np );
+    //returns the smallest distance from the center that the orbit reaches
+    function findOrbitEnd() {
+        const xy = rg['approximated-curve'].curvePoints;
+        const { roMinusIx } = sData.quadSolved;
+        return xy[roMinusIx === null ? xy.length-1 : roMinusIx][1];
     }
-    */
 
     function drop8pointE() {
         stdMod.quadratures();
         return pointEisIncluded();
+    }
+
+    //If E is beyond the end of the orbit, raises D just enough to bring E back.
+    function keepPointEOnOrbit() {
+        const MARGIN = 0.001;
+        if (!drop8pointE()) {
+            rg.D.pos[1] = findOrbitEnd() + sconf.dRo + MARGIN;
+        }
     }
 })();

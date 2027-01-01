@@ -1,5 +1,33 @@
 # Change Log
 
+## 2027-01-01 (1.1)
+### Added
+* Proposition 15
+	* new model of how periods depend on major axes, as in Kepler's third law
+* Proposition 6
+	* parabola in the menu of curve shapes
+### Improved
+* Homepage
+	* new animations show how the models work
+* All lemmas and propositions
+	* clearer book credits
+* Lemmas 2 and 3
+	* more accurate areas
+* Lemma 6 and Proposition 1
+	* clearer that some phrases can be clicked to change the diagram
+* Propositions 1 and 2
+	* fixed bug resulting in sliders that moved slower or faster than the mouse when the diagram was zoomed
+* Propositions 6, 7, and 9 - 13
+	* Q can be dragged smoothly along the orbit, rather than from point to point
+* Proposition 7
+	* fixed bug resulting in an error message and an empty graph in Corollary 1
+* Proposition 12
+	* corrected a misprint in the translation (QT², not AT²)
+* Propositions 12 and 13, Glossary, and Conics
+	* P can be dragged more smoothly
+* Proposition 41
+	* fixed bug resulting in missing text and a diagram that stopped updating, when switching tabs after dragging D low
+
 ## 2026-12-26 (Blue Version, 1.0)
 ### Added
 * Proposition 6

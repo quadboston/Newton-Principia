@@ -8,9 +8,11 @@
     //Shapes for the curve, in model units.  On page load S is at the
     //origin and A at x = 1.  Each shape starts at handle 0 on the right and
     //runs counterclockwise over S to handle 8 on the left, as the original
-    //curve does, and fits inside the diagram's picture.  S goes where prop
-    //7 has it in its circle, to the ellipse's center or a focus, or below
-    //the line's middle.
+    //curve does, and fits inside the diagram's picture; the parabola's ends
+    //are instead at the top right and the bottom left, around S.  S goes
+    //where prop 7 has it in its circle, to the ellipse's center or a focus,
+    //to the parabola's focus, or below the line's middle.  A shape can have
+    //its own Dt0, the Dt it starts with.
     const ELLIPSE = (() => {
         const a = 0.6;
         const eccentricity = 0.5;
@@ -20,6 +22,14 @@
             center,
             focus: [center[0] - a * eccentricity, center[1]],
             handles: arcHandles(center, a, b),
+        };
+    })();
+    //opens to the right, with S low in the diagram, as in prop 13
+    const PARABOLA = (() => {
+        const focus = [0.42, -0.08];
+        return {
+            focus,
+            handles: parabolaHandles(focus, 0.25, 0.66, -0.24),
         };
     })();
     //prop 7's S, from its circle's center, in radii
@@ -38,6 +48,8 @@
         })(),
         ellipseCenter: { S: ELLIPSE.center, handles: ELLIPSE.handles, },
         ellipseFocus: { S: ELLIPSE.focus, handles: ELLIPSE.handles, },
+        //sconf.Dt0 would take nearly the whole parabola
+        parabola: { S: PARABOLA.focus, handles: PARABOLA.handles, Dt0: 0.1, },
         line: {
             S: [0.468, 0.1],
             handles: lineHandles([1.1, 0.55], [-0.164, 0.55]),
@@ -48,6 +60,7 @@
         ['circle', 'Circle'],
         ['ellipseCenter', 'Ellipse, S at center'],
         ['ellipseFocus', 'Ellipse, S at focus'],
+        ['parabola', 'Parabola, S at focus'],
         ['line', 'Line'],
     ];
     const SELECT_INSET_PX = 8;
@@ -101,15 +114,14 @@
 
             //the diagram's zoom and position return to their page-load
             //values, which zooming changes by scaling about the mouse
-            rg.media_scale.value = 1;
-            ssF.setsZoom(1);
-            rg.media_scale.modPos_2_GUI();
+            ssF.setToolsSlider(rg.media_scale, 1);
             sDomF.resetModelPos();
 
-            //P and Q start where they do on page load
+            //P starts where it does on page load, and so does Q, unless
+            //the shape has its own Dt0
             rg.P.qix = Math.floor(sconf.parQ / sconf.delta_q_between_steps);
-            ssD.Dt = sconf.Dt0;
-            ssD.DtChosen = sconf.Dt0;
+            ssD.Dt = shape.Dt0 || sconf.Dt0;
+            ssD.DtChosen = ssD.Dt;
 
             //graph forces are divided by the new curve's largest actual
             //force, as on page load; a line needs no force, so it keeps the
@@ -145,6 +157,22 @@
             handles.push([
                 center[0] + a * Math.cos(angle),
                 center[1] + b * Math.sin(angle),
+            ]);
+        }
+        return handles;
+    }
+
+
+    ///9 handles on a parabola that opens to the right, from yStart to yEnd
+    ///at equal steps of y; vertexDistance is from the focus to the vertex
+    function parabolaHandles(focus, vertexDistance, yStart, yEnd) {
+        const handles = [];
+        for (let j = 0; j <= 8; j++) {
+            const y = yStart + (yEnd - yStart) * j / 8;
+            handles.push([
+                focus[0] - vertexDistance +
+                    (y - focus[1]) ** 2 / (4 * vertexDistance),
+                y,
             ]);
         }
         return handles;

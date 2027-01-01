@@ -1,5 +1,5 @@
 (function () {
-    var { has, sconf, fconf, ssF, userOptions } = window.b$l.apptree({});
+    var { fconf } = window.b$l.apptree({});
     // The pages of the site, in the order of the list of contents. "title" is
     // for the browser's tab and "description" for search engines, which show
     // both. A page added here also needs its address in /sitemap.xml.
@@ -89,8 +89,8 @@
             book: 'Book 1',
             caption: 'Sec. 2, Proposition 1',
             title: 'Prop. 1: Equal areas in equal times – Newton’s Principia',
-            description: 'Why a body drawn toward a fixed center sweeps out equal areas in equal times: ' +
-                'Newton’s proof of Kepler’s area law, step by step in an interactive model.',
+            description: 'Why a body drawn toward a fixed center sweeps out equal areas in equal times, ' +
+                'as in Kepler’s area law: Newton’s proof, step by step in an interactive model.',
         },
 
         {   sappId: 'b1sec2prop2',
@@ -167,6 +167,14 @@
             book : 'Book 1',
             caption : 'Sec. 3, Proposition 16',
         },*/
+
+        {   sappId: 'b1sec3prop15',
+            book: 'Book 1',
+            caption: 'Sec. 3, Proposition 15',
+            title: 'Prop. 15: Periods and major axes of orbits – Newton’s Principia',
+            description: 'The squares of the periodic times in ellipses are as the cubes of the major ' +
+                'axes, as in Kepler’s third law. Race two bodies around the same center of force.',
+        },
 
         {   sappId: 'b1sec3prop17',
             book: 'Book 1',

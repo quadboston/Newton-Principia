@@ -1,27 +1,25 @@
 (function () {
     var {
-        ns, sn, ow, has, $$, nssvg, eachprop,
-        fconf, ssF, ssD, sData,
-        amode, stdMod, sconf, rg, toreg,
+        has, eachprop,
+        ssF, sData,
+        stdMod, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
             //these are standard template-names in core of src/base
             media_upcreate___part_of_medupcr_basic,
         },
     });
-    var op = sn('orbitParameters', sconf);
     return;
 
 
     function makesArc({
         radius,
         angleMax,
-        angleMin,   //optional, 0 by default
+        angleMin = 0,
         circleName
     }) {
         let rgX = toreg(circleName)();
         let len = 200;
-        angleMin = ow(arguments[0], 'angleMin') ? angleMin : 0;
         let angleStep = (angleMax-angleMin) / len;
         rgX.pivots = has(rgX, 'pivots') ? rgX.pivots : [];
         for (var ix = 0; ix < len; ix++) {
@@ -83,7 +81,6 @@
         //circles
         {
             let cName = 'MainCircle';
-            //makesArc({ radius:rg.V.pos[1], angleMax:sconf.angleOfR, circleName:cName });
             makesArc({ radius: rg.V.pos[1], angleMax: Math.PI, circleName: cName });
             stdMod.buildsQuadPlot(rg[cName]);
 
@@ -109,7 +106,7 @@
         //=============================================================
         //vital: enables curve move when dragging an entire diagram,
         //       othewise, pivots and curve are non-synched,
-        rg['approximated-curve'].poly2svg({});
+        rg['approximated-curve'].draw();
         //=============================================================
         // \\// draws curves
         //=============================================================

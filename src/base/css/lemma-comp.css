@@ -275,14 +275,25 @@ div.leftside-menuholder div.original-text.chosen {
     color: var(--color-main);
 }
 
+/* the dots tell the reader that a click does something, as in the book credits */
 .captured-reference {
     cursor : pointer;
     color : #555555;
-    background-color : #dddddd;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #4a7ea8;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .captured-reference:hover {
     color : #000000;
+}
+
+/* a play mark and a no-break space, which the dots continue under */
+.captured-reference::before {
+    content : '\25B8\A0';
+    color   : #4a7ea8;
 }
 
 /* //subessay-toggler

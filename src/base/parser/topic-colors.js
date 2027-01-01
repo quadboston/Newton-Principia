@@ -88,13 +88,12 @@
      *
      * @param {string | number[]} topicOrArray - Topic name (e.g., 'given',
      *      'proof') or rgba array [r, g, b, a]. Returns black if falsy.
-     * @param {boolean} [makeOpacity1] - If true, sets opacity to 1
      * @returns {string} rgba color string like 'rgba(44,150,120,1)'
      */
-    function getFixedColor(topicOrArray, makeOpacity1) {
+    function getFixedColor(topicOrArray) {
         const color = typeof topicOrArray === 'string' ?
             haz(topicColors_repo, nsmethods.toCssIdentifier(topicOrArray)) :
             topicOrArray;
-        return ns.colorToRgba(color && makeOpacity1 ? [...color.slice(0, 3), 1] : color);
+        return ns.colorToRgba(color);
     }
 })();

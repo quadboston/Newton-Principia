@@ -1,0 +1,25 @@
+
+*::*claim|latin
+{
+  "menuCaption" : "Latin"
+}
+*..*
+<img src="contents/b1sec3prop15/img/latin.jpg" style="width:100%">
+<br><br>
+<div book-reference-id="latin-on-e-rara"></div>
+
+
+
+
+*::*proof|latin
+<img src="contents/b1sec3prop15/img/latin.jpg" style="width:100%">
+<br><br>
+<div book-reference-id="latin-on-e-rara"></div>
+
+
+
+
+*::*corollary|latin
+<img src="contents/b1sec3prop15/img/latin.jpg" style="width:100%">
+<br><br>
+<div book-reference-id="latin-on-e-rara"></div>

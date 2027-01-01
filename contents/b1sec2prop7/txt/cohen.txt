@@ -8,7 +8,7 @@
 Let a ¦P¦body¦¦ revolve in the ¦orbit¦circumference of a circle¦¦; it is required to find the law
 of the ¦force¦centripetal force¦¦ tending toward any ¦S¦given point¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 455.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 455</div>
 
 
 
@@ -88,7 +88,7 @@ the ¦force¦centripetal force¦¦ is inversely as
 that is (because ¦AV¦¦² is given), inversely as the square of the
 distance or altitude ¦SP¦¦ and the cube of the ¦PV¦chord PV¦¦ jointly. &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 455.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 455</div>
 
 
 
@@ -137,7 +137,7 @@ as
 that is, because ¦AV¦¦ is given, inversely as
 ¦SP¦SP²¦¦ × ¦PV¦PV³¦¦. &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 456.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 456</div>
 
 
 
@@ -153,7 +153,7 @@ Hence, if the given point ¦S¦¦ to which the ¦force¦centripetal force¦¦
 always tends is located in the circumference of this circle, say at ¦V¦¦, the
 ¦force¦centripetal force¦¦ will be inversely as the fifth power of the altitude ¦SP¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 456.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 456</div>
 
 
 
@@ -188,7 +188,7 @@ that is, as ¦SP¦¦ × ¦Rcol2,P¦RP¦¦² to
 or (because the triangles ¦Gcol2,S SP Gcol2,P¦PSG¦¦ and
 ¦Rcol2,Tcol2 Rcol2,P PV Tcol2,V¦TPV¦¦ are similar) to ¦Gcol2,S¦SG³¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 456.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 456</div>
 
 
 
@@ -211,4 +211,4 @@ the ¦Rcol2,P¦distance RP¦¦ of the body from the ¦Rcol2¦second center of fo
 in this orbit at any ¦P¦point of it P¦¦ are the same as in a circle of the same
 curvature.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 457.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 457</div>

@@ -20,10 +20,8 @@
             InscrRects_outline: { offset: 0, visOffset: 0, list: [] },
             differenceRects: { offset: 0, visOffset: 0, list: [] },
 
-            //baseLabels      : {offset:1, visOffset:0, list:[]},
             curvLabels: { offset: 0, visOffset: 0, list: [] },
             leftLabels: { offset: 0, visOffset: 0, list: [] },
-            //righLabels      : {offset:0, visOffset:0, list:[]},
             //deltaOnLeft historically means "virtual majoranta-rectangle"
             //is on the right
             figureParams: { minX: 0, maxX: 0, deltaOnLeft: true },

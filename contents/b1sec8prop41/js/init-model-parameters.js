@@ -1,7 +1,6 @@
 (function () {
     var {
-        ns, sn, $$, nsmethods, nspaste, nssvg, mcurve, integral, mat,
-        fconf, ssF, ssD, sData,
+        sn, nspaste, mat,
         stdMod, sconf, rg, toreg,
     } = window.b$l.apptree({
         stdModExportList: {
@@ -16,14 +15,11 @@
     /// model initiation
     ///****************************************************
     function init_model_parameters() {
-        //var op = sconf.orbitParameters;
         toreg('approximated-curve');
-        //toreg( 'orbitarea' );
         sconf.originalPoints.curvePivots_initial = nspaste({}, sconf.originalPoints.curvePivots);
 
         //sets and paints initial orbit
-        stdMod.pointsArr_2_singleDividedDifferences(
-            false, 'force', false, false, 'swap');
+        stdMod.buildForceCurve();
 
         //this sub is half-standardized: it is not in src/base, but
         //apparently similar to what is in many lemmas,

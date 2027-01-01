@@ -8,8 +8,6 @@
 
 
     function completesSlidersCreation() {
-        //console.log('completesSlidersCreation'); //called once on page load
-
         var op = sconf.orbitParameters;
 
         //======================================================================
@@ -76,8 +74,9 @@
             });
 
             // sample (green) conic should always be ellipse
-            let Sp = ssF.line2abs('Sp').abs; // distance from S to p
-            let S2mouse = ssF.linePoints2abs(newPos, rg.S.pos).abs; //S to mouse
+            let Sp = ssF.measureLine('Sp').abs; // distance from S to p
+            let S2mouse = Math.hypot(
+                newPos[0] - rg.S.pos[0], newPos[1] - rg.S.pos[1]); //S to mouse
             if (e >= 0.9 || S2mouse >= Sp) {
                 return;
             }
@@ -155,7 +154,6 @@
         };
 
         rg.R.acceptPos = (newPos, dragMove) => {
-            //console.log('moving R');
             var { subessay } = amode;
             const pp = rg.P.pos;
             let np = nspaste([], [
@@ -186,11 +184,9 @@
                     //excludes unsafe values
                     let LIM = Math.PI * 0.99999;
                     if (Math.abs(omega) > LIM) {
-                        //console.log('too close to pi')
                         omega = Math.sign(omega) > 0 ? LIM : -LIM;
                     }
                     if (Math.abs(omega) < 0.000001) {
-                        //console.log('too close to zero')
                         omega = Math.sign(omega) > 0 ? 0.000001 : -0.000001;
                     }
                 }
@@ -246,7 +242,6 @@
         };
 
         rg.point_r.acceptPos = (newPos, dragMove) => {
-            //console.log('moving point_r');
             var { subessay } = amode;
             const pp = rg.p.pos;
             let np = nspaste([], [
@@ -301,7 +296,6 @@
 
             // sample (green) conic must always be ellipse
             if (e >= 0.9) {
-                sData.pAtLimit = true;
                 return false;
             } else {
                 sop.Kepler_v = sData.Kepler_v_stashed_r * increase;

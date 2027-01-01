@@ -1,12 +1,11 @@
 // //\\// site-wide conf
 (function () {
     var {
-        ns, readsConfigFromUrl,
+        readsConfigFromUrl,
         fconf,
     } = window.b$l.apptree({
     });
 
-    //fconf.basicSiteFeatures = true;
     readsConfigFromUrl(fconf);
 
     fconf.pathToContentSite     = '.';
@@ -18,8 +17,7 @@
     //====================================================
     // //\\ put configuration parameters here
     //====================================================
-    to_fconf = {
-        DRAG_HANDLE_HALFHOTSPOT: 15, // size of spinner
+    const to_fconf = {
         hideSingleItemContentMenus: true, //todm fails to work at once
         SHOW_EVEN_SINGLE_SUBESSAY_MENU_ITEM: false,
 
@@ -31,12 +29,7 @@
         mod2inn_scaleY: 1,
 
         doDisplayPageTopNavigatMenu: true,
-        lemmaHasHomeButton: true,
         homeButtonName: 'Contents',
-
-        //:data
-        svgNS: ns.svgNS,
-
 
         //--------------------
         // //\\ page-wide
@@ -67,32 +60,11 @@
         DRAG_POINTS_THROTTLE_TIME: 50, //ms
         DRAGGER_TOLERANCE: 15, // distance from point that is draggable
 
-        //since ver 1931 was automated from contents
-        //as of ver 2955 is created automatically in src/base/parser/load-essays.js
-        //dragPointDecoratorClasses : [],
-        //[ 'aspect--video', 'aspect--english', 'aspect--xixcentury' ],
-
 
         LETTER_FONT_SIZE_PER_1000: 32,
         //--------------------
         // \\// view
         //--------------------
-
-        //developer's proposals
-        //these constants are used for development planning: they are not needed for application
-        //approvalGranted: {},
-        //fconf.approvalGranted[ 'area-fragments-manager-to-link-with-app' ] = true;
-
-        ///abandoned code
-        ///this should be moved into lab/tools/sliders
-        ///this "if" always set to "false" as of Dec, 2020.
-        // //if( fconf.ORIGINAL_FIGURE_VISIBILITY_SLIDER_ENABLED ) {
-        // //    sDomF.create_original_picture_vis_slider();
-        // //}
-        ORIGINAL_FIGURE_VISIBILITY_SLIDER_ENABLED: false,
-
-        ORIGINAL_FIGURE_VISIBILITY: 0.6,
-        ORIGINAL_FIGURE_VISIBILITY_ANIMATION_DURATION_MS: 3000,
         //--------------------
         // \\// page-wide
         //--------------------
@@ -103,18 +75,13 @@
             landingImage: 'landing-img.jpg',
             homePageCaption: 'Newton’s <span>Principia</span><br>' +
                                       'Interactive Models',
-            homePageSubCaption: 'The logic in Newton’s <span>Principia</span> can be hard to follow.<br>' +
-                                      'These models make it easier.<br>',
-            homePageSubtitle: 'This site presents interactive models of lemmas and propositions from<br>' +
-                                      'Newton’s <span>Principia</span>.<br><br>' +
-                                      'A supplement to resources such as<br>' +
+            homePageSubCaption: 'The proofs in Newton’s <span>Principia</span> can be hard to follow.<br>' +
+                                      'These models help.<br>',
+            homePageSubtitle: 'The models cover selected lemmas and propositions from Book 1.<br><br>' +
+                                      'The site is a supplement to resources such as:<br>' +
                                       '* Joseph Gallant’s <span class="dd-label"><a href="https://www.worldscientific.com/worldscibooks/10.1142/13416#t=aboutBook">Newton’s Principia for the Modern Student</span></a><br>' +
                                       '* Dana Densmore’s <span class="dd-label"><a href="https://www.greenlion.com/books/NewtonPrincipia.html">Newton’s Principia: The Central Argument</span></a><br>' +
                                       '* I. Bernard Cohen’s <span class="dd-label"><a href="https://www.jstor.org/stable/10.1525/j.ctt9qh28z">A Guide to Newton’s Principia</span></a>',
-                                        /*'<ul>' +
-                                            '<li>Joseph Gallant’s <i>Newton’s Principia for the Modern Student</i></li>' +
-                                            '<li>Dana Densmore’ <i>Newton’s Principia for the Modern Student</i></li>' +
-                                        '</ul>',*/
             helpButtonCaption: 'Hover over the diagram or text to interact',
 
             idleHelpButtonTooltip: 'Get Help',

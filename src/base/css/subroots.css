@@ -142,6 +142,26 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
     border-right: 2px solid var(--border-color);
 }
 
+/* the name of a column of values, lined up with them */
+.main-legend td.column-heading {
+    padding-left: 0.5rem !important;
+    text-align: left;
+    border-right: 2px solid var(--border-color);
+}
+
+/* the line over what is under the root sign */
+.main-legend .under-root {
+    display: inline-block;
+    padding: 0 1px;
+    border-top: 1px solid;
+    line-height: 1;
+}
+
+/* keeps the root sign and raised numbers off the line above them */
+.main-legend .row-with-root td {
+    padding-top: 5px !important;
+}
+
 /* small gap row for logical grouping */
 .main-legend .tp-spacer {
     height: 1px !important;

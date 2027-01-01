@@ -1,8 +1,8 @@
 (function () {
     var {
-        ns, sn, $$, nssvg, has, haz, mat,
-        amode, sconf, sDomF, sDomN, ssD, ssF, topicColors_repo,
-        rg, toreg, stdMod,
+        ns, $$, nssvg, has, mat,
+        sconf, ssD, ssF, topicColors_repo,
+        rg, stdMod,
     } = window.b$l.apptree({
         stdModExportList: {
             //media_upcreate,
@@ -26,9 +26,8 @@
         branches2svg();
         createMedia0updateMediaAUX();
         if (ssF.mediaModelInitialized) {
-            stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
-        ssF.updatesLegend(); //placed into "slider"
         ssF.mediaModelInitialized = true;
     }
 
@@ -91,8 +90,6 @@
             stepsCount: 20,
             x0: rg.C.medpos[0],
             y0: rg.C.medpos[1],
-            //a  : sconf.mod2inn_scale*AG.abs*0.3,
-            //b  : sconf.mod2inn_scale*AG.abs*0.3,
             a: sconf.mod2inn_scale*ANGLE_SIZE,
             b: sconf.mod2inn_scale*ANGLE_SIZE,
             t0: alphaS*sconf.MONITOR_Y_FLIP,

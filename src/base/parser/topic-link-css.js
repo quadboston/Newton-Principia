@@ -15,10 +15,17 @@
     //class "tp-N", for which addsTopicHighlightCss has set the CSS.
     function highlightsTopicsOnHover() {
         const root$ = fapp.fappRoot$;
-        root$().querySelectorAll('a[class^="tl-"]').forEach(anchor => {
-            const highlightClass = 'tp-' + parseInt(anchor.className.substring(3));
+        const anchors = [...root$().querySelectorAll('a[class^="tl-"]')];
+        const highlightClassOf = anchor => 'tp-' + parseInt(anchor.className.substring(3));
+        anchors.forEach(anchor => {
+            const highlightClass = highlightClassOf(anchor);
             anchor.addEventListener('mouseover', () => root$.addClass(highlightClass));
             anchor.addEventListener('mouseleave', () => root$.removeClass(highlightClass));
+        });
+        //After a click on a link to another page, the browser's Back button can
+        //show this page as it was left, with the mouse no longer on the link.
+        window.addEventListener('pagehide', () => {
+            root$().classList.remove(...anchors.map(highlightClassOf));
         });
     }
 

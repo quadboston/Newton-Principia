@@ -1,6 +1,5 @@
 (function () {
-    var { $$, nsmethods, nssvg, mat,
-        ssF, ssD, stdMod, sconf, rg, toreg, }
+    var { mat, ssF, ssD, stdMod, sconf, rg, }
         = window.b$l.apptree({ stdModExportList: { model_upcreate, }, });
     return;
 
@@ -22,18 +21,9 @@
         rg.Q.pos[0] = Qpos[0];
         rg.Q.pos[1] = Qpos[1];
 
-        // for debugging
-        // const angleSP = Math.atan2( rr0[1] - posCenterOfForces[1],
-        //                             rr0[0] - posCenterOfForces[0] );
-        // const angleSQ = Math.atan2( Qpos[1] - posCenterOfForces[1],
-        //                             Qpos[0] - posCenterOfForces[0] );
-        // const anglePSQ = angleSQ - angleSP;
-        // console.log( 'Angle PSQ: ' + (anglePSQ * 180 / Math.PI).toFixed(2) + ' degrees' );
 
         // **api-input---plane-curve-derivatives
         var {
-            centerOfCurvature,
-            radiusOfCurvature,
             curvatureChordSecondPoint,
             projectionOfCenterOnTangent,
             uTangential,
@@ -67,28 +57,7 @@
         rg.Y.pos[0] = projectionOfCenterOnTangent[0];
         rg.Y.pos[1] = projectionOfCenterOnTangent[1];
 
-        var RCmedpos = ssF.modelToMedia(centerOfCurvature);
-        var RRmedpos = sconf.mod2inn_scale * radiusOfCurvature;
-
-        //todo nearly bug: why create svg and set cls every time?
-        var curvatureCircleName = 'curvatureCircle';
-        var rgCurvatureCircle = toreg(curvatureCircleName)();
-        rgCurvatureCircle.svgel = nssvg.createsOrUpdates({
-            svgel: rgCurvatureCircle.svgel,
-            parent: stdMod.svgScene,
-            type: 'circle',
-            fill: 'transparent',
-            'stroke-width': '1',
-            cx: RCmedpos[0],
-            cy: RCmedpos[1],
-            r: RRmedpos,
-        });
-        $$.wrap(rgCurvatureCircle.svgel).addClass(
-            //tostroke thickable ... what is thickable
-            'tostroke tp-' + nsmethods.toCssIdentifier(curvatureCircleName)
-        );
-        rgCurvatureCircle.svgel.style.display =
-            rgCurvatureCircle.undisplay ? 'none' : 'block';
+        stdMod.drawCurvatureCircle(Porb);
         //================================================
         // \\// curvature circle
         //================================================
@@ -105,7 +74,6 @@
         Prev.pos[0] = qP;
 
         ssF.drawsCurve({
-                //name    : will become 'arc-QP',
                 fun: cfun,
                 pointA: Qrev,
                 pointB: Prev,

@@ -1,7 +1,7 @@
 //The links in the essays that put the diagram in a prepared state.
 (function () {
     const {
-        stdMod,
+        ssF,
         ssD,
         sDomF,
     } = window.b$l.apptree({
@@ -14,10 +14,10 @@
     function setupCapturedLinks() {
         document.querySelectorAll('.captured-reference').forEach(link => {
             const stateId = link.getAttribute('class').match(/\sid-(\S+)/)[1];
-            link.setAttribute('title', 'click to go to episode');
+            link.setAttribute('title', 'Show this step in the diagram');
             link.addEventListener('click', () => {
                 sDomF.hideBookPicture();
-                stdMod.astate_2_rg8model8media?.(ssD.capture[stateId]);
+                ssF.showState(ssD.capture[stateId]);
             });
         });
     }

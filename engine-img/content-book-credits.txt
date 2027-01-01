@@ -1,0 +1,10 @@
+content-book-opened.png:
+    Downloaded from: http://www.clker.com/clipart-open-book.html
+    Shared by: OCAL 26-Mar-08
+    Profile: http://www.clker.com/profile-1068.html
+
+content-book-closed.png:
+    Drawn by: CrazyTerabyte / Denilson Figueiredo de Sá
+    Downloaded from: http://openclipart.org/detail/9358/book-by-crazyterabyte
+    Created: 2007-12-03 18:49:27
+    Description: A simple SVG book based on a drawing made on Gimp by Sam Switzer.

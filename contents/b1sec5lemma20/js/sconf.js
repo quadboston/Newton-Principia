@@ -9,9 +9,7 @@
         //====================================================
         // //\\ subapp regim switches
         //====================================================
-        sconf.insertDelayedBatch        = true;
-        //for some standard sliders
-        sconf.hideProofSlider           = true; //todo
+        sconf.insertDelayedBatch = true;
         //====================================================
         // \\// subapp regim switches
         //====================================================
@@ -44,9 +42,9 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -55,12 +53,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        sconf.text_nonhover_width   = 0.2; //vital to fix too thick font
-        sconf.text_hover_width      = 1.5;
         // \\// principal tp-css pars
         // \\// does override engine defaults,
         // \\// decorational parameters
@@ -227,7 +219,6 @@
                   cssClass: 'tp-key-triangle',
                   letterAngle: 45,
                   letterRotRadius: 20,
-                  //initialR: 8, //overrides handle radius if any
                 },
             a: {
                     caption: 'eccentricity',
@@ -524,7 +515,7 @@
         // //\\  prepares sconf data holder
         //----------------------------------------------------
         fapp.normalizeSliders(pictureHeight / 444);
-        to_sconf = {
+        const to_sconf = {
             topicColors_elected,
             originalPoints,
             linesArray,
@@ -534,7 +525,6 @@
             eMax: 1.5,
 
             // //\\ this approximately fits Newton's diagram
-            //focus : [250, 540],
             focus: [263, 535],    //[266, 526],  //in media scale
             q0: -Math.PI*0.19,
             excentricity: 0.8702,
@@ -547,21 +537,9 @@
             initialparB: -0.51,
             // \\// this approximately fits Newton's diagram
 
-            /*
-            //it is hard to fit original Newton diagram
-            //probably, one needs bigger latus
-            latus2 : 185,  //in media scale
-            initialParT : 0.75, //parameter T on line Pt
-            initialparC : 0.55,
-            initialparP : -0.05,
-            initialparA : 5.18,
-            initialparB : -0.52,
-            */
             //----------------------------------
             // //\\ model-view parameters
             //----------------------------------
-            //100; //display in "percents" of Ae
-            //LEGEND_NUMERICAL_SCALE : 100,
             LEGEND_NUMERICAL_SCALE: 1,
 
             pictureActiveArea,
@@ -574,7 +552,6 @@
             // \\// model-view parameters
             //----------------------------------
 
-            //default_tp_stroke_opacity : 0.5,
             default_tp_stroke_width, // : 20,
             defaultLineWidth, // : 3,
         };

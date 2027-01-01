@@ -11,7 +11,7 @@ their ¦base¦widths¦¦ are diminished indefinitely, the ultimate ¦parallelogr
 in one figure to the corresponding parallelograms in the other are the same; then
 I say that the two figures ¦acE Aa AE¦A𝑎𝑐E¦¦ and ¦prT Pp PT¦P𝑝𝑟T¦¦ are to each other in that same ¦figuresRatio¦ratio¦¦.
 <br><br>
- <div book-reference-id="Bernard-Cohen-Anne-Whitman">pg. 434.</div>
+ <div book-reference-id="Bernard-Cohen-Anne-Whitman">page 434</div>
 
 
 
@@ -32,7 +32,7 @@ first figure, of course, being (by
 to the first sum,
 and the second figure to the second sum, in a ratio of equality. &nbsp;&nbsp; Q.E.D.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">pg. 434.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 434</div>
 
 
 
@@ -55,4 +55,7 @@ the sums of the parts will be in the ultimate ratio of a ¦inscribed-rectangle-A
 figure¦¦ to a ¦inscribed-rectangle-PprT-1¦corresponding parallelogram in the other¦¦, that is (by hypothesis),
 in the ultimate ratio of part to part.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">pg. 435.</div>
+<div class="site-note">For “maintain a given ratio”, Donahue has “attain a given ratio”, arguing that
+the steps of the proof require this meaning of Newton’s <i>obtineant</i>
+(<i>Newton’s Principia: The Central Argument</i>, p. xvii).</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 435</div>

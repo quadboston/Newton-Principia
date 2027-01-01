@@ -90,13 +90,12 @@
         ];
     }
 
-    // a method of a point: converts this.medpos
-    function mediaToCss() {
+    function mediaToCss(medpos) {
         const scale = 1 / mediaUnitsPerCssPixel();
         const offset = sconf.mediaOffset;
         return [
-            this.medpos[0] * scale + offset[0] + stdMod.bgImgOffset,
-            this.medpos[1] * scale + offset[1],
+            medpos[0] * scale + offset[0] + stdMod.bgImgOffset,
+            medpos[1] * scale + offset[1],
         ];
     }
     //==========================================

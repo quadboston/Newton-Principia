@@ -12,8 +12,7 @@
     return;
 
 
-    // This is stdMod.media_upcreate, unless the page has its own
-    // (see init-sapp.js). A page adds its own drawing with the functions
+    // This is stdMod.media_upcreate. A page adds its own drawing with the functions
     // stdMod.media_upcreate___before_basic,
     // stdMod.media_upcreate___part_of_medupcr_basic (after lines, before points)
     // and stdMod.media_upcreate___after_basic.
@@ -24,7 +23,7 @@
         stdMod.media_upcreate___before_basic?.();
 
         updatesSubessay();
-        ssF.toogle_detectablilitySliderPoints4Tools();
+        ssF.updateToolsSliders();
 
         // lines need the media positions of their ends
         eachprop(sconf.pname2point, (pos, pname) => {
@@ -38,11 +37,12 @@
         ssF.drawsPoints();
 
         if (ssF.mediaModelInitialized) {
-            stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
         updatesLegend();
 
         stdMod.media_upcreate___after_basic?.();
+        ssF.putDraggablePointsInFront();
         ssF.mediaModelInitialized = true;
     }
 
@@ -75,13 +75,16 @@
     }
 
 
-    // Updates the legend of a page which registered it with stdMod.
-    // Other pages update theirs from their own code.
+    // Updates the page's own legend, if it registered one with stdMod, or
+    // else its legend tables. The tables of the other tabs are updated too:
+    // when a tab opens, the page measures its table before drawing again.
     function updatesLegend() {
         if (haz(stdMod, 'updatesLegend')) {
             stdMod.updatesLegend();
         } else {
-            haz(rg['main-legend'], amode.logic_phase)?.updatesLegend();
+            Object.values(haz(rg, 'main-legend') || {}).forEach(table => {
+                table?.updatesLegend?.();
+            });
         }
     }
 })();

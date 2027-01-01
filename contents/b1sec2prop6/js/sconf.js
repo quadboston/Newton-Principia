@@ -37,9 +37,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(8 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.5 * controlsScale),
+        const default_tp_stroke_width = Math.floor(8 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.5 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius; // todo: this doesn't seem to do anything...
 
@@ -48,18 +48,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(9*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        //overrides hover_width for texts
-        //for activation, needs class "hover-width" in element
-        sconf.text_nonhover_width   = 0.2;
-        sconf.text_hover_width      = 0.5;
         // \\// principal tp-css pars
 
         sconf.default_tp_lightness = 30;
@@ -79,9 +67,7 @@
         //-------------------------------------------
         // //\\ calculation algo parameters
         //-------------------------------------------
-        sconf.FIXED_CHORD_LENGTH_WHEN_DRAGGING = false;
         sconf.BESIER_PIVOTS = 0; //5; //otherwise assumed 9 pivots
-        sconf.GO_AROUND_CURVE_PIVOTS_WHEN_DRAG_OTHER_HANDLES = false;
 
         const FT = sconf.TIME_IS_FREE_VARIABLE = true; //vs q is free variable
         sconf.CURVE_REVOLVES = false; //true for cyclic orbit
@@ -126,8 +112,7 @@
         //=============================================
 
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             givenColor,
@@ -174,10 +159,8 @@
             [24.2, 315]
         ];
         sconf.rgPq = 0.270;
-        //sconf.tForSagitta0 = 0.168;
         if (sconf.BESIER_PIVOTS === 5) {
             ////adjustements of initial positions
-            //sconf.tForSagitta0 = 0.172;
             Dt0 = 0.172;
             sconf.rgPq = 0.28;
             let wwcp = [];
@@ -279,8 +262,6 @@
                 pcolor: estimatedForceColor,
                 letterAngle: 270,
                 letterRotRadius: 35,
-                //initial setting does not work well bs poor code design
-                //undisplay : true,
             },
 
             Y: {

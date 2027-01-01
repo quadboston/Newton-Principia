@@ -11,7 +11,7 @@ drawn to a ¦S¦point¦¦, either unmoving or moving uniformly forward with a re
 motion, describes ¦kepler-triangle-odd kepler-triangle-even¦areas¦¦ around that ¦S¦point¦¦ proportional to the times, is urged by a
 ¦forceColor¦centripetal force¦¦ tending toward that same ¦S¦point¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 446.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 446</div>
 
 
 
@@ -38,7 +38,7 @@ the surface on which the body describes a ¦bodyColor¦curvilinear figure¦¦ is
 whether it moves uniformly straight forward, together with the body, the
 ¦bodyColor¦figure described¦¦, and the point ¦S¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 446.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 446</div>
 
 
 
@@ -64,7 +64,7 @@ of areas¦¦ is
 accelerated, the ¦BVprime¦directions of the forces¦¦ ¦VVprime¦deviate¦¦ from the point where the radii
 meet in the direction toward which the motion takes place.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 447.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 447</div>
 
 
 
@@ -82,4 +82,4 @@ the body to deviate from the plane of its motion, but it will neither increase
 nor decrease the quantity of the surface-area described and is therefore to be
 ignored in the compounding of forces.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 447.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 447</div>

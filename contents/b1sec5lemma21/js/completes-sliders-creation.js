@@ -12,7 +12,6 @@
 
     function completesSlidersCreation() {
         rg.M.acceptPos = function (newPos) {
-            var M = rg.M;
             var newValue = pos2Gpar(newPos)
             //protects drag from going outside the window
             if (newValue < -6.5 || newValue > 2.5) return;
@@ -50,7 +49,6 @@
 
 
         rg.H.acceptPos = function (newPos) {
-            //var H = rg.H;
             rg.a.value = newPos[0] - rg.C.pos[0];
             return true;
         }

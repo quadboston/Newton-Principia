@@ -1,5 +1,5 @@
 (function () {
-    var { sn, rg, mat, fapp, toreg, stdMod, sconf, } = window.b$l.apptree({});
+    var { sn, fapp, toreg, stdMod, sconf, } = window.b$l.apptree({});
 
     var stdL2       = sn('stdL2', fapp);
     var dataregs    = sn('dataregs', stdL2);
@@ -92,7 +92,8 @@
         let step = chosenWidth/len;
         let sum = 0;
         for (var ii = 0; ii < len; ii++) {
-            sum += ff(dr, ii*step+x_start);
+            //the curve's height in the middle of each strip
+            sum += ff(dr, (ii + 0.5)*step+x_start);
         }
         sum *= step;
         dr.figureArea = dv.complimentaryAreaBar-sum;
@@ -106,7 +107,6 @@
         }
 
         let dv = dr.yVariations;
-        let chchosen = dv.chchosen;
         if (dv.chchosen.dir > 0) {
             var left = dv.x_start;
             var right = left + widestSize;

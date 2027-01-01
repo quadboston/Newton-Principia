@@ -1,5 +1,5 @@
 (function () {
-    var { mat, stdMod, sconf, }
+    var { stdMod, sconf, }
         = window.b$l.apptree({ stdModExportList: {
             recreates_q2xy,
             calculateMaxGraphValues,

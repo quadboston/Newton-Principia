@@ -18,6 +18,7 @@
             registersPoint,
             drawsPoint,
             drawsPoints,
+            putDraggablePointsInFront,
         },
     });
     return;
@@ -45,8 +46,8 @@
     function drawsPoints() {
         Object.keys(sconf.pname2point).forEach(pname => {
             const point = drawsPoint(pname, sconf.pointDecoration);
-            // draggable points have move_2_updates
-            if (has(point, 'move_2_updates') || has(point, 'doWhiteKernel')) {
+            // draggable points have processMoveEvent
+            if (has(point, 'processMoveEvent') || has(point, 'doWhiteKernel')) {
                 drawsKernel(point);
             }
             drawsLetter(point);
@@ -90,7 +91,7 @@
         const topicColor = sDomF.getFixedColor(topicId);
         point.pname = pname;
         point.stroke = haz(point, 'stroke') || options.stroke || topicColor;
-        point.fill = haz(point, 'fill') || options.fill || topicColor;
+        point.fill = options.fill || topicColor;
         point.initialR = haz(point, 'initialR') ?? options.r ?? 4;
 
         const attributes = {
@@ -131,6 +132,37 @@
             r: point.initialR,
         });
     }
+
+    // Puts the points with white discs on top of everything else in the
+    // diagram. Among these, a point that can't be dragged now is below the
+    // others, and where two overlap, the one that a drag moves is on top:
+    // the one with the higher dragPriority, or else the one listed first in
+    // stdMod.draggers; see findDragger in start-dragging.js.
+    // Shapes already in the right place aren't touched.
+    function putDraggablePointsInFront() {
+        const draggablePoints = (haz(stdMod, 'draggers') || []).map(({ point }) => point);
+        const handles = Object.keys(sconf.pname2point)
+            .filter(pname => haz(rg, pname + '-kernel'))
+            .map(pname => {
+                const point = rg[pname];
+                const kernel = rg[pname + '-kernel'];
+                return {
+                    shapes: [kernel.svgel, point.svgel],
+                    priority: kernel.undisplay ? -1 : haz(point, 'dragPriority') || 0,
+                    place: draggablePoints.indexOf(point),
+                };
+            })
+            .sort((a, b) => b.priority - a.priority || a.place - b.place);
+
+        // from the top down
+        let shapeAbove = null;
+        handles.flatMap(({ shapes }) => shapes).forEach(shape => {
+            if (shape.nextSibling !== shapeAbove) {
+                shape.parentNode.insertBefore(shape, shapeAbove);
+            }
+            shapeAbove = shape;
+        });
+    }
     //==============================================
     // \\// circle
     //==============================================
@@ -147,7 +179,7 @@
             return;
         }
 
-        const color = haz(point, 'letterColor') || point.pcolor || 'black';
+        const color = point.pcolor || 'black';
         point.pnameLabelsvg = nssvg.printText({
             text: point.caption || point.pname,
             'stroke-width': 1,

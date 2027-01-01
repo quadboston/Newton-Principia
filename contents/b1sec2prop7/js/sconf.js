@@ -37,9 +37,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(8 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.2 * controlsScale),
+        const default_tp_stroke_width = Math.floor(8 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.2 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         // //\\ principal tp-css pars
@@ -47,17 +47,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(9*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        //overrides hover_width for texts
-        //for activation, needs class "hover-width" in element
-
-        //sconf.text_nonhover_width   = 1000; //todm why such a big value?
-        //sconf.text_hover_width      = 2000;
-        sconf.text_nonhover_width   = 1;
-        sconf.text_hover_width      = 1;
         // \\// principal tp-css pars
         // \\// do override engine defaults,
         // \\// decorational parameters
@@ -120,8 +109,7 @@
         sconf.parQ = 0.235 * Math.PI;
 
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             bodyColor,
@@ -146,7 +134,6 @@
             proofColor,
             hidden,
             time: estimatedForceColor,
-            curvatureCircle: infoColor,
             force: forceColor,
             orbit: bodyColor,
             APQ: bodyColor,

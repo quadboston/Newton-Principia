@@ -1,5 +1,5 @@
 (function () {
-    var { nspaste, bezier,
+    var { bezier,
         ssD, stdMod, sconf, rg, toreg, } = window.b$l.apptree({
         stdModExportList: { init_model_parameters, pivotScale, }, });
     return;
@@ -39,9 +39,7 @@
             }); //map
 
             //bezier framework generates Optimized Bezier Framework:
-            const bezio = ssD.bezio = bezier.preparesOptimizedBezier(pivotsPos); ;
-            bezio.pivotsPos = pivotsPos;
-            ssD.initialPivots = nspaste([], pivotsPos);
+            const bezio = ssD.bezio = bezier.preparesOptimizedBezier(pivotsPos);
 
             //reasonable aliasing
             stdMod.q2xy = bezio.fun;
@@ -52,27 +50,11 @@
         }
         rg.A.pos = rg['curvePivots-0'].pos;
 
-        //-----------------------------------------
-        // //\\ partially draggers and decoration
-        //      are initiated here
-        //      todm: not very consistent,
-        //-----------------------------------------
-        sconf.originalPoints.foldPoints.forEach((fp, ppix) => {
-            fp.rgX = rg['foldPoints-' + ppix];
-            fp.rgX.undisplay = true;
-        });
-        //-----------------------------------------
-        // \\// partially draggers and decoration
-        //-----------------------------------------
-
         stdMod.initiates_orbit8graph();
         stdMod.creates__curve_pivots_sliders();
         stdMod.creates_curve_presets_selector();
 
         //creates placeholder
         toreg('curvatureCircle');
-
-        //possibly good user control for changing diagram scenatio:
-        //stdMod.createsChordModeRadioControl();
     }
 })();

@@ -7,8 +7,8 @@
         var sm = '../js/'; //study model path
         return {
             codesList: [
-                //todm: automate this list
                 { src: sm + 'sconf.js' },
+                { src: sm + 'force-curve.js' },
                 { src: sm + 'init-model-parameters.js' },
                 { src: sm + 'model-upcreate.js' },
                 { src: sm + 'completes-sliders-creation.js' },
@@ -20,8 +20,6 @@
                 'txt/latin.txt',
                 'txt/cohen.txt',
             ],
-            //optional additional reference html
-            referencesForAllLemmaEssays: '',
         };
     }
 })();

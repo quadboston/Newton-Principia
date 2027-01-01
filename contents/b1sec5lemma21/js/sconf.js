@@ -8,22 +8,16 @@
         //====================================================
         // //\\ subapp regim switches
         //====================================================
-        sconf.insertDelayedBatch        = true;
-        //for some standard sliders
-        sconf.hideProofSlider           = true; //todo
+        sconf.insertDelayedBatch = true;
         //====================================================
         // \\// subapp regim switches
         //====================================================
 
         var pictureWidth = 1856;
         var pictureHeight = 1700;
-        //var pictureWidth = 1251; //bigger diagram
-        //var pictureHeight = 1074; //bigger diagram
 
         var originX_onPicture = 853;
         var originY_onPicture = 978;
-        //var originX_onPicture = 853 - 300;
-        //var originY_onPicture = 978 - 246;
 
         //***************************************************************
         // //\\ decorational parameters
@@ -33,7 +27,6 @@
         //to comply standard layout, one must add these 2 lines:
         var realSvgSize = (pictureWidth + pictureHeight) / 2;
         var controlsScale = realSvgSize / sconf.standardSvgSize
-        //sconf.standardSvgSize = 250;
 
         fconf.LETTER_FONT_SIZE_PER_1000 = 25; //works
 
@@ -44,9 +37,9 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(6 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(6 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -55,12 +48,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        sconf.text_nonhover_width   = 0.2; //vital to fix too thick font
-        sconf.text_hover_width      = 1.5;
         // \\// principal tp-css pars
         // \\// does override engine defaults,
         // \\// decorational parameters
@@ -111,12 +98,6 @@
             A: [568, 244],
         };
 
-        ///bigger diagram
-        //eachprop( pointsOnPicture, v => {
-        //    v[0] -= 300;
-        //    v[1] -= 246;
-        //});
-
         var gamma; // = Math.PI*0.49;
         var a;
         var beta;
@@ -136,12 +117,11 @@
             var N = pp.N;
             var BC = [B[0] - C[0], B[1] - C[1]];
             mod2inn_scale = mat.unitVector(BC).abs;
-            //a = 1 - wwb;
             a = 0.435;
 
             //---sets initial param g
             var OM = [M[0] - O[0], M[1] - O[1]];
-            initial_Munit = mat.unitVector(OM);
+            const initial_Munit = mat.unitVector(OM);
             //possibly initial_g = initial_Munit.abs/mod2inn_scale;
             initial_g = 0.105;
             //is an absolute value of an angle:
@@ -150,14 +130,9 @@
 
             //---sets initial decorational param gN
             var ON = [N[0] - O[0], N[1] - O[1]];
-            initial_Nunit = mat.unitVector(ON);
+            const initial_Nunit = mat.unitVector(ON);
 
-            //var BAA = mat.p1_to_p2( B, A );
-            //beta = -Math.asin( BAA.unitVec[1] );
             beta = 0.863;
-
-            //var CAA = mat.p1_to_p2( C, A );
-            //alpha = -Math.asin( CAA.unitVec[1] );
             alpha = 0.528;
 
             to_sconf.a = a;
@@ -186,15 +161,11 @@
             },
             D: {
                   pcolor: pt["constructors"],
-                  //cssClass: 'tp-g-parameter',
                   letterAngle: 180,
                   letterRotRadius: 20,
             },
             O: {
                   pos: pop.O,
-                  //pcolor: pt[ "g-parameter" ],
-                  //cssClass: 'tp-static',
-                  //cssClass : 'logic_phase--proof',
                   cssClass: 'aspect--model',
                   letterAngle: 0,
                   letterRotRadius: 20,
@@ -254,7 +225,6 @@
             H: {
                   draggableX: true,
                   pos: pop.H,
-                  //pcolor: pt[ "g-parameter" ],
                   pcolor: pt.static,
                   style: { fill: '#ffffff' },
                   cssClass: 'tp-static',
@@ -295,7 +265,6 @@
                 },
             },
             {
-               //'AABAangleAA'
                'CB': {
                     pcolor: pt.static,
                     cssClass: 'tp-angle-beta',
@@ -449,7 +418,6 @@
             //-------------------------------------------------
             // //\\ given static angles alpha, beta
             //-------------------------------------------------
-            //'AAABangleA',
             {
                 'AC': { //line AC
                     pcolor: pt["static"],
@@ -478,7 +446,6 @@
             originalPoints,
             linesArray,
             mediaBgImage: "diagram.png",
-            //mediaBgImage : "diagram3.png", //bigger diagram
 
             //----------------------------------
             // //\\ model-view parameters
@@ -495,7 +462,6 @@
             // \\// model-view parameters
             //----------------------------------
 
-            //default_tp_stroke_opacity : 0.5, //already
             default_tp_stroke_width,
             defaultLineWidth,
             handleRadius,

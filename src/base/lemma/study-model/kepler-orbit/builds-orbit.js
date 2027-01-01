@@ -74,9 +74,13 @@
             //close enough to S for the checks on each point alone
             const crossesTangent = qix > 0 &&
                 Math.sign(hPerSpeed) !== Math.sign(qIndexToOrbit[qix-1].hPerSpeed);
-            const isUnsolvable = crossesTangent || (isStraight ?
-                Math.abs(hPerSpeed) < S_ON_STRAIGHT_PATH_DISTANCE :
-                NON_SOLVABLE_THRESHOLD > sinAbs);
+            //a circle through S, as in prop 7, cor. 1, has a tangent through
+            //S only at S itself; the motion is possible everywhere else,
+            //however close to S
+            const isUnsolvable = !ssD.orbitPassesThroughS &&
+                (crossesTangent || (isStraight ?
+                    Math.abs(hPerSpeed) < S_ON_STRAIGHT_PATH_DISTANCE :
+                    NON_SOLVABLE_THRESHOLD > sinAbs));
             if (isUnsolvable) {
                 solvable = false;
                 foldPoints.push([posBody[0], posBody[1]]);

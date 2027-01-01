@@ -38,9 +38,9 @@
         // //\\ do override engine defaults,
         //      in expands-conf.js,
         //--------------------------------------
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(3.5 * controlsScale),
+        const default_tp_stroke_width = Math.floor(6 * controlsScale);
+        const defaultLineWidth = Math.floor(1 * controlsScale);
+        const handleRadius = Math.floor(3.5 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
         sconf.default_tp_lightness = 30;
@@ -50,12 +50,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        sconf.text_nonhover_width   = 0.2; //vital to fix too thick font
-        sconf.text_hover_width      = 1.5;
         // \\// principal tp-css pars
         // \\// do override engine defaults,
         // \\// decorational parameters
@@ -83,7 +77,7 @@
         sconf.TIME_IS_FREE_VARIABLE = true; //vs q is free variable
         sconf.CURVE_REVOLVES = false; //true for cyclic orbit
         sconf.DT_SLIDER_MAX = 0.7;
-        var Q_STEPS = 500;
+        var Q_STEPS = 2000;
         var DATA_GRAPH_STEPS = 500;
         //Scale estimated force curve by actual force max
         sconf.IS_ESTIMATED_SCALED_BY_ACTUAL_FORCE_MAX = true;
@@ -352,8 +346,6 @@
             { QT: { pcolor: estimatedForceColor,
                         cssClass: 'subessay--goal subessay--solution', }, },
             { PT: { pcolor: proofHover,
-                        cssClass: 'subessay--solution', }, },
-            { AT: { pcolor: proofColor,
                         cssClass: 'subessay--solution', }, },
             { Pv: { pcolor: proofColor,
                         cssClass: 'subessay--solution', }, },

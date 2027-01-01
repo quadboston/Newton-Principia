@@ -4,7 +4,7 @@
     const {
         ns, $$,
         sDomF, sDomN, fapp,
-        stdMod,
+        ssF,
     } = window.b$l.apptree({
     });
     sDomF.createCaptureWindow = createCaptureWindow;
@@ -59,7 +59,7 @@
                 .attr('href', '#')
                 .attr('title', 'click to go to bookmark ' + index)
                 .addClass(cssClass)
-                .on('click', () => { stdMod.astate_2_rg8model8media?.(state); })
+                .on('click', () => { ssF.showState(state); })
                 .html(index + ' ');
             text.appendChild(bookmark$());
         });

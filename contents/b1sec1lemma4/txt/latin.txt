@@ -4,7 +4,7 @@
   "menuCaption" : "Latin"
 }
 *..*
-<img src="contents/b1sec1lemma4/img/l4.png" style="width:100%">
+<img src="contents/b1sec1lemma4/img/l4.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
 
@@ -15,12 +15,12 @@
   "menuCaption" : "Latin"
 }
 *..*
-<img src="contents/b1sec1lemma4/img/l4.png" style="width:100%">
+<img src="contents/b1sec1lemma4/img/l4.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>
 
 
 *::*corollary|latin
-<img src="contents/b1sec1lemma4/img/l4.png" style="width:100%">
+<img src="contents/b1sec1lemma4/img/l4.jpg" style="width:100%">
 <br><br>
 <div book-reference-id="latin-on-e-rara"></div>

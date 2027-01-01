@@ -1,0 +1,67 @@
+// Turns on dragging and zooming in the diagram, once per page load.
+// Lemmas 2, 3 and 4 have their own code for this.
+(function () {
+    const {
+        haz, d8dp,
+        fconf,
+        ssF, sDomF,
+        stdMod,
+    } = window.b$l.apptree({
+        sDomFExportList: { startDragging },
+    });
+    return;
+
+
+    function startDragging() {
+        ssF.createToolsSliders();
+        sDomF.setupZoom(stdMod.svgScene$);
+
+        stdMod.dragArea = d8dp.createDragArea({
+            element: stdMod.simScene,
+            findDragger,
+            arrowsPosition: point => sDomF.mediaToCss(point.medpos),
+        });
+        // the diagram itself can be dragged
+        stdMod.simScene.style.cursor = 'grab';
+
+        stdMod.draggers.forEach(sDomF.attachDragger);
+    }
+
+
+    // Finds what a drag that starts at cssPos moves. Among the points within
+    // DRAGGER_TOLERANCE, the one with the highest dragPriority wins, then the
+    // closest one. Away from all points, it's the whole diagram.
+    // draggers: see drag-area.js
+    function findDragger(cssPos, draggers) {
+        const [x, y] = sDomF.cssToMedia(cssPos);
+        let panner = null;
+        let found = null;
+        let foundDistance, foundPriority;
+
+        draggers.forEach(dragger => {
+            const point = dragger.point;
+            if (haz(point, 'diagramPanner')) {
+                panner = dragger;
+                return;
+            }
+            if (haz(point, 'hideD8Dpoint')) return;
+
+            // the area around a point that catches the mouse is a square
+            const distance = Math.max(
+                Math.abs(x - point.medpos[0]),
+                Math.abs(y - point.medpos[1])
+            );
+            if (distance > fconf.DRAGGER_TOLERANCE) return;
+
+            const priority = point.dragPriority;
+            if (!found || priority > foundPriority ||
+                (priority === foundPriority && distance < foundDistance)
+            ) {
+                found = dragger;
+                foundDistance = distance;
+                foundPriority = priority || 0;
+            }
+        });
+        return found || panner;
+    }
+})();

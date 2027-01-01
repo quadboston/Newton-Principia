@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, amode, stdMod, toreg, rg,
+        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, stdMod, toreg, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -52,8 +52,7 @@
             ssD.draggerInUse = 'B';
         };
         rg.B.dragPriority = 100;
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'B',
             acceptPos: (newPos) => {
                 var new_unrotatedParameterX = newPos[0];
@@ -70,7 +69,7 @@
 
                 rg.B.unrotatedParameterX = new_unrotatedParameterX;
 
-                nspaste(rg.R.pos, dir8innerB_2_R(sData.RB_slope));
+                nspaste(rg.R.pos, stdMod.findRForB(sData.RB_slope));
                 return true;
             }
         });
@@ -87,8 +86,7 @@
             ssD.draggerInUse = 'R';
         };
 
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'R',
             acceptPos: (newPos) => {
                 // R cannot be moved right of B on x-axis
@@ -113,8 +111,7 @@
             ssD.draggerInUse = 'D';
         };
 
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'D',
             acceptPos: (newPos) => {
                 let original_Dx = rg.D.originalPos[0];
@@ -141,10 +138,6 @@
         orTan.tangent = 0;
         orTan.angle = 0;
 
-        //sets angle as it is in original picture in lemma
-        toreg('curveRotationAngle')('angle', 0);
-        rg.curveRotationAngle.sin = Math.sin(rg.curveRotationAngle.angle);
-        rg.curveRotationAngle.cos = Math.cos(rg.curveRotationAngle.angle);
         stdMod.createModelFunctions();
     }
 
@@ -153,7 +146,7 @@
     ///****************************************************
     function model_upcreate() {
         //: sets dragging point point B (keeps it on the curve)
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
@@ -186,17 +179,17 @@
         //=================================================
         // //\\ values for legend
         //=================================================
-        ssF.line2abs('AB');
-        ssF.line2abs('AD'); //adds length as rg.AD.abs
-        ssF.line2abs('AR');
-        ssF.line2abs('RD');
-        ssF.line2abs('RB');
+        ssF.measureLine('AB');
+        ssF.measureLine('AD'); //adds length as rg.AD.abs
+        ssF.measureLine('AR');
+        ssF.measureLine('RD');
+        ssF.measureLine('RB');
 
-        ssF.line2abs('Ab');
-        ssF.line2abs('A,d'); //Ad
-        ssF.line2abs('A,r'); // Ar
-        ssF.line2abs('r,d'); // rd
-        ssF.line2abs('r,b'); // rb
+        ssF.measureLine('Ab');
+        ssF.measureLine('A,d'); //Ad
+        ssF.measureLine('A,r'); // Ar
+        ssF.measureLine('r,d'); // rd
+        ssF.measureLine('r,b'); // rb
 
         rg.RAB = { area: getTriangleArea('AB', 'AR', 'RB') };
         rg.RAD = { area: getTriangleArea('AD', 'AR', 'RD') };
@@ -225,7 +218,7 @@
         // Area between the arc ACB and its chord AB: each short step along the arc
         // makes a thin triangle with A, and their areas add up to it.
         function getArcSegmentArea(steps = 100) {
-            const curve = ssD.repoConf[ssD.repoConf.customFunction].fun;
+            const curve = ssD.curveFun;
             const [Ax, Ay] = rg.A.pos;
             let area = 0;
             let [x, y] = rg.A.pos;
@@ -237,40 +230,14 @@
             return Math.abs(area);
         }
 
-        rg.AB.arcLen = mat.integral.curveLength({
-            fun: ssD.repoConf[0].fun,
-            curveStartParam: rg.A.pos[0],
-            curveEndParam: rg.B.pos[0],
-            calculationAccuracy: 1e-4*rg.AB.abs,
-        });
-
-        if (rg.AB.abs > 0) {
-            rg.Ab.arcLen = rg.AB.arcLen * rg.Ab.abs / rg.AB.abs;
-        }
+        stdMod.updateArcLengths();
 
         //=================================================
         // \\// valuess for legend
         //=================================================
 
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
         nspaste(rg.c.pos, [C[0]*magn, C[1]*magn]);
-    }
-
-    function dir8innerB_2_R(RB_slope) {
-        //prepares point B which implies new position of point R
-        //finds new point B
-        let posB = ssD.repoConf[ssD.repoConf.customFunction]
-            .fun(rg.B.unrotatedParameterX);
-        ///finds new point R
-        var newRpos = mat.linesCross(
-            ///drags line from B along original direction to
-            ///cross line A,f which becomes a new R
-            RB_slope,
-            posB,
-            rg.R.pos,
-            rg.A.pos,
-        );
-        return newRpos;
     }
 })();

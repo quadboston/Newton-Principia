@@ -1,6 +1,6 @@
 (function () {
     var {
-        $$, haz, ssF, ssD, amode, rg,
+        ssF,
     } = window.b$l.apptree({
         stdModExportList: {
             media_upcreate___part_of_medupcr_basic,
@@ -13,77 +13,7 @@
     // //\\ lemma custom addons
     //=========================================================
     function media_upcreate___part_of_medupcr_basic() {
-        //=================================================
-        // //\\ manages legend CSS-visibility
-        //      by essay-state
-        //=================================================
-        var rgMainLegend = haz(rg, 'main-legend');
-        if (rgMainLegend) {
-            var rgTeoTab = rgMainLegend[amode.logic_phase];
-            if (amode.logic_phase === 'corollary' && amode.aspect === 'model') {
-                $$.wrap(rgTeoTab.tableDom).addClass('hidden');
-            } else {
-                $$.wrap(rgTeoTab.tableDom).removeClass('hidden');
-            }
-        }
-        //=================================================
-        // \\// manages legend CSS-visibility
-        //=================================================
-
-        // analytical derivative dy/dx
-        var cfun = ssD.repoConf[ssD.repoConf.customFunction];
-
-        //-------------------------------------------------
-        // //\\ original arc and curve
-        //-------------------------------------------------
-        //must be in synch with rotation of AL
-        //pointB      : rg.B,
-
-        ssF.drawsCurve({
-                //name    : will become 'arc-AB',
-                fun: cfun.fun,
-                pointA: rg.A,
-                pointB: rg.B,
-
-                //-----------------------------------------
-                // //\\ apparently this fixes
-                //-----------------------------------------
-                //      arc out of synch with B
-                start: rg.A.pos[0],
-                step: (rg.B.unrotatedParameterX - rg.A.pos[0]) / 20,
-                stepsCount: 20,
-                //-----------------------------------------
-                // \\// apparently this fixes
-                //-----------------------------------------
-
-                addToStepCount: 1,
-        });
-
-        ssF.drawsCurve({
-                name: 'curve-AB',
-                fun: cfun.fun,
-
-                //this makes curve's beginning tail going up - not good
-                //pointA      : rg.curveStart,
-                //so, we truncate it, but need to draw it separately later on,
-                pointA: rg.A,
-
-                pointB: rg.curveEnd,
-                addToStepCount: 1,
-        });
-
-        ///left branch of original curve is a reflection against axis y
-        ssF.drawsCurve({
-                name: 'left-curve-AB',
-                fun: ssD.repoConf[2].fun,
-
-                pointA: rg.A,
-                pointB: rg.curveLeftEnd,
-                addToStepCount: 1,
-        });
-        //-------------------------------------------------
-        // \\// original arc and curve
-        //-------------------------------------------------
+        ssF.drawCurveAndArc();
     }
     //=========================================================
     // \\// lemma custom addons

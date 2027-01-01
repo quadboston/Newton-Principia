@@ -1,24 +1,18 @@
 (function () {
     var {
-        sn, $$, nspaste, haz, bezier, nssvg,
-        sconf, ssD, ssF,
+        $$, nspaste, haz, nssvg,
+        ssD, ssF,
         stdMod, rg, toreg,
     } = window.b$l.apptree({
-        setModule,
+        stdModExportList: { media_upcreate___part_of_medupcr_basic },
     });
     return;
 
-
-    function setModule() {
-        stdMod.media_upcreate___part_of_medupcr_basic = media_upcreate___part_of_medupcr_basic;
-    }
 
     //=========================================================
     // //\\ updates and creates media
     //=========================================================
     function media_upcreate___part_of_medupcr_basic() {
-        // console.log('media-upcreate');
-
         //:study-pars
         var modCurvPivots   = ssD.curvePivots;    //curve params
         var tC              = ssD.tC;             //point C curve param = vanish param
@@ -55,37 +49,27 @@
 
         // //\\ paints curve with pivot points
         var mainCurve = toreg('mainCurve')();
-        mainCurve.mediael = bezier.mediafy({
-            mediael: mainCurve.mediael, //this is a rack, not svg: goal?: not to recreate DOM.
-            parentSVG: stdMod.svgScene,
-            pivots: medCurvPivots,
-            bcurve: {
-                'stroke-width': 1
-            },
-            //Ensure second paint pivot is hidden.  Otherwise a small dot will be in its location for the claim tab, since the point that would
-            //cover it for other tabs is hidden.
-            paintPivots: {
-                topaint: [null, null, true],
-                attrs: {
-                    'stroke-width': 1,
-                    //r : 4
-                    r: 0.7
-                }
-            }
+        mainCurve.curveSvg = drawCurve(mainCurve.curveSvg, medCurvPivots, 'rgba( 0,255,0, 1 )');
+        //the dragger of the curve's end needs a point here, in a tab that
+        //hides pivotPoint2, too
+        const endPivot = mainCurve.endPivot = mainCurve.endPivot || {};
+        endPivot.medpos = medCurvPivots[2];
+        endPivot.svgel = nssvg.createsOrUpdates({
+            svgel: endPivot.svgel,
+            parent: stdMod.svgScene,
+            type: 'circle',
+            fill: 'transparent',
+            stroke: 'rgba(255,0,0,1)',
+            'stroke-width': 1,
+            cx: medCurvPivots[2][0],
+            cy: medCurvPivots[2][1],
+            r: 0.7,
         });
 
         //--------------------------------------------------------------
         // //\\ helps to draw hollow dragee-points on diagram
         //--------------------------------------------------------------
-        /*
-        var w0 = 1;
-        for( var w0=1; w0<3; w0++) {
-            var ww = mainCurve.mediael.pivotPoints[w0].svgel;
-            $$.wrap( ww ).addClass( 'tp-_a_b_c' +' tostroke' );
-            //tr( 'pivotPoint'+w0, 'svgel', ww );
-        }
-        */
-        $$.wrap(mainCurve.mediael.paintedCurve).addClass('tostroke tp-_a_b_c');
+        $$.wrap(mainCurve.curveSvg).addClass('tostroke tp-_a_b_c');
         rg['pivotPoint1'].doWhiteKernel = true;
         rg['pivotPoint2'].doWhiteKernel = true;
         nspaste(rg.pivotPoint1.pos, modCurvPivots[1]);
@@ -95,16 +79,8 @@
         //--------------------------------------------------------------
 
         var remoteCurve = toreg('remoteCurve')();
-        remoteCurve.mediael = bezier.mediafy({
-            mediael: remoteCurve.mediael,
-            parentSVG: stdMod.svgScene,
-            pivots: medRemoteCurPivots,
-            bcurve: {
-                stroke: 'transparent', //todm add to bsl core
-                'stroke-width': 1
-            }
-        });
-        $$.wrap(remoteCurve.mediael.paintedCurve)
+        remoteCurve.curveSvg = drawCurve(remoteCurve.curveSvg, medRemoteCurPivots, 'transparent');
+        $$.wrap(remoteCurve.curveSvg)
             .addClass('tostroke tp-_abc')
             .toggleClass('undisplay', haz(remoteCurve, 'undisplay'))
             ;
@@ -128,7 +104,6 @@
         //------------------------------------------
         //  //\\ given curved areas
         //------------------------------------------
-        //console.log(medCurvPivots + '; ' + tC)
         wCCA('area-ACE', medCurvPivots,       tC, pointA.medpos, pointE.medpos);
         wCCA('area-ABD', medCurvPivots,       tB, pointA.medpos, pointD.medpos);
         //.null makes this element present in all(?) theoreons
@@ -141,39 +116,36 @@
         //------------------------------------------
         //  //\\ proof linear areas
         //------------------------------------------
-        paintLikeAGE('Age', 'logic_phase--proof', '_age', 'tostroke');
-        paintLikeAGE('Afd', 'logic_phase--proof', '_afd', 'tostroke');
+        paintLikeAGE('Age', 'logic_phase--proof', '_age');
+        paintLikeAGE('Afd', 'logic_phase--proof', '_afd');
         //------------------------------------------
         //  \\// proof linear areas
         //------------------------------------------
-
-        //==========================
-        // //\\ prints areas values
-        //==========================
-        ssF.updatesLegend();
-        //==========================
-        // \\// prints areas values
-        //==========================
 
         //==========================================
         // \\// does paint view
         //==========================================
 
         if (ssF.mediaModelInitialized) {
-            var ww = stdMod.medD8D;
-            ww && ww.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
-
-        // init here to ensure all req'd vars are inited first
-        // so we don't need to call media-upcreate() from init-sapp.js
-
-        //kvk: there was a set of bugs: stdMod.medD8D is not yet exists,
-        //this code is moved to init-sapp.js near
-        //fconf.sappId === 'b1sec1lemma9'
-        //stdMod.medD8D && stdMod.initDragModel( stdMod.medD8D )
 
         return;
         // \\//\\// ends imperative part of the module
+
+
+        //draws a Bezier curve with three pivots
+        function drawCurve(svgel, [A, B, C], stroke) {
+            return nssvg.createsOrUpdates({
+                svgel,
+                parent: stdMod.svgScene,
+                type: 'path',
+                fill: 'transparent',
+                stroke,
+                'stroke-width': 1,
+                d: `M${A[0]} ${A[1]} Q ${B[0]} ${B[1]} ${C[0]} ${C[1]}`,
+            });
+        }
 
 
         //==========================================
@@ -200,7 +172,6 @@
                 d: dd,
                 parent: stdMod.svgScene
             });
-            //area.mediael.setAttributeNS( null, 'class', fullMode + ' tofill' );
             fullMode = fullMode ? ' ' + fullMode : '';
 
             $$.wrap(area.mediael)
@@ -217,7 +188,7 @@
         // //\\ linear areas
         //==========================================
         ///paints AGE-like area
-        function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized, stroke0fill) {
+        function paintLikeAGE(areaId, fullMode, topicGroup_decapitalized) {
             var area = rg[areaId];
             var vertices = area.vertices.map(pos => {
                 return ssF.modelToMedia(pos);

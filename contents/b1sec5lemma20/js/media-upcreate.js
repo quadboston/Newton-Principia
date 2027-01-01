@@ -1,8 +1,8 @@
 (function () {
     var {
-        ns, $$, nssvg, has, haz,
-        amode, sconf, sDomF, sDomN, ssD, ssF, sData, topicColors_repo,
-        rg, toreg, stdMod,
+        ns, $$, nssvg, has,
+        ssF, sData, topicColors_repo,
+        rg, stdMod,
     } = window.b$l.apptree({
         stdModExportList: {
             //media_upcreate,
@@ -18,9 +18,8 @@
     function media_upcreate___part_of_medupcr_basic() { //media_upcreate()
         branches2svg();
         if (ssF.mediaModelInitialized) {
-            stdMod.medD8D && stdMod.medD8D.updateAllDecPoints();
+            stdMod.dragArea?.placeArrows();
         }
-        ssF.updatesLegend(); //placed into "slider"
         {
             const e = sData.polar_ell_model.e;
             let cap;

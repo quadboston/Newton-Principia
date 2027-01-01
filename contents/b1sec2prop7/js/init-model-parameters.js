@@ -1,5 +1,5 @@
 (function () {
-    var { ssD, stdMod, sconf, rg, toreg, } = window.b$l.apptree({
+    var { ssD, stdMod, rg, toreg, } = window.b$l.apptree({
         stdModExportList: { init_model_parameters, }, });
     return;
 
@@ -15,21 +15,6 @@
 
         //body moves backward on x,
         toreg('vt')('val', 1);
-        //creates placeholder
-        toreg('curvatureCircle');
-
-        //-----------------------------------------
-        // //\\ partially draggers and decoration
-        //      are initiated here
-        //      todm: not very consistent,
-        //-----------------------------------------
-        sconf.originalPoints.foldPoints.forEach((fp, ppix) => {
-            fp.rgX = rg['foldPoints-' + ppix];
-            fp.rgX.undisplay = true;
-        });
-        //-----------------------------------------
-        // \\// partially draggers and decoration
-        //-----------------------------------------
 
         rg.allLettersAreHidden = true;
     }

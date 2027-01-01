@@ -10,7 +10,6 @@
 
         return {
             codesList: [
-                //todm: automate this list
                 { src: ref + 'sconf-common.js' },
                 { src: 'sconf.js' },
                 { src: ref + 'init-datareg.js' },
@@ -36,8 +35,6 @@
                 'txt/latin.txt',
                 'txt/cohen.txt',
             ],
-            //optional additional reference html
-            referencesForAllLemmaEssays: '',
         };
     }
 })();

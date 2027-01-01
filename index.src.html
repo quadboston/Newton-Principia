@@ -39,15 +39,9 @@
     <script src="contents/conf/full.conf.js"></script>
     <!-- \\// order of these first scripts is vital -->
 
-    <script src="src/vendor/bsl/slider/d8d-app-template.js"></script>
-    <script src="src/vendor/bsl/d8d/d8d-device.js"></script>
-    <script src="src/vendor/bsl/d8d/d8d-framework.js"></script>
-    <script src="src/vendor/bsl/d8d/decorator.css.js"></script>
-    <script src="src/vendor/bsl/d8d/decorator.js"></script>
+    <script src="src/vendor/bsl/d8d/drag-area.js"></script>
 
     <script src="src/vendor/bsl/bezier/bezier.js"></script>
-    <script src="src/vendor/bsl/bezier/bezier-media.js"></script>
-    <script src="src/vendor/bsl/bezier/bezier-integral.js"></script>
 
     <script src="src/vendor/bsl/mat/angles.js"></script>
     <script src="src/vendor/bsl/mat/vectors-and-lines.js"></script>
@@ -62,16 +56,13 @@
     <script src="src/vendor/bsl/core/colors.js"></script>
     <script src="src/vendor/bsl/core/svg.js"></script>
     <script src="src/vendor/bsl/core/load-scripts.js"></script>
-    <script src="src/vendor/bsl/ajax/load-ajax-files.js"></script>
     <script src="src/vendor/bsl/graph/chart.js"></script>
     <script src="src/vendor/bsl/graph/chart-grid.js"></script>
     <script src="src/vendor/bsl/graph/chart-plots.js"></script>
-    <script src="src/vendor/bsl/gui/local-content-trigger/trigger.js"></script>
     <!-- \\// vendor -->
 
 
     <!-- //\\ core -->
-    <script src="src/base/lemma/lib/approximator.js"></script>
     <script src="src/base/lemma/lib/force-graph.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/builds-forces.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/builds-orbit.js"></script>
@@ -81,6 +72,8 @@
     <script src="src/base/lemma/study-model/kepler-orbit/creates-Q8P-sliders.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/initiates_orbit8graph.js"></script>
     <script src="src/base/lemma/study-model/kepler-orbit/makes-orbit.js"></script>
+    <script src="src/base/lemma/study-model/kepler-orbit/unsolvable-orbit.js"></script>
+    <script src="src/base/lemma/study-model/kepler-orbit/curvature-circle.js"></script>
 
     <!-- //\\ core css -->
     <script src="src/base/css/dispatch-css.js"></script>
@@ -95,6 +88,7 @@
     <script src="src/base/dom/tabs.js"></script>
     <script src="src/base/dom/book-picture.js"></script>
     <script src="src/base/dom/captured-links.js"></script>
+    <script src="src/base/dom/openers.js"></script>
     <script src="src/base/dom/zoom.js"></script>
     <script src="src/base/dom/popup-button.js"></script>
     <script src="src/base/dom/lab-buttons.js"></script>
@@ -117,7 +111,6 @@
     <!-- //\\ lib -->
     <script src="changelog/version.js"></script>
 
-    <script src="src/base/lemma/state-capturer.js"></script>
     <script src="src/base/lemma/media-model/coordinates.js"></script>
     <script src="src/base/lemma/media-model/points.js"></script>
     <script src="src/base/lemma/media-model/lines.js"></script>
@@ -126,30 +119,16 @@
     <script src="src/base/lemma/media-model/curves.js"></script>
     <script src="src/base/lemma/media-model/legend-tables.js"></script>
     <script src="src/base/lemma/media-model/media-upcreate.js"></script>
-    <script src="src/base/lemma/study-model/model-lib.js"></script>
-    <script src="src/base/lemma/study-model/subessay-amode-2-lemma.js"></script>
-    <script src="src/base/lemma/spawns-lemma-definition-list.js"></script>
+    <script src="src/base/lemma/lib/measure.js"></script>
+    <script src="src/base/lemma/diagram-states.js"></script>
 
-    <script src="src/base/draggers/sliders/tools/def-scale.js"></script>
-    <script src="src/base/draggers/sliders/tools/def-thickness.js"></script>
-    <script src="src/base/draggers/sliders/tools/defs2draggers.js"></script>
-    <script src="src/base/draggers/sliders/rgX2dragger-as-custom-slider.js"></script>
-    <script src="src/base/draggers/sliders/template.js"></script>
-    <script src="src/base/draggers/points/media-plane-dragger.js"></script>
-    <script src="src/base/draggers/points/model-point-dragger.js"></script>
-    <script src="src/base/draggers/points/createsDragger4pointRgX.js"></script>
-    <script src="src/base/draggers/finalizes-custDraggers8toolsSliders.js"></script>
+    <script src="src/base/draggers/point-dragger.js"></script>
+    <script src="src/base/draggers/diagram-panner.js"></script>
+    <script src="src/base/draggers/tools-sliders.js"></script>
+    <script src="src/base/draggers/page-sliders.js"></script>
+    <script src="src/base/draggers/start-dragging.js"></script>
 
-    <script src="src/vendor/bsl/animated-frames/time-frames.js"></script>
-    <!-- //\\ abandoned -->
-    <!-- used in L9 -->
-    <script src="src/vendor/bsl/animated-frames/aframes.js"></script>
-    <script src="src/base/draggers/sliders/secondary/picture-visib-slider/animated-slider/js.js"></script>
-    <script src="src/base/draggers/sliders/secondary/picture-visib-slider/animated-slider/css.js"></script>
-    <!-- \\// abandoned -->
-
-    <script src="src/base/lemma/init-sapp.js"></script>
-    <script src="src/base/lemma/astate2app.js"></script>
+    <script src="src/base/lemma/start-diagram.js"></script>
     <script src="src/base/lemma/expands-conf.js"></script>
     <script src="src/base/app-main.js"></script>
     <!-- \\// core -->
@@ -157,6 +136,7 @@
     <link rel="stylesheet" href="src/base/css/roots.css">
     <link rel="stylesheet" href="src/base/css/subroots.css">
     <link rel="stylesheet" href="src/base/css/inner-page.css">
+    <link rel="stylesheet" href="src/base/css/drag-arrows.css">
     <link rel="stylesheet" href="src/base/css/lemma-comp.css">
     <link rel="stylesheet" href="src/base/css/homepage.css">
     <link rel="stylesheet" href="src/base/css/pages/inner-page.css">

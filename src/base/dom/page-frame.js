@@ -2,7 +2,7 @@
 //page and the front page.
 (function () {
     const {
-        ns, $$,
+        ns, $$, nsmethods,
         fapp, sapp, fconf,
         sDomN, html,
         userOptions,
@@ -17,7 +17,7 @@
     //page, hidden until the reader goes to it.
     function createPageFrame() {
         fapp.fappRoot$ = $$.create('div')
-            .addClass('bsl-approot appid-' + fconf.sappIdUnCamel)
+            .addClass('bsl-approot appid-' + nsmethods.toCssIdentifier(fconf.sappId))
             .to(document.body);
         fapp.homePage$ = $$.create('div')
             .addClass('bsl-home-pane is-hidden')
@@ -76,7 +76,6 @@
             .css('position', 'absolute')
             .css('bottom', '10px')
             .css('right', '10px')
-            .css('color', fapp.versionColor)
             .css('font-size', '10px')
             .html('Version ' + fapp.version);
     }
@@ -110,7 +109,7 @@
         return coreText;
     }
 
-    //A click on the list's own button opens or closes it (see trigger.js); a
+    //A click on the list's own button opens or closes it (see openers.js); a
     //click anywhere else closes it.
     function closeContentsList(event) {
         if (event.target.closest('.trigger-option')) return;

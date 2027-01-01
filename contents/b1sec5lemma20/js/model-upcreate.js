@@ -1,7 +1,7 @@
 (function () {
     var {
-        sn, haz, mat,
-        stdMod, rg, sconf, ssF, sData,
+        sn, mat,
+        stdMod, rg, sconf, sData,
     } = window.b$l.apptree({
         stdModExportList: {
             model_upcreate,
@@ -14,7 +14,6 @@
 
 
     function model_upcreate() {
-        //stdMod.slider_a_pos2value( rg.a.pos );
         deriveParameters();
 
         //------------------------------------
@@ -84,25 +83,6 @@
         return rg[pname];
     }
 
-    /*
-    ///draws pointy named "art" on ellipse ...
-    ///good for dev ...
-    function ellipsePar_create8paint( ePar )
-    {
-        q2rg( ePar, 'art' )
-        ssF.drawsPoint(
-            'art',
-            {
-                cssClass        : 'tofill tostroke',
-                'stroke'        : 'brown',
-                'fill'          : 'white',
-                'stroke-width'  : 3,
-                r               : 11,
-            }
-        );
-    }
-    */
-
     function pos8tg_2_rg(nameP, pos, tangent) {
         //we cannot do P = t r( nameP, 'pos', [x, y] );
         //in a fear to erase [x,y] reference which may be already stored
@@ -118,7 +98,7 @@
         return rg[nameP];
     }
 
-    function deriveParameters(doSetT) {
+    function deriveParameters() {
         //=========================================
         // //\\ "given" parameters
         //=========================================

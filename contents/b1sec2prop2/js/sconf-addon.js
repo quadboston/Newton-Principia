@@ -3,7 +3,7 @@
 // brings the body to C′ (Cprime) instead of C, and V to V′ (Vprime).
 (function () {
     const {
-        sconf, nspaste, capture, ssD,
+        sconf, nspaste, capture, ssD, ssF,
     } = window.b$l.apptree({ ssFExportList: { setsProp2Settings } });
     ssD.prop2TopicColors = prop2TopicColors;
     return;
@@ -24,21 +24,30 @@
                 timeSlider: { value: 7.0001 / 4 * timeStep },
                 dtSlider: { value: timeStep },
             },
-            __amode2rgstate: [
-                // the first one is for a page which opens at the proof
-                ['!ssF.mediaModelInitialized', { captured: 'initial-state' }],
-                ["logic_phase === 'claim' || logic_phase === 'scholium'",
-                    { captured: 'initial-state' }],
-                ["logic_phase === 'proof'", {
-                    rg: {
-                        dtSlider: { value: timeStep },
-                        // shows Dd and the triangle SCD
-                        timeSlider: { value: 3.2 },
-                    },
-                }],
-                ["logic_phase === 'corollary'", { captured: 'corollary' }],
-            ],
         });
+        ssD.tabStates = [
+            {
+                // for a page which opens at the proof
+                when: () => !ssF.mediaModelInitialized,
+                captured: 'initial-state',
+            },
+            {
+                when: ({ logic_phase }) => ['claim', 'scholium'].includes(logic_phase),
+                captured: 'initial-state',
+            },
+            {
+                when: ({ logic_phase }) => logic_phase === 'proof',
+                rg: {
+                    dtSlider: { value: timeStep },
+                    // shows Dd and the triangle SCD
+                    timeSlider: { value: 3.2 },
+                },
+            },
+            {
+                when: ({ logic_phase }) => logic_phase === 'corollary',
+                captured: 'corollary',
+            },
+        ];
     }
 
     function prop2TopicColors({ deviationColor, deviationAreaColor }) {

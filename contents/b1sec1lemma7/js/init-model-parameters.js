@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, amode, stdMod, toreg, rg,
+        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, stdMod, toreg, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -32,8 +32,7 @@
             ssD.draggerInUse = '';
         };
         rg.B.dragPriority = 100;
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'B',
             acceptPos: (newPos) => {
                 var newPosX = ssD.getUnrotatedParameterX(
@@ -52,7 +51,7 @@
 
                 rg.B.unrotatedParameterX = newPosX;
 
-                nspaste(rg.R.pos, dir8innerB_2_R(sData.RB_slope));
+                nspaste(rg.R.pos, stdMod.findRForB(sData.RB_slope));
 
                 return true;
             }
@@ -70,8 +69,7 @@
         rg.D.processOwnUpEvent = function () {
             ssD.draggerInUse = '';
         };
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'D',
             acceptPos: (newPos) => {
                 if (rg.B.pos[0] > 0.2) { // so D can't be grabbed when it is under B
@@ -98,10 +96,6 @@
         ).derivativeAtZero();
         orTan.angle = Math.atan(rg.originalGapTangent.tangent);
 
-        //sets angle as it is in original picture in lemma
-        toreg('curveRotationAngle')('angle', 0);
-        rg.curveRotationAngle.sin = Math.sin(rg.curveRotationAngle.angle);
-        rg.curveRotationAngle.cos = Math.cos(rg.curveRotationAngle.angle);
         stdMod.createModelFunctions();
     }
 
@@ -110,7 +104,7 @@
     ///****************************************************
     function model_upcreate() {
         //: sets dragging point point B
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
@@ -121,7 +115,7 @@
         var Bx = rg.B.pos[0];
         var bpos = mat.lineSegmentsCross(rg.A.pos, rg.B.pos, rg.r.pos, rg.d.pos);
         var magn = toreg('magnitude')('value', bpos[0]/Bx)('value'); // creates rg.magnitude.value
-        //console.log(Bx + ' ' + magn) // todo: sometimes magn is wrong when switching between claim/proof/corol
+        // todo: sometimes magn is wrong when switching between claim/proof/corol
 
         if (bpos[1] > rg.d.pos[1]) bpos[1] = rg.d.pos[1]; // b can't go above AD
         if (bpos[0] > rg.d.pos[0] && bpos[1] >= rg.d.pos[1]) {
@@ -153,45 +147,19 @@
         //=================================================
 
         //: adds length of line seg as rg["xx"].abs
-        ssF.line2abs('AB');
-        ssF.line2abs('BG');
-        ssF.line2abs('AD');
-        ssF.line2abs('AE');
-        ssF.line2abs('BF');
-        ssF.line2abs('Ab');
-        ssF.line2abs('Ad');
+        ssF.measureLine('AB');
+        ssF.measureLine('BG');
+        ssF.measureLine('AD');
+        ssF.measureLine('AE');
+        ssF.measureLine('BF');
+        ssF.measureLine('Ab');
+        ssF.measureLine('Ad');
 
-        rg.AB.arcLen = mat.integral.curveLength({
-            fun: ssD.repoConf[0].fun,
-            curveStartParam: rg.A.pos[0],
-            curveEndParam: rg.B.pos[0],
-            calculationAccuracy: 1e-4*rg.AB.abs,
-        });
-
-        if (rg.AB.abs > 0) {
-            rg.Ab.arcLen = rg.AB.arcLen * rg.Ab.abs / rg.AB.abs;
-        }
+        stdMod.updateArcLengths();
 
         // points only, doesn't affect curves
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
         nspaste(rg.c.pos, [C[0]*magn, C[1]*magn]);
-    }
-
-    function dir8innerB_2_R(RB_slope) {
-        //prepares point B which implies new position of point R
-        //finds new point B
-        let posB = ssD.repoConf[ssD.repoConf.customFunction]
-            .fun(rg.B.unrotatedParameterX);
-        ///finds new point R
-        var newRpos = mat.linesCross(
-            ///drags line from B along original direction to
-            ///cross line A,f which becomes a new R
-            RB_slope,
-            posB,
-            rg.R.pos,
-            rg.A.pos,
-        );
-        return newRpos;
     }
 })();

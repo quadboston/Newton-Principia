@@ -33,12 +33,13 @@ sconf - "subapplication config", namespace for lemma,
 //they are storages of configuration: fconf, full config is intended for framework switches,
 //sconf - for lemma; just to ease name conflicts;
 
-sDomF, sDomN, - additional namespaces for lemma model; F stands for functions, N stands for data
-ssF, ssD, - the same for them; possibly redundant constructs;
-rg, - the same purpose as above, redundant namespaces of original overengeneering.
-rgtools - possibly relates for batton "lab" for some model options, choice of functions in lemma 5,
-          thickness of lines, capture model states;
-rg - stands for registry, often used for geometrical object: dots, lines, ...
+The names below are created in src/base/app-tree.js, which lists the others, too.
+F stands for functions, D and N for data.
+stdMod - functions and data of the diagram
+sDomF, sDomN - functions and elements of the page's HTML
+ssF, ssD - functions and data that all pages have
+rg - registry of the diagram's points, lines and other objects, see src/base/lemma/registry.js
+rgtools - tells if the lab's tools are on: the sliders for zoom and line thickness
 
 amode - keeps current model state: var { logic_phase, aspect, submodel, subessay } = amode;
 

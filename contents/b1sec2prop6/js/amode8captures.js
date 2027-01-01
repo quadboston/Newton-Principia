@@ -1,8 +1,7 @@
 (function () {
     var {
-        sconf, amode, stdMod, rg, }
+        amode, stdMod, rg, }
         = window.b$l.apptree({ ssFExportList: { amode2rgstate, }, });
-    foldPointsRemovedFromTp = false;
     return;
 
 
@@ -11,11 +10,7 @@
 
         ////shows shapes hidden for a non-Kepler orbit;
         ////model_upcreate() hides them again if still non-Kepler
-        stdMod.restoresStashedVisibility();
-
-        sconf.originalPoints.foldPoints.forEach((fp) => {
-            fp.rgX.undisplay = true;
-        });
+        stdMod.restoreHiddenShapes();
 
         //----------------------------------
         // //\\ common values

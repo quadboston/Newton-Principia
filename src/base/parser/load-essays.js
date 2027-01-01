@@ -11,7 +11,7 @@
 (function () {
     const {
         ns, sn, nsmethods, haz, eachprop,
-        fconf, sconf, ssD, sDomN, capture, rg,
+        fconf, sconf, sDomN, rg,
         topicColors_repo, topicColors_repo_camel2col, essays,
         stdMod, amode, userOptions
     } = window.b$l.apptree({
@@ -22,19 +22,22 @@
     return;
 
 
-    function loadsEssays(essaysAreReady_cb) {
-        const files = fconf.sappId2lemmaDef[fconf.sappId]['contents-list']
-            .filter(name => name.trim())
-            .map(name => ({
-                id: name,
-                link: `${fconf.pathToContentSite}/contents/${fconf.sappId}/${name}`,
-            }));
-        nsmethods.loadAjaxFiles(files, loadedFiles => {
-            parsesEssays(files.map(file => loadedFiles[file.id].text).join(''));
-            setsBackgroundImage();
-            setsTabMenus();
-            essaysAreReady_cb();
-        });
+    async function loadsEssays() {
+        const names = fconf.sappId2lemmaDef[fconf.sappId]['contents-list']
+            .filter(name => name.trim());
+        const texts = await Promise.all(names.map(loadText));
+        parsesEssays(texts.join(''));
+        setsBackgroundImage();
+        setsTabMenus();
+    }
+
+    async function loadText(name) {
+        const link = `${fconf.pathToContentSite}/contents/${fconf.sappId}/${name}`;
+        const response = await fetch(link);
+        if (!response.ok) {
+            throw new Error(`${link}: ${response.status}`);
+        }
+        return response.text();
     }
 
 
@@ -44,7 +47,6 @@
     function parsesEssays(text) {
         text.split('*::*').forEach(parsesSubessay);
         addsMissingEssays();
-        setsCapturedStates();
     }
 
     //subessayText is like:
@@ -111,18 +113,6 @@
             });
         });
     }
-
-    //Makes the diagram states captured for each mode available to
-    //in_subessay_launch____amode2lemma, which applies them.
-    function setsCapturedStates() {
-        const states = haz(capture, '__amode2rgstate');
-        if (states) {
-            ssD.__amode2rgstate = states;
-            delete capture.__amode2rgstate;
-        } else {
-            sn('__amode2rgstate', ssD, []);
-        }
-    }
     //==================================================
     // \\// parsing
     //==================================================
@@ -139,8 +129,6 @@
                 if ('mediaBgImage' in header) headersWithImage.push(header);
             });
             image = (headersWithImage[0] || sconf).mediaBgImage;
-            fconf.timeToShowOriginalDiagram_effective =
-                image ? fconf.timeToShowOriginalDiagram : 1;
         } else {
             rg.isModelRevealed = true;
         }
@@ -176,10 +164,6 @@
         });
         sDomN.logic_phaseMenuMembersCount = menus.logic_phase.list.length;
         sDomN.aspectionMenuMembersCount = menus.aspect.list.length;
-
-        //the diagram's points can be dragged in every version
-        fconf.dragPointDecoratorClasses =
-            menus.aspect.list.map(version => 'aspect--' + version.id);
     }
 
     //returns the menu's choice with this id, adding it if it's new

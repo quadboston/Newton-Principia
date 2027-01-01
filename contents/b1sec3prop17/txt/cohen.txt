@@ -10,7 +10,7 @@ Supposing that the centripetal ¦p,f¦force¦¦ is inversely proportional to the
 known, it is required to find the ¦orbit¦line¦¦ which a ¦P¦body¦¦ describes when going forth
 from a ¦P¦given place¦¦ with a given ¦PR¦velocity¦¦ along a ¦PR¦given straight line¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 470.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 470</div>
 
 
 
@@ -81,13 +81,10 @@ correctly determined, which a ¦P¦body¦¦ will describe under the action of su
 ¦p,f¦force¦¦, when it goes forth from a given place ¦P¦¦ with a given ¦PR¦velocity¦¦ along a
 straight line ¦PR¦¦ given in position. &nbsp;&nbsp; Q.E.F.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 470.</div>
-<hr>
-<p style="font-family: sans-serif;">
-* The first edition of <em>The Principia</em> cites 
-<a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookII/propII13.html">
-Euclid's <em>Elements</em>, Book II, Proposition 13</a>.
-</p>
+<div class="site-note">* The first edition of the <i>Principia</i> cites
+<a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookII/propII13.html">Euclid’s
+<i>Elements</i>, Book II, Proposition 13</a>.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 470</div>
 
 
 
@@ -106,7 +103,7 @@ to ¦DS¦¦ as the latus rectum is to the difference between the latus rectum an
 this corollary becomes ¦DS¦¦ + ¦DH¦¦ to ¦DH¦¦ as 4¦DS¦¦ to ¦L,LL¦L¦¦ and, by separation [or
 dividendo], becomes ¦DS¦¦ to ¦DH¦¦ as 4¦DS¦¦&nbsp;−&nbsp;¦L,LL¦L¦¦ to ¦L,LL¦L¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 471.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 471</div>
 
 
 
@@ -124,4 +121,4 @@ velocity of a body revolving in a circle at a distance ¦DS¦¦ (by prop. 16, co
 3), and then taking ¦DH¦¦ to ¦DS¦¦ as the ¦L,LL¦latus rectum¦¦ to the difference between
 the ¦L,LL¦latus rectum¦¦ and 4¦DS¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 471.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 471</div>

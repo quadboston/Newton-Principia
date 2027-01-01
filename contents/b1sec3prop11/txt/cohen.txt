@@ -10,7 +10,7 @@ Let a ¦body P¦body¦¦ revolve in an ¦orbit¦ellipse¦¦;
 it is required to find the law of the centripetal
 ¦force¦¦ tending toward a ¦S¦focus¦¦ of the ¦orbit¦ellipse¦¦.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 462.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 462</div>
 
 
 
@@ -162,7 +162,7 @@ and
  the ¦force¦centripetal force¦¦ is inversely as ¦L,LL¦L¦¦ × ¦SP¦¦², that is, inversely as the
 square of the distance ¦SP¦¦. &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 462.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 462</div>
 
 
 
@@ -200,7 +200,7 @@ be as
 that is, if point ¦S¦¦ is a focus of the ¦orbit¦ellipse¦¦,
 and therefore ¦EP¦PE¦¦ is given, this force will be inversely as ¦SP¦¦². &nbsp;&nbsp; Q.E.I.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 463.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 463</div>
 
 
 
@@ -216,4 +216,4 @@ concisely as in <a href="?conf=sappId=b1sec2prop10">prop. 10</a>, but because of
 its use in what follows, it will not be too troublesome to confirm each of
 these other cases by a separate demonstration.
 <br><br>
-<div book-reference-id="Bernard-Cohen-Anne-Whitman">Page 463.</div>
+<div book-reference-id="Bernard-Cohen-Anne-Whitman">page 463</div>

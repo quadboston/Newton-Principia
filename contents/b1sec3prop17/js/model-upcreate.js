@@ -1,7 +1,7 @@
 (function () {
     var {
         sn, nspaste, mcurve, mat,
-        fconf, ssF, amode, sconf, rg,
+        amode, sconf, rg,
     } = window.b$l.apptree({ stdModExportList: {
             model_upcreate,
         },
@@ -18,8 +18,6 @@
     /// is required; to skip define as ()=>{};
     ///****************************************************
     function model_upcreate() {
-        //console.log('model_upcreate');
-
         //================================================
         // //\\ op (brown orbit)
         //================================================
@@ -29,10 +27,8 @@
         const pointOnCurve = rg['approximated-curve'].t2xy; //returns [x, y], defined in makes-orbit.js
         const q         = rg.P.q; //PparQ (position of P,Q,R on conic), gets set to initial, then updated with sliders Pv and f
 
-        const rr0 = pointOnCurve(q); // rg.P.pos
         // rg.S.pos is [0,0] as defined in amode8captures.js
         const posCenterOfForces = rg.S.pos;
-        //nspaste( rg.P.pos, rr0 ); // rg.P.pos does not move
 
         // **api-input---plane-curve-derivatives
         var diff = mcurve.planeCurveDerivatives({
@@ -210,7 +206,6 @@
                 posCenterOfForces,
             });
             //assumes central force, i.e. constant specific angular momentum
-            //var Kepler_v_instant = op.Kepler_v * h0 / hPerSpeed;
 
             var intervalQ = ds_by_dt / ds_dq; //dfi
             q += intervalQ;

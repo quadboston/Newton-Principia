@@ -10,8 +10,8 @@
 
 
     function setupPageArrows() {
-        const pages = fconf.ix2lemmaDefAllowed;
-        const index = fconf.sappId2lemmaDef[fconf.sappId].allowedIx;
+        const pages = fconf.ix2lemmaDef;
+        const index = pages.findIndex(page => page.sappId === fconf.sappId);
         setupArrow(sDomN.leftButton$, pages[index - 1],
             `<img alt="back arrow" src="${fconf.engineImg}/back-arrow-link.svg">`);
         setupArrow(sDomN.rightButton$, pages[index + 1],

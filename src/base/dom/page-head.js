@@ -25,8 +25,8 @@
             .to(document.head);
     }
 
-    //the end of the address that opens a page in its first tab
-    function pageQuery(sappId) {
-        return `?conf=sappId=${sappId},logic_phaseId=claim,aspectId=${ns.DEFAULT_ASPECT_ID}`;
+    //the end of the address that opens a page, in its first tabs unless told otherwise
+    function pageQuery(sappId, logic_phaseId = 'claim', aspectId = ns.DEFAULT_ASPECT_ID) {
+        return `?conf=sappId=${sappId},logic_phaseId=${logic_phaseId},aspectId=${aspectId}`;
     }
 })();

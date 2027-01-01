@@ -51,9 +51,7 @@
         //      in expands-conf.js,
         //--------------------------------------
         sconf.default_tp_lightness = 30;
-        default_tp_stroke_width = Math.floor(6 * controlsScale),
-        defaultLineWidth        = Math.floor(1 * controlsScale),
-        handleRadius            = Math.floor(4 * controlsScale),
+        const handleRadius = Math.floor(4 * controlsScale);
         //overrides "global", lemma.conf.js::sconf
         sconf.pointDecoration.r = handleRadius;
 
@@ -62,12 +60,6 @@
         //this makes hanle's border nicely thin
         sconf.nonhover_width    = Math.max(1, Math.floor(1*controlsScale/1.6));
         sconf.hover_width       = Math.max(2, Math.floor(7*controlsScale/1.6));
-
-        //make effect apparently only for line-captions,
-        //not for point-captions bs
-        //misses: pnameLabelsvg).addClass( 'tp-_s tostroke' );
-        sconf.text_nonhover_width   = 0.2; //vital to fix too thick font
-        sconf.text_hover_width      = 1.5;
         // \\// principal tp-css pars
         // \\// does override engine defaults,
         // \\// decorational parameters
@@ -78,8 +70,7 @@
         // //\\  prepares sconf data holder
         //----------------------------------------------------
         //-----------------------------------
-        // //\\ topic group colors,
-        //      todm: possibly proliferation
+        // //\\ topic group colors
         //-----------------------------------
         const {
             given,
@@ -218,17 +209,7 @@
         ];
 
 
-        to_sconf = {
-            //----------------------------------
-            // //\\ scenario
-            //----------------------------------
-            hideProofSlider: true, // false,
-            hideProofSliderCompletely: false,
-            //----------------------------------
-            // \\// scenario
-            //----------------------------------
-
-
+        const to_sconf = {
             //----------------------------------
             // //\\ original lemma parameters
             //----------------------------------
@@ -237,12 +218,6 @@
                 //The bezier middle pivot is constrained in "model-upcreate.js" beginning of "model_upcreate" function.
                 [440, APP_MODEL_Y_RANGE],
                 [1060, 567]
-
-                /* very good for debug: simple curve
-                [0, 0],
-                [500, 1000],
-                [1000, 0]
-                */
             ],
 
 
@@ -291,7 +266,6 @@
             innerMediaHeight: pictureHeight + sconf.SLIDERS_LEGEND_HEIGHT,
             innerMediaWidth: pictureWidth,
 
-            //thickness           : 400,
             //----------------------------------
             // \\// model-view parameters
             //----------------------------------

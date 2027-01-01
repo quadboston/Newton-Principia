@@ -79,8 +79,6 @@
         nspaste(rg.D.pos, D);
         let K = mat.linearCombination(rg.C.pos,  DC, uTangential);
         nspaste(rg.K.pos, K);
-        //is this a numerical glitch in the Book?:
-        //nspaste(rg.K.pos, mat.linearCombination(rg.C.pos, 2.13, uTangential));
 
         //conjugate diameters and tangents
         stdMod.customizePoints(rg, op, uTangential);

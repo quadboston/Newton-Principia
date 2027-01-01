@@ -1,6 +1,6 @@
 (function () {
     var {
-        ns, mat, nspaste, sconf, fconf, ssF, ssD, sDomF, sData, amode, stdMod, toreg, rg,
+        ns, mat, nspaste, sconf, ssF, ssD, sDomF, sData, amode, stdMod, rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -20,8 +20,7 @@
         //-------------------------------------------------
         // //\\ dragger L for the rectilinear angle
         //-------------------------------------------------
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             orientation: 'axis-y',
             pname: 'L',
             acceptPos: (newPos) => {
@@ -49,7 +48,7 @@
         //-------------------------------------------------
         // //\\ dragger B
         //-------------------------------------------------
-        sDomF.params__2__rgX8dragwrap_gen_list({
+        sDomF.addPointDragger({
             //ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
             //apparently this is a vitual master parameter of B along x,
             //the parctical position of B obtains by rotation of line AL,
@@ -66,7 +65,7 @@
                 var new_unrotatedParameterX = ssD.getUnrotatedParameterX(
                     newPos[0], rg.B.unrotatedParameterX
                 );
-                var cfun = ssD.repoConf[ssD.repoConf.customFunction].fun;
+                var cfun = ssD.curveFun;
                 var cpos = cfun(new_unrotatedParameterX);
 
                 //patch: instead of fixing arc-Ab calculations properly,
@@ -78,15 +77,13 @@
                 }
 
                 ////implements team agreed feature of preventing point B
-                ////entering area above line AL for core essays
+                ////entering area above line AL in the proof
                 const angleBAM = mat.angleBetweenLines([
                   [rg.A.pos, cpos],
                   [rg.A.pos, rg.L.pos],
                 ]);
 
-                if (fconf.sappId === "b1sec1lemma6" &&
-                    //core essays:
-                    (!(amode.aspect === 'model') && amode.logic_phase === 'proof') &&
+                if (amode.logic_phase === 'proof' &&
                     (angleBAM < 0 || cpos[1] > -0.01)
                 ) {
                     adjust_new_unrotatedParameterX_asNeccesary();
@@ -112,7 +109,7 @@
                         ///calculates point when moving back point B will cross
                         ///line AL
                         for (var ix = 0; ix < 200; ix++) {
-                            cpar = new_unrotatedParameterX + ix * 0.005;
+                            const cpar = new_unrotatedParameterX + ix * 0.005;
                             var pos = cfun(cpar);
                             var lineY = pos[0] * kk;
                             if (lineY > pos[1]) {
@@ -132,11 +129,10 @@
         //-------------------------------------------------
         // //\\ dragger D
         //-------------------------------------------------
-        ssF.line2abs('AD');
+        ssF.measureLine('AD');
         const original_Dx = rg.D.pos[0];
         const half_AD = rg.AD.abs / 2; // D can move half the width of AD in either dir
-        sDomF.params__2__rgX8dragwrap_gen_list({
-            stdMod,
+        sDomF.addPointDragger({
             pname: 'D',
             acceptPos: (newPos) => {
                 newPos[1] = 0; // y pos doesn't change
@@ -159,10 +155,6 @@
         ).derivativeAtZero();
         orTan.angle = Math.atan(rg.originalGapTangent.tangent);
 
-        //sets angle as it is in original picture in lemma
-        toreg('curveRotationAngle')('angle', 0);
-        rg.curveRotationAngle.sin = Math.sin(rg.curveRotationAngle.angle);
-        rg.curveRotationAngle.cos = Math.cos(rg.curveRotationAngle.angle);
         stdMod.createModelFunctions();
 
         //-------------------------------------------------
@@ -208,15 +200,15 @@
         builds__NewtonTangentAtA_8_L();
 
         //: sets dragging point point B
-        var newPos = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.unrotatedParameterX);
+        var newPos = ssD.curveFun(rg.B.unrotatedParameterX);
         rg.B.pos[0] = newPos[0];
         rg.B.pos[1] = newPos[1];
 
         //: getting "main" angle ABD for data legend
-        ssF.line2abs('AB');
+        ssF.measureLine('AB');
         rg.AB.angleGrad = rg.AB.angle * 180 / Math.PI;
 
-        let C = ssD.repoConf[ssD.repoConf.customFunction].fun(rg.B.pos[0] * 0.7);
+        let C = ssD.curveFun(rg.B.pos[0] * 0.7);
         nspaste(rg.C.pos, C);
     }
 

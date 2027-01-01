@@ -1,8 +1,8 @@
 (function () {
     var {
-        sn, mat,
-        sconf, ssF, ssD, sDomF,
-        amode, stdMod, rg,
+        mat,
+        ssF, ssD, sDomF,
+        rg,
     } = window.b$l.apptree({
         stdModExportList: {
             init_model_parameters,
@@ -17,7 +17,7 @@
     ///****************************************************
     function init_model_parameters() {
         rg.B.dragPriority = 2; // highest value gets priority
-        sDomF.pname__2__rgX8dragwrap_gen_list('B', stdMod)
+        sDomF.addPointDragger({ pname: 'B' })
             .acceptPos = function (newPos) {
                 ///restricts point B
                 if (newPos[0] < 0.00001) {
@@ -56,7 +56,7 @@
             };
 
         rg.D.dragPriority = 1;
-        sDomF.pname__2__rgX8dragwrap_gen_list('D', stdMod)
+        sDomF.addPointDragger({ pname: 'D' })
             .acceptPos = function (newPos) {
                 ///restricts point D
                 if (newPos[0] < 0.00001) {
@@ -78,7 +78,7 @@
             };
 
         rg.b.dragPriority = 3;
-        sDomF.pname__2__rgX8dragwrap_gen_list('b', stdMod)
+        sDomF.addPointDragger({ pname: 'b' })
             .acceptPos = function (newPos) {
                 ///restricts point b
                 if (newPos[0] < 0.000001) {
@@ -142,10 +142,9 @@
         rg.M.pos = [Mx, My];
 
         //mostly for demo purposes
-        var line2abs = ssF.line2abs;
-        line2abs('AB');
-        line2abs('Ab');
-        line2abs('BD');
-        line2abs('bd');
+        ssF.measureLine('AB');
+        ssF.measureLine('Ab');
+        ssF.measureLine('BD');
+        ssF.measureLine('bd');
     }
 })();

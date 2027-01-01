@@ -8,7 +8,6 @@
     function lemmaConfig() {
         return {
             codesList: [
-                //todm: automate this list
                 { src: 'sconf-common.js' },
                 { src: 'sconf.js' },
                 { src: 'init-datareg.js' },
@@ -36,8 +35,6 @@
                 "txt/cohen.txt",
                 "txt/video.txt",
             ],
-            //optional additional reference html
-            referencesForAllLemmaEssays: '',
         };
     }
 })();
