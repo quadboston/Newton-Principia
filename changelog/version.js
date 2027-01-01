@@ -1,10 +1,10 @@
 (function () {
     var ns          = window.b$l        = window.b$l        || {};
     var fapp        = ns.fapp           = ns.fapp           || {};
-    fapp.version = '1.0'; //application version
+    fapp.version = '1.1'; //application version
 
     // //\\ updated automatically. Don't edit this string.
-    fapp.buildDateString = "2026-12-26"; //build date
+    fapp.buildDateString = "2027-01-01"; //build date
     // \\// updated automatically. Don't edit this string.
  })();
 
