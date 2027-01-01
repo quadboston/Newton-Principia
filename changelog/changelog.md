@@ -1,6 +1,6 @@
 # Change Log
 
-## Unreleased
+## 2027-01-01 (1.1)
 ### Added
 * Proposition 15
 	* new model of how periods depend on major axes, as in Kepler's third law

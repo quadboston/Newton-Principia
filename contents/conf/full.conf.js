@@ -75,8 +75,8 @@
             landingImage: 'landing-img.jpg',
             homePageCaption: 'Newton’s <span>Principia</span><br>' +
                                       'Interactive Models',
-            homePageSubCaption: 'The logic in Newton’s <span>Principia</span> can be hard to follow.<br>' +
-                                      'These models make it easier.<br>',
+            homePageSubCaption: 'The proofs in Newton’s <span>Principia</span> can be hard to follow.<br>' +
+                                      'These models help.<br>',
             homePageSubtitle: 'The models cover selected lemmas and propositions from Book 1.<br><br>' +
                                       'The site is a supplement to resources such as:<br>' +
                                       '* Joseph Gallant’s <span class="dd-label"><a href="https://www.worldscientific.com/worldscibooks/10.1142/13416#t=aboutBook">Newton’s Principia for the Modern Student</span></a><br>' +
