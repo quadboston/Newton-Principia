@@ -80,7 +80,7 @@
             minOuterAxis: 1.5,
             maxOuterAxis: 4.1,
             eccentricityAtStart: 0.6,
-            maxEccentricity: 0.75,
+            maxEccentricity: 0.998,
 
             timeAtStart: 2.3,
         });
