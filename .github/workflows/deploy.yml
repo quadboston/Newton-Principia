@@ -22,10 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run concatenate script
-        working-directory: deploy
-        run: |
-          chmod +x ./concatenate.sh
-          ./concatenate.sh
+        run: deploy/concatenate.sh
 
       # _site holds only what the site serves: the redirects to the book,
       # robots.txt and the sitemap for search engines, and the book's built
