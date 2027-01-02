@@ -19,13 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run concatenate script
-        working-directory: deploy
-        run: |
-          chmod +x ./concatenate.sh
-          ./concatenate.sh
+        run: deploy/concatenate.sh
 
       # _site holds only what the site serves: the redirects to the book,
       # robots.txt and the sitemap for search engines, and the book's built
@@ -40,7 +37,7 @@ jobs:
           echo "sciencehike.com" > _site/CNAME
 
       - name: Prepare Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -53,4 +50,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

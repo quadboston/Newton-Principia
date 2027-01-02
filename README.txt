@@ -45,17 +45,13 @@ Deployment.
     Pushing to the release branch deploys the site: the GitHub Action in
     .github/workflows/deploy.yml builds it and publishes it to GitHub Pages.
 
-    The build can also be run locally:
+    The build can also be run locally. It needs PHP, and makes
+    index.prod.html and the prod folder:
 
-        #assembles all JS and CSS files into two files to be run from
-        #index.prod.html, and creates index.prod.html
-        cd deploy
-        ./concatenate.sh
+        deploy/concatenate.sh
 
-    dependency: PHP
-
-    deploy/zipup.sh is not a deployer (see its header); it is an additional
-        tool to develop between commits to git
+    To back up the project between commits, deploy/zipup.sh makes a zip file
+    of it next to its folder.
 
 
 Jargon
