@@ -9,9 +9,8 @@
             ssF.createsLegendTable({
                 logic_phase,
                 rows: [[['time', 'Δt', deltaT]]],
-                isMonospace: true,
             });
-            //styled in subroots.css: its label is two characters, so it needs
+            //styled in legend.css: its label is two characters, so it needs
             //less room than other data tables' labels
             rg['main-legend'][logic_phase].tableDom.classList.add('dt-legend');
         });

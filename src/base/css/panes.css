@@ -1,0 +1,189 @@
+/*
+    The two panes of a page and the line between them: the essay's pane on the
+    left, and on the right the diagram's, with the help text and the lab's
+    buttons above the diagram. The code in src/base/page-layout sets most sizes.
+*/
+.bsl-approot {
+    position: relative;
+    overflow: hidden; /* needed for the place of the version number */
+}
+
+.bsl-text-widget {
+    position: relative;
+    float: left;
+    padding: 10px 0 10px 5px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: white;
+}
+
+.bsl-sim-superscene {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+
+/* the line between the panes */
+#bsl-resizable-handle {
+    display: flex;
+    align-items: center;
+    left: 0px;
+    top: 0;
+    margin: 0 4px;
+    position: absolute;
+    height: 100%;
+    background-color: #cccccc;
+}
+
+/* the dots in the middle of the line, the only part that can be dragged */
+#bsl-resizable-handle img {
+    cursor: col-resize;
+}
+
+
+/* contains the diagram, the book's picture, the slider and the legend */
+.bsl-simscene {
+    position: relative;
+    clear: both; /* below the help text and the lab's buttons */
+    left: var(--main_horizontal_divider_width_px);
+    top: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: var(--default-font);
+}
+
+.bsl--svgscene {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    box-shadow: 1px 1px 6px 1px rgba(0, 0, 0, 0.3);
+}
+
+/* the letters of the diagram, and the text of the graph */
+.bsl-simscene svg text {
+    font-size: 12px;
+    stroke-width: 0.1;
+    stroke: black;
+    fill: black;
+}
+
+/* the book's picture, behind the diagram */
+.bsl-bg-image {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    z-index: 9;
+}
+
+/* fades the picture out, see book-picture.js */
+.bsl-bg-image.in-study {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.bsl-legend-root {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+
+/* the row above the diagram */
+.top-media-controls {
+    position: relative;
+}
+
+.help-box {
+    float: left;
+    margin-top: 8px;
+    font-size: 12px;
+    padding: 0 16px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+}
+
+.help-box img {
+    margin-right: 8px;
+}
+
+.model-help {
+    cursor: pointer;
+}
+
+
+/* the lab, see lab-buttons.js */
+.studylab-button,
+.capture-button,
+.change-tools-button {
+    float: right;
+    margin-top: 8px;
+    margin-right: 5px;
+    font-size: 12px;
+    padding: 0 16px;
+    border-radius: var(--border-radius);
+    border: 1px solid grey;
+    align-items: center;
+    cursor: pointer;
+}
+
+.studylab-button:hover,
+.capture-button:hover,
+.change-tools-button:hover {
+    border: 1px solid black;
+    color: black;
+}
+
+/* these two show while the lab is open */
+.capture-button,
+.change-tools-button {
+    display: none;
+}
+
+.bsl-approot.studylab .capture-button,
+.bsl-approot.studylab .change-tools-button {
+    display: flex;
+}
+
+/* the sliders for zoom and line thickness show while the lab's tools are on */
+.tp-thickness,
+.tp-media_scale {
+    display: none;
+}
+
+.rgtools .tp-thickness,
+.rgtools .tp-media_scale {
+    display: block;
+}
+
+
+/* on phones and small tablets, the diagram's pane is below the essay's; the
+   width is fconf's MOBILE_MEDIA_QUERY_WIDTH_THRESHOLD */
+@media screen and (max-width: 790px) {
+    .bsl-text-widget {
+        width: 94%;
+        margin-right: 3%;
+        margin-left: 2%;
+        margin-bottom: 20px;
+    }
+    .bsl-sim-superscene {
+        width: 94%;
+        margin-left: 3%;
+        margin-right: 3%;
+    }
+    #bsl-resizable-handle {
+        display: none;
+    }
+    .bsl-simscene {
+        width: 100%;
+        left: 0px;
+    }
+    .bsl--svgscene,
+    .bsl-legend-root {
+        position: relative;
+        width: 100%;
+    }
+}

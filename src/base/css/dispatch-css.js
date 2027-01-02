@@ -1,97 +1,54 @@
+// The styles that depend on the site's settings or on the number of tabs.
 (function () {
-    var {
-        ns, sn, cssp, engCssMs,
-        sconf, fconf, sDomN
+    const {
+        ns, sconf, fconf, sDomN,
     } = window.b$l.apptree({
+        sDomFExportList: { addDynamicCss },
     });
-    const root = document.documentElement;
-    engCssMs.dispatches_css = dispatch_css; //called from app-main.js to init variable css
-    engCssMs['menu-on-left'] = createsMenuCss;
     return;
 
 
-    function dispatch_css() {
-        //ensures css vars are correct
-        root.style.setProperty('--main_horizontal_divider_width_px', sconf.main_horizontal_divider_width_px + "px");
-        root.style.setProperty('--doDisplayPageTopNavigatMenu', fconf.doDisplayPageTopNavigatMenu ? 'flex' : 'none');
-        root.style.setProperty('--LEFT_SIDE_MENU_WIDTH', fconf.LEFT_SIDE_MENU_WIDTH + "px");
-        root.style.setProperty('--LEFT_SIDE_MENU_OFFSET_X', fconf.LEFT_SIDE_MENU_OFFSET_X + "px");
+    // Runs once, after the essays are loaded, since they determine the tabs.
+    function addDynamicCss() {
+        const tabWidths = {
+            logic_phase: tabWidth(sDomN.logic_phaseMenuMembersCount),
+            aspect: tabWidth(sDomN.aspectionMenuMembersCount),
+        };
+        setCssVariables({
+            '--main_horizontal_divider_width_px': sconf.main_horizontal_divider_width_px + 'px',
+            '--doDisplayPageTopNavigatMenu': fconf.doDisplayPageTopNavigatMenu ? 'flex' : 'none',
+            '--LEFT_SIDE_MENU_WIDTH': fconf.LEFT_SIDE_MENU_WIDTH + 'px',
+            '--LEFT_SIDE_MENU_OFFSET_X': fconf.LEFT_SIDE_MENU_OFFSET_X + 'px',
+            '--logic_phaseChildWidth': tabWidths.logic_phase,
+            '--aspectionChildWidth': tabWidths.aspect,
+            '--leftTopLeafLength':
+                sDomN.aspectionMenuMembersCount * fconf.LEFT_SIDE_MENU_ITEM_LENGTH,
+        });
+        ns.globalCss.add(
+            tabPlacesCss('logic_phase', sDomN.logic_phaseMenuMembersCount, tabWidths.logic_phase) +
+            tabPlacesCss('aspect', sDomN.aspectionMenuMembersCount, tabWidths.aspect),
+            'lemma-style');
+    }
 
-        //data-entry: put module names here in order
-        `
-            menu-on-left
-        `
-        .split(/\r\n|\n/g)
-        .forEach(function (modname) {
-            modname = modname.replace(/\s+/g, '');
-            if (modname) {
-                ////this list is prone to manual-errors, commas, etc
-                ////this is why this debug-style-coding
-                var cssGenerator = engCssMs[modname];
-                var cssTxt = cssGenerator(cssp, fconf);
-                //update( moreText, htmlkey )
-                ns.globalCss.add( //addText(
-                    decorateText(cssTxt, modname),
-                    'lemma-style'
-                );
-            }
+    function setCssVariables(variables) {
+        Object.entries(variables).forEach(([name, value]) => {
+            document.documentElement.style.setProperty(name, value);
         });
     }
 
-    function decorateText(text, modname) {
-        return ` 
-    /******************************************
-       //\\\\ css lemma module = ${modname}
-    ******************************************/
-    ${text}        
-    /******************************************
-       \\\\// css lemma module = ${modname}
-    ******************************************/
-    `;
+    // in percent of the group's width
+    function tabWidth(tabsCount) {
+        return Math.round(100 / tabsCount);
     }
 
-    /* text area horizontal and vertical tab buttons */
-    function createsMenuCss(cssp, fconf) {
-        var logic_phaseChildWidth = (100 / sDomN.logic_phaseMenuMembersCount).toFixed();
-        var aspectionChildWidth = (100 / sDomN.aspectionMenuMembersCount).toFixed();
-        var leftTopLeafLength =
-            (sDomN.aspectionMenuMembersCount * fconf.LEFT_SIDE_MENU_ITEM_LENGTH).toFixed();
-
-        root.style.setProperty('--logic_phaseChildWidth', logic_phaseChildWidth);
-        root.style.setProperty('--aspectionChildWidth', aspectionChildWidth);
-        root.style.setProperty('--leftTopLeafLength', leftTopLeafLength);
-
-        //===========================
-        // //\\ shuttle
-        //===========================
-        // //\\ setting up shuttle CSS for all possible menu leaf choices
-        var ret;
-        for (var ix = 0; ix < sDomN.logic_phaseMenuMembersCount; ix++) {
-            ret += `
-                .menu-teaf.logic_phase .decorated.litem-${ix},
-                .menu-teaf.logic_phase .litem-${ix},
-                .menu-teaf.logic_phase .shuttle-${ix} {
-                    left       :${logic_phaseChildWidth*ix}%;
-                }
-                .menu-teaf.logic_phase .shuttle-${ix} {
-                    transition :top 0.3s ease-in-out, left 0.5s ease-in-out;
-                }
-            `;
-        }
-
-        for (var ix = 0; ix < sDomN.aspectionMenuMembersCount; ix++) {
-            ret += `
-                .menu-teaf.aspect .decorated.litem-${ix},
-                .menu-teaf.aspect .litem-${ix},
-                .menu-teaf.aspect .shuttle-${ix} {
-                    left       :${aspectionChildWidth*ix}%;
-                }
-                .menu-teaf.aspect .shuttle-${ix} {
-                    transition :top 0.3s ease-in-out, left 0.5s ease-in-out;
-                }
-            `;
-        }
-
-        return ret;
+    // The places of a group's tabs, and of the highlight (.shuttle), which
+    // slides to the selected tab. tabs.js sets the classes that end in a number.
+    function tabPlacesCss(groupId, tabsCount, width) {
+        return Array.from({ length: tabsCount }, (_, index) => `
+            .menu-teaf.${groupId} .litem-${index},
+            .menu-teaf.${groupId} .shuttle-${index} {
+                left: ${width * index}%;
+            }`
+        ).join('');
     }
 })();

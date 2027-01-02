@@ -24,7 +24,7 @@
 
         Object.assign(sconf, {
             //the image's 5px and the margins, 2*8px: see
-            //#bsl-resizable-handle in subroots.css
+            //#bsl-resizable-handle in panes.css
             main_horizontal_divider_width_px: 21,
 
             mediaOffset: [0, 0], //in respect to simscene

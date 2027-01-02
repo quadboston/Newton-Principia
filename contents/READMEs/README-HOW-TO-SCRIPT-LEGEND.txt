@@ -8,10 +8,9 @@ They are created and updated by src/base/lemma/media-model/legend-tables.js
 * which have their own unique table constructors:
 * L2, L3, P1, P2
 
-Table styles are defined in src/base/css/subroots.css with the .main-legend classname.
+Table styles are defined in src/base/css/legend.css with the .main-legend classname.
 * Note these styles apply to all tables except L2 and L3
 - Use .tp-spacer to add a double line between rows (see L7 for example)
-- Use .merge-cells to merge two cells in a row into one (see P17 for example)
 
 The colours of the data itself is defined in each page's sconf.js file as they are used
 to link text, model elements, and the data. 
@@ -70,6 +69,5 @@ Options of ssF.createsLegendTable:
 - isVisible: a function; the table hides while it returns false (see the glossary's parabola)
 - isRowVisible: a function of the row's index, which starts at 0; the row hides while it
   returns false (see the corollaries of L7)
-- isMonospace: true shows the values in a monospace font
 
 

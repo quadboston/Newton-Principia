@@ -1,0 +1,182 @@
+/*
+    What only Lemmas 2, 3 and 4 have: the slider for the number of bases, the
+    list of areas with its checkboxes, and the shapes of their diagrams.
+*/
+
+/* the slider, its number and its label; panes.js creates them */
+.slider-group {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    z-index: 100;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 0px;
+    cursor: pointer;
+    background: var(--color-main);
+    border-radius: 1.3px;
+    margin: 0 auto;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+#mySlider {
+    z-index: 1;
+    margin-bottom: 8px;
+}
+
+/* the rail and the handle; Firefox has its own names for them, and leaves the
+   handle's border out of its size */
+input[type=range]::-webkit-slider-runnable-track {
+    width: 40%;
+    height: 2px;
+    cursor: pointer;
+    background: var(--color-main);
+    border-radius: 1.3px;
+    margin: 0 auto;
+}
+
+input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 2px;
+    cursor: pointer;
+    background: var(--color-main);
+    border-radius: 1.3px;
+    margin: 0 auto;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    border: 2px solid var(--color-main);
+    height: 12px;
+    width: 12px;
+    border-radius: 40px;
+    background: var(--color-white);
+    cursor: pointer;
+    margin-top: -5px;
+}
+
+input[type=range]::-moz-range-thumb {
+    border: 2px solid var(--color-main);
+    height: 8px;
+    width: 8px;
+    border-radius: 40px;
+    background: var(--color-white);
+    cursor: pointer;
+}
+
+.slider-label {
+    display: inline-block;
+}
+
+/* the number beside the slider, and those in the list of areas */
+.number {
+    text-align: right;
+    font-family: var(--data-numerical-font);
+    font-size: 16px;
+    min-width: 48px;
+    width: 100%;
+    max-width: 64px;
+    margin-right: 8px;
+}
+
+
+/* the list of areas, see areas-legend.js */
+#areadesk {
+    display: inline-block;
+    margin-top: 10px;
+    width: 230px;
+    z-index: 1000;
+}
+
+.desc__header {
+    margin-bottom: 12px;
+}
+
+.desc__header-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.areas__checkboxes-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    height: 1.25rem;
+}
+
+.areas__checkboxes-row .number {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.areas__checkboxes-row span {
+    height: 100%;
+    padding: 0.25rem;
+}
+
+/* The checkboxes are drawn with the label's ::before, the box, and ::after, the
+   check mark. The input itself is hidden; a click on the label changes it. */
+.checkbox-wrap input[type="checkbox"] {
+    display: none;
+}
+
+.checkbox-wrap label {
+    position: relative;
+    opacity: 0.7 !important; /* wins over the opacity of the label's topic */
+}
+
+.checkbox-wrap label::before {
+    content: "";
+    display: inline-block;
+    height: 14px;
+    width: 14px;
+    border: 2px solid var(--color-light-grey);
+    border-radius: 2px;
+    background-color: var(--color-pale-blue);
+    cursor: pointer;
+}
+
+.checkbox-wrap input[type="checkbox"]:checked + label::before {
+    background-color: var(--color-main);
+    border-color: var(--color-main);
+}
+
+.checkbox-wrap input[type="checkbox"]:focus + label::before {
+    outline: #3b99fc auto 5px;
+}
+
+/* two borders of a small box, turned by 45 degrees */
+.checkbox-wrap input[type="checkbox"]:checked + label::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0px;
+    height: 4px;
+    width: 8px;
+    border-left: 2px solid var(--color-white);
+    border-bottom: 2px solid var(--color-white);
+    transform: rotate(-45deg);
+}
+
+
+/* the shapes of the diagrams */
+.rect {
+    stroke-width: 1;
+}
+
+.figure {
+    stroke: var(--color-main);
+    fill: var(--color-main);
+    color: var(--color-main);
+}
+
+.outline-cls {
+    fill: transparent;
+    stroke-width: 1.5;
+}

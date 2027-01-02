@@ -24,7 +24,7 @@
             .attr('id', cssp +'-resizable-handle')
             .to(sDomN.diagramPane$)
             ();
-        //only this image can be dragged; its cursor is set in subroots.css
+        //only this image can be dragged; its cursor is set in panes.css
         const handle = $$
             .create('img')
             .attr('src', fconf.engineImg + '/vertical.png')
