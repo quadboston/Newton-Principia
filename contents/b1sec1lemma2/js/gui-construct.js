@@ -134,7 +134,8 @@
             const pdom = pt.dom;
             pdom.style.fill = 'rgba(255,255,255,1)'; //makes the point hollow
             //the handles between the ends of the curve aren't in Newton's diagram
-            const isHandle = pt.type === "ctrl" && pt.index > 0 && pt.index < 3;
+            const isHandle = pt.type === "ctrl" && pt.index > 0 &&
+                pt.index < dr.ctrlPts.untransformed.length - 1;
             const ptColor = isHandle ?
                 topicColors_repo.infoColor :
                 topicColors_repo.figureColor;

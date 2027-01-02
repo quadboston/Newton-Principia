@@ -62,10 +62,8 @@
 
     function calculates_microPoints(dr) {
         //Calculate and store point data (line segments) that approximate the
-        //curve for the input datareg.  This code ensures the output is always
-        //a function (in a math sense one y value per x value).  The splines
-        //used to calculate the curve often yield a relation (more than one y
-        //per x) which this "cleans up".
+        //curve for the input datareg.  The output is always a function (in a
+        //math sense one y value per x value).
 
 
         const ptsUntransformed = dr.ctrlPts.untransformed;
@@ -86,11 +84,6 @@
 
 
         //Calculate line segments for each section and join them together.
-        //This is done section by section to ensure the correct section is
-        //always used.  Curve sections often extend horizontally beyond the
-        //handles used to create them.  Therefore if points for the entire
-        //curve were used, rather than sections, it would often be ambiguous
-        //which part should be used.
         const mp = dr.curveMicroPts.points;
         const sectionIndices = dr.curveMicroPts.sectionIndices;
         mp.length = 0;
@@ -178,102 +171,98 @@
     function curveSectionsForInterpolation(sorted) {
         //Approximate each section of the curve (between and including each
         //pair of handle positions) with points (line segments) that will be
-        //used later for interpolation.  Note this is for the exact curve and
-        //there can be many y values for each x value.
+        //used later for interpolation.
+        //
+        //The sections are cubic curves that meet smoothly at the handles.
+        //If each handle is lower than the one before, then the curve never
+        //rises, and the same the other way round.  So the curve is monotonic
+        //exactly when the handles are.
 
-        //Number of line segments to approximate curve
+        //Number of line segments to approximate each section
         const steps = 50;
 
+        const lengths = sorted.slice(1).map((p, i) =>
+            Math.hypot(p.x - sorted[i].x, p.y - sorted[i].y));
+        const slopesX = slopesAtHandles(sorted.map(p => p.x), lengths);
+        const slopesY = slopesAtHandles(sorted.map(p => p.y), lengths);
 
-        //First and last handle points
-        const ptFirst = sorted[0];
-        const ptLast = sorted[sorted.length - 1];
+        //A hollow curve would become nearly level at its right end.  In Lemma 4
+        //this leaves so little height there that one rectangle takes up most of
+        //the base.  So such a curve ends in the direction of a straight line.
+        const last = lengths.length;
+        const straightX = (sorted[last].x - sorted[last - 1].x) / lengths[last - 1];
+        const straightY = (sorted[last].y - sorted[last - 1].y) / lengths[last - 1];
+        if (Math.abs(slopesY[last]) < Math.abs(straightY)) {
+            slopesX[last] = straightX;
+            slopesY[last] = straightY;
+        }
 
-        const figureWidth = ptLast.x - ptFirst.x;
-        const figureHeight = ptLast.y - ptFirst.y;
-
-
-        //4 points are required to calculate each section (two points for the
-        //handles and a point that extends on either side).  To make the curve
-        //appear smooth and minimize undesired curves and bends, the following
-        //extended points have been chosen.
-        const extendedPoints = [
-            { x: ptFirst.x - figureWidth * 0.05,
-             y: ptFirst.y },
-            ...sorted,
-            { x: ptLast.x,
-             y: ptLast.y + figureHeight * 0.05 }
-        ];
-
-
-        const output = [];
-
-        const countSections = extendedPoints.length - 3;
-        for (let i = 0; i < countSections; i++) {
+        return lengths.map((length, i) => {
+            const pL = sorted[i];
+            const pR = sorted[i + 1];
             const section = [];
-
-            //Default points.
-            const p0 = { ...extendedPoints[i] };
-            const p1 = { ...extendedPoints[i + 1] };
-            const p2 = { ...extendedPoints[i + 2] };
-            const p3 = { ...extendedPoints[i + 3] };
-
-            //Adjust extended points as needed
-            if (i === 0) {
-                //First section
-                adjustExtendedPointIfNeeded(p3, p2);
-            } else if (i === (countSections - 1)) {
-                //Last section
-                adjustExtendedPointIfNeeded(p0, p1);
+            for (let step = 0; step <= steps; step++) {
+                const t = step / steps;
+                const x = cubicHermite(t, pL.x, pR.x,
+                    slopesX[i] * length, slopesX[i + 1] * length);
+                const y = cubicHermite(t, pL.y, pR.y,
+                    slopesY[i] * length, slopesY[i + 1] * length);
+                section.push({ x, y });
             }
-
-            //Calculate points
-            for (let t = 0; t <= steps; t++) {
-                const u = t / steps;
-                const x = catmullRom(u, p0.x, p1.x, p2.x, p3.x);
-                const y = catmullRom(u, p0.y, p1.y, p2.y, p3.y);
-                section.push({ x, y })
-            }
-
-            output.push(section);
-        }
-
-        return output;
-
-
-        function adjustExtendedPointIfNeeded(pAdjust, pOther) {
-            //If pAdjust is far from pOther move it closer.  This makes the
-            //first and last sections of the curve become more curved when a
-            //handle is close to the side of the figure.
-
-            //-Higher distance means more bent
-            //-Lower distance means more curved
-            //-Very low distance means very straight
-            const distMax = Math.hypot(figureWidth, figureHeight) * 0.3;
-
-            const delta = { x: pAdjust.x - pOther.x, y: pAdjust.y - pOther.y };
-            const dist = Math.hypot(delta.x, delta.y);
-
-            if (dist > 0 && dist > distMax) {
-                //Normalize then adjust
-                const n = { x: delta.x / dist, y: delta.y / dist };
-                pAdjust.x = pOther.x + n.x * distMax;
-                pAdjust.y = pOther.y + n.y * distMax;
-            }
-        }
+            return section;
+        });
     }
 
 
-    function catmullRom(t, p0, p1, p2, p3) {
-        //Catmull-Rom spline interpolation for smooth curves
+    function slopesAtHandles(values, lengths) {
+        //How fast x or y (the input values) changes as the curve passes each
+        //handle, per unit of length.  The input lengths are the distances
+        //between the handles.
+
+        //Slopes of the straight lines between the handles
+        const straight = lengths.map((length, i) =>
+            (values[i + 1] - values[i]) / length);
+        const last = values.length - 1;
+
+        //Between the ends, the slope of a parabola through the handle and its
+        //two neighbors.  The closer neighbor counts more.
+        const slopes = values.map((_, i) => {
+            if (i === 0 || i === last)
+                return 0;
+            const lengthL = lengths[i - 1];
+            const lengthR = lengths[i];
+            return (straight[i - 1] * lengthR + straight[i] * lengthL) /
+                (lengthL + lengthR);
+        });
+        //At the ends, the slope that makes the section a parabola
+        slopes[0] = 2 * straight[0] - slopes[1];
+        slopes[last] = 2 * straight[last - 1] - slopes[last - 1];
+
+        //A cubic curve between two handles can't turn back if its slopes there
+        //have the sign of the straight line's slope, and are at most three
+        //times as steep (Fritsch and Carlson).
+        return slopes.map((slope, i) => {
+            const nearby = straight.slice(Math.max(i - 1, 0), i + 1);
+            if (nearby.every(s => s > 0))
+                return Math.min(Math.max(slope, 0), 3 * Math.min(...nearby));
+            if (nearby.every(s => s < 0))
+                return Math.max(Math.min(slope, 0), 3 * Math.max(...nearby));
+            //The curve turns at this handle
+            return 0;
+        });
+    }
+
+
+    function cubicHermite(t, start, end, slopeStart, slopeEnd) {
+        //Goes from start to end as t goes from 0 to 1, with these slopes there
         const t2 = t * t;
         const t3 = t2 * t;
 
-        return 0.5 * (
-            (2 * p1) +
-            (-p0 + p2) * t +
-            (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
-            (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+        return (
+            (2 * t3 - 3 * t2 + 1) * start +
+            (t3 - 2 * t2 + t) * slopeStart +
+            (3 * t2 - 2 * t3) * end +
+            (t3 - t2) * slopeEnd
         );
     }
 
