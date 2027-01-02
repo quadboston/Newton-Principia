@@ -24,10 +24,6 @@
     left : -130%;
 }
 
-.non-displayed {
-    display : none;
-}
-
 /* use this to hide elements without affecting page layout */
 .non-visible {
     opacity : 0;
@@ -53,14 +49,9 @@
 
 header {
     position:relative;
-    grid-area: header;
-    padding: 0 0;
-    margin-top: 5vh !important;
-    margin-bottom: 4vh !important;
-}
-
-header.default {
     min-height: 450px;
+    margin-top: 5vh;
+    margin-bottom: 4vh;
 }
 
 
@@ -69,9 +60,7 @@ header.default {
 ======================================================*/
 
 .landing-text {
-    padding-top: 0px;
     position: relative;
-    width: 100%;
 }
 
 
@@ -83,12 +72,10 @@ header.default {
     font-family: var(--homepage-font);
     font-weight: 300;
     font-size: 6vw;
-    color: var(--color-white);
     letter-spacing: 1.32px;
     line-height: 9vw;
     margin-bottom: 16px;
     margin-left: 150px;
-    grid-area: title;
 }
 
 .landing-title span {
@@ -109,7 +96,6 @@ header.default {
     letter-spacing: 1.32px;
     line-height: 36px;
     padding-bottom: 3vh;
-    grid-area: title;
 }
 
 .landing-subtitle span {
@@ -122,16 +108,10 @@ header.default {
     color: var(--color-white);
     letter-spacing: 1.32px;
     line-height: 28px;
-    grid-area: title;
 }
 
 .sub-title span {
     font-style: italic;
-}
-
-.sub-title a {
-    color: var(--color-white);
-    text-decoration: underline;
 }
 
 
@@ -142,11 +122,9 @@ header.default {
 .newton-img {
     position: absolute;
     top: 0px;
-    right: auto;
     left: 30px;
     height: 156px;
     z-index: -1;
-    right: 96px;
 }
 
 
@@ -157,8 +135,6 @@ good: transform : scale(1.1, 1.0);
 
 .landing-table-of-contents {
     position: relative;
-    grid-area: lemmas;
-    padding: 0;
     padding-top: 80px;
 }
 
@@ -186,9 +162,6 @@ good: transform : scale(1.1, 1.0);
 
 .landing-table-of-contents .content-book-title {
     font-size: 19px;
-}
-
-.landing-table-of-contents .content-book-title {
     padding-top: 15px;
     padding-bottom: 10px;
 }
@@ -211,9 +184,6 @@ good: transform : scale(1.1, 1.0);
     background-color : #506677;
     border : 1px solid #cccccc;
 }
-.landing-table-of-contents ul a {
-    padding-bottom : 0px;
-}
 
 
 /*======================================================
@@ -223,8 +193,6 @@ good: transform : scale(1.1, 1.0);
 .how-to {
     padding: 5vh 0;
     background: #E9E2DA;
-    grid-area: howTo;
-    font-family: var(--default-font);
 }
 
 .how-to h2 {
@@ -284,14 +252,11 @@ good: transform : scale(1.1, 1.0);
 
 .hp-text-section {
     color: var(--color-white);
-    font-family: var(--default-font);
     margin-top: 128px;
 }
 
 .about__author {
-    width: 100%;
     margin-top:20px;
-    color: var(--color-white);
 }
 
 .hp-text-section-body {
@@ -334,7 +299,6 @@ good: transform : scale(1.1, 1.0);
 ======================================================*/
 .options {
     color: var(--color-white);
-    font-family: var(--default-font);
     margin-top: 128px;
 }
 
@@ -348,13 +312,10 @@ good: transform : scale(1.1, 1.0);
 
 .feedback {
     font-size: 20px;
-    width: 100%;
     margin-top:20px;
-    color: var(--color-white);
 }
 
 .feedback-label {
-    font-family: var(--default-font);
     color: rgba(255, 255, 255, 0.6);
 }
 

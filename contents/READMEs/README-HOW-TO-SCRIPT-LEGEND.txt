@@ -69,6 +69,5 @@ Options of ssF.createsLegendTable:
 - isVisible: a function; the table hides while it returns false (see the glossary's parabola)
 - isRowVisible: a function of the row's index, which starts at 0; the row hides while it
   returns false (see the corollaries of L7)
-- isMonospace: true shows the values in a monospace font
 
 

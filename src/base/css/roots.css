@@ -12,7 +12,6 @@
     --border-radius: 20px;
     --border-color: #AFAFAF;
     --FOCUS_COLOR : #888888;
-    --FOCUS_OFF_COLOR : #888888;
     --SHUTTLE_COLOR : rgba(150, 175, 200);
     --SHUTTLE_COLOR_FAINT : rgba(150, 175, 200, 0.4);
     --SHUTTLE_BG_COLOR : rgba(245, 245, 255);
@@ -39,14 +38,11 @@
 }
 
 html, body {
-    border      : none;
     font-size   : 15px; /*this defines what 1rem is */
     background-color : var(--color-light);
     width       : 100%;
     height      : 100vh;
     overflow    : hidden;
-    padding     : 0;
-    margin      : 0;
 }
 
 body {
@@ -95,8 +91,6 @@ table {
 
 .math-table td {
   line-height: 1.2;				/* Match surrounding line spacing */
-  vertical-align: baseline;	/* Align rows consistently */
-  padding: 0;						/* Avoid added vertical space */
   text-align: left;					/* Default; override per cell if needed */
 }
 
@@ -133,9 +127,6 @@ b {
 
 .bsl-approot {
     position    : relative;
-    width       : 100%;
-    margin      : 0;
-    padding     : 0;
     overflow    : hidden; /* weird but req'd to keep version # in correct place */
  }
 
@@ -143,9 +134,6 @@ b {
     position    : relative;
     display     : inline-block;
     box-sizing  : border-box;
-    padding     : 0;
-    margin      : 0;
-    overflow    : visible;
 }
 
 .bsl-text-widget {
@@ -154,7 +142,6 @@ b {
     padding         : 10px;
     padding-left    : 5px;
     padding-right   : 0px;
-    margin          : 0;
     overflow-y      : auto;
     overflow-x      : hidden; /*patch for css-opacity-transition*/
     background-color: white;
@@ -165,9 +152,6 @@ b {
     position    : relative;
     clear       : both; /* clears against media-top-controls */
     left        : var(--main_horizontal_divider_width_px);
-    overflow    : visible;
-    padding     : 0;
-    margin      : 0;
     box-sizing  : border-box;
     text-align  : center;
     font-family : var(--default-font);
@@ -181,6 +165,7 @@ b {
     position    : absolute;
     left        : 0;
     top         : 0;
+    z-index     : 10;
     box-sizing  : border-box;
     box-shadow  : 1px 1px 6px 1px rgba(0, 0, 0, 0.3);
 }
@@ -188,22 +173,6 @@ b {
 .bsl-legend-root {
     position     : absolute; /* must be absolute for divider dragger to work */
     box-sizing   : border-box;
-    text-align   : center;
-}
-
-
-/*================================*/
-/* //|| media pane                */
-/*================================*/
-
-.bsl-simscene {
-    text-align  : center;
-    font-family : var(--default-font);
-}
-
-.bsl--svgscene {
-    opacity     : 1;
-    z-index     : 10;
 }
 
 
@@ -228,7 +197,6 @@ b {
         width       : 94%;
         margin-left : 3%;
         margin-right: 3%;
-        float       : none;
     }
     .bsl-simscene {
         /* no "width and left" for d8d divider in mobile */

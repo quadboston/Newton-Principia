@@ -1,8 +1,3 @@
-/* the same as bsl-media */
-#illus {
-    width: 100%;
-}
-
 /* sub data-legend html-element,
     display:inline-block; is vital for position,
 */
@@ -18,15 +13,11 @@
 /*---------------------*/
 .desc__header {
     margin-bottom: 12px;
-    text-align:center;
-    align-items: center;
 }
 
 .desc__header-title {
-    font-family: var(--default-font);
     font-size: 16px;
     font-weight: bold;
-    margin: 0px;
 }
 
 .areas__checkboxes-row {

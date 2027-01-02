@@ -1,13 +1,11 @@
 /* fixes for bully css-reset-tool */
 sub {
     vertical-align: sub;
-    font-size: smaller;
 }
 
 /* fixes for bully css-reset-tool */
 sup {
     vertical-align: super;
-    font-size: smaller;
 }
 
 /******************************************/
@@ -43,11 +41,7 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 .bsl--svgscene text {
     -webkit-touch-callout: none; /* iOS Safari */
     -webkit-user-select: none; /* Safari */
-        -khtml-user-select: none; /* Konqueror HTML */
-        -moz-user-select: none; /* Firefox */
-        -ms-user-select: none; /* Internet Explorer/Edge */
-            user-select: none; /* Non-prefixed version, currently
-                                    supported by Chrome and Opera */
+    user-select: none;
 }
 
 /*================================*/
@@ -92,7 +86,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 /*====================================*/
 
 .main-legend { /* data table */
-    table-layout : auto;
     box-sizing   : border-box;
     margin-left  : auto; /* table is centered within .bsl-legend-root */
     margin-right : auto;
@@ -103,7 +96,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 }
 
 .main-legend td {
-    text-align: center;
     font-size: 14px;
     padding: 2px 0.5rem 2px 2rem !important;
     text-align: right;
@@ -115,10 +107,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
         without affect TP_OPACITY values used in the models,
         however, it prevents dynamic opacity change on hover */
     opacity: 1 !important;
-}
-
-.main-legend td.monospace {
-    font-family : var(--data-numerical-font);
 }
 
 .main-legend td.value {
@@ -201,13 +189,9 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
     position: relative;
     z-index: 1100;
     display: block;
-    text-align: center;
     font-size: 14px;
-    line-height: 14px;
     margin-top: 8px;
-    color: var(--color-medium-grey);
     cursor: pointer;
-    user-select: none;
 }
 .show-graph input {
     vertical-align: middle;
@@ -257,7 +241,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 
 @media (max-width: 600px) {
     .main-legend {
-        position:static;
         width:100%;
     }
 }
@@ -272,7 +255,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 
 .model-help {
     cursor: pointer;
-    opacity:1;
 }
 
 /* //==================================
@@ -303,9 +285,7 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 ///todm: should be in sapp module, not "full app" module, */
         .bsl-simscene svg text {
             font-size       : 12px;
-            font-style      : normal;
             stroke-width    : 0.1;
-            font-family     : var(--default-font);
             stroke          : black;
             fill            : black;
         }

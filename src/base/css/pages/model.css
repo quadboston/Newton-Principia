@@ -4,7 +4,6 @@
 
 .rect {
     stroke-width: 1;
-    stroke-opacity: 1;
 }
 
 .figure {
@@ -26,20 +25,4 @@
     width: 100%;
     max-width: 64px;
     margin-right: 8px;
-}
-
-svg text {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    font-family: var(--default-font);
-}
-
-.slider {
-    width: 80%;
-}
-
-.bsl-approot.logic_phase--claim .widest-rectangular {
-    display:none;
 }

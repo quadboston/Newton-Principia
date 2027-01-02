@@ -41,10 +41,9 @@
     // Creates the table shown in the given logic phase.
     //   isVisible     function; by default, the table always shows in its phase
     //   isRowVisible  function of the row's index; by default, all rows show
-    //   isMonospace   shows the values in a monospace font
     // Records it in rg['main-legend'][logic_phase].
     function createsLegendTable({
-        logic_phase, rows, isVisible, isRowVisible, isMonospace,
+        logic_phase, rows, isVisible, isRowVisible,
     }) {
         const tableDom = $$.create('table')
             .to(stdMod.legendRoot$)
@@ -55,7 +54,7 @@
         rows.forEach(cells => {
             const rowDom = $$.create('tr').to(tableDom)();
             cells.forEach(([topic, caption, value]) => {
-                const valueCell$ = createsCell({ rowDom, topic, caption, isMonospace });
+                const valueCell$ = createsCell({ rowDom, topic, caption });
                 if (value) {
                     valueCells.push({ valueCell$, value });
                 }
@@ -93,14 +92,14 @@
 
     // creates two table cells, for the caption and for the value;
     // returns the value's
-    function createsCell({ rowDom, topic, caption, isMonospace }) {
+    function createsCell({ rowDom, topic, caption }) {
         const cssClass = 'tostroke tocolor tobold tp-' + sDomF.toCssIdentifier(topic);
         $$.create('td')
             .html(caption)
             .addClass(cssClass)
             .to(rowDom);
         return $$.create('td')
-            .addClass('value ' + cssClass + (isMonospace ? ' monospace' : ''))
+            .addClass('value ' + cssClass)
             .css('padding-right', '4px')
             .css('padding-left', '0px')
             .to(rowDom);

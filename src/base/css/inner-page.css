@@ -11,7 +11,6 @@
 .master-pagination-btn {
     display:inline-block;
     position:relative;
-    transform: none;
     box-shadow: 0 0px 4px 0 rgba(32, 41, 54, 0.2);
     box-sizing: border-box;
     background-color: var(--color-white);
@@ -47,12 +46,10 @@
 .master-pagination-btn:hover {
     transform: scale(1.1);
     box-shadow: 0 0px 12px 0 rgba(32, 41, 54, 0.2);
-    transition: all .2s ease;
 }
 
 .master-pagination-btn.current-lemma:hover,
 .master-pagination-btn.current-lemma {
-    transform: scale(1.0);
     box-shadow       : 0 0px 8px 0 var(--SHUTTLE_COLOR_FAINT);
     border           : 3px solid var(--SHUTTLE_COLOR);
     padding          : 4px 8px 3px 8px;
@@ -66,7 +63,6 @@
 }
 
 .middle-subnav-bar {
-    display : inline-block;
     margin:auto;
 }
 
@@ -77,30 +73,24 @@
 
 .return-to-lemma-button,
 .home-button {
+    margin-top          : 6px;
     margin-left         : 30px;
-    font-weight         : normal;
     z-index             : 1000000006;
     font-family: var(--default-font);
 }
 
 .home-button {
     width               : 120px;
-    margin-top          : 6px;
-    color               : var(--color-medium-grey);
-    background-color    : white;
 }
 
 .return-to-lemma-button {
-    display             : block;
-    position            : absolute !important;
-    margin-top          : 6px;
+    position            : absolute;
     width               : 190px;
     color               : white;
     background-color    : #303946;
 }
 
 .return-to-lemma-button:hover {
-    color               : white;
     background-color    : #606986;
 }
 
@@ -112,7 +102,6 @@
 .help-box {
     float           : left;
     margin-top      : 8px;
-    color           : var(--color-medium-grey);
     font-size       : 12px;
     padding         : 0 16px;
     border-radius   : var(--border-radius);
@@ -144,7 +133,6 @@
     float:right;
     margin-top:8px;
     margin-right:5px;
-    color: var(--color-medium-grey);
     font-size: 12px;
     padding: 0 16px;
     border-radius: var(--border-radius);
@@ -172,7 +160,6 @@
 .content-list {
   border:2px solid #dddddd;
   border-radius:25px;
-  padding:15px 20px 20px 0px;
   cursor: default;
 }
 
@@ -185,8 +172,6 @@
 }
 
 .content-list .lemma-item-title.go-to-front-page {
-    padding-left : 6px;
-    padding-bottom : 4px;
     cursor: pointer;
 }
 
@@ -205,11 +190,6 @@
     //\\\\ from css_4_hidden8frag8active8delayed()
     todo: these used cssp js var for "bsl", ensure it is never changes
   --------------------------------------------*/
-
-  /* ///generic "tohidden" */
-.bsl-approot .tohidden {
-    visibility: hidden;
-}
 
 /* ///generic hidden and visible fragments in content:
 //  this works by toggling css-class in application code like:
@@ -232,9 +212,6 @@
 
 /* anchors that are real links (*href*URL) are underlined on hover, which
    tells them from anchors that only highlight topics */
-.bsl-text-widget a.has-href {
-    text-decoration : none;
-}
 .bsl-text-widget a.has-href:hover,
 .bsl-text-widget a.has-href:focus-visible {
     text-decoration : underline;
@@ -253,23 +230,14 @@ div.trigger-option {
     cursor : pointer;
     display : inline-block;
     white-space : normal;
-    font-family: var(--default-font);
 }
 img.isopen,
 img.isclosed {
     width : 20px;
     height  : 20px;
-    cursor : pointer;
-}
-.isopen div.trigger-content {
-    display:block;
 }
 .isclosed div.trigger-content {
     display:none;
-}
-.isopen img.isopen,
-.isclosed img.isclosed {
-    display:inline;
 }
 .isclosed img.isopen,
 .isopen img.isclosed {

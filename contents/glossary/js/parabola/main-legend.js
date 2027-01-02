@@ -11,7 +11,6 @@
         ssF.createsLegendTable({
             logic_phase: 'claim',
             isVisible: () => amode.subessay === 'latus-rectum-parabola',
-            isMonospace: true,
             rows: [
                 [
                     ['dtime', 'Qv', () => Qv().toFixed(2)],
