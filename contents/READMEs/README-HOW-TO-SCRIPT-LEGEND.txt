@@ -8,7 +8,7 @@ They are created and updated by src/base/lemma/media-model/legend-tables.js
 * which have their own unique table constructors:
 * L2, L3, P1, P2
 
-Table styles are defined in src/base/css/subroots.css with the .main-legend classname.
+Table styles are defined in src/base/css/legend.css with the .main-legend classname.
 * Note these styles apply to all tables except L2 and L3
 - Use .tp-spacer to add a double line between rows (see L7 for example)
 

@@ -1,0 +1,249 @@
+/*
+    The essay's pane: the two groups of tabs, the menu of subessays and the text.
+    tabs.js and essay-html.js create them.
+*/
+
+/* A group of tabs: "logic_phase" along the top, or "aspect" along the left. */
+.menu-teaf {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.menu-teaf.logic_phase {
+    width: calc(100% - var(--LEFT_SIDE_MENU_WIDTH));
+}
+
+.menu-teaf.aspect {
+    width: calc(var(--leftTopLeafLength) * 1px);
+}
+
+/* turns the group along the left by a quarter */
+.left-side-menu-rotator {
+    position: relative;
+    left: var(--LEFT_SIDE_MENU_OFFSET_X);
+    float: left;
+    width: var(--LEFT_SIDE_MENU_WIDTH);
+    height: 300px;
+    transform: rotate(90deg);
+    transform-origin: 0px 0px;
+    box-sizing: border-box;
+}
+
+/* Each tab has a border (.decorated) and, above it, its caption. Between them
+   is the highlight (.shuttle), which slides to the selected tab. Their places
+   in the group are in dispatch-css.js. */
+.menu-teaf .litem {
+    position: absolute;
+    box-sizing: border-box;
+    height: 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    z-index: 30;
+}
+
+.menu-teaf.logic_phase .litem {
+    width: calc(var(--logic_phaseChildWidth) * 1%);
+}
+
+.menu-teaf.aspect .litem {
+    width: calc(var(--aspectionChildWidth) * 1%);
+}
+
+.menu-teaf .litem.shuttle {
+    box-shadow: 0 0px 10px 0 var(--SHUTTLE_COLOR_FAINT);
+    border: 3px solid var(--SHUTTLE_COLOR);
+    background-color: var(--SHUTTLE_BG_COLOR);
+    z-index: 20;
+}
+
+.menu-teaf .decorated.litem {
+    border: 1px solid var(--TAB_COLOR);
+    z-index: 10;
+}
+
+.menu-teaf .decorated.hovered {
+    box-shadow: 0 0px 14px 0 rgba(32, 41, 54, 0.6);
+}
+
+.litem .caption {
+    position: relative;
+    width: 98%;
+    font-size: 80%;
+    font-weight: bold;
+    color: var(--TAB_COLOR);
+    text-align: center;
+    /* centers the caption vertically */
+    top: 50%;
+    transform: translate(0%, -50%);
+}
+
+/* tabs that show only while the lab is open */
+.bsl-approot .menu-teaf .litem.studylab {
+    display: none;
+}
+
+.bsl-approot.studylab .menu-teaf .litem.studylab {
+    display: inline-block;
+}
+
+
+/* the menu of an essay that is divided into subessays */
+.subessay-menu-container {
+    display: none;
+    /* the 50px are its left margin, 20px, and some room on the right */
+    width: calc(100% - (var(--LEFT_SIDE_MENU_WIDTH) + 50px));
+    margin-top: 13px;
+    margin-left: 20px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid #aaaaaa;
+    background-color: #fefefe;
+}
+
+.subessay-menu-container.chosen {
+    display: inline-block;
+}
+
+.subessay-toggler {
+    display: inline-block;
+    padding: 3px 8px;
+    margin-bottom: 2px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #888888;
+    background-color: white;
+}
+
+.subessay-toggler.subexeg-toggler-chosen,
+.subessay-toggler:hover {
+    color: #444444;
+    background-color: #cccccc;
+}
+
+
+/* the text of an essay or subessay; only the chosen one shows */
+.original-text {
+    display: none;
+    line-height: 1.3;
+}
+
+/* inline-block keeps the text beside the tabs along the left */
+div.original-text.chosen {
+    display: inline-block;
+    position: relative;
+}
+
+.leftside-menuholder .original-text {
+    box-sizing: border-box;
+    width: calc(100% - (var(--LEFT_SIDE_MENU_WIDTH) + 10px));
+    padding: 20px;
+    vertical-align: top;
+}
+
+.english {
+    font-family: var(--text-tab-font);
+    font-size: 18px;
+    background-color: #FFFAF8;
+    margin-top: 1rem;
+    box-shadow: 1px 1px 6px 1px rgba(0, 0, 0, 0.3);
+}
+
+.video {
+    font-family: var(--video-tab-font);
+    font-size: 17px;
+}
+
+.original-text h2, .original-text h1 {
+    margin: 0;
+    font-weight: 200;
+    color: var(--color-main);
+}
+
+/* lines of Proposition 17's equations */
+.math-table td {
+    line-height: 1.2;
+    text-align: left;
+}
+
+/* A text is made of fragments. Those with the class "active-static" always
+   show; the code shows one of the others at a time, see essay-html.js. */
+.bsl-text-widget .exeg-frag {
+    display: none;
+}
+
+.bsl-text-widget .active-static {
+    display: inline;
+}
+
+
+/* anchors that are real links (*href*URL) are underlined on hover, which
+   tells them from anchors that only highlight topics */
+.active-static a[href]:hover,
+.bsl-text-widget a.has-href:hover,
+.bsl-text-widget a.has-href:focus-visible {
+    text-decoration: underline;
+}
+
+/* only defines the link for other words, see topic-links.js */
+.bsl-text-widget .delayed-anchor {
+    display: none;
+}
+
+/* A phrase that changes the diagram. The dots tell the reader that a click
+   does something, as in the book credits. */
+.captured-reference {
+    cursor: pointer;
+    color: #555555;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #4a7ea8;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.captured-reference:hover {
+    color: #000000;
+}
+
+/* a play mark and a no-break space, which the dots continue under */
+.captured-reference::before {
+    content: '\25B8\A0';
+    color: #4a7ea8;
+}
+
+
+/* the credit under a text, and a note about the text above the credit: a line
+   and the site's own font set them apart from the book's words */
+.site-note,
+[book-reference-id] {
+    border-top: 1px solid #d8cfc8;
+    padding-top: 8px;
+    font-family: var(--default-font);
+    font-size: 14px;
+}
+
+.site-note,
+.site-note *,
+[book-reference-id] * {
+    line-height: 1.3;
+}
+
+/* the dots tell the reader that a click shows more */
+.reference-title {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.reference-page {
+    white-space: nowrap;
+}
+
+/* one line above all of them is enough */
+.site-note + [book-reference-id],
+[book-reference-id] + [book-reference-id] {
+    border-top: none;
+}

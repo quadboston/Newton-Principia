@@ -1,32 +1,27 @@
-/*======================================================
-//\\\\ home page generics
-======================================================*/
+/*
+    The homepage, which home-page-conf.html.js creates. Every page contains it and
+    keeps it hidden to the left of the window until the reader goes to it.
+*/
+.bsl-home-pane {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    transition: left 1s ease;
+    background-color: var(--color-main);
+    overflow-x: hidden;
+    overflow-y: scroll;
+    z-index: 1000000005;
+}
+
+.bsl-home-pane.is-hidden {
+    left: -130%;
+}
 
 .hp-section-wrap {
     width: calc(100vw - 80px);
     margin: auto;
-}
-
-.bsl-home-pane {
-    position        : absolute;
-    width           : 100%;
-    height          : 100vh;
-    top             : 0;
-    left            : 0;
-    transition      : left 1s ease;
-    background-color: var(--color-main);
-    overflow-x      : hidden;
-    overflow-y      : scroll;
-    z-index         : 1000000005;
-}
-
-.bsl-home-pane.is-hidden {
-    left : -130%;
-}
-
-/* use this to hide elements without affecting page layout */
-.non-visible {
-    opacity : 0;
 }
 
 .bsl-home-pane h1, .bsl-home-pane h2 {
@@ -43,30 +38,17 @@
 }
 
 
-/*======================================================
-//\\\\ home-page header
-======================================================*/
-
+/* the title and Newton's portrait */
 header {
-    position:relative;
+    position: relative;
     min-height: 450px;
     margin-top: 5vh;
     margin-bottom: 4vh;
 }
 
-
-/*======================================================
-//\\\\ front-page master caption and read first button
-======================================================*/
-
 .landing-text {
     position: relative;
 }
-
-
-/*======================================================
-//\\\\ front-page master caption
-======================================================*/
 
 .landing-title {
     font-family: var(--homepage-font);
@@ -114,11 +96,6 @@ header {
     font-style: italic;
 }
 
-
-/*======================================================
-\\\\// front-page master caption and read first button
-======================================================*/
-
 .newton-img {
     position: absolute;
     top: 0px;
@@ -128,11 +105,7 @@ header {
 }
 
 
-/*======================================================
-//\\\\ table of contents
-good: transform : scale(1.1, 1.0);
-======================================================*/
-
+/* the list of contents */
 .landing-table-of-contents {
     position: relative;
     padding-top: 80px;
@@ -155,7 +128,7 @@ good: transform : scale(1.1, 1.0);
 .landing-table-of-contents ul a {
     color: white;
     font-size: 17px;
-    line-height:1.1;
+    line-height: 1.1;
     font-family: var(--text-tab-font);
     transition: all .1s;
 }
@@ -174,29 +147,26 @@ good: transform : scale(1.1, 1.0);
 
 .landing-table-of-contents .lemma-item-title {
     display: inline-block;
-    padding : 4px 10px 2px 1px;
-    border-radius : 10px;
-    border : 1px solid transparent;
+    padding: 4px 10px 2px 1px;
+    border-radius: 10px;
+    border: 1px solid transparent;
 }
 
 .landing-table-of-contents li .chosen.lemma-item-title,
 .landing-table-of-contents .lemma-item-title:hover {
-    background-color : #506677;
-    border : 1px solid #cccccc;
+    background-color: #506677;
+    border: 1px solid #cccccc;
 }
 
 
-/*======================================================
-//\\\\ how to
-======================================================*/
-
+/* "How it works": animations with their captions */
 .how-to {
     padding: 5vh 0;
     background: #E9E2DA;
 }
 
 .how-to h2 {
-    color: var(--color-main) !important;
+    color: var(--color-main);
     margin-bottom: 48px;
 }
 
@@ -246,17 +216,15 @@ good: transform : scale(1.1, 1.0);
 }
 
 
-/*======================================================
-//\\\\ home page plain text sections
-======================================================*/
-
-.hp-text-section {
+/* the sections below the animations */
+.hp-text-section,
+.options {
     color: var(--color-white);
     margin-top: 128px;
 }
 
 .about__author {
-    margin-top:20px;
+    margin-top: 20px;
 }
 
 .hp-text-section-body {
@@ -282,37 +250,22 @@ good: transform : scale(1.1, 1.0);
     color: white;
 }
 
-/* todm ... not very clear why we need this patch, but it is vital;
-    possibly a precedence thing;
-.hp-text-section is a vital specifity thing;
-*/
+/* a bit fainter than in the text under the title */
 .hp-text-section .dd-label a {
     color: rgba(255, 255, 255, 0.7);
 }
+
 .hp-text-section .dd-label a:hover {
     color: white;
-}
-
-
-/*======================================================
-//\\\\ options
-======================================================*/
-.options {
-    color: var(--color-white);
-    margin-top: 128px;
 }
 
 .option__text {
     font-size: 18px;
 }
 
-/*======================================================
-//\\\\ feedback
-======================================================*/
-
 .feedback {
     font-size: 20px;
-    margin-top:20px;
+    margin-top: 20px;
 }
 
 .feedback-label {
@@ -328,9 +281,6 @@ good: transform : scale(1.1, 1.0);
     color: white;
 }
 
-/*~~~~~~~~~~~~~~~~~~~~
-Media Queries
-~~~~~~~~~~~~~~~~~~~~*/
 
 /* three animations side by side, each below its caption */
 @media only screen and (min-width: 1800px) {

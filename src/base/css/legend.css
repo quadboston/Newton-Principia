@@ -1,0 +1,175 @@
+/*
+    What is below or beside the diagram: the data tables (legend-tables.js) and
+    the graph of the force (force-graph.js). The list of areas of Lemmas 2 and 3
+    has the class "main-legend", too, but isn't a table; its styles are in
+    areas-and-slider.css.
+*/
+.main-legend {
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bsl-legend-root table {
+    border: 2px solid var(--border-color);
+}
+
+/* !important wins over the padding that legend-tables.js sets */
+.main-legend td {
+    font-size: 14px;
+    padding: 2px 0.5rem 2px 2rem !important;
+    text-align: right;
+    min-width: 5rem;
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+
+    /* wins over the opacity of the cell's topic, so a table never fades */
+    opacity: 1 !important;
+}
+
+.main-legend td.value {
+    font-family: var(--data-numerical-font);
+    padding-left: 0.5rem !important;
+    text-align: left;
+    height: 1rem; /* the row keeps its height when the value is "at limit" */
+    border-right: 2px solid var(--border-color);
+}
+
+/* "at limit" and the like, in place of a number */
+.main-legend .limit {
+    font-family: var(--font-condensed);
+}
+
+/* the name of a column of values, lined up with them */
+.main-legend td.column-heading {
+    padding-left: 0.5rem !important;
+    text-align: left;
+    border-right: 2px solid var(--border-color);
+}
+
+/* the line over what is under the root sign */
+.main-legend .under-root {
+    display: inline-block;
+    padding: 0 1px;
+    border-top: 1px solid;
+    line-height: 1;
+}
+
+/* keeps the root sign and raised numbers off the line above them */
+.main-legend .row-with-root td {
+    padding-top: 5px !important;
+}
+
+/* a low row that separates groups of rows */
+.main-legend .tp-spacer {
+    height: 1px !important;
+    padding: 0 !important;
+}
+
+/* the empty cells of the tables of Lemma 7's corollaries */
+.main-legend .tp-hidden {
+    display: none;
+}
+
+/* the orbit lemmas' Δt table: its label is only two characters wide, and
+   its value, such as 0.4552, six; the value's cell keeps that width when
+   the value is blank, so the table doesn't change size */
+.main-legend.dt-legend td:not(.value) {
+    padding-left: 0.5rem !important;
+    min-width: 0;
+}
+
+.main-legend.dt-legend td.value {
+    min-width: 6ch;
+}
+
+/* a table shows only in its own tab */
+.logic_phase--claim .main-legend.proof,
+.logic_phase--claim .main-legend.corollary,
+.logic_phase--proof .main-legend.claim,
+.logic_phase--proof .main-legend.corollary,
+.logic_phase--corollary .main-legend.claim,
+.logic_phase--corollary .main-legend.proof,
+.logic_phase--comment .main-legend.claim,
+.logic_phase--comment .main-legend.proof,
+.logic_phase--comment .main-legend.corollary,
+.logic_phase--scholium .main-legend.claim,
+.logic_phase--scholium .main-legend.proof,
+.logic_phase--scholium .main-legend.corollary {
+    display: none;
+}
+
+
+/* the graph of the force */
+.graph-parent {
+    width: 400px;
+    aspect-ratio: 400 / 230;
+    padding-bottom: 1rem; /* space between the graph and the table */
+    margin: auto;
+}
+
+.graph-container {
+    position: relative;
+    width: 95%;
+    left: 2%;
+    top: 5px;
+    z-index: 1100;
+}
+
+.graph-media {
+    position: relative;
+    width: 100%;
+    border: 2px solid var(--border-color);
+    background-color: white;
+}
+
+/* The box that shows or hides the graph. It's above the diagram's background
+   image, which can reach below the diagram and over the legend, as the graph's
+   container is. */
+.show-graph {
+    position: relative;
+    z-index: 1100;
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.show-graph input {
+    vertical-align: middle;
+    margin: 0 4px 0 0;
+    cursor: pointer;
+}
+
+
+/* The narrower the diagram's pane, the smaller the text of the tables. At
+   about 800px, the panes go below each other, which leaves more room again. */
+@media (max-width: 900px) {
+    .main-legend td {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 850px) {
+    .main-legend td {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 800px) {
+    .main-legend td {
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 790px) {
+    .graph-parent {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-legend {
+        width: 100%;
+    }
+}
