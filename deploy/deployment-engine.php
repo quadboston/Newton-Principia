@@ -193,26 +193,6 @@
 
 
 
-    //---------------------------------
-    // //\\ purges up prod_folder
-    //---------------------------------
-    rm8create_folder( $prod_folder );
-    //---------------------------------
-    // \\// purges up prod_folder
-    //---------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
     //=============================
     // //\\ spawns to party-folders
     //=============================
@@ -237,6 +217,12 @@
     $assembled_css_file = '';
     $link_indent = '';
 
+
+    if( !$test ) {
+        ech( 'Build stopped: index.src.html has no section between the' .
+             ' "replace with prod script" marks' );
+        exit(1);
+    }
 
     ///====================================
     /// deployment-fragment found
@@ -266,7 +252,8 @@
                 $module_text = file_get_contents( $link_match[5] );
                 if( $module_text === FALSE )
                 {
-                    //echo 'empty file for engine: file path = ' . $link_match[5] . "\n";
+                    ech( 'Build stopped: cannot read ' . $link_match[5] );
+                    exit(1);
                 } else {
                     // //\\ app-script-file really exists
                     //      local path to app-script-file = $link_match[5]
@@ -286,6 +273,15 @@
     //=============================
     // \\// spawns to party-folders
     //=============================
+
+
+    //---------------------------------
+    // //\\ purges up prod_folder
+    //---------------------------------
+    rm8create_folder( $prod_folder );
+    //---------------------------------
+    // \\// purges up prod_folder
+    //---------------------------------
 
 
     //==========================================
