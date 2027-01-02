@@ -50,8 +50,8 @@ Deployment.
 
         deploy/concatenate.sh
 
-    deploy/zipup.sh is not a deployer (see its header); it is an additional
-        tool to develop between commits to git
+    To back up the project between commits, deploy/zipup.sh makes a zip file
+    of it next to its folder.
 
 
 Jargon
