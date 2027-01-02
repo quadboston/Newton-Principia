@@ -26,7 +26,7 @@
         let bl = dr.basePts.list;
         var bN = sconf.basesN;
         {
-            ['a', 'b', 'c', 'd', 'e'].forEach((pt, ix) => {
+            ['a', 'b', 'c', 'd'].forEach((pt, ix) => {
                let newX = bl[bN - ix];
                rg[pt].pos[0] =  (newX.x - xoff) / scale;
                rg[pt].pos[1] = -(numModel.curveFun(dr, newX.x) - yoff) / scale;
