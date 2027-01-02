@@ -65,9 +65,10 @@
         const positionsUnscaled = [
             //Top left
             { x: 0, y: 0 },
-            //Two middle handles
-            { x: 102.7, y: 44.5 },
-            { x: 217.3, y: 151.0 },
+            //Three middle handles, on the curve in Newton's diagrams
+            { x: 99, y: 44.6 },
+            { x: 166, y: 93.8 },
+            { x: 226, y: 167.5 },
             //Bottom right
             { x: 265, y: 252 },
         ];

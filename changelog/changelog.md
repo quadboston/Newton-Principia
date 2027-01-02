@@ -1,5 +1,10 @@
 # Change Log
 
+## Unreleased
+### Improved
+* Lemmas 2 - 4
+	* one more curve handle; the curve no longer bulges upward between handles
+
 ## 2027-01-01 (1.1)
 ### Added
 * Proposition 15

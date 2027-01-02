@@ -52,14 +52,20 @@
         var minY = p[0][1];
         var maxY = p[0][1];
         let len = p.length;
-        let dir = p[1][1] > p[0][1] ? 1 : 0;
+        //1 where the curve descends, 0 where it rises, null where it's level
+        const directions = p.slice(1).map(([, y], i) => {
+            const drop = y - p[i][1];
+            return Math.abs(drop) < 1e-6 ? null : drop > 0 ? 1 : 0;
+        });
+        let dir = directions.find(d => d !== null) ?? 1;
         changes.push({ ix, dir, pstart: p[ix], mp_start_ix: ix });
         var stashedChan = changes[0];
         for (ix = 1; ix < len; ix++) {
             let y = p[ix][1];
             minY = minY > y ? y : minY;
             maxY = maxY > y ? maxY : y;
-            let newDir = p[ix][1] > p[ix-1][1] ? 1 : 0;
+            //a level part doesn't end an interval
+            let newDir = directions[ix-1] ?? dir;
             if (newDir !== dir) {
                 dir = newDir;
                 let ch = {
