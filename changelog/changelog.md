@@ -4,6 +4,8 @@
 ### Improved
 * Lemmas 2 - 4
 	* one more curve handle; the curve no longer bulges upward between handles
+* Lemmas 20 - 21
+	* colors that are easier to read and match other pages
 
 ## 2027-01-01 (1.1)
 ### Added

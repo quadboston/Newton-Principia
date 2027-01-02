@@ -73,6 +73,7 @@
             ellipse,
 
             "gamma": core,
+            "eta": core,
             "g-parameter": core,
             "angle-alpha": staticHalfOpacity,
             "angle-beta": staticHalfOpacity,
