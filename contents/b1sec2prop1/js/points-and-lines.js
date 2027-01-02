@@ -155,6 +155,11 @@
         addsLine('S', 'E', [AT_E, PROOF_ENDS], { cssClass: IN_PROOF }); // SE
         addsLine('S', 'F', [AT_F, PROOF_ENDS], { cssClass: IN_PROOF }); // SF
 
+        // BV extended to S, in corollary 2; shows only while its words in
+        // the text are highlighted
+        addsLine('B', 'S', ALWAYS,                                      // BS
+            { cssClass: 'hidden tohidden subessay--cor-2' });
+
         // the perpendicular to the tangent, in corollary 1
         addsLine('S', 'P', ALWAYS, { cssClass: IN_COROLLARY_1 });       // SP
         addsLine('T', 'P', ALWAYS, { cssClass: IN_COROLLARY_1 });       // TP

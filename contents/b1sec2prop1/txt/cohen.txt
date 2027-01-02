@@ -104,7 +104,7 @@ If chords ¦AB¦¦ and ¦BC¦¦ of two arcs successively described
 by the same body in equal times in nonresisting spaces are completed into the
 parallelogram ¦ABCV¦¦, and diagonal ¦force-0-applied¦BV¦¦ (in the position that it ultimately has
 when those arcs are decreased indefinitely) is produced in both directions, it
-will ¦SB¦pass through¦¦ the ¦S¦center of forces¦¦.
+will ¦BS¦pass through¦¦ the ¦S¦center of forces¦¦.
 <br><br>
 <div book-reference-id="Bernard-Cohen-Anne-Whitman">page 445</div>
 
