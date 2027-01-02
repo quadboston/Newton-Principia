@@ -54,8 +54,6 @@
 
         // the layout of the window, see page-layout.js
         wrkwin: sn('wrkwin', ssD),
-        // styles made by code, see dispatch-css.js
-        engCssMs: sn('engCssMs'),
         // the reader's choices for all pages, see user-options.js
         userOptions: sn('userOptions', fapp),
         // tells if the lab's tools are on, see lab-buttons.js

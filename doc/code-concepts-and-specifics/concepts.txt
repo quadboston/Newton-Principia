@@ -3,7 +3,7 @@ The application concept is dynamic css assuming this is good for educational sof
 
 Whyle it is completely fine to have both static css (like, at the moment, basic/css ), the coder should know, there are <style> tags which change from aspect to aspect, or from corollary to corollary, or when Δt changes a value. And this cannot be done with static css variables.
 
-For example, at the moment in file base/roots.css
+For example, at the moment in file src/base/css/base.css
 
 :root {
     /* constants */

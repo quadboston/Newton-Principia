@@ -3,7 +3,7 @@
 (function () {
     const {
         ns, sn, $$, nsmethods, html,
-        fapp, fconf, sconf, engCssMs, sDomF, sDomN,
+        fapp, fconf, sconf, sDomF, sDomN,
         stdMod, ssF, wrkwin,
     } = window.b$l.apptree({});
     const root = document.documentElement;
@@ -52,7 +52,7 @@
         sDomF.createLabButtons();
         sDomF.createDiagramElements();
         await ssF.loadsEssays();
-        engCssMs.dispatches_css();
+        sDomF.addDynamicCss();
         await new Promise(resolve => sDomF.loadBookPicture(resolve));
 
         buildLemma();
