@@ -63,6 +63,7 @@
             aux,
             constructors,
             ellipse,
+            infoColor,
         } = topicColors_repo;
 
 
@@ -226,7 +227,7 @@
                     draggableY: false,
 
                     pos: [slider_aX, slider_aY],
-                    pcolor: topicColors_elected.ellipse,
+                    pcolor: infoColor,
 
                     letterAngle: 166,
                     letterRotRadius: 104,
@@ -237,14 +238,14 @@
             //rails
             eStart: {
                 pos: [slider_a_start, slider_aY],
-                pcolor: topicColors_elected.ellipse,
+                pcolor: infoColor,
                 undisplayAlways: true,
                 doPaintPname: false,
                 unscalable: true,
             },
             eEnd: {
                 pos: [slider_a_end, slider_aY],
-                pcolor: topicColors_elected.ellipse,
+                pcolor: infoColor,
                 undisplayAlways: true,
                 doPaintPname: false,
                 unscalable: true,
@@ -487,7 +488,7 @@
             //------------------------
 
             { 'eStart,eEnd': {
-                        pcolor: topicColors_elected["ellipse"],
+                        pcolor: infoColor,
                         cssClass: 'ellipse',
                     }
             },

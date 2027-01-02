@@ -200,12 +200,16 @@
         }
 
         function setL20andL21Colors() {
-            tr.static              = rgbToArray("rgb(0, 200, 255)");
-            tr.staticHalfOpacity   = [0, 200, 255, 0.5];
-            tr.core                = rgbToArray("rgb(255, 150, 0)");
-            tr.coreHalfOpacity     = [255, 150, 0, 0.5];
-            tr.aux                 = rgbToArray("rgb(255, 0, 255)");
-            tr.constructors        = rgbToArray("rgb(0, 0, 255)");
+            // the given points and lines, which stay in place
+            tr.static              = tr.givenColor;
+            tr.staticHalfOpacity   = [...tr.givenColor, 0.5];
+            // what the lemma is about: PR and PT, or M and its lines
+            tr.core                = rgbToArray("rgb(212, 100, 0)");
+            tr.coreHalfOpacity     = [...tr.core, 0.5];
+            // lines added in the proof
+            tr.aux                 = tr.proofColor;
+            // D, which draws the conic, and the lines that meet there
+            tr.constructors        = rgbToArray("rgb(170, 0, 140)");
             tr.ellipse             = tr.bodyColor;
         }
 
