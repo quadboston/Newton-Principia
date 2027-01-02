@@ -8,11 +8,9 @@
     --color-medium-grey : #626D7E;
     --color-light-grey : #C5CAD4;
     --color-pale-blue: #F4F6F9;
-    --color-stone-blue: #8091A8;
     --color-light: white;
     --border-radius: 20px;
     --border-color: #AFAFAF;
-    --exegesisBackgroundColor : 'white';
     --FOCUS_COLOR : #888888;
     --FOCUS_OFF_COLOR : #888888;
     --SHUTTLE_COLOR : rgba(150, 175, 200);
@@ -72,8 +70,6 @@ time, mark, audio, video {
     margin: 0;
     padding: 0;
     border: 0;
-    /* font-size: 100%;
-    font: inherit; */
     vertical-align: baseline;
     line-height: 1;
 }
@@ -249,13 +245,6 @@ b {
     }
 }
 
-@media only screen and (max-width:720px){
-    .btn--how-to{
-        display: none !important; /* tod? */
-    }
-}
-
-
 /************************************************
     //\\\\ originally from site.css.js
 ************************************************/
@@ -266,53 +255,4 @@ b {
     left    : 0;
     top     : 0;
     z-index : 9;
-}
-
-table.essay-normal {
-    display         : inline-block;
-    text-align      : left;
-    border-collapse : collapse;
-    border          : 1px solid black;
-}
-
-table.essay-normal td {
-    padding : 5px;
-    border  : 1px solid black;
-}
-
-table.essay-columns td {
-    padding : 5px;
-    border  : 1px solid grey;
-    border-top : none;
-    border-bottom : none;
-}
-
-table.essay-no-border {
-    border-collapse : collapse;
-    display         : inline-block;
-    text-align      : left;
-    border          : none;
-}
-
-table.essay-no-border td {
-    padding         : 5px;
-    border          : none;
-}
-
-table.essay-minimal-td td {
-    padding         : 0px 0px 0px 10px;
-    border          : none;
-}
-
-table.matrix-determinant {
-    border          : none;
-    border-left     : 2px solid #626D7E;
-    border-right    : 2px solid #626D7E;
-}
-
-table.matrix-determinant td {
-    text-align      : center;
-    border-collapse : collapse;
-    border          : none;
-    padding         : 0px;
 }

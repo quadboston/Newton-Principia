@@ -1,6 +1,3 @@
-/* @import url("https://fonts.googleapis.com/css?family=Montserrat:400,500,800,900"); */
-
-
 /* fixes for bully css-reset-tool */
 sub {
     vertical-align: sub;
@@ -105,10 +102,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
     border: 2px solid var(--border-color);
 }
 
-.main-legend.hidden {
-    display:none;
-}
-
 .main-legend td {
     text-align: center;
     font-size: 14px;
@@ -126,12 +119,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 
 .main-legend td.monospace {
     font-family : var(--data-numerical-font);
-}
-
-.main-legend td.table-caption {
-    padding-bottom: 4px;
-    text-align: center !important;
-    font-weight: bold;
 }
 
 .main-legend td.value {
@@ -168,24 +155,9 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
     padding: 0 !important;
 }
 
-/* make two cells look like one (used in P17) */
-.main-legend .merge-cells:nth-child(odd) {
-    border-right: 0 !important;
-}
-.main-legend .merge-cells:nth-child(even) {
-    border-left: 0 !important;
-    position: relative;
-    left: -4rem;
-}
-
 /* patch for L7 corollaries */
-/* todo: change main-lengend framework to handle multiple corollary tables */
 .main-legend .tp-hidden {
     display: none;
-}
-
-.main-legend .eq-sign {
-    text-align:center;
 }
 
 .main-legend .limit {
@@ -261,8 +233,7 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 .logic_phase--claim .main-legend.corollary,
 .logic_phase--proof .main-legend.corollary,
 .logic_phase--comment .main-legend.corollary,
-.logic_phase--scholium .main-legend.corollary,
-.main-legend.corollary_2, .main-legend.corollary_3 {
+.logic_phase--scholium .main-legend.corollary {
     display:none;
 }
 
@@ -330,8 +301,6 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
 //            xxxxfill            : black;
 //
 ///todm: should be in sapp module, not "full app" module, */
-/* todo: why wasn't this just appended to ret? */
-/* globalCss.add( ` */
         .bsl-simscene svg text {
             font-size       : 12px;
             font-style      : normal;
@@ -340,6 +309,3 @@ div.bsl-approot svg.bsl--svgscene .undisplay,
             stroke          : black;
             fill            : black;
         }
-    /* `,
-    'svg-text-special'
-); */

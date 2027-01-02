@@ -4,7 +4,6 @@
 
 .rect {
     stroke-width: 1;
-    /* fill-opacity: 0.15; */
     stroke-opacity: 1;
 }
 
@@ -12,29 +11,11 @@
     stroke: var(--color-main);
     fill: var(--color-main);
     color: var(--color-main);
-    /*r:2.4;*/
 }
 
-.outline, .outline-cls { /* L2, L3, L4 only */
+.outline-cls { /* L2, L3, L4 only */
     fill: transparent;
     stroke-width: 1.5;
-}
-
-.flex {
-    display: flex !important;
-}
-
-/* apparently for letter-labels for lemma 2 */
-.circumscribed.label {
-    fill: var(--color-main);
-}
-
-.inscribed.label {
-    fill: var(--color-main);
-}
-
-.label {
-    stroke-width: .6;
 }
 
 .number {
@@ -59,34 +40,6 @@ svg text {
     width: 80%;
 }
 
-/*
-#widest-visib-toggler-wrap {  / * row in legend line for widthes rectangle * /
-    display: flex;
-}
-*/
-
-/*
-.appid-b1sec1lemma2.bsl-approot #widest-visib-toggler-wrap,
-.bsl-approot.logic_phase--claim #widest-visib-toggler-wrap,
-*/
-.widest-rectangular.invisible,
 .bsl-approot.logic_phase--claim .widest-rectangular {
     display:none;
 }
-
-/* legend */
-.areas .highlighted {
-    font-weight :bold;
-}
-
-/* //\\ subapplication (lemma 2, 3 specific) fix;
-        removes hidden rects from topic engine
-*/
-/* todo: visbility attr always stays hidden,
-    elems get shown by setting style="visibility: visible"
-    should only use one or the other */
-.inscribed.rect.tofill.topicid-inscribed-rectangles[visibility="hidden"],
-.circumscribed.rect.tofill.topicid-circumscribed-rectangles[visibility="hidden"] {
-    visibility:hidden;
-}
-/* \\//  subapplication (lemma 2, 3 specific) fix; */

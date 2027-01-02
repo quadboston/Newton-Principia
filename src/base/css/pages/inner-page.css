@@ -16,26 +16,6 @@
 /*---------------------*/
 /* ||\\ area-legend l2 */
 /*---------------------*/
-.desc--claim {
-    margin-top: 24px;
-    margin-bottom: 64px;
-}
-
-.desc--proof {
-    margin-top: 24px;
-}
-
-.desc--proof.hidden,
-.desc--claim.hidden {
-    display:none;
-}
-
-@media only screen and (max-width: 800px) {
-    #areadesk.hidden {
-        display:none;
-    }
-}
-
 .desc__header {
     margin-bottom: 12px;
     text-align:center;
@@ -47,21 +27,6 @@
     font-size: 16px;
     font-weight: bold;
     margin: 0px;
-}
-
-.desc--areas {
-    position: absolute;
-    bottom: 0px;
-}
-
-.desc--areas h2 {
-    font-family: var(--default-font);
-    font-size: 1rem;
-}
-
-.areas__checkboxes {
-    font-family: var(--default-font);
-    font-size: 1rem;
 }
 
 .areas__checkboxes-row {
@@ -80,10 +45,6 @@
 .areas__checkboxes-row span {
     height: 100%;
     padding: 0.25rem;
-}
-
-.areas__checkboxes .checkbox {
-    margin-right: 12px;
 }
 
 /*---------------------*/

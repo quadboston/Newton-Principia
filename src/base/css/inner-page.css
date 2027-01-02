@@ -27,10 +27,6 @@
     z-index: 1002;
 }
 
-.left-home-button {
-    font-size:15px;
-}
-
 .master-pagination-btn img {
     opacity : 0.5;
     margin-left: 5px;
@@ -157,12 +153,6 @@
     cursor:pointer;
 }
 
-.studylab-button img,
-.capture-button img,
-.change-tools-button img {
-    margin-right: 8px;
-}
-
 .studylab-button:hover,
 .capture-button:hover,
 .change-tools-button:hover {
@@ -171,10 +161,6 @@
 }
 
 
-/*********************************************/
-.todo-this-fails-for-fancy-handlers {
-}
-
 .tp-thickness, .tp-media_scale {
     display : none;
 }
@@ -182,7 +168,6 @@
 .rgtools .tp-thickness, .rgtools .tp-media_scale {
     display : block;
 }
-/*********************************************/
 
 .content-list {
   border:2px solid #dddddd;
@@ -255,16 +240,9 @@
     text-decoration : underline;
 }
 
-/* ///?hidden? delayed anchor */
-.bsl-text-widget .delayed-far,
 .bsl-text-widget .delayed-anchor {
     display : none;
 }
-
-.bsl-text-widget svg text {
-    font-family : MJXc-TeX-math-I, MJXc-TeX-math-Ix, MJXc-TeX-math-Iw;
-}
-
 
 /*---------------------------------------------
     the list of contents and the book details at the end of essays,
