@@ -33,7 +33,7 @@
             // A triangle has two topics, "SAB" and one of the last two here;
             // as these come later, they give the triangle its color.
             ...withColor(bodyColor, 'A B C D E F AB BC CD DE EF'),
-            ...withColor(givenColor, 'SA SB SC SD SE SF SAB SBC SCD SDE SEF'),
+            ...withColor(givenColor, 'SA SB SC SD SE SF BS SAB SBC SCD SDE SEF'),
             'kepler-triangle-odd': topicColors_repo['kepler-triangle-odd'],
             'kepler-triangle-even': topicColors_repo['kepler-triangle-even'],
 
